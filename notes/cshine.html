@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CSHINE neutron detector array: plastic scintillator unit characterisation and signal-processing module notes.">
+    <meta name="robots" content="noindex">
+    <title>Zichen Luo | CSHINE Neutron Detector Notes</title>
+
+    <link rel="icon" type="image/png" href="../images/profile.jpg">
+    <link rel="apple-touch-icon" href="../images/profile.jpg">
+    <meta name="theme-color" content="#faf9f5">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif', '"Microsoft YaHei"', '"PingFang SC"', 'sans-serif'],
+                        serif: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif', '"Microsoft YaHei"', '"PingFang SC"', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Courier New', 'monospace'],
+                    },
+                    colors: {
+                        background: '#faf9f5',
+                        foreground: '#1c1917',
+                        primary: '#1d4ed8',
+                        border: '#e7e5e4',
+                        muted: '#78716c',
+                        surface: '#f5f5f4',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { font-size: 19px; }
+        html[lang="zh"] { font-size: 20px; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.08); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.15); }
+
+        /* --- note prose --- */
+        .note p { margin: 0.85rem 0; font-size: 0.95rem; line-height: 1.8; color: rgba(28, 25, 23, 0.9); }
+        .note p code { font-family: 'JetBrains Mono', monospace; font-size: 0.82em; background: #f5f5f4; border: 1px solid #e7e5e4; border-radius: 3px; padding: 0.05em 0.3em; }
+        .note ul, .note ol { margin: 0.8rem 0; padding-left: 1.15rem; }
+        .note ul { list-style: disc; }
+        .note ol { list-style: decimal; }
+        .note li { margin: 0.4rem 0; font-size: 0.93rem; line-height: 1.75; color: rgba(28, 25, 23, 0.9); }
+        .note li::marker { color: #a8a29e; font-size: 0.85em; }
+        .note em { font-style: italic; }
+        .note strong { font-weight: 600; }
+        .note h3.sub { margin-top: 1.9rem; margin-bottom: 0.3rem; font-size: 1.02rem; font-weight: 700; line-height: 1.4; }
+        .note h3.sub .num { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 400; color: rgba(29, 78, 216, 0.45); margin-right: 0.55rem; vertical-align: 0.12em; }
+
+        /* --- aside / marginal note --- */
+        .note .aside { margin: 1.15rem 0; padding: 0.7rem 1rem; border-left: 2px solid rgba(29, 78, 216, 0.35); background: rgba(245, 245, 244, 0.7); }
+        .note .aside p { margin: 0; font-size: 0.88rem; color: #57534e; }
+
+        /* --- instrument card --- */
+        .note .module { margin: 1.5rem 0; padding: 1rem 1.15rem 0.35rem; border: 1px solid #e7e5e4; border-radius: 4px; background: #fcfcf9; }
+        .note .module .mh { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; padding-bottom: 0.55rem; margin-bottom: 0.15rem; border-bottom: 1px solid #f0efed; }
+        .note .module .mn { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 500; letter-spacing: -0.01em; color: #1c1917; }
+        .note .module .mf { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.09em; color: #78716c; text-align: right; }
+        .note .module p { font-size: 0.9rem; }
+
+        section[id], .module[id], h3.sub[id] { scroll-margin-top: 1.6rem; }
+
+        /* --- toc --- */
+        .toc { font-size: 11.5px; line-height: 1.5; }
+        .toc a { color: #78716c; text-decoration: none; display: block; padding: 0.18rem 0; padding-left: 0.6rem; border-left: 1px solid transparent; }
+        .toc a:hover { color: #1d4ed8; border-left-color: rgba(29, 78, 216, 0.3); }
+        .toc a.toc-sub { padding-left: 1.0rem; font-size: 10.5px; color: #78716c; }
+        .toc a.toc-sub:hover { color: #1d4ed8; }
+        .toc .toc-part { color: #1c1917; font-weight: 500; margin-top: 0.7rem; font-size: 11px; letter-spacing: 0.01em; }
+    </style>
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen selection:bg-primary/10 selection:text-foreground">
+
+    <header class="max-w-5xl mx-auto px-6 pt-12 pb-6 border-b border-border flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+            <img src="../images/profile.jpg" alt="Zichen Luo"
+                class="w-12 h-12 rounded-full object-cover border border-border bg-stone-100 shrink-0"
+                onerror="this.src='https://ui-avatars.com/api/?name=Zichen+Luo&background=e7e5e4&color=1c1917&size=256'">
+            <div>
+                <a href="../index.html" class="text-2xl font-bold tracking-tight hover:text-primary transition-colors text-foreground" data-en="Zichen Luo" data-zh="罗子辰">Zichen Luo</a>
+                <p class="text-[11px] text-muted mt-0.5 italic" data-en="Tsinghua Physics Undergraduate" data-zh="清华大学物理系本科生">Tsinghua Physics Undergraduate</p>
+            </div>
+        </div>
+        <div class="flex items-center justify-between md:justify-end gap-6 text-sm w-full md:w-auto">
+            <nav class="flex flex-wrap gap-x-4 gap-y-1">
+                <a href="../index.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="Home" data-zh="主页">Home</a>
+                <a href="../blog.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="../notes.html" class="text-foreground hover:text-primary underline decoration-primary/30 underline-offset-4 font-bold" data-en="Notes" data-zh="笔记">Notes</a>
+                <a href="../running.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="Running" data-zh="跑步">Running</a>
+                <a href="../ml.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="ML" data-zh="机器学习">ML</a>
+            </nav>
+            <div class="border-l border-border pl-6 text-xs flex gap-2 shrink-0">
+                <button id="btn-en" onclick="changeLang('en')" class="hover:text-primary font-bold text-primary">EN</button>
+                <span class="text-border">/</span>
+                <button id="btn-zh" onclick="changeLang('zh')" class="hover:text-primary text-muted">中文</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-6 pt-10 pb-10">
+        <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-x-12 gap-y-8 items-start">
+
+            <aside class="hidden lg:block lg:sticky lg:top-8">
+            <div class="toc text-[11px] font-mono">
+                <div class="text-[9px] uppercase tracking-[0.14em] text-muted/70 mb-1" data-en="Contents" data-zh="目录">Contents</div>
+                <a href="#part-1" class="toc-part" data-en="Part 1 &#183; The detector unit" data-zh="第一部分 &#183; 探测器模块">Part 1 &#183; The detector unit</a>
+                <a href="#scintillator" class="toc-sub" data-en="The scintillator" data-zh="闪烁体">The scintillator</a>
+                <a href="#pmt" class="toc-sub" data-en="The photomultiplier tube" data-zh="光电倍增管">The photomultiplier tube</a>
+                <a href="#cabling" class="toc-sub" data-en="Cabling and connectors" data-zh="线缆与接头">Cabling and connectors</a>
+                <a href="#signal" class="toc-sub" data-en="The signal" data-zh="信号">The signal</a>
+                <a href="#part-2" class="toc-part" data-en="Part 2 &#183; Signal processing" data-zh="第二部分 &#183; 信号处理">Part 2 &#183; Signal processing</a>
+                <a href="#n625" class="toc-sub" data-en="N625" data-zh="N625">N625</a>
+                <a href="#cf8000" class="toc-sub" data-en="CF8000" data-zh="CF8000">CF8000</a>
+                <a href="#n914" class="toc-sub" data-en="N914" data-zh="N914">N914</a>
+            </div>
+            </aside>
+
+            <main class="note min-w-0 max-w-[40rem]">
+
+        <nav class="text-[11px] font-mono text-muted flex flex-wrap items-center gap-2 mb-8">
+            <a href="../notes.html" class="hover:text-primary" data-en="Notes" data-zh="笔记">Notes</a>
+            <span class="text-stone-300">/</span>
+            <span data-en="ENPG" data-zh="ENPG">ENPG</span>
+            <span class="text-stone-300">/</span>
+            <a href="#part-1" class="hover:text-primary" data-en="CSHINE" data-zh="CSHINE">CSHINE</a>
+        </nav>
+
+        <div>
+            <h1 class="text-[1.55rem] md:text-[1.7rem] font-bold leading-[1.25] text-foreground font-serif"
+                style="text-wrap: balance;"
+                data-en="Characterisation of Plastic Scintillator Detector Units"
+                data-zh="塑料闪烁体探测器模块性能表征">Characterisation of Plastic Scintillator Detector Units</h1>
+            <p class="mt-1.5 text-sm text-muted font-serif italic"
+               data-en="for the CSHINE neutron detector array"
+               data-zh="——用于 CSHINE 中子探测器阵列">for the CSHINE neutron detector array</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] font-mono text-muted border-t border-border pt-3">
+                <span data-en="Zichen Luo" data-zh="罗子辰">Zichen Luo</span>
+                <span class="text-stone-300">|</span>
+                <span data-en="Working notes &#183; 2026" data-zh="工作笔记 &#183; 2026">Working notes &#183; 2026</span>
+                <span class="text-stone-300">|</span>
+                <span data-en="Experimental Nuclear Physics Group" data-zh="实验核物理组">Experimental Nuclear Physics Group</span>
+            </div>
+        </div>
+
+                <section id="part-1" class="mt-9">
+                    <div class="pb-2 border-b border-border">
+                        <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-muted" data-en="Part 1" data-zh="第一部分">Part 1</div>
+                        <h2 class="text-xl font-bold font-serif mt-1" data-en="The detector unit" data-zh="探测器模块">The detector unit</h2>
+                    </div>
+
+                    <h3 class="sub" id="scintillator"><span class="num">01</span><span data-en="The scintillator" data-zh="闪烁体">The scintillator</span></h3>
+            <p data-en="The detector is a photomultiplier tube (PMT) coupled to a block of plastic scintillator (15&#8239;cm &#215;&#8239;25&#8239;cm &#215;&#8239;25&#8239;cm) with optical grease, held in place by a mechanical structure." data-zh="该探测器由一块塑料闪烁体（15&#8239;cm &#215;&#8239;25&#8239;cm &#215;&#8239;25&#8239;cm）与一支光电倍增管（PMT）组成，两者以光学硅脂耦合，并由机械结构固定。">The detector is a photomultiplier tube (PMT) coupled to a block of plastic scintillator (15&#8239;cm &#215;&#8239;25&#8239;cm &#215;&#8239;25&#8239;cm) with optical grease, held in place by a mechanical structure.</p>
+            <p data-en="Plastic scintillators are organic hydrocarbon polymers. When a fast neutron enters the plastic scintillator, it collides repeatedly with hydrogen nuclei, depositing energy into the protons at each collision and setting them in motion as recoil protons. As a charged proton travels through the medium, it excites the material, and as the material de-excites it releases optical photons." data-zh="塑料闪烁体属于有机碳氢聚合物。快中子进入闪烁体后与氢核反复碰撞，每次碰撞都把能量交给质子，使其成为反冲质子。带电质子在介质中穿行时使材料受激，材料退激时释放光子。">Plastic scintillators are organic hydrocarbon polymers. When a fast neutron enters the plastic scintillator, it collides repeatedly with hydrogen nuclei, depositing energy into the protons at each collision and setting them in motion as recoil protons. As a charged proton travels through the medium, it excites the material, and as the material de-excites it releases optical photons.</p>
+            <p data-en="The entire scintillator is wrapped in PTFE (Teflon) except for a small window where it is coupled to the photocathode of the PMT. The photons therefore bounce around inside the scintillator until they escape through that window and are converted into photoelectrons." data-zh="整块闪烁体除与 PMT 光阴极耦合的小窗口外全部用聚四氟乙烯（特氟龙）包裹，因此光子在闪烁体内反复反射，直至从该窗口逸出并被转换为光电子。">The entire scintillator is wrapped in PTFE (Teflon) except for a small window where it is coupled to the photocathode of the PMT. The photons therefore bounce around inside the scintillator until they escape through that window and are converted into photoelectrons.</p>
+
+                    <h3 class="sub" id="pmt"><span class="num">02</span><span data-en="The photomultiplier tube" data-zh="光电倍增管">The photomultiplier tube</span></h3>
+            <p data-en="The PMT is biased through a voltage divider with multiple stages; this tube (N4021) uses 12. A high negative voltage is applied and the divider sets a different potential on every dynode. Successive dynodes are separated by a resistor <em>R</em>, except the first stage, which uses 2<em>R</em>. The later stages also have a capacitor in parallel with each resistor." data-zh="PMT 通过多级分压器加偏压；该管（N4021）共 12 级。施加高的负电压后，分压器在每一级打拿极上给出不同的电位。相邻打拿极之间由一个电阻 <em>R</em> 分隔，第一级例外，使用 2<em>R</em>。后级还在每个电阻上并联一只电容。">The PMT is biased through a voltage divider with multiple stages; this tube (N4021) uses 12. A high negative voltage is applied and the divider sets a different potential on every dynode. Successive dynodes are separated by a resistor <em>R</em>, except the first stage, which uses 2<em>R</em>. The later stages also have a capacitor in parallel with each resistor.</p>
+            <p data-en="The initial photoelectron enters the first stage, where the potential difference accelerates it into the dynode and knocks out further electrons. The multiplied electrons proceed to the next stage, are accelerated again and strike the next dynode, and so on: an avalanche." data-zh="初始光电子进入第一级，在电位差的加速下轰击打拿极，打出更多电子；倍增后的电子进入下一级，再次被加速并轰击下一块打拿极，如此形成雪崩倍增。">The initial photoelectron enters the first stage, where the potential difference accelerates it into the dynode and knocks out further electrons. The multiplied electrons proceed to the next stage, are accelerated again and strike the next dynode, and so on: an avalanche.</p>
+            <p data-en="Each time an electron strikes a dynode, charge conservation requires that the emitted electrons be drawn from the dynode material itself. The dynode is transiently depleted, which lowers its voltage (<em>Q</em>&#8239;=&#8239;<em>CV</em>, and the dynode structure has its own capacitance). At the early stages this is negligible." data-zh="每当电子轰击打拿极，由电荷守恒，被击出的电子电荷必须取自打拿极材料本身。打拿极的电荷被瞬时抽走，其电压随之下降（<em>Q</em>&#8239;=&#8239;<em>CV</em>，打拿极结构自身有电容）。在早期级这一效应可以忽略。">Each time an electron strikes a dynode, charge conservation requires that the emitted electrons be drawn from the dynode material itself. The dynode is transiently depleted, which lowers its voltage (<em>Q</em>&#8239;=&#8239;<em>CV</em>, and the dynode structure has its own capacitance). At the early stages this is negligible.</p>
+            <p data-en="In a sense each dynode voltage serves two purposes. The potential difference between successive dynodes accelerates the electrons (1&#8239;eV is the energy an electron gains across 1&#8239;V). The voltage on a dynode also supplies the charge lost when the avalanche is drawn out of the material." data-zh="可以说每一级打拿极的电压有两个作用。相邻打拿极之间的电位差加速电子（电子跨过 1&#8239;V 电位差获得 1&#8239;eV 能量）；打拿极上的电压同时还提供雪崩从材料中被抽走的那部分电荷。">In a sense each dynode voltage serves two purposes. The potential difference between successive dynodes accelerates the electrons (1&#8239;eV is the energy an electron gains across 1&#8239;V). The voltage on a dynode also supplies the charge lost when the avalanche is drawn out of the material.</p>
+            <p data-en="The second role becomes a concern at the later stages. The number of electrons grows exponentially, and by the final stages the large charge drawn from the dynode produces a noticeable dip in its voltage, which perturbs the acceleration of the electrons at exactly that stage." data-zh="第二个作用在后级开始成为问题。电子数目按指数增长，到末几级时，从打拿极抽走的大量电荷会使其电压出现明显下陷，而这恰恰会干扰该级对电子的加速。">The second role becomes a concern at the later stages. The number of electrons grows exponentially, and by the final stages the large charge drawn from the dynode produces a noticeable dip in its voltage, which perturbs the acceleration of the electrons at exactly that stage.</p>
+            <p data-en="Capacitors are therefore added to the final stages to hold the voltage steady. Instead of relying purely on the current through the divider chain, the capacitor can also supply charge to the avalanche, keeping the dynode voltage stable." data-zh="因此末几级要加电容来稳住电压。电容不再单纯依赖分压链上的电流，它也能向雪崩提供电荷，使打拿极电压保持稳定。">Capacitors are therefore added to the final stages to hold the voltage steady. Instead of relying purely on the current through the divider chain, the capacitor can also supply charge to the avalanche, keeping the dynode voltage stable.</p>
+            <div class="aside"><p data-en="A PMT is, to a good approximation, a current source." data-zh="在很好的近似下，PMT 是一个电流源。">A PMT is, to a good approximation, a current source.</p></div>
+
+                    <h3 class="sub" id="cabling"><span class="num">03</span><span data-en="Cabling and connectors" data-zh="线缆与接头">Cabling and connectors</span></h3>
+            <p data-en="The cables supplying high voltage to the PMT are thick and terminate in SHV plugs. The signal cables use LEMO. Oscilloscopes and many detectors use BNC, so a BNC-to-LEMO adapter is needed between them." data-zh="给 PMT 供高压的是粗线缆，接头为 SHV。信号线缆使用 LEMO。示波器和不少探测器用 BNC，因此两者之间需要 BNC 转 LEMO 转接头。">The cables supplying high voltage to the PMT are thick and terminate in SHV plugs. The signal cables use LEMO. Oscilloscopes and many detectors use BNC, so a BNC-to-LEMO adapter is needed between them.</p>
+            <p data-en="SHV and LEMO are both coaxial: a central conductor, an insulating layer, a metal shield and an outer jacket. The high voltage (or the signal) travels on the central conductor while the shield carries ground. This is the Faraday-cage principle: the signal inside is not degraded by, and does not radiate into, the outside world." data-zh="SHV 与 LEMO 都是同轴电缆：中心导体、绝缘层、金属屏蔽层与外护套。高压（或信号）沿中心导体传输，屏蔽层接地。这正是法拉第笼原理——内部的信号不受外界干扰衰变，也不会向外辐射。">SHV and LEMO are both coaxial: a central conductor, an insulating layer, a metal shield and an outer jacket. The high voltage (or the signal) travels on the central conductor while the shield carries ground. This is the Faraday-cage principle: the signal inside is not degraded by, and does not radiate into, the outside world.</p>
+            <p data-en="Both connectors also feature first-break-last-make protection with staggered pin lengths. On mating, ground connects before the central conductor; on unmating, the signal or high-voltage contact breaks before ground. This matters because coaxial cables and power supplies behave like capacitors and hold residual energy even after the supply is switched off. With ground still connected while the live pin separates, any residual voltage drains safely to ground; and on mating the ground return is established first, giving the high voltage a controlled return path instead of letting it back-feed into sensitive circuits." data-zh="两种接头还都具有 staggered 针长带来的“先断后通”（first-break-last-make）保护。插合时接地先于中心导体接通，拔出时信号或高压触点先于接地断开。这一点很重要：同轴电缆与电源本身像电容，断电后仍储存残余能量。拔出时接地仍连着、带电针脚先分离，残余电压便被安全泄放到地；插合时接地回路先建立，高压便有受控的回流路径，而不会反灌进敏感电路。">Both connectors also feature first-break-last-make protection with staggered pin lengths. On mating, ground connects before the central conductor; on unmating, the signal or high-voltage contact breaks before ground. This matters because coaxial cables and power supplies behave like capacitors and hold residual energy even after the supply is switched off. With ground still connected while the live pin separates, any residual voltage drains safely to ground; and on mating the ground return is established first, giving the high voltage a controlled return path instead of letting it back-feed into sensitive circuits.</p>
+            <p data-en="Finally, SHV and BNC have opposite genders, so a high-voltage cable physically cannot be plugged into low-voltage BNC equipment." data-zh="最后，SHV 与 BNC 的极性（公母）相反，高压线缆在物理上无法插进使用 BNC 的低压设备。">Finally, SHV and BNC have opposite genders, so a high-voltage cable physically cannot be plugged into low-voltage BNC equipment.</p>
+
+                    <h3 class="sub" id="signal"><span class="num">04</span><span data-en="The signal" data-zh="信号">The signal</span></h3>
+            <p data-en="Detector pulses arrive in different shapes, and a general detector suffers from two kinds of timing jitter:" data-zh="探测器脉冲的形状各不相同，一般而言一个探测器存在两类时间抖动：">Detector pulses arrive in different shapes, and a general detector suffers from two kinds of timing jitter:</p>
+            <ol>
+                <li data-en="Pulses rise to different heights. A naive fixed voltage threshold therefore fires early for large pulses, which cross it sooner, and late for small ones." data-zh="脉冲上升的高度不同。若天真地设一个固定电压阈值，大脉冲会更早越过阈值而提早触发，小脉冲则偏晚。">Pulses rise to different heights. A naive fixed voltage threshold therefore fires early for large pulses, which cross it sooner, and late for small ones.</li>
+                <li data-en="Pulses can take different amounts of time to reach their peak." data-zh="脉冲到达峰值所需的时间也可能不同。">Pulses can take different amounts of time to reach their peak.</li>
+            </ol>
+            <p data-en="Both problems can be solved. To define precisely when a signal arrives we use a Constant Fraction Discriminator (CFD): take the pulse height, multiply it by a fraction (0.4 is standard), and record the time at which the waveform crosses that fraction." data-zh="两个问题都能解决。为了精确定义信号到达的时刻，我们使用恒比定时甄别器（CFD）：取脉冲峰值高度乘以一个比例（常用 0.4），记录波形越过该比例高度的准确时刻。">Both problems can be solved. To define precisely when a signal arrives we use a Constant Fraction Discriminator (CFD): take the pulse height, multiply it by a fraction (0.4 is standard), and record the time at which the waveform crosses that fraction.</p>
+            <p data-en="The second problem, fortunately, does not arise here. Like most scintillators, plastic scintillators have a <em>nearly</em> constant rise time: every pulse takes roughly the same time to reach its peak. This makes the CFD much easier to implement. There is no need to store the whole waveform, find the peak, scale it and analyse it — all of which costs time. If all pulses are assumed to share the same rise time, there is a mathematically equivalent and much faster way to perform CFD." data-zh="幸运的是第二个问题在这里并不存在。与多数闪烁体一样，塑料闪烁体的上升时间是<em>近乎</em>恒定的：每个脉冲到达峰值所需的时间大体相同。这使得 CFD 的实现容易得多——不必保存整条波形再去求峰、按比例缩放并分析，那些都会引入延迟。若假定所有脉冲上升时间相同，就存在数学上等价而快得多的 CFD 实现方式。">The second problem, fortunately, does not arise here. Like most scintillators, plastic scintillators have a <em>nearly</em> constant rise time: every pulse takes roughly the same time to reach its peak. This makes the CFD much easier to implement. There is no need to store the whole waveform, find the peak, scale it and analyse it — all of which costs time. If all pulses are assumed to share the same rise time, there is a mathematically equivalent and much faster way to perform CFD.</p>
+                </section>
+
+                <section id="part-2" class="mt-14">
+                    <div class="pb-2 border-b border-border">
+                        <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-muted" data-en="Part 2" data-zh="第二部分">Part 2</div>
+                        <h2 class="text-xl font-bold font-serif mt-1" data-en="Signal processing and physical modules" data-zh="信号处理与电子学模块">Signal processing and physical modules</h2>
+                    </div>
+                    <p class="text-sm text-muted font-serif mt-3"
+                       data-en="Module-by-module notes taken while learning the electronics chain, in signal order. Sections without content yet are listed at the end."
+                       data-zh="按信号流程逐个模块整理的电子学链路笔记。尚未填写的模块列在文末。">
+                        Module-by-module notes taken while learning the electronics chain, in signal order. Sections without content yet are listed at the end.
+                    </p>
+
+                    <div class="module" id="n625">
+                        <div class="mh">
+                            <span class="mn">N625</span>
+                            <span class="mf" data-en="Quad linear fan-in / fan-out" data-zh="四路线性扇入扇出">Quad linear fan-in / fan-out</span>
+                        </div>
+            <p data-en="A four-section fan-in/fan-out. Each section has four inputs and four outputs. The four inputs are summed into a single signal, and every output carries that sum — or its inverse, depending on the setup; this is adjustable." data-zh="四路扇入扇出模块。每一路有四个输入和四个输出：四个输入相加为一个信号，四个输出都送出这个和——或它的反相，取决于设置，可调。">A four-section fan-in/fan-out. Each section has four inputs and four outputs. The four inputs are summed into a single signal, and every output carries that sum — or its inverse, depending on the setup; this is adjustable.</p>
+            <p data-en="With just one input connected, the module acts as a duplicator of the original signal." data-zh="只接一个输入时，该模块相当于原信号的复制器。">With just one input connected, the module acts as a duplicator of the original signal.</p>
+            <p data-en="Input signals must stay within &#177;1.6&#8239;V, so a 1000&#8239;V high-voltage line cannot simply be cloned here." data-zh="输入信号必须落在 &#177;1.6&#8239;V 范围内，因此不能在这里直接复制 1000&#8239;V 的高压。">Input signals must stay within &#177;1.6&#8239;V, so a 1000&#8239;V high-voltage line cannot simply be cloned here.</p>
+            <p data-en="The output delay is around 4&#8239;ns &#177;&#8239;1&#8239;ns." data-zh="输出延迟约为 4&#8239;ns &#177;&#8239;1&#8239;ns。">The output delay is around 4&#8239;ns &#177;&#8239;1&#8239;ns.</p>
+                    </div>
+
+                    <div class="module" id="cf8000">
+                        <div class="mh">
+                            <span class="mn">CF8000</span>
+                            <span class="mf" data-en="Octal constant-fraction discriminator" data-zh="八路恒比定时甄别器">Octal constant-fraction discriminator</span>
+                        </div>
+            <p data-en="This module takes an analogue pulse and outputs a logic pulse marking when the analogue pulse arrived — it is a constant fraction discriminator." data-zh="该模块接收模拟脉冲，输出一个标记模拟脉冲到达时刻的逻辑脉冲——它是一个恒比定时甄别器。">This module takes an analogue pulse and outputs a logic pulse marking when the analogue pulse arrived — it is a constant fraction discriminator.</p>
+            <p data-en="In more detail: the input is duplicated, one copy is attenuated and inverted by 0.4 (the default), the other is delayed, and the two are summed. Where the sum crosses zero, the module checks whether the original signal has exceeded the threshold; if it has, it emits a digital pulse of a fixed width (the dead time)." data-zh="具体来说：输入被复制为两路，一路按 0.4（默认值）衰减并反相，另一路延时，两者相加。在和信号过零处，模块检查原始信号此时是否已超过阈值；若已超过，就输出一个宽度固定（即死时间）的数字脉冲。">In more detail: the input is duplicated, one copy is attenuated and inverted by 0.4 (the default), the other is delayed, and the two are summed. Where the sum crosses zero, the module checks whether the original signal has exceeded the threshold; if it has, it emits a digital pulse of a fixed width (the dead time).</p>
+            <p data-en="Controllable:" data-zh="可调参数：">Controllable:</p>
+            <ol>
+                <li data-en="Threshold voltage." data-zh="甄别阈电压。">Threshold voltage.</li>
+                <li data-en="Width of the output logic pulse (dead time)." data-zh="输出逻辑脉冲宽度（死时间）。">Width of the output logic pulse (dead time).</li>
+                <li data-en="Delay of the second copy, chosen from the attenuation factor and the pulse rise time." data-zh="第二路的延时，按衰减系数与脉冲上升时间选取。">Delay of the second copy, chosen from the attenuation factor and the pulse rise time.</li>
+                <li data-en="Attenuation factor, soldered at 0.4&#215; on this unit." data-zh="衰减系数，本机上以 0.4&#215; 焊定。">Attenuation factor, soldered at 0.4&#215; on this unit.</li>
+            </ol>
+                    </div>
+
+                    <div class="module" id="n914">
+                        <div class="mh">
+                            <span class="mn">N914</span>
+                            <span class="mf" data-en="8-fold charge preamplifier / discriminator &amp; linear fan-in" data-zh="八路电荷前置放大/甄别与线性扇入">8-fold charge preamplifier / discriminator &amp; linear fan-in</span>
+                        </div>
+            <p data-en="This module is designed to process photomultiplier signals. Each section has one input for the PMT signal and two outputs." data-zh="该模块专为处理 PMT 信号设计。每一路有一个 PMT 信号输入和两路输出。">This module is designed to process photomultiplier signals. Each section has one input for the PMT signal and two outputs.</p>
+            <p data-en="<strong>OutL</strong>: the input passes through a gateless charge preamplifier followed by an integrator." data-zh="<strong>OutL</strong>：输入先经过无门控电荷灵敏前置放大器，再经过积分器。"><strong>OutL</strong>: the input passes through a gateless charge preamplifier followed by an integrator.</p>
+            <p data-en="<strong>OutH</strong>: the same, with the resulting signal then amplified by &#215;10 before output." data-zh="<strong>OutH</strong>：与 OutL 相同，但输出前再放大 &#215;10。"><strong>OutH</strong>: the same, with the resulting signal then amplified by &#215;10 before output.</p>
+            <p data-en="A PMT signal is fundamentally a current. Connecting a PMT directly to an oscilloscope converts it to a voltage through the 50&#8239;&#937; impedance of the LEMO input, but that is not a good enough way to convert a current pulse into a voltage pulse for charge measurement." data-zh="PMT 信号本质上是电流。把 PMT 直接接到示波器上，是靠 LEMO 输入的 50&#8239;&#937; 阻抗把它转成电压；但要用于电荷测量，这种电流脉冲转电压的方式并不够好。">A PMT signal is fundamentally a current. Connecting a PMT directly to an oscilloscope converts it to a voltage through the 50&#8239;&#937; impedance of the LEMO input, but that is not a good enough way to convert a current pulse into a voltage pulse for charge measurement.</p>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-dashed border-border">
+                        <h3 class="text-[11px] font-mono uppercase tracking-[0.12em] text-muted mb-2"
+                            data-en="Not yet written" data-zh="尚未撰写">Not yet written</h3>
+                        <ul class="space-y-1 list-none !pl-0">
+                        <li class="flex items-baseline gap-2"><span class="mn">GG8020</span> <span class="text-[10px] font-mono text-muted/70" data-en="octal gate generator" data-zh="八路门产生器">octal gate generator</span></li>
+                        <li class="flex items-baseline gap-2"><span class="mn">N568E</span> <span class="text-[10px] font-mono text-muted/70" data-en="16-channel preamplifier" data-zh="">16-channel preamplifier</span></li>
+                        <li class="flex items-baseline gap-2"><span class="mn">V775</span> <span class="text-[10px] font-mono text-muted/70" data-en="multievent QDC" data-zh="">multievent QDC</span></li>
+                        <li class="flex items-baseline gap-2"><span class="mn">V785</span> <span class="text-[10px] font-mono text-muted/70" data-en="peak-sensing ADC" data-zh="">peak-sensing ADC</span></li>
+                        <li class="flex items-baseline gap-2"><span class="mn">VME8002</span></li>
+                        </ul>
+                    </div>
+                </section>
+
+                <div class="mt-14 pt-6 border-t border-border flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono">
+                    <a href="../notes.html" class="text-primary hover:underline" data-en="&#8592; All notes" data-zh="&#8592; 返回笔记">&#8592; All notes</a>
+                    <a href="#part-1" class="text-muted hover:text-primary" data-en="Back to top" data-zh="回到顶部">Back to top</a>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-6">
+        <footer class="mt-16 pt-8 border-t border-border text-center text-muted text-sm font-mono space-y-4">
+            <div class="text-xs text-muted" data-en="Physics &#183; Machine Learning &#183; Running" data-zh="物理 &#183; 机器学习 &#183; 跑步">
+                Physics &#183; Machine Learning &#183; Running
+            </div>
+            <div class="text-sm">
+                <span data-en="&copy; 2026 Zichen Luo. All rights reserved." data-zh="&copy; 2026 罗子辰。保留所有权利。">&copy; 2026 Zichen Luo. All rights reserved.</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
+                <div id="last-updated" class="px-2.5 py-1 bg-stone-100 border border-border rounded">Last updated: January 2026</div>
+                <div id="visitor-count" class="px-2.5 py-1 bg-stone-100 border border-border rounded flex items-center gap-1.5" title="Total page visits">
+                    <span class="text-primary">&#128065;</span>
+                    <span id="visit-number">Loading...</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const dateEl = document.getElementById('last-updated');
+        if (document.lastModified && dateEl) {
+            const date = new Date(document.lastModified);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const currentLang = localStorage.getItem('preferred-lang') || 'en';
+            const locale = currentLang === 'zh' ? 'zh-CN' : 'en-GB';
+            dateEl.textContent = (currentLang === 'zh' ? '\u6700\u540e\u66f4\u65b0: ' : 'Last updated: ') + date.toLocaleDateString(locale, options);
+        }
+
+        function changeLang(lang) {
+            document.querySelectorAll('[data-zh]').forEach(el => {
+                let translation = lang === 'zh' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+                if (translation !== null) {
+                    if (translation.includes('<') || translation.includes('&')) {
+                        el.innerHTML = translation;
+                    } else {
+                        el.textContent = translation;
+                    }
+                }
+            });
+
+            const btnEn = document.getElementById('btn-en');
+            const btnZh = document.getElementById('btn-zh');
+
+            if (lang === 'zh') {
+                btnZh.className = "hover:text-primary font-bold text-primary";
+                btnEn.className = "hover:text-primary text-muted font-normal";
+                document.documentElement.lang = 'zh';
+            } else {
+                btnEn.className = "hover:text-primary font-bold text-primary";
+                btnZh.className = "hover:text-primary text-muted font-normal";
+                document.documentElement.lang = 'en';
+            }
+
+            const lastUpdatedEl = document.getElementById('last-updated');
+            if (lastUpdatedEl && document.lastModified) {
+                const date = new Date(document.lastModified);
+                lastUpdatedEl.textContent = (lang === 'zh' ? '\u6700\u540e\u66f4\u65b0: ' : 'Last updated: ') +
+                    date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+            }
+
+            localStorage.setItem('preferred-lang', lang);
+        }
+
+        (function () {
+            const preferredLang = localStorage.getItem('preferred-lang') || 'en';
+
+            (function () {
+                function logPageVisit() {
+                    const payload = {
+                        page: window.location.pathname.split('/').pop() || 'notes/cshine.html',
+                        referrer: document.referrer || 'direct',
+                        screen_resolution: `${window.screen.width}x${window.screen.height}`,
+                        language: navigator.language || 'unknown'
+                    };
+
+                    fetch('https://luozichen.pythonanywhere.com/api/track', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    }).catch(err => console.log("Analytics offline:", err));
+                }
+
+                function fetchGlobalCount() {
+                    const visitNumEl = document.getElementById('visit-number');
+                    if (!visitNumEl) return;
+
+                    fetch('https://luozichen.pythonanywhere.com/api/counter')
+                        .then(response => {
+                            if (!response.ok) throw new Error("Network error");
+                            return response.json();
+                        })
+                        .then(data => {
+                            visitNumEl.textContent = data.count.toLocaleString();
+                        })
+                        .catch(error => {
+                            console.log("Counter offline:", error);
+                            visitNumEl.textContent = "Offline";
+                        });
+                }
+
+                logPageVisit();
+                fetchGlobalCount();
+            })();
+
+            changeLang(preferredLang);
+        })();
+    </script>
+</body>
+
+</html>
