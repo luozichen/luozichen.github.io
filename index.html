@@ -22,8 +22,8 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="static/logo.png">
-    <link rel="apple-touch-icon" href="static/logo.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="images/profile.jpg">
     <meta name="theme-color" content="#faf9f5">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,7 +110,7 @@
         </div>
     </header>
 
-    <div class="max-w-5xl mx-auto px-6 py-12 space-y-12 animate-fade-in">
+    <div class="max-w-5xl mx-auto px-6 py-12 space-y-12">
 
         <!-- Welcoming & Initial Greeting -->
         <section class="space-y-4">
@@ -208,9 +208,9 @@
                     Reach out via academic email or find my code on GitHub:
                 </p>
                 <div class="flex gap-6 font-mono text-xs text-primary">
-                    <a href="https://github.com/luozichen" target="_blank" class="hover:underline">GitHub</a>
-                    <a href="https://huggingface.co/luozhangzichen" target="_blank" class="hover:underline">HuggingFace</a>
-                    <a href="http://luozichen.pythonanywhere.com" target="_blank" class="hover:underline">NeonConnect</a>
+                    <a href="https://github.com/luozichen" target="_blank" class="hover:underline" rel="noopener">GitHub</a>
+                    <a href="https://huggingface.co/luozhangzichen" target="_blank" class="hover:underline" rel="noopener">HuggingFace</a>
+                    <a href="http://luozichen.pythonanywhere.com" target="_blank" class="hover:underline" rel="noopener">NeonConnect</a>
                 </div>
                 <div class="pt-2 flex items-center gap-3">
                     <button id="revealEmail" class="border border-border bg-stone-100 hover:bg-stone-200 active:bg-stone-300 text-foreground px-4 py-1.5 rounded text-xs font-mono font-medium transition-colors font-sans">
@@ -314,7 +314,8 @@
                         })
                         .catch(error => {
                             console.log("Counter offline:", error);
-                            visitNumEl.textContent = "Offline";
+                            const box = document.getElementById('visitor-count');
+                            if (box) box.style.display = 'none';
                         });
                 }
 

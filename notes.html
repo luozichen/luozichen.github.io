@@ -9,8 +9,8 @@
     <title>Zichen Luo | Notes</title>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="static/logo.png">
-    <link rel="apple-touch-icon" href="static/logo.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="images/profile.jpg">
     <meta name="theme-color" content="#faf9f5">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,7 +83,7 @@
         </div>
     </header>
 
-    <div class="max-w-5xl mx-auto px-6 py-12 space-y-12 animate-fade-in">
+    <div class="max-w-5xl mx-auto px-6 py-12 space-y-12">
 
         <main class="space-y-10">
 
@@ -348,18 +348,27 @@
             dateEl.textContent = (currentLang === 'zh' ? '最后更新: ' : 'Last updated: ') + date.toLocaleDateString(locale, options);
         }
 
-        // PDF Blob Viewer function to prevent search engine indexing
+        // Fetch the PDF as a blob so the file keeps its /articles/ path out of search results
         async function viewPaper(filename) {
+            // Open the tab synchronously, before the await: a window opened after an
+            // await is treated as a popup and silently blocked by most browsers.
+            const win = window.open('', '_blank');
             try {
                 const response = await fetch('articles/' + filename);
                 if (!response.ok) throw new Error("HTTP error " + response.status);
                 const blob = await response.blob();
-                const pdfBlob = new Blob([blob], { type: 'application/pdf' });
-                const url = URL.createObjectURL(pdfBlob);
-                window.open(url, '_blank');
+                const url = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+                if (win) {
+                    win.location.href = url;
+                } else {
+                    window.location.href = url;
+                }
             } catch (error) {
+                if (win) win.close();
                 console.error("Error loading document:", error);
-                alert("Sorry, there was an error loading the document. Please try again later.");
+                const zh = (localStorage.getItem('preferred-lang') || 'en') === 'zh';
+                alert(zh ? '文档加载失败，请稍后重试。'
+                         : 'Sorry, there was an error loading the document. Please try again later.');
             }
         }
 
@@ -443,7 +452,8 @@
                         })
                         .catch(error => {
                             console.log("Counter offline:", error);
-                            visitNumEl.textContent = "Offline";
+                            const box = document.getElementById('visitor-count');
+                            if (box) box.style.display = 'none';
                         });
                 }
 

@@ -8,7 +8,7 @@
     <meta name="robots" content="noindex">
     <title>Zichen Luo | CSHINE Neutron Detector Notes</title>
 
-    <link rel="icon" type="image/png" href="../images/profile.jpg">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="apple-touch-icon" href="../images/profile.jpg">
     <meta name="theme-color" content="#faf9f5">
 
@@ -136,7 +136,7 @@
             <span class="text-stone-300">/</span>
             <span data-en="ENPG" data-zh="ENPG">ENPG</span>
             <span class="text-stone-300">/</span>
-            <a href="#part-1" class="hover:text-primary" data-en="CSHINE" data-zh="CSHINE">CSHINE</a>
+            <span class="text-foreground" data-en="CSHINE" data-zh="CSHINE">CSHINE</span>
         </nav>
 
         <div>
@@ -359,7 +359,8 @@
                         })
                         .catch(error => {
                             console.log("Counter offline:", error);
-                            visitNumEl.textContent = "Offline";
+                            const box = document.getElementById('visitor-count');
+                            if (box) box.style.display = 'none';
                         });
                 }
 

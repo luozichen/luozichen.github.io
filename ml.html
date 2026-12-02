@@ -9,8 +9,8 @@
     <title>Zichen Luo | Machine Learning</title>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="static/logo.png">
-    <link rel="apple-touch-icon" href="static/logo.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="images/profile.jpg">
     <meta name="theme-color" content="#faf9f5">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,7 +83,7 @@
         </div>
     </header>
 
-    <div class="max-w-5xl mx-auto px-6 py-12 space-y-12 animate-fade-in">
+    <div class="max-w-5xl mx-auto px-6 py-12 space-y-12">
 
         <main class="space-y-8">
             <section class="space-y-6">
@@ -143,12 +143,12 @@
                     <div class="flex flex-col sm:flex-row gap-4 mt-6 font-mono text-xs">
                         <a href="https://github.com/luozichen/neonbench" target="_blank"
                             class="flex-1 text-center bg-stone-100 hover:bg-stone-200 border border-border rounded py-3 text-foreground transition-colors font-medium"
-                            data-en="View Scripts on GitHub" data-zh="在 GitHub 查看脚本">
+                            data-en="View Scripts on GitHub" data-zh="在 GitHub 查看脚本" rel="noopener">
                             View Scripts on GitHub
                         </a>
                         <a href="http://luozichen.pythonanywhere.com" target="_blank"
                             class="flex-1 text-center bg-primary hover:bg-primary/80 border border-primary/20 text-white rounded py-3 transition-colors font-medium"
-                            data-en="Launch NeonCore UI" data-zh="启动 NeonCore 界面">
+                            data-en="Launch NeonCore UI" data-zh="启动 NeonCore 界面" rel="noopener">
                             Launch NeonCore UI
                         </a>
                     </div>
@@ -263,7 +263,8 @@
                         })
                         .catch(error => {
                             console.log("Counter offline:", error);
-                            visitNumEl.textContent = "Offline";
+                            const box = document.getElementById('visitor-count');
+                            if (box) box.style.display = 'none';
                         });
                 }
 

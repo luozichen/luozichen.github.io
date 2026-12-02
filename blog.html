@@ -9,8 +9,8 @@
     <title>Zichen Luo | Microblog</title>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="static/logo.png">
-    <link rel="apple-touch-icon" href="static/logo.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="images/profile.jpg">
     <meta name="theme-color" content="#faf9f5">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,35 +81,19 @@
         </div>
     </header>
 
-    <div class="max-w-5xl mx-auto px-6 py-12 space-y-8 animate-fade-in">
+    <div class="max-w-5xl mx-auto px-6 py-12 space-y-8">
 
         <!-- Category Filters -->
         <section class="flex flex-wrap gap-2 justify-center font-mono text-xs" id="filters-container">
-            <button onclick="filterPosts('All')" id="filter-all" class="px-3 py-1 border border-primary/30 bg-primary/5 text-primary rounded transition-all font-medium">All</button>
-            <button onclick="filterPosts('Physics')" id="filter-physics" class="px-3 py-1 border border-border bg-stone-100 hover:bg-stone-200 text-muted rounded transition-all">Physics</button>
-            <button onclick="filterPosts('Machine Learning')" id="filter-ml" class="px-3 py-1 border border-border bg-stone-100 hover:bg-stone-200 text-muted rounded transition-all">ML & AI</button>
-            <button onclick="filterPosts('Running')" id="filter-running" class="px-3 py-1 border border-border bg-stone-100 hover:bg-stone-200 text-muted rounded transition-all">Running</button>
-            <button onclick="filterPosts('Theory')" id="filter-theory" class="px-3 py-1 border border-border bg-stone-100 hover:bg-stone-200 text-muted rounded transition-all">Theory</button>
+            <button onclick="filterPosts('All')" id="filter-all" class="px-3 py-1 border border-primary/30 bg-primary/5 text-primary rounded transition-all font-medium" data-en="All" data-zh="全部">All</button>
+            <button onclick="filterPosts('Physics')" id="filter-physics" class="px-3 py-1 border border-border bg-stone-100 hover:bg-stone-200 text-muted rounded transition-all" data-en="Physics" data-zh="物理">Physics</button>
+            <button onclick="filterPosts('Machine Learning')" id="filter-ml" class="px-3 py-1 border border-border bg-stone-100 hover:bg-stone-200 text-muted rounded transition-all" data-en="ML &amp; AI" data-zh="机器学习">ML & AI</button>
+            <button onclick="filterPosts('Running')" id="filter-running" class="px-3 py-1 border border-border bg-stone-100 hover:bg-stone-200 text-muted rounded transition-all" data-en="Running" data-zh="跑步">Running</button>
+            <button onclick="filterPosts('Theory')" id="filter-theory" class="px-3 py-1 border border-border bg-stone-100 hover:bg-stone-200 text-muted rounded transition-all" data-en="Theory" data-zh="理论">Theory</button>
         </section>
 
         <!-- Dynamic Timeline Feed -->
         <main class="space-y-6" id="timeline"></main>
-
-        <!-- Interactive Comments & Discussion Section -->
-        <section class="mt-16 border-t border-border pt-12">
-            <div class="flex items-center gap-2 mb-4">
-                <h2 class="text-lg font-bold text-foreground border-b border-border pb-1" data-en="Comments & Discussion" data-zh="评论与讨论">Comments & Discussion</h2>
-            </div>
-            
-            <p class="text-xs text-muted font-mono mb-6 leading-relaxed" 
-               data-en="Feel free to leave a comment or reaction. This discussion board is backed by GitHub Discussions, keeping comments fast, spam-free, and directly integrated into the repo."
-               data-zh="欢迎在此留言讨论或互动。本评论板由 GitHub Discussions 支持，安全快捷且直接与仓库关联。">
-                Feel free to leave a comment or reaction. This discussion board is backed by GitHub Discussions, keeping comments fast, spam-free, and directly integrated into the repo.
-            </p>
-
-            <!-- Giscus Comments Widget -->
-            <div class="giscus mt-4"></div>
-        </section>
 
         <!-- Footer -->
         <footer class="mt-20 pt-8 border-t border-border text-center text-muted text-sm font-mono space-y-4">
@@ -132,13 +116,21 @@
 
     <!-- Image Zoom Modal -->
     <div id="image-modal" onclick="closeImageModal()" class="fixed inset-0 bg-[#1c1917]/90 hidden items-center justify-center z-50 cursor-zoom-out opacity-0 transition-opacity duration-200">
-        <img id="modal-img" src="" alt="Fullscreen preview" class="max-w-[90%] max-h-[90%] object-contain rounded border border-stone-800 shadow-2xl">
+        <img id="modal-img" alt="Fullscreen preview" class="max-w-[90%] max-h-[90%] object-contain rounded border border-stone-800 shadow-2xl">
     </div>
 
     <!-- Scripting for Feed Handling -->
     <script>
         let allPosts = [];
         let activeCategory = 'All';
+
+        // Categories are data keys; the badge label depends on the active language
+        const CATEGORY_LABELS = {
+            'Physics': { en: 'Physics', zh: '物理' },
+            'Machine Learning': { en: 'Machine Learning', zh: '机器学习' },
+            'Running': { en: 'Running', zh: '跑步' },
+            'Theory': { en: 'Theory', zh: '理论' }
+        };
 
         // Load Blog Posts from JSON
         async function loadFeed() {
@@ -186,7 +178,7 @@
             timeline.innerHTML = '';
             filteredPosts.forEach(post => {
                 const date = new Date(post.date);
-                const dateInfo = formatDate(date, lang, post.timezone);
+                const dateStr = formatDate(date, lang, post.timezone);
                 const content = lang === 'zh' ? post.content.zh : post.content.en;
                 const location = post.location ? (lang === 'zh' ? post.location.zh : post.location.en) : '';
                 const locationHtml = location ? ` · ${location}` : '';
@@ -201,7 +193,7 @@
                     if (cat === 'Theory') categoryColor = 'text-indigo-800 border-indigo-600/20 bg-indigo-50';
                     return `
                         <span class="text-[9px] font-mono font-medium px-2 py-0.5 rounded border ${categoryColor}">
-                            ${cat}
+                            ${(CATEGORY_LABELS[cat] || {})[lang] || cat}
                         </span>
                     `;
                 }).join('');
@@ -227,22 +219,7 @@
                                     ${lang === 'zh' ? '罗子辰' : 'Zichen Luo'}
                                     ${badgesHtml}
                                 </h4>
-                                <span class="text-[10px] font-mono text-muted relative inline-block">
-                                    <span class="group relative inline-block cursor-help border-b border-dashed border-stone-300 pb-0.5 hover:text-primary transition-colors">
-                                        ${dateInfo.localStr}
-                                        <!-- Premium Custom Hover Tooltip -->
-                                        <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 opacity-0 group-hover:opacity-100 bg-[#1c1917] text-[#faf9f5] text-[9px] rounded p-2.5 shadow-lg border border-stone-700/80 z-20 leading-relaxed font-mono text-center transition-all duration-200 transform translate-y-1 group-hover:translate-y-0">
-                                            <span class="block border-b border-stone-700/60 pb-1 mb-1 font-bold tracking-wide uppercase text-stone-400 text-[8px]">
-                                                ${lang === 'zh' ? '系统物理参数' : 'Log Parameters'}
-                                            </span>
-                                            <span class="block font-medium">UTC: ${dateInfo.utcStr}</span>
-                                            <span class="block text-sky-300 mt-0.5">${lang === 'zh' ? '相对时间' : 'Age'}: ${dateInfo.relativeStr}</span>
-                                            <!-- Tooltip Arrow -->
-                                            <span class="absolute top-full left-1/2 -translate-x-1/2 border-[4px] border-transparent border-t-[#1c1917]"></span>
-                                        </span>
-                                    </span>
-                                    ${locationHtml}
-                                </span>
+                                <span class="text-[10px] font-mono text-muted">${dateStr}${locationHtml}</span>
                             </div>
                         </div>
                     </div>
@@ -262,49 +239,23 @@
         }
 
         function formatDate(date, lang, tz) {
-            const now = new Date();
-            const diffMs = now - date;
-            const diffMins = Math.floor(diffMs / (1000 * 60));
-            const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-            // Calculate relative string for all posts
-            let relativeStr = '';
-            if (diffMins < 60) {
-                if (lang === 'zh') relativeStr = diffMins <= 1 ? '刚刚' : `${diffMins}分钟前`;
-                else relativeStr = diffMins <= 1 ? 'just now' : `${diffMins}m ago`;
-            } else if (diffHours < 24) {
-                if (lang === 'zh') relativeStr = `${diffHours}小时前`;
-                else relativeStr = `${diffHours}h ago`;
-            } else {
-                if (lang === 'zh') relativeStr = `${diffDays}天前`;
-                else relativeStr = diffDays === 1 ? '1 day ago' : `${diffDays} days ago`;
-            }
-
             const targetTz = tz || 'Asia/Shanghai';
-            
-            // Format absolute local time: "18:45"
-            const timeOptions = {
+
+            const timeStr = new Intl.DateTimeFormat('en-GB', {
                 timeZone: targetTz,
                 hour: '2-digit',
                 minute: '2-digit',
                 hour12: false
-            };
-            const timeFormatter = new Intl.DateTimeFormat('en-GB', timeOptions);
-            const timeStr = timeFormatter.format(date);
+            }).format(date);
 
-            // Format absolute local date
-            const dateOptions = {
+            const dateStr = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-US', {
                 timeZone: targetTz,
                 year: 'numeric',
                 month: 'short',
                 day: 'numeric'
-            };
-            const locale = lang === 'zh' ? 'zh-CN' : 'en-US';
-            const dateFormatter = new Intl.DateTimeFormat(locale, dateOptions);
-            const dateStr = dateFormatter.format(date);
+            }).format(date);
 
-            // Timezone suffix abbreviation (CST, JST, GMT, BST, etc.)
+            // Timezone suffix abbreviation (CST, JST, GMT, BST, ...)
             let tzName = ' CST';
             try {
                 const parts = new Intl.DateTimeFormat('en-GB', {
@@ -325,27 +276,9 @@
                 else if (targetTz === 'Europe/London') tzName = ' GMT/BST';
             }
 
-            // Local String
-            let localStr = '';
-            if (lang === 'zh') {
-                localStr = `${dateStr} ${timeStr}${tzName}`;
-            } else {
-                localStr = `${dateStr} at ${timeStr}${tzName}`;
-            }
-
-            // Format UTC Date & Time: "2026-05-28 10:45 UTC"
-            const utcYear = date.getUTCFullYear();
-            const utcMonth = String(date.getUTCMonth() + 1).padStart(2, '0');
-            const utcDay = String(date.getUTCDate()).padStart(2, '0');
-            const utcHours = String(date.getUTCHours()).padStart(2, '0');
-            const utcMins = String(date.getUTCMinutes()).padStart(2, '0');
-            const utcStr = `${utcYear}-${utcMonth}-${utcDay} ${utcHours}:${utcMins} UTC`;
-
-            return {
-                localStr,
-                utcStr,
-                relativeStr
-            };
+            return lang === 'zh'
+                ? `${dateStr} ${timeStr}${tzName}`
+                : `${dateStr} at ${timeStr}${tzName}`;
         }
 
         function filterPosts(category) {
@@ -415,16 +348,6 @@
             if (allPosts.length > 0) {
                 renderTimeline();
             }
-
-            // Sync Giscus language
-            const giscusFrame = document.querySelector('iframe.giscus-frame');
-            if (giscusFrame) {
-                const giscusLang = lang === 'zh' ? 'zh-CN' : 'en';
-                giscusFrame.contentWindow.postMessage(
-                    { giscus: { setConfig: { lang: giscusLang } } },
-                    'https://giscus.app'
-                );
-            }
         }
 
         // Premium Lightbox Zoom Modal triggers
@@ -446,32 +369,6 @@
                 modal.classList.remove('flex');
                 modal.classList.add('hidden');
             }, 200);
-        }
-
-        // Initialize Giscus Comment Widget (Light Theme)
-        function loadGiscus() {
-            const lang = localStorage.getItem('preferred-lang') || 'en';
-            const giscusLang = lang === 'zh' ? 'zh-CN' : 'en';
-            const container = document.querySelector('.giscus');
-            if (!container) return;
-
-            const script = document.createElement('script');
-            script.src = 'https://giscus.app/client.js';
-            script.setAttribute('data-repo', 'luozichen/luozichen.github.io');
-            script.setAttribute('data-repo-id', 'R_kgDONGpUAg');
-            script.setAttribute('data-category', 'Announcements');
-            script.setAttribute('data-category-id', 'DIC_kwDONGpUAs4Ck4_y');
-            script.setAttribute('data-mapping', 'pathname');
-            script.setAttribute('data-strict', '0');
-            script.setAttribute('data-reactions-enabled', '1');
-            script.setAttribute('data-emit-metadata', '0');
-            script.setAttribute('data-input-position', 'bottom');
-            script.setAttribute('data-theme', 'light');
-            script.setAttribute('data-lang', giscusLang);
-            script.crossOrigin = 'anonymous';
-            script.async = true;
-
-            container.appendChild(script);
         }
 
         // Initialize Feed & Preferences
@@ -521,7 +418,8 @@
                         })
                         .catch(error => {
                             console.log("Counter offline:", error);
-                            visitNumEl.textContent = "Offline";
+                            const box = document.getElementById('visitor-count');
+                            if (box) box.style.display = 'none';
                         });
                 }
 
@@ -531,7 +429,6 @@
 
             loadFeed();
             changeLang(preferredLang);
-            loadGiscus();
         })();
     </script>
 </body>

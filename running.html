@@ -9,8 +9,8 @@
     <title>Zichen Luo | Running Portfolio</title>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="static/logo.png">
-    <link rel="apple-touch-icon" href="static/logo.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="images/profile.jpg">
     <meta name="theme-color" content="#faf9f5">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,7 +83,7 @@
         </div>
     </header>
 
-    <div class="max-w-5xl mx-auto px-6 py-12 space-y-12 animate-fade-in">
+    <div class="max-w-5xl mx-auto px-6 py-12 space-y-12">
         
         <main class="space-y-10">
 
@@ -245,7 +245,7 @@
 
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-stone-100 rounded border border-border font-mono text-xs">
                     <p class="text-muted" data-en="Detailed daily training logs are publicly available on Garmin Connect." data-zh="日常长跑训练数据已在佳明主页 (Garmin Connect) 公开。">Detailed daily training logs are publicly available on Garmin Connect.</p>
-                    <a href="https://connect.garmin.cn/modern/profile/df7bb8d6-df09-4701-88b8-39f8c82a5452" target="_blank" class="px-4 py-2 bg-stone-200 hover:bg-stone-300 text-foreground font-medium rounded border border-border transition-colors flex items-center gap-1.5">
+                    <a href="https://connect.garmin.cn/modern/profile/df7bb8d6-df09-4701-88b8-39f8c82a5452" target="_blank" class="px-4 py-2 bg-stone-200 hover:bg-stone-300 text-foreground font-medium rounded border border-border transition-colors flex items-center gap-1.5" rel="noopener">
                         <span data-en="View Garmin Profile" data-zh="查看佳明主页">View Garmin Profile</span>
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                     </a>
@@ -361,7 +361,8 @@
                         })
                         .catch(error => {
                             console.log("Counter offline:", error);
-                            visitNumEl.textContent = "Offline";
+                            const box = document.getElementById('visitor-count');
+                            if (box) box.style.display = 'none';
                         });
                 }
 
