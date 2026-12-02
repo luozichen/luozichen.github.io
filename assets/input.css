@@ -1,0 +1,343 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ tokens
+   RGB channels (not hex) so Tailwind alpha modifiers work: bg-primary/5      */
+
+:root {
+  --bg: 250 249 245;        /* paper */
+  --fg: 28 25 23;           /* ink */
+  --surface: 245 245 244;
+  --border: 231 229 228;
+  --muted: 120 113 108;
+  --accent: 29 78 216;
+
+  /* neutral ramp used by the existing markup (bg-stone-100 etc.) */
+  --stone-50: 250 250 249;
+  --stone-100: 245 245 244;
+  --stone-200: 231 229 228;
+  --stone-300: 214 211 209;
+
+  --rule: rgb(var(--border));
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: 20 18 16;
+  --fg: 232 230 227;
+  --surface: 28 25 23;
+  --border: 46 42 38;
+  --muted: 168 162 158;
+  --accent: 129 165 255;
+
+  --stone-50: 24 21 19;
+  --stone-100: 31 27 24;
+  --stone-200: 41 37 33;
+  --stone-300: 62 57 52;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: 20 18 16;
+    --fg: 232 230 227;
+    --surface: 28 25 23;
+    --border: 46 42 38;
+    --muted: 168 162 158;
+    --accent: 129 165 255;
+
+    --stone-50: 24 21 19;
+    --stone-100: 31 27 24;
+    --stone-200: 41 37 33;
+    --stone-300: 62 57 52;
+
+    color-scheme: dark;
+  }
+}
+
+/* -------------------------------------------------------------------- base */
+
+@layer base {
+  html {
+    font-size: 19px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html[lang="zh"] {
+    font-size: 20px;
+  }
+
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent) / 0.14);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--fg) / 0.12);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--fg) / 0.22);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent) / 0.5);
+    outline-offset: 2px;
+  }
+}
+
+/* --------------------------------------------------------------- components */
+
+@layer components {
+  /* Long-form note body. One class carries the whole reading rhythm. */
+  .nb-prose p {
+    margin: 0.85rem 0;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgb(var(--fg) / 0.9);
+  }
+
+  .nb-prose p code,
+  .nb-prose li code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.82em;
+    background-color: rgb(var(--stone-100));
+    border: 1px solid rgb(var(--border));
+    border-radius: 3px;
+    padding: 0.05em 0.3em;
+  }
+
+  .nb-prose ul,
+  .nb-prose ol {
+    margin: 0.8rem 0;
+    padding-left: 1.15rem;
+  }
+
+  .nb-prose ul { list-style: disc; }
+  .nb-prose ol { list-style: decimal; }
+
+  .nb-prose li {
+    margin: 0.4rem 0;
+    font-size: 0.93rem;
+    line-height: 1.75;
+    color: rgb(var(--fg) / 0.9);
+  }
+
+  .nb-prose li::marker {
+    color: rgb(var(--muted) / 0.8);
+    font-size: 0.85em;
+  }
+
+  .nb-prose em { font-style: italic; }
+  .nb-prose strong { font-weight: 600; }
+
+  .nb-prose h3 {
+    margin-top: 1.9rem;
+    margin-bottom: 0.3rem;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .nb-prose h3 .num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.66rem;
+    font-weight: 400;
+    margin-right: 0.55rem;
+    vertical-align: 0.12em;
+    color: rgb(var(--accent) / 0.45);
+  }
+
+  /* marginal note */
+  .nb-aside {
+    margin: 1.15rem 0;
+    padding: 0.7rem 1rem;
+    border-left: 2px solid rgb(var(--accent) / 0.35);
+    background-color: rgb(var(--stone-100) / 0.7);
+  }
+
+  .nb-aside p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: rgb(var(--muted));
+  }
+
+  /* instrument card: model number + function label */
+  .nb-module {
+    margin: 1.5rem 0;
+    padding: 1rem 1.15rem 0.35rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 4px;
+    background-color: rgb(var(--bg));
+  }
+
+  .nb-module .mh {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.15rem;
+    border-bottom: 1px solid rgb(var(--stone-200));
+  }
+
+  .nb-module .mn {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: rgb(var(--fg));
+  }
+
+  .nb-module .mf {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    text-align: right;
+    color: rgb(var(--muted));
+  }
+
+  .nb-module p { font-size: 0.9rem; }
+
+  /* sidebar table of contents */
+  .nb-toc {
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+
+  .nb-toc a {
+    display: block;
+    padding: 0.18rem 0 0.18rem 0.6rem;
+    border-left: 1px solid transparent;
+    color: rgb(var(--muted));
+    text-decoration: none;
+  }
+
+  .nb-toc a:hover {
+    color: rgb(var(--accent));
+    border-left-color: rgb(var(--accent) / 0.3);
+  }
+
+  .nb-toc a.is-sub {
+    padding-left: 1rem;
+    font-size: 10.5px;
+  }
+
+  .nb-toc a.is-part {
+    margin-top: 0.7rem;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: rgb(var(--fg));
+  }
+
+  /* small mono label above a heading */
+  .nb-eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+
+  /* index card used on hubs */
+  .nb-card {
+    display: block;
+    height: 100%;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 4px;
+    background-color: rgb(var(--bg));
+    color: inherit;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .nb-card:hover {
+    border-color: rgb(var(--accent) / 0.45);
+    background-color: rgb(var(--stone-100) / 0.5);
+  }
+
+  .nb-anchor { scroll-margin-top: 1.6rem; }
+}
+
+/* ------------------------------------------------- legacy class dark remap
+   The pre-redesign pages still use literal stone/amber/emerald utilities.
+   These overrides keep them legible in dark mode until each page is rebuilt
+   on the nb-* primitives.                                                    */
+
+[data-theme="dark"] .bg-stone-50 { background-color: rgb(var(--stone-50)); }
+[data-theme="dark"] .bg-stone-100 { background-color: rgb(var(--stone-100)); }
+[data-theme="dark"] .bg-stone-200 { background-color: rgb(var(--stone-200)); }
+[data-theme="dark"] .bg-stone-300 { background-color: rgb(var(--stone-300)); }
+[data-theme="dark"] .hover\:bg-stone-200:hover { background-color: rgb(var(--stone-200)); }
+[data-theme="dark"] .hover\:bg-stone-300:hover { background-color: rgb(var(--stone-300)); }
+[data-theme="dark"] .text-stone-300 { color: rgb(var(--stone-300)); }
+[data-theme="dark"] .border-stone-100,
+[data-theme="dark"] .border-stone-200 { border-color: rgb(var(--border)); }
+[data-theme="dark"] .border-stone-300 { border-color: rgb(var(--stone-300)); }
+[data-theme="dark"] .bg-\[\#fcfcf9\] { background-color: rgb(var(--surface)); }
+[data-theme="dark"] .bg-\[\#1c1917\] { background-color: rgb(10 9 8); }
+[data-theme="dark"] .text-red-600 { color: #f87171; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bg-stone-50 { background-color: rgb(var(--stone-50)); }
+  :root:not([data-theme="light"]) .bg-stone-100 { background-color: rgb(var(--stone-100)); }
+  :root:not([data-theme="light"]) .bg-stone-200 { background-color: rgb(var(--stone-200)); }
+  :root:not([data-theme="light"]) .bg-stone-300 { background-color: rgb(var(--stone-300)); }
+  :root:not([data-theme="light"]) .hover\:bg-stone-200:hover { background-color: rgb(var(--stone-200)); }
+  :root:not([data-theme="light"]) .hover\:bg-stone-300:hover { background-color: rgb(var(--stone-300)); }
+  :root:not([data-theme="light"]) .text-stone-300 { color: rgb(var(--stone-300)); }
+  :root:not([data-theme="light"]) .border-stone-100,
+  :root:not([data-theme="light"]) .border-stone-200 { border-color: rgb(var(--border)); }
+  :root:not([data-theme="light"]) .border-stone-300 { border-color: rgb(var(--stone-300)); }
+  :root:not([data-theme="light"]) .bg-\[\#fcfcf9\] { background-color: rgb(var(--surface)); }
+  :root:not([data-theme="light"]) .bg-\[\#1c1917\] { background-color: rgb(10 9 8); }
+  :root:not([data-theme="light"]) .text-red-600 { color: #f87171; }
+}
+
+/* category badges: tinted chips need light-on-dark treatment */
+[data-theme="dark"] .text-amber-800 { color: #fcd34d; }
+[data-theme="dark"] .text-emerald-700 { color: #6ee7b7; }
+[data-theme="dark"] .text-blue-700 { color: #93c5fd; }
+[data-theme="dark"] .text-indigo-800 { color: #a5b4fc; }
+[data-theme="dark"] .text-green-700 { color: #86efac; }
+[data-theme="dark"] .bg-amber-50 { background-color: rgb(120 53 15 / 0.25); }
+[data-theme="dark"] .bg-emerald-50 { background-color: rgb(6 78 59 / 0.35); }
+[data-theme="dark"] .bg-blue-50 { background-color: rgb(30 58 138 / 0.3); }
+[data-theme="dark"] .bg-indigo-50 { background-color: rgb(49 46 129 / 0.3); }
+[data-theme="dark"] .bg-green-50 { background-color: rgb(20 83 45 / 0.3); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .text-amber-800 { color: #fcd34d; }
+  :root:not([data-theme="light"]) .text-emerald-700 { color: #6ee7b7; }
+  :root:not([data-theme="light"]) .text-blue-700 { color: #93c5fd; }
+  :root:not([data-theme="light"]) .text-indigo-800 { color: #a5b4fc; }
+  :root:not([data-theme="light"]) .text-green-700 { color: #86efac; }
+  :root:not([data-theme="light"]) .bg-amber-50 { background-color: rgb(120 53 15 / 0.25); }
+  :root:not([data-theme="light"]) .bg-emerald-50 { background-color: rgb(6 78 59 / 0.35); }
+  :root:not([data-theme="light"]) .bg-blue-50 { background-color: rgb(30 58 138 / 0.3); }
+  :root:not([data-theme="light"]) .bg-indigo-50 { background-color: rgb(49 46 129 / 0.3); }
+  :root:not([data-theme="light"]) .bg-green-50 { background-color: rgb(20 83 45 / 0.3); }
+}
+
+@media print {
+  .no-print { display: none !important; }
+}

@@ -17,41 +17,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif', '"Microsoft YaHei"', '"PingFang SC"', 'sans-serif'],
-                        serif: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif', '"Microsoft YaHei"', '"PingFang SC"', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'Courier New', 'monospace'],
-                    },
-                    colors: {
-                        background: '#faf9f5', // Warm paper-like white
-                        foreground: '#1c1917', // Dark charcoal text
-                        primary: '#1d4ed8',    // Deep academic blue
-                        border: '#e7e5e4',     // Muted stone border
-                        muted: '#78716c',      // Muted stone text
-                        surface: '#f5f5f4',    // Very light stone surface
-                    }
-                }
-            }
-        }
+        <script>
+        // Apply the saved theme before first paint, otherwise the page flashes light.
+        try { const t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { }
     </script>
-    <style>
-        html {
-            font-size: 19px;
-        }
-        html[lang="zh"] {
-            font-size: 20px;
-        }
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.08); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.15); }
-    </style>
+    <link rel="stylesheet" href="assets/site.css">
 </head>
 
 <body class="bg-background text-foreground font-sans min-h-screen selection:bg-primary/10 selection:text-foreground">
@@ -68,10 +38,11 @@
             </div>
         </div>
         <div class="flex items-center justify-between md:justify-end gap-6 text-sm w-full md:w-auto">
-            <nav class="flex flex-wrap gap-x-4 gap-y-1">
+            <nav class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-sm">
                 <a href="index.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="Home" data-zh="主页">Home</a>
-                <a href="blog.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="research/index.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="Research" data-zh="科研">Research</a>
                 <a href="notes.html" class="text-foreground hover:text-primary underline decoration-primary/30 underline-offset-4 font-bold" data-en="Notes" data-zh="笔记">Notes</a>
+                <a href="blog.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="running.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="Running" data-zh="跑步">Running</a>
                 <a href="ml.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="ML" data-zh="机器学习">ML</a>
             </nav>
@@ -79,6 +50,7 @@
                 <button id="btn-en" onclick="changeLang('en')" class="hover:text-primary font-bold text-primary">EN</button>
                 <span class="text-border">/</span>
                 <button id="btn-zh" onclick="changeLang('zh')" class="hover:text-primary text-muted">中文</button>
+                <button id="theme-toggle" onclick="toggleTheme()" class="text-muted hover:text-primary ml-1 text-sm leading-none" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
             </div>
         </div>
     </header>
@@ -123,56 +95,6 @@
                             <span class="text-stone-300">|</span>
                             <a href="#" onclick="viewPaper('cn-electric-charge.dat'); return false;" class="text-primary hover:underline" data-en="中文 PDF" data-zh="中文 PDF">中文 PDF</a>
                         </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ENPG — Experimental Nuclear Physics Group -->
-            <section class="space-y-6">
-                <h2 class="text-lg font-bold text-foreground border-b border-border pb-1.5" data-en="ENPG &#8212; Experimental Nuclear Physics Group" data-zh="ENPG &#8212; 实验核物理组">ENPG &#8212; Experimental Nuclear Physics Group</h2>
-                <p class="text-xs text-muted leading-relaxed font-serif"
-                   data-en="Working notes from the Experimental Nuclear Physics Group: detector hardware, data acquisition and analysis, written while learning the apparatus."
-                   data-zh="实验核物理组的工作笔记：探测器硬件、数据获取与分析，在熟悉装置的过程中整理。">
-                    Working notes from the Experimental Nuclear Physics Group: detector hardware, data acquisition and analysis, written while learning the apparatus.
-                </p>
-
-                <div class="space-y-4 pt-1">
-                    <h3 class="text-[11px] font-mono uppercase tracking-[0.14em] text-muted border-l-2 border-primary/40 pl-2" data-en="CSHINE &#183; neutron detector array" data-zh="CSHINE &#183; 中子探测器阵列">CSHINE &#183; neutron detector array</h3>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-                        <a href="notes/cshine.html#part-1" class="group block text-foreground">
-                            <div class="bg-[#fcfcf9] border border-border rounded p-5 h-full hover:bg-stone-50 hover:border-primary/50 transition-all duration-200 space-y-2">
-                                <div class="flex items-start justify-between gap-3">
-                                    <h4 class="text-sm font-bold group-hover:text-primary transition-colors font-serif"
-                                        data-en="The Detector Unit" data-zh="探测器模块">The Detector Unit</h4>
-                                    <span class="text-[10px] font-mono text-muted/70 whitespace-nowrap bg-stone-100 px-1.5 py-0.5 rounded border border-border/60 font-sans"
-                                          data-en="Part 1" data-zh="第一部分">Part 1</span>
-                                </div>
-                                <p class="text-xs text-muted leading-relaxed font-serif"
-                                   data-en="Plastic scintillator modules, the PMT dynode chain, high-voltage and signal cabling, and constant-fraction timing."
-                                   data-zh="塑料闪烁体模块、PMT 打拿极链、高压与信号线缆，以及恒比定时。">
-                                    Plastic scintillator modules, the PMT dynode chain, high-voltage and signal cabling, and constant-fraction timing.
-                                </p>
-                            </div>
-                        </a>
-
-                        <a href="notes/cshine.html#part-2" class="group block text-foreground">
-                            <div class="bg-[#fcfcf9] border border-border rounded p-5 h-full hover:bg-stone-50 hover:border-primary/50 transition-all duration-200 space-y-2">
-                                <div class="flex items-start justify-between gap-3">
-                                    <h4 class="text-sm font-bold group-hover:text-primary transition-colors font-serif"
-                                        data-en="Signal Processing Modules" data-zh="信号处理模块">Signal Processing Modules</h4>
-                                    <span class="text-[10px] font-mono text-muted/70 whitespace-nowrap bg-stone-100 px-1.5 py-0.5 rounded border border-border/60 font-sans"
-                                          data-en="Part 2" data-zh="第二部分">Part 2</span>
-                                </div>
-                                <p class="text-xs text-muted leading-relaxed font-serif"
-                                   data-en="Module notes on the N625 fan-in/fan-out, the CF8000 constant-fraction discriminator and the N914 charge preamplifier."
-                                   data-zh="N625 扇入扇出、CF8000 恒比定时甄别器与 N914 电荷灵敏前置放大器的模块笔记。">
-                                    Module notes on the N625 fan-in/fan-out, the CF8000 constant-fraction discriminator and the N914 charge preamplifier.
-                                </p>
-                            </div>
-                        </a>
-
                     </div>
                 </div>
             </section>
@@ -464,6 +386,7 @@
             changeLang(preferredLang);
         })();
     </script>
+    <script src="assets/site.js" defer></script>
 </body>
 
 </html>

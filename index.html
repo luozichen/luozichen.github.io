@@ -32,53 +32,11 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif', '"Microsoft YaHei"', '"PingFang SC"', 'sans-serif'],
-                        serif: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif', '"Microsoft YaHei"', '"PingFang SC"', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'Courier New', 'monospace'],
-                    },
-                    colors: {
-                        background: '#faf9f5', // Warm paper-like white
-                        foreground: '#1c1917', // Dark charcoal/stone text
-                        primary: '#1d4ed8',    // Deep academic blue
-                        border: '#e7e5e4',     // Muted stone border
-                        muted: '#78716c',      // Muted stone text
-                        surface: '#f5f5f4',    // Very light stone surface for tables/codeblocks
-                    }
-                }
-            }
-        }
+        <script>
+        // Apply the saved theme before first paint, otherwise the page flashes light.
+        try { const t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { }
     </script>
-    <style>
-        html {
-            font-size: 19px;
-        }
-        html[lang="zh"] {
-            font-size: 20px;
-        }
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: rgba(0, 0, 0, 0.08);
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(0, 0, 0, 0.15);
-        }
-    </style>
+    <link rel="stylesheet" href="assets/site.css">
 </head>
 
 <body class="bg-background text-foreground font-sans min-h-screen selection:bg-primary/10 selection:text-foreground">
@@ -95,17 +53,19 @@
             </div>
         </div>
         <div class="flex items-center justify-between md:justify-end gap-6 text-sm w-full md:w-auto">
-            <nav class="flex flex-wrap gap-x-4 gap-y-1 font-mono">
-                <a href="index.html" class="text-foreground hover:text-primary underline decoration-primary/30 underline-offset-4 font-bold font-sans" data-en="Home" data-zh="主页">Home</a>
-                <a href="blog.html" class="text-muted hover:text-primary hover:underline underline-offset-4 font-sans" data-en="Blog" data-zh="博客">Blog</a>
-                <a href="notes.html" class="text-muted hover:text-primary hover:underline underline-offset-4 font-sans" data-en="Notes" data-zh="笔记">Notes</a>
-                <a href="running.html" class="text-muted hover:text-primary hover:underline underline-offset-4 font-sans" data-en="Running" data-zh="跑步">Running</a>
-                <a href="ml.html" class="text-muted hover:text-primary hover:underline underline-offset-4 font-sans" data-en="ML" data-zh="机器学习">ML</a>
+            <nav class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-sm">
+                <a href="index.html" class="text-foreground hover:text-primary underline decoration-primary/30 underline-offset-4 font-bold" data-en="Home" data-zh="主页">Home</a>
+                <a href="research/index.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="Research" data-zh="科研">Research</a>
+                <a href="notes.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="Notes" data-zh="笔记">Notes</a>
+                <a href="blog.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="running.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="Running" data-zh="跑步">Running</a>
+                <a href="ml.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="ML" data-zh="机器学习">ML</a>
             </nav>
             <div class="border-l border-border pl-6 text-xs flex gap-2 font-mono shrink-0">
                 <button id="btn-en" onclick="changeLang('en')" class="hover:text-primary font-bold text-primary font-sans">EN</button>
                 <span class="text-border">/</span>
                 <button id="btn-zh" onclick="changeLang('zh')" class="hover:text-primary text-muted font-sans">中文</button>
+                <button id="theme-toggle" onclick="toggleTheme()" class="text-muted hover:text-primary ml-1 text-sm leading-none" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
             </div>
         </div>
     </header>
@@ -169,6 +129,10 @@
                 <p data-en="I'm currently in my fourth year, working on my bachelor's thesis in Prof. Xiao Zhigang's experimental nuclear physics group. My research focuses on developing plastic scintillator detector arrays and conducting Geant4 Monte Carlo simulations for polarized deuteron breakup experiments, aiming to probe the nuclear symmetry energy under extreme conditions."
                    data-zh="目前我读大四，在肖志刚教授课题组做毕业论文（实验核物理方向）。主要负责极化氘核解体实验中的塑料闪烁体探测器阵列研制与 Geant4 蒙特卡洛模拟，用于探究极端条件下的原子核对称能。">
                     I'm currently in my fourth year, working on my bachelor's thesis in Prof. Xiao Zhigang's experimental nuclear physics group. My research focuses on developing plastic scintillator detector arrays and conducting Geant4 Monte Carlo simulations for polarized deuteron breakup experiments, aiming to probe the nuclear symmetry energy under extreme conditions.
+                </p>
+                <p class="text-sm">
+                    <a href="research/index.html" class="text-primary hover:underline font-mono text-xs"
+                       data-en="Working notes from the group →" data-zh="课题组工作笔记 →">Working notes from the group →</a>
                 </p>
             </section>
 
@@ -384,6 +348,7 @@
             changeLang(preferredLang);
         })();
     </script>
+    <script src="assets/site.js" defer></script>
 </body>
 
 </html>
