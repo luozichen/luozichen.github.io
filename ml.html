@@ -15,7 +15,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
         <script>
         // Apply the saved theme before first paint, otherwise the page flashes light.
@@ -46,7 +46,7 @@
                 <a href="running.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="Running" data-zh="跑步">Running</a>
                 <a href="ml.html" class="text-foreground hover:text-primary underline decoration-primary/30 underline-offset-4 font-bold" data-en="ML" data-zh="机器学习">ML</a>
             </nav>
-            <div class="border-l border-border pl-6 text-xs flex gap-2 shrink-0">
+            <div class="md:border-l md:border-border md:pl-6 text-xs flex gap-2 shrink-0">
                 <button id="btn-en" onclick="changeLang('en')" class="hover:text-primary font-bold text-primary">EN</button>
                 <span class="text-border">/</span>
                 <button id="btn-zh" onclick="changeLang('zh')" class="hover:text-primary text-muted">中文</button>
@@ -59,7 +59,7 @@
 
         <main class="space-y-8">
             <section class="space-y-6">
-                <h2 class="text-lg font-bold text-foreground border-b border-border pb-1.5" data-en="NeonBench: LLM Architecture Research" data-zh="NeonBench: 大语言模型架构研究">NeonBench: LLM Architecture Research</h2>
+                <h2 class="nb-eyebrow text-foreground border-b border-border pb-2" data-en="NeonBench: LLM Architecture Research" data-zh="NeonBench: 大语言模型架构研究">NeonBench: LLM Architecture Research</h2>
 
                 <div class="space-y-6 text-foreground/90 leading-relaxed text-sm font-serif">
                     <p data-en="&lt;strong class='text-foreground'&gt;NeonBench&lt;/strong&gt; is an experimental setup I built to test architectural variants on small language models (~5.0M non-embedding parameters) under fixed compute and parameter budgets. Key concepts under investigation:"
@@ -128,19 +128,13 @@
             </section>
         </main>
 
-        <footer class="mt-20 pt-8 border-t border-border text-center text-muted text-sm font-mono space-y-4">
-            <div class="text-xs text-muted" data-en="Physics · Machine Learning · Running" data-zh="物理 · 机器学习 · 跑步">
+        <footer class="mt-12 pt-5 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[10.5px] font-mono text-muted">
+            <div data-en="Physics · Machine Learning · Running" data-zh="物理 · 机器学习 · 跑步">
                 Physics · Machine Learning · Running
             </div>
-            <div class="text-sm">
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <span data-en="&copy; 2026 Zichen Luo. All rights reserved." data-zh="&copy; 2026 罗子辰。保留所有权利。">&copy; 2026 Zichen Luo. All rights reserved.</span>
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
-                <div id="last-updated" class="px-2.5 py-1 bg-stone-100 border border-border rounded">Last updated: January 2026</div>
-                <div id="visitor-count" class="px-2.5 py-1 bg-stone-100 border border-border rounded flex items-center gap-1.5" title="Total page visits">
-                    <span class="text-primary">👁</span>
-                    <span id="visit-number">Loading...</span>
-                </div>
+                <span id="last-updated">Last updated: January 2026</span>
             </div>
         </footer>
     </div>

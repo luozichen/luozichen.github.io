@@ -15,7 +15,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
         <script>
         // Apply the saved theme before first paint, otherwise the page flashes light.
@@ -46,7 +46,7 @@
                 <a href="running.html" class="text-foreground hover:text-primary underline decoration-primary/30 underline-offset-4 font-bold" data-en="Running" data-zh="跑步">Running</a>
                 <a href="ml.html" class="text-muted hover:text-primary hover:underline underline-offset-4" data-en="ML" data-zh="机器学习">ML</a>
             </nav>
-            <div class="border-l border-border pl-6 text-xs flex gap-2 font-mono shrink-0">
+            <div class="md:border-l md:border-border md:pl-6 text-xs flex gap-2 font-mono shrink-0">
                 <button id="btn-en" onclick="changeLang('en')" class="hover:text-primary font-bold text-primary font-sans">EN</button>
                 <span class="text-border">/</span>
                 <button id="btn-zh" onclick="changeLang('zh')" class="hover:text-primary text-muted font-sans">中文</button>
@@ -80,7 +80,7 @@
 
             <!-- Personal Bests Card -->
             <section class="space-y-4">
-                <h2 class="text-lg font-bold text-foreground border-b border-border pb-1.5" data-en="Personal Bests" data-zh="个人最好成绩">Personal Bests</h2>
+                <h2 class="nb-eyebrow text-foreground border-b border-border pb-2" data-en="Personal Bests" data-zh="个人最好成绩">Personal Bests</h2>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse font-serif text-sm">
                         <thead>
@@ -141,7 +141,7 @@
 
             <!-- Pace Chart Section -->
             <section class="space-y-3">
-                <h2 class="text-lg font-bold text-foreground border-b border-border pb-1.5" data-en="Pace Analysis" data-zh="配速分析">Pace Analysis</h2>
+                <h2 class="nb-eyebrow text-foreground border-b border-border pb-2" data-en="Pace Analysis" data-zh="配速分析">Pace Analysis</h2>
                 <p class="text-xs text-muted font-mono" data-en="Pace curve fitted across different race distances." data-zh="不同比赛距离的配速曲线拟合。">Pace curve fitted across different race distances.</p>
                 <div class="relative w-full pb-[60%] md:pb-[40%] rounded overflow-hidden border border-border bg-stone-50">
                     <iframe src="https://www.desmos.com/calculator/qaomk9sv9s?embed" class="absolute inset-0 w-full h-full" frameborder="0"></iframe>
@@ -150,7 +150,7 @@
 
             <!-- Goals Section -->
             <section class="space-y-4">
-                <h2 class="text-lg font-bold text-foreground border-b border-border pb-1.5" data-en="Athletic Goals" data-zh="运动目标">Athletic Goals</h2>
+                <h2 class="nb-eyebrow text-foreground border-b border-border pb-2" data-en="Athletic Goals" data-zh="运动目标">Athletic Goals</h2>
                 <ul class="space-y-3 text-foreground/90 text-sm">
                     <li class="flex items-start gap-3">
                         <span class="w-1.5 h-1.5 mt-2 rounded-full bg-primary flex-shrink-0"></span>
@@ -173,7 +173,7 @@
 
             <!-- Race Results Section -->
             <section class="space-y-4">
-                <h2 class="text-lg font-bold text-foreground border-b border-border pb-1.5" data-en="Race Results" data-zh="赛事历史成绩">Race Results</h2>
+                <h2 class="nb-eyebrow text-foreground border-b border-border pb-2" data-en="Race Results" data-zh="赛事历史成绩">Race Results</h2>
                 <div class="overflow-x-auto mb-6">
                     <table class="w-full text-left border-collapse text-sm">
                         <thead>
@@ -226,19 +226,13 @@
 
         </main>
 
-        <footer class="mt-20 pt-8 border-t border-border text-center text-muted text-sm font-mono space-y-4">
-            <div class="text-xs text-muted" data-en="Physics · Machine Learning · Running" data-zh="物理 · 机器学习 · 跑步">
+        <footer class="mt-12 pt-5 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[10.5px] font-mono text-muted">
+            <div data-en="Physics · Machine Learning · Running" data-zh="物理 · 机器学习 · 跑步">
                 Physics · Machine Learning · Running
             </div>
-            <div class="text-sm">
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <span data-en="&copy; 2026 Zichen Luo. All rights reserved." data-zh="&copy; 2026 罗子辰。保留所有权利。">&copy; 2026 Zichen Luo. All rights reserved.</span>
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
-                <div id="last-updated" class="px-2.5 py-1 bg-stone-100 border border-border rounded">Last updated: January 2026</div>
-                <div id="visitor-count" class="px-2.5 py-1 bg-stone-100 border border-border rounded flex items-center gap-1.5" title="Total page visits">
-                    <span class="text-primary">👁</span>
-                    <span id="visit-number">Loading...</span>
-                </div>
+                <span id="last-updated">Last updated: January 2026</span>
             </div>
         </footer>
     </div>

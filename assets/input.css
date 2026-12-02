@@ -249,6 +249,18 @@
     color: rgb(var(--fg));
   }
 
+  /* one link style across the site */
+  .nb-link {
+    color: rgb(var(--accent));
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--accent) / 0.35);
+    text-underline-offset: 4px;
+  }
+
+  .nb-link:hover {
+    text-decoration-color: rgb(var(--accent));
+  }
+
   /* small mono label above a heading */
   .nb-eyebrow {
     font-family: "JetBrains Mono", monospace;
