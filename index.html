@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
         <script>
@@ -38,188 +38,102 @@
     </script>
     <link rel="stylesheet" href="assets/site.css">
 </head>
-<body class="bg-background text-foreground font-sans min-h-screen selection:bg-primary/10 selection:text-foreground">
+<body class="bg-background text-foreground min-h-screen selection:bg-primary/10 selection:text-foreground">
 
-    <div class="max-w-5xl mx-auto px-6 pt-10 pb-6 grid grid-cols-1 lg:grid-cols-[14rem_minmax(0,1fr)] gap-x-10 gap-y-8 items-start">
+    <div class="max-w-[66rem] mx-auto px-8" id="top">
 
-        <!-- Identity rail -->
-        <aside class="lg:sticky lg:top-8 lg:self-stretch lg:border-r lg:border-border lg:pr-8">
-            <img src="images/profile.jpg" alt="Zichen Luo"
-                 class="w-16 h-16 rounded-full object-cover border border-border bg-stone-100"
-                 onerror="this.src='https://ui-avatars.com/api/?name=Zichen+Luo&background=e7e5e4&color=1c1917&size=256'">
-            <h1 class="text-[1.45rem] font-bold leading-tight mt-3" data-en="Zichen Luo" data-zh="罗子辰">Zichen Luo</h1>
-            <p class="text-[11px] text-muted italic mt-0.5"
-               data-en="Experimental nuclear physics, Tsinghua" data-zh="实验核物理，清华">Experimental nuclear physics, Tsinghua</p>
-
-            <div class="mt-5 text-[10.5px] font-mono leading-relaxed">
-                <div class="nb-eyebrow" data-en="Now" data-zh="目前">Now</div>
-                <a href="research/index.html" class="nb-link mt-1 inline-block"
-                   data-en="CSHINE neutron detector array" data-zh="CSHINE 中子探测器阵列">CSHINE neutron detector array</a>
-            </div>
-
-            <nav class="mt-6 flex flex-wrap lg:flex-col gap-x-4 gap-y-2 font-mono text-[11px]">
-                <a href="index.html" class="lg:block text-foreground font-bold"
-                   data-en="Home" data-zh="主页">Home</a>
-                <a href="research/index.html" class="lg:block text-muted hover:text-primary"
-                   data-en="Research" data-zh="科研">Research</a>
-                <a href="notes.html" class="lg:block text-muted hover:text-primary"
-                   data-en="Notes" data-zh="笔记">Notes</a>
-                <a href="blog.html" class="lg:block text-muted hover:text-primary"
-                   data-en="Blog" data-zh="博客">Blog</a>
-                <a href="running.html" class="lg:block text-muted hover:text-primary"
-                   data-en="Running" data-zh="跑步">Running</a>
-                <a href="ml.html" class="lg:block text-muted hover:text-primary"
-                   data-en="ML" data-zh="机器学习">ML</a>
+        <div class="nb-bar mono">
+            <nav>
+                <a href="research/index.html" data-en="Research" data-zh="科研">Research</a>
+                <a href="notes.html" data-en="Notes" data-zh="笔记">Notes</a>
+                <a href="blog.html" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="running.html" data-en="Running" data-zh="跑步">Running</a>
+                <a href="ml.html" data-en="ML" data-zh="机器学习">ML</a>
             </nav>
-
-            <div class="mt-6 pt-4 border-t border-border flex items-center gap-2 text-[11px] font-mono">
-                <button id="btn-en" onclick="changeLang('en')" class="hover:text-primary font-bold text-primary">EN</button>
-                <span class="text-border">/</span>
-                <button id="btn-zh" onclick="changeLang('zh')" class="hover:text-primary text-muted">中文</button>
-                <button id="theme-toggle" onclick="toggleTheme()" class="text-muted hover:text-primary ml-1 text-sm leading-none"
+            <div class="util">
+                <button id="btn-en" onclick="changeLang('en')" class="hover:text-primary font-bold">EN</button>
+                <span>/</span>
+                <button id="btn-zh" onclick="changeLang('zh')" class="hover:text-primary">中文</button>
+                <button id="theme-toggle" onclick="toggleTheme()" style="background:none;border:0;color:inherit;cursor:pointer;font-size:.85rem;line-height:1"
                         aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
-                <a href="#contact" class="nb-link ml-auto"
-                   data-en="Email" data-zh="邮箱">Email</a>
             </div>
-        </aside>
+        </div>
 
-        <!-- Stream -->
-        <main class="min-w-0">
-
-            <p class="text-[1.25rem] leading-[1.5] tracking-[-0.01em] max-w-[33rem]"
-               data-en="I build and characterise plastic-scintillator detector arrays for neutron and polarised-deuteron-breakup measurements — and write down what I learn along the way."
-               data-zh="我在做塑料闪烁体探测器阵列的研制与性能表征，用于中子与极化氘核解体测量——并把过程中学到的东西记下来。">
-                I build and characterise plastic-scintillator detector arrays for neutron and polarised-deuteron-breakup measurements — and write down what I learn along the way.
+        <section class="nb-hero">
+            <div class="nb-eyebrow" data-en="Tsinghua · Beijing" data-zh="清华 · 北京">Tsinghua · Beijing</div>
+            <h1 data-en="Zichen Luo" data-zh="罗子辰">Zichen Luo</h1>
+            <p class="nb-lead"
+               data-en="I work in experimental nuclear physics, and I write down what I learn along the way."
+               data-zh="我在做实验核物理，并把学到的东西记在这里。">
+                I work in experimental nuclear physics, and I write down what I learn along the way.
             </p>
-            <p class="mt-3 text-[0.85rem] leading-[1.75] text-muted max-w-[32rem]"
-               data-en="Detector hardware, timing electronics, and the numbers in between. Occasionally running, occasionally small models."
-               data-zh="探测器硬件、时序电子学，以及它们中间那些数字。偶尔跑步，偶尔搞点小模型。">
-                Detector hardware, timing electronics, and the numbers in between. Occasionally running, occasionally small models.
-            </p>
+        </section>
 
-            <!-- research + recent notes -->
-            <div class="mt-8 grid grid-cols-1 sm:grid-cols-[1.15fr_0.85fr] gap-3 items-start">
+        <div class="nb-band nb-reveal">
+            <figure>
+                <div class="ph"><img src="images/me_with_barry_barish.jpg" alt="With Nobel laureate Barry Barish" loading="lazy"></div>
+                <figcaption data-en="With Nobel laureate Barry Barish · Tsinghua, 2026" data-zh="与诺贝尔奖得主巴里·巴里什教授合影 · 清华，2026">With Nobel laureate Barry Barish · Tsinghua, 2026</figcaption>
+            </figure>
+            <figure>
+                <div class="ph"><img src="images/me_on_the_podium.jpg" alt="2026 Tsinghua Campus Marathon podium" loading="lazy"></div>
+                <figcaption data-en="2026 Tsinghua Campus Marathon podium" data-zh="2026 年清华校园马拉松领奖台">2026 Tsinghua Campus Marathon podium</figcaption>
+            </figure>
+            <figure>
+                <div class="ph"><img src="images/me_with_wangwenjie.jpg" alt="With Wang Wenjie" loading="lazy"></div>
+                <figcaption data-en="With Wang Wenjie, 10k and half marathon record holder" data-zh="与王文杰老师合影（十公里与半程马拉松纪录保持者）">With Wang Wenjie, 10k and half marathon record holder</figcaption>
+            </figure>
+        </div>
 
-                <a href="research/index.html" class="nb-card h-auto">
-                    <div class="flex items-baseline justify-between gap-3">
-                        <span class="nb-eyebrow" data-en="Research" data-zh="科研">Research</span>
-                        <span class="nb-eyebrow" data-en="Ongoing" data-zh="进行中">Ongoing</span>
-                    </div>
-                    <h2 class="mt-2 text-[0.98rem] font-bold" data-en="CSHINE neutron detector array" data-zh="CSHINE 中子探测器阷列">CSHINE neutron detector array</h2>
-                    <p class="mt-1.5 text-[0.83rem] leading-[1.7] text-foreground/75"
-                       data-en="Scintillator units, the PMT divider, high-voltage and signal cabling, and the constant-fraction chain feeding the V775."
-                       data-zh="闪烁体模块、PMT 分压器、高压与信号线缆，以及送入 V775 的恒比定时链路。">
-                        Scintillator units, the PMT divider, high-voltage and signal cabling, and the constant-fraction chain feeding the V775.
-                    </p>
-                    <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10.5px] text-muted">
-                        <span data-en="Part 1 · detector" data-zh="第一部分 · 探测器">Part 1 · detector</span>
-                        <span data-en="Part 2 · electronics" data-zh="第二部分 · 电子学">Part 2 · electronics</span>
-                    </div>
-                </a>
-
-                <div class="nb-card h-auto">
-                    <div class="flex items-baseline justify-between gap-3">
-                        <span class="nb-eyebrow" data-en="Recent notes" data-zh="最近笔记">Recent notes</span>
-                        <a href="notes.html" class="font-mono text-[10px] text-muted hover:text-primary" data-en="all →" data-zh="全部 →">all →</a>
-                    </div>
-                    <ul class="mt-2 font-mono text-[11px]">
-                        <li class="flex items-baseline gap-2 py-1.5 border-b border-border">
-                            <span class="text-muted/70 w-14 shrink-0" data-en="Dec 2026" data-zh="2026.12">Dec 2026</span>
-                            <a href="research/cshine.html#part-1" class="hover:text-primary" data-en="Plastic scintillator units" data-zh="塑料闪烁体模块">Plastic scintillator units</a>
-                        </li>
-                        <li class="flex items-baseline gap-2 py-1.5 border-b border-border">
-                            <span class="text-muted/70 w-14 shrink-0" data-en="Dec 2026" data-zh="2026.12">Dec 2026</span>
-                            <a href="research/cshine.html#part-2" class="hover:text-primary" data-en="Signal processing modules" data-zh="信号处理模块">Signal processing modules</a>
-                        </li>
-                        <li class="flex items-baseline gap-2 py-1.5 border-b border-border">
-                            <span class="text-muted/70 w-14 shrink-0" data-en="Jun 2026" data-zh="2026.06">Jun 2026</span>
-                            <a href="notes.html" class="hover:text-primary" data-en="What is electric charge?" data-zh="什么是电荷？">What is electric charge?</a>
-                        </li>
-                        <li class="flex items-baseline gap-2 py-1.5">
-                            <span class="text-muted/70 w-14 shrink-0" data-en="2025" data-zh="2025">2025</span>
-                            <a href="notes.html" class="hover:text-primary" data-en="Polarised deuteron breakup" data-zh="极化氘核解体">Polarised deuteron breakup</a>
-                        </li>
-                    </ul>
-                </div>
+        <section class="nb-row nb-reveal">
+            <div class="nb-eyebrow pt-1">Research</div>
+            <div>
+                <p data-en="I'm working on the CSHINE neutron detector array at the moment. The notes go through the scintillators, the PMT bases, and the electronics behind them."
+                   data-zh="目前在做 CSHINE 中子探测器阵列。笔记里写了闪烁体、PMT 座子和它们背后的电子学。">
+                    I'm working on the CSHINE neutron detector array at the moment. The notes go through the scintillators, the PMT bases, and the electronics behind them.
+                </p>
+                <a class="nb-more" href="research/index.html"
+                   data-en="Working notes →" data-zh="工作笔记 →">Working notes →</a>
             </div>
+        </section>
 
-            <!-- running + photographs -->
-            <div class="mt-3 grid grid-cols-1 sm:grid-cols-[1.15fr_0.85fr] gap-3 items-start">
-
-                <div class="nb-card h-auto">
-                    <div class="flex items-baseline justify-between gap-3">
-                        <span class="nb-eyebrow" data-en="Running" data-zh="跑步">Running</span>
-                        <a href="running.html" class="font-mono text-[10px] text-muted hover:text-primary" data-en="log →" data-zh="记录 →">log →</a>
-                    </div>
-                    <div class="mt-2 font-mono text-[11px]">
-                        <div class="flex items-baseline justify-between py-1.5 border-b border-border">
-                            <span class="text-muted" data-en="1500 m" data-zh="1500 米">1500 m</span><span>4:25.93</span>
-                        </div>
-                        <div class="flex items-baseline justify-between py-1.5 border-b border-border">
-                            <span class="text-muted" data-en="3000 m" data-zh="3000 米">3000 m</span><span>9:58</span>
-                        </div>
-                        <div class="flex items-baseline justify-between py-1.5">
-                            <span class="text-muted" data-en="Half marathon" data-zh="半程马拉松">Half marathon</span><span>1:23:30</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="nb-card h-auto">
-                    <div class="flex items-baseline justify-between gap-3">
-                        <span class="nb-eyebrow" data-en="Photographs" data-zh="几张近照">Photographs</span>
-                        <a href="blog.html" class="font-mono text-[10px] text-muted hover:text-primary" data-en="blog →" data-zh="博客 →">blog →</a>
-                    </div>
-                    <div class="mt-2 grid grid-cols-3 gap-1.5">
-                        <div class="aspect-square overflow-hidden bg-stone-100">
-                            <img src="images/me_on_the_podium.jpg" alt="2026 Tsinghua Campus Marathon podium" loading="lazy" class="h-full w-full object-cover">
-                        </div>
-                        <div class="aspect-square overflow-hidden bg-stone-100">
-                            <img src="images/me_with_barry_barish.jpg" alt="With Nobel laureate Barry Barish" loading="lazy" class="h-full w-full object-cover">
-                        </div>
-                        <div class="aspect-square overflow-hidden bg-stone-100">
-                            <img src="images/me_with_wangwenjie.jpg" alt="With Wang Wenjie" loading="lazy" class="h-full w-full object-cover">
-                        </div>
-                    </div>
-                </div>
+        <section class="nb-row nb-reveal">
+            <div class="nb-eyebrow pt-1">Notes</div>
+            <div>
+                <p data-en="Coursework from my degree, written up properly so I can still read it later."
+                   data-zh="本科课程的整理，写得清楚一点，以后还能看得懂。">
+                    Coursework from my degree, written up properly so I can still read it later.
+                </p>
+                <a class="nb-more" href="notes.html"
+                   data-en="Read the archive →" data-zh="笔记归档 →">Read the archive →</a>
             </div>
+        </section>
 
-            <!-- about + contact -->
-            <div class="mt-3 nb-card h-auto">
-                <div class="grid grid-cols-1 sm:grid-cols-[1.15fr_0.85fr] gap-x-8 gap-y-5">
-                    <div>
-                        <span class="nb-eyebrow" data-en="About" data-zh="关于">About</span>
-                        <p class="mt-2 text-[0.83rem] leading-[1.7] text-foreground/75"
-                           data-en="I grew up in Greenwich, London, where time spent around the Royal Observatory first got me interested in astronomy and physics. In 2022, at 14, I moved to Beijing to study physics at Tsinghua."
-                           data-zh="我在伦敦格林威治长大，小时候常在皇家天文台附近，由此对天文与物理产生兴趣。2022 年（14 岁）我来到北京，在<span class='whitespace-nowrap'>清华大学</span>读物理。">
-                            I grew up in Greenwich, London, where time spent around the Royal Observatory first got me interested in astronomy and physics. In 2022, at 14, I moved to Beijing to study physics at Tsinghua.
-                        </p>
-                    </div>
-
-                    <div id="contact">
-                        <span class="nb-eyebrow" data-en="Contact" data-zh="联系方式">Contact</span>
-                        <div class="mt-2 font-mono text-[11px] space-y-1.5">
-                            <button id="revealEmail" class="nb-link block bg-transparent border-0 p-0 cursor-pointer">
-                                <span data-en="Reveal university email" data-zh="显示学校邮箱">Reveal university email</span>
-                            </button>
-                            <span id="emailBox" class="block text-primary select-all"></span>
-                            <a href="https://github.com/luozichen" target="_blank" rel="noopener" class="nb-link block">GitHub ↗</a>
-                            <a href="https://huggingface.co/luozhangzichen" target="_blank" rel="noopener" class="nb-link block">HuggingFace ↗</a>
-                        </div>
-                    </div>
-                </div>
+        <section class="nb-row nb-reveal">
+            <div class="nb-eyebrow pt-1">Running</div>
+            <div>
+                <p data-en="I run middle distance for Tsinghua's team, and pace for the running club. 1500 m in 4:25.93 is the best one so far."
+                   data-zh="在清华中长跑队跑中距离，也给跑步协会做领跑。1500 米目前最快 4:25.93。">
+                    I run middle distance for Tsinghua's team, and pace for the running club. 1500 m in 4:25.93 is the best one so far.
+                </p>
+                <a class="nb-more" href="running.html"
+                   data-en="Training log →" data-zh="训练记录 →">Training log →</a>
             </div>
+        </section>
 
-            <footer class="mt-8 pt-5 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[10.5px] font-mono text-muted">
-                <div data-en="Physics · Machine Learning · Running" data-zh="物理 · 机器学习 · 跑步">
-                    Physics · Machine Learning · Running
-                </div>
-                <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                    <span data-en="&copy; 2026 Zichen Luo. All rights reserved." data-zh="&copy; 2026 罗子辰。保留所有权利。">&copy; 2026 Zichen Luo. All rights reserved.</span>
-                    <span id="last-updated">Last updated: January 2026</span>
-                </div>
-            </footer>
-        </main>
+        <footer class="nb-reveal mt-10 pt-5 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[10.5px] font-mono text-muted">
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <button id="revealEmail" class="nb-link bg-transparent border-0 p-0 cursor-pointer"
+                        data-en="Email" data-zh="邮箱">Email</button>
+                <span id="emailBox" class="text-primary select-all"></span>
+            </div>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span data-en="Physics · Machine Learning · Running" data-zh="物理 · 机器学习 · 跑步">Physics · Machine Learning · Running</span>
+                <span data-en="&copy; 2026 Zichen Luo" data-zh="&copy; 2026 罗子辰">&copy; 2026 Zichen Luo</span>
+            </div>
+        </footer>
     </div>
+
+    <a class="nb-totop mono" id="totop" href="#top" aria-label="Back to top">↑</a>
 
 <!-- Script block -->
     <script>

@@ -34,3 +34,37 @@
         if (!localStorage.getItem('theme')) label();
     });
 })();
+
+/* Scroll reveal for [.nb-reveal] blocks.
+   Reveal on entry, and immediately if an element is already above the viewport:
+   a fast scroll or an in-page jump would otherwise leave it invisible for good. */
+(function () {
+    const els = document.querySelectorAll('.nb-reveal');
+    if (!els.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('in'));
+        return;
+    }
+
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+                entry.target.classList.add('in');
+                io.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    els.forEach(el => {
+        if (el.getBoundingClientRect().bottom < 0) el.classList.add('in');
+        else io.observe(el);
+    });
+})();
+
+/* Back-to-top chip, shown once the reader is well down the page. */
+(function () {
+    const t = document.getElementById('totop');
+    if (!t) return;
+    addEventListener('scroll', () => t.classList.toggle('on', scrollY > 600), { passive: true });
+})();
