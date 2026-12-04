@@ -26,7 +26,7 @@
 <body class="bg-background text-foreground font-sans min-h-screen selection:bg-primary/10 selection:text-foreground">
 
     <div class="nb-wrap max-w-[56rem] mx-auto px-8">
-        <div class="nb-bar mono">
+        <div class="nb-bar">
             <nav>
                 <a href="../index.html" data-en="Home" data-zh="主页">Home</a>
                 <a href="../research/index.html" data-en="Research" data-zh="科研" style="color:rgb(var(--fg));font-weight:700">Research</a>
@@ -52,46 +52,73 @@
             <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
                 data-en="Working notes" data-zh="工作笔记">Working notes</h1>
             <p class="mt-3 text-sm text-muted leading-relaxed"
-               data-en="Detector hardware, data acquisition and analysis, written down as I learn the apparatus. Some of it is transcribed from paper notes, some is written here first."
-               data-zh="探测器硬件、数据获取与分析，边学边记。部分由纸面笔记转录，部分直接写成网页。">
-                Detector hardware, data acquisition and analysis, written down as I learn the apparatus. Some of it is transcribed from paper notes, some is written here first.
+               data-en="Detector hardware, data acquisition and analysis, written down as I learn the apparatus."
+               data-zh="探测器硬件、数据获取与分析，边学边记。">
+                Detector hardware, data acquisition and analysis, written down as I learn the apparatus.
             </p>
         </div>
 
         <section class="mt-12">
-            <h2 class="nb-eyebrow border-b border-border pb-2" data-en="Projects" data-zh="项目">Projects</h2>
+            <div class="flex items-baseline justify-between gap-4 border-b border-border pb-2">
+                <h2 class="nb-eyebrow" data-en="Projects" data-zh="项目">Projects</h2>
+                <span class="nb-eyebrow" data-en="2 parts · updated Dec 2026" data-zh="2 部分 · 更新于 2026.12">2 parts · updated Dec 2026</span>
+            </div>
 
-            <div class="mt-6">
-                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 class="text-base font-bold" data-en="CSHINE · neutron detector array" data-zh="CSHINE · 中子探测器阵列">CSHINE · neutron detector array</h3>
-                    <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-muted" data-en="updated Dec 2026" data-zh="更新于 2026 年 12 月">updated Dec 2026</span>
+            <a href="cshine.html" class="nb-card mt-4 block">
+                <div class="flex flex-wrap items-baseline justify-between gap-3">
+                    <h3 class="text-[1.05rem] font-bold" data-en="CSHINE · neutron detector array" data-zh="CSHINE · 中子探测器阵列">CSHINE · neutron detector array</h3>
+                    <span class="nb-eyebrow" data-en="Ongoing" data-zh="进行中">Ongoing</span>
                 </div>
-                <p class="mt-1.5 text-xs text-muted leading-relaxed max-w-[42rem]"
+                <p class="mt-1.5 text-[0.85rem] leading-[1.7] text-muted max-w-[38rem]"
                    data-en="Plastic scintillator detector units and the electronics chain that turns their pulses into something we can time, count and integrate."
                    data-zh="塑料闪烁体探测器模块，以及把它们的脉冲变成可以定时、计数与积分的电子学链路。">
                     Plastic scintillator detector units and the electronics chain that turns their pulses into something we can time, count and integrate.
                 </p>
+            </a>
 
-                <ul class="mt-5 space-y-1.5">
-                    <li>
-                        <a href="cshine.html#part-1" class="group flex flex-wrap items-baseline gap-x-3 gap-y-1 py-1.5 -mx-2 px-2 rounded border-b border-border/60 hover:bg-primary/5 transition-colors">
-                            <span class="font-mono text-[10px] text-muted w-9 shrink-0">Part 1</span>
-                            <span class="text-sm font-bold group-hover:text-primary transition-colors"
-                                  data-en="The detector unit" data-zh="探测器模块">The detector unit</span>
-                            <span class="font-mono text-[10px] text-muted" data-en="scintillator · PMT · cabling · timing" data-zh="闪烁体 · PMT · 线缆 · 定时">scintillator · PMT · cabling · timing</span>
-                            <span class="ml-auto font-mono text-[11px] text-muted group-hover:text-primary transition-colors" aria-hidden="true">→</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="cshine.html#part-2" class="group flex flex-wrap items-baseline gap-x-3 gap-y-1 py-1.5 -mx-2 px-2 rounded border-b border-border/60 hover:bg-primary/5 transition-colors">
-                            <span class="font-mono text-[10px] text-muted w-9 shrink-0">Part 2</span>
-                            <span class="text-sm font-bold group-hover:text-primary transition-colors"
-                                  data-en="Signal processing modules" data-zh="信号处理模块">Signal processing modules</span>
-                            <span class="font-mono text-[10px] text-muted" data-en="N625 · CF8000 · N914" data-zh="N625 · CF8000 · N914">N625 · CF8000 · N914</span>
-                            <span class="ml-auto font-mono text-[11px] text-muted group-hover:text-primary transition-colors" aria-hidden="true">→</span>
-                        </a>
-                    </li>
-                </ul>
+            <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                <a href="cshine.html#part-1" class="nb-card block">
+                    <div class="flex items-baseline justify-between gap-3">
+                        <span class="nb-eyebrow" data-en="Part 1" data-zh="第一部分">Part 1</span>
+                        <span class="font-mono text-[13px] text-muted">→</span>
+                    </div>
+                    <h3 class="mt-2 text-[0.98rem] font-bold" data-en="The detector unit" data-zh="探测器模块">The detector unit</h3>
+                    <p class="mt-1 text-[0.8rem] leading-[1.65] text-muted"
+                       data-en="Scintillator, photomultiplier, cabling, and the shape of the pulse."
+                       data-zh="闪烁体、光电倍增管、线缆，以及脉冲的形状。">
+                        Scintillator, photomultiplier, cabling, and the shape of the pulse.
+                    </p>
+                    <div class="mt-2 font-mono text-[10.5px] text-muted/80">scintillator · PMT · cabling</div>
+                </a>
+
+                <a href="cshine.html#part-2" class="nb-card block">
+                    <div class="flex items-baseline justify-between gap-3">
+                        <span class="nb-eyebrow" data-en="Part 2" data-zh="第二部分">Part 2</span>
+                        <span class="font-mono text-[13px] text-muted">→</span>
+                    </div>
+                    <h3 class="mt-2 text-[0.98rem] font-bold" data-en="Signal processing modules" data-zh="信号处理模块">Signal processing modules</h3>
+                    <p class="mt-1 text-[0.8rem] leading-[1.65] text-muted"
+                       data-en="What each NIM module in the chain does, one box at a time."
+                       data-zh="链路里每一个 NIM 模块分别做什么。">
+                        What each NIM module in the chain does, one box at a time.
+                    </p>
+                    <div class="mt-2 font-mono text-[10.5px] text-muted/80">N625 · CF8000 · N914</div>
+                </a>
+
+                <div class="nb-slot">
+                    <span class="nb-eyebrow" data-en="Next" data-zh="待写">Next</span>
+                    <p class="mt-2 text-[0.8rem] leading-[1.65] text-muted"
+                       data-en="DAQ and readout."
+                       data-zh="DAQ 与读出。">DAQ and readout.</p>
+                </div>
+
+                <div class="nb-slot">
+                    <span class="nb-eyebrow" data-en="Next" data-zh="待写">Next</span>
+                    <p class="mt-2 text-[0.8rem] leading-[1.65] text-muted"
+                       data-en="Analysis notes."
+                       data-zh="分析笔记。">Analysis notes.</p>
+                </div>
             </div>
         </section>
 
@@ -101,6 +128,7 @@
             Coursework write-ups and the “What is” series live under <a href="../notes.html" class="nb-link">Notes</a>.
         </p>
     </div>
+
 
     <div class="nb-wrap max-w-[56rem] mx-auto px-8">
         <footer class="mt-12 pt-5 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[10.5px] font-mono text-muted">
