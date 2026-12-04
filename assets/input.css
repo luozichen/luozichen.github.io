@@ -379,10 +379,13 @@
 
   .nb-lead {
     margin: 1.1rem 0 0;
-    max-width: 33rem;
+    /* wide enough for the sentence to hold one line at desktop widths
+       (it needs ~722px; 39rem is 741px), and balanced where it must wrap */
+    max-width: 39rem;
     font-size: 1.12rem;
     line-height: 1.72;
     color: rgb(var(--fg) / 0.88);
+    text-wrap: balance;
   }
 
   .nb-band {
