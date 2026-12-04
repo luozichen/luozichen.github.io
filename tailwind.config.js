@@ -19,7 +19,7 @@ module.exports = {
       fontFamily: {
         sans: ['Newsreader', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif', '"Microsoft YaHei"', '"PingFang SC"', 'sans-serif'],
         serif: ['Newsreader', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif', '"Microsoft YaHei"', '"PingFang SC"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', '"Courier New"', 'monospace'],
+        mono: ['"IBM Plex Mono"', '"JetBrains Mono"', '"Courier New"', 'monospace'],
       },
       colors: {
         background: 'rgb(var(--bg) / <alpha-value>)',
