@@ -136,4 +136,12 @@
     };
 
     normalise();
+
+    // Some pages never apply the stored language themselves (index.html landed in
+    // English every time), so do it here if the page hasn't already.
+    try {
+        if (localStorage.getItem('preferred-lang') === 'zh' && document.documentElement.lang !== 'zh') {
+            window.changeLang('zh');
+        }
+    } catch (e) { /* private mode */ }
 })();

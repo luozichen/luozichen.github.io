@@ -167,7 +167,7 @@
 
             // Auto-update date
             const dateEl = document.getElementById('last-updated');
-            if (document.lastModified) {
+            if (dateEl && document.lastModified) {
                 const date = new Date(document.lastModified);
                 const options = { year: 'numeric', month: 'long', day: 'numeric' };
                 const currentLang = localStorage.getItem('preferred-lang') || 'en';
