@@ -94,3 +94,46 @@
         setTimeout(() => { location.href = href; }, 150);
     });
 })();
+
+/* Language switch: fade the page, and keep the EN / 中文 state honest.
+   The per-page inline changeLang() only restyles the buttons when it runs, so on a
+   fresh load neither was marked active - EN looked blue after a toggle and plain on
+   first load. This wraps whatever the page defined, normalises the pair after every
+   call, and swaps inside a view transition so the text cross-fades. */
+(function () {
+    const btnEn = document.getElementById('btn-en');
+    const btnZh = document.getElementById('btn-zh');
+    if (!btnEn || !btnZh) return;
+
+    const ACTIVE = 'text-primary font-bold';
+    const IDLE = 'text-muted hover:text-primary';
+
+    function normalise() {
+        const zh = document.documentElement.lang === 'zh';
+        btnEn.className = zh ? IDLE : ACTIVE;
+        btnZh.className = zh ? ACTIVE : IDLE;
+    }
+
+    const original = window.changeLang;
+    if (typeof original !== 'function') return;
+
+    window.changeLang = function (lang) {
+        const swap = () => { original.call(window, lang); normalise(); };
+
+        // the call on page load should not animate
+        if (document.readyState !== 'complete') { swap(); return; }
+
+        if (document.startViewTransition) { document.startViewTransition(swap); return; }
+
+        const wrap = document.querySelector('.nb-wrap');
+        if (!wrap) { swap(); return; }
+        wrap.style.transition = 'opacity .14s ease';
+        wrap.style.opacity = '0';
+        setTimeout(function () {
+            swap();
+            requestAnimationFrame(function () { wrap.style.opacity = '1'; });
+        }, 140);
+    };
+
+    normalise();
+})();

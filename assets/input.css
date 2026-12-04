@@ -87,9 +87,6 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  html[lang="zh"] {
-    font-size: 20px;
-  }
 
   body {
     background-color: rgb(var(--bg));
@@ -630,6 +627,18 @@
    fades in on top of it. Cross-fading both at once dropped the combined opacity
    mid-flight, which showed the grid washing out. Holding the old snapshot keeps
    the frame solid, and since both snapshots carry the same grid, it never moves. */
+/* The grid canvas paints its own copy of the background, so it is named and held
+   out of the page fade - otherwise the lattice would bend and dim during a tab
+   switch while the text cross-fades. */
+#nb-grid {
+  view-transition-name: nb-grid;
+}
+
+::view-transition-old(nb-grid),
+::view-transition-new(nb-grid) {
+  animation: none;
+}
+
 ::view-transition-old(root) {
   animation: none;
 }
@@ -651,17 +660,6 @@
 html.nb-leaving .nb-wrap {
   opacity: 0;
   transition: opacity 0.16s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-  }
-
-  html.nb-leaving .nb-wrap {
-    transition: none;
-  }
 }
 
 @media print {
