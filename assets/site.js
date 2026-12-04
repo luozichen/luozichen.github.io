@@ -68,3 +68,29 @@
     if (!t) return;
     addEventListener('scroll', () => t.classList.toggle('on', scrollY > 600), { passive: true });
 })();
+
+/* Cross-page fade for browsers without the View Transitions API.
+   Same-origin http(s) links only; modified clicks, new-tab links, hash links and
+   downloads are left alone so they keep behaving normally. */
+(function () {
+    if ('startViewTransition' in document) return;   // CSS handles it
+
+    const internal = a => {
+        if (!a || a.target === '_blank' || a.hasAttribute('download')) return false;
+        if (a.origin !== location.origin) return false;
+        const to = a.getAttribute('href') || '';
+        if (!to || to.startsWith('#')) return false;
+        if (to.startsWith('mailto:') || to.startsWith('tel:')) return false;
+        return true;
+    };
+
+    document.addEventListener('click', e => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target.closest('a');
+        if (!internal(a)) return;
+        const href = a.href;
+        e.preventDefault();
+        document.documentElement.classList.add('nb-leaving');
+        setTimeout(() => { location.href = href; }, 150);
+    });
+})();
