@@ -259,6 +259,27 @@
 
   .nb-module p { font-size: 0.9rem; }
 
+  /* back button at the head of the sidebar */
+  .nb-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.72rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 3px;
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: rgb(var(--muted));
+    text-decoration: none;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .nb-back:hover {
+    border-color: rgb(var(--accent) / 0.5);
+    color: rgb(var(--accent));
+  }
+
   /* sidebar table of contents */
   .nb-toc {
     font-size: 11.5px;
