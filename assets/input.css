@@ -20,6 +20,11 @@
   --stone-300: 214 211 209;
 
   --rule: rgb(var(--border));
+  --card-blue-fill: rgb(29 78 216 / 0.045);
+  --card-blue-line: rgb(29 78 216 / 0.22);
+  --card-amber-fill: rgb(180 83 9 / 0.05);
+  --card-amber-line: rgb(180 83 9 / 0.22);
+
   /* graph-paper grid, drawn on the page and masked by the content column */
   --grid-line: rgb(25 22 19 / 0.055);
   --grid-strong: rgb(25 22 19 / 0.11);
@@ -41,6 +46,11 @@
   --grid-line: rgb(233 229 223 / 0.085);
   --grid-strong: rgb(233 229 223 / 0.19);
 
+  --card-blue-fill: rgb(147 180 255 / 0.07);
+  --card-blue-line: rgb(147 180 255 / 0.26);
+  --card-amber-fill: rgb(251 191 36 / 0.06);
+  --card-amber-line: rgb(251 191 36 / 0.24);
+
   color-scheme: dark;
 }
 
@@ -59,6 +69,11 @@
     --stone-300: 62 57 52;
     --grid-line: rgb(233 229 223 / 0.085);
     --grid-strong: rgb(233 229 223 / 0.19);
+
+      --card-blue-fill: rgb(147 180 255 / 0.07);
+      --card-blue-line: rgb(147 180 255 / 0.26);
+      --card-amber-fill: rgb(251 191 36 / 0.06);
+      --card-amber-line: rgb(251 191 36 / 0.24);
 
     color-scheme: dark;
   }
@@ -493,6 +508,44 @@
     border-color: rgb(var(--accent) / 0.45);
     background-color: rgb(var(--stone-100) / 0.5);
   }
+
+  /* tinted cards: Basics reads blue, Nuclear Electronics reads amber */
+  .nb-card.is-blue {
+    background-color: var(--card-blue-fill);
+    border-color: var(--card-blue-line);
+  }
+
+  .nb-card.is-blue:hover {
+    border-color: rgb(var(--accent) / 0.55);
+    background-color: var(--card-blue-fill);
+    box-shadow: 0 10px 30px -24px rgb(29 78 216 / 0.55);
+  }
+
+  .nb-card.is-amber,
+  .nb-slot.is-amber {
+    background-color: var(--card-amber-fill);
+    border-color: var(--card-amber-line);
+  }
+
+  .nb-card.is-amber:hover {
+    border-color: rgb(180 83 9 / 0.5);
+    box-shadow: 0 10px 30px -24px rgb(146 64 14 / 0.55);
+  }
+
+  /* section marker: a coloured tick before the heading, so no rule is needed */
+  .nb-head-blue::before,
+  .nb-head-amber::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 0.6rem;
+    border-radius: 1px;
+    vertical-align: 0.08em;
+  }
+
+  .nb-head-blue::before { background: rgb(29 78 216 / 0.8); }
+  .nb-head-amber::before { background: rgb(180 83 9 / 0.85); }
 
   /* empty slot on the research hub: a place for the next note */
   .nb-slot {
