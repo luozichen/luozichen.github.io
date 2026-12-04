@@ -363,9 +363,9 @@
     inset: auto 0 0 0;
     padding: 0.7rem 0.8rem;
     font-family: "JetBrains Mono", monospace;
-    font-size: 0.56rem;
+    font-size: 0.58rem;
     line-height: 1.45;
-    color: rgb(var(--bg));
+    color: rgb(250 249 245 / 0.96);
     background: linear-gradient(transparent, rgb(10 8 6 / 0.75));
     opacity: 0;
     transform: translateY(6px);
@@ -390,6 +390,14 @@
     font-size: 1.02rem;
     line-height: 1.8;
     color: rgb(var(--fg) / 0.88);
+  }
+
+  /* the home page rows use the mono label as the heading: give it heading weight */
+  .nb-row .nb-eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: rgb(var(--fg) / 0.85);
   }
 
   .nb-more {
@@ -451,10 +459,10 @@
   /* small mono label above a heading */
   .nb-eyebrow {
     font-family: "JetBrains Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
+    font-size: 11.5px;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
-    color: rgb(var(--muted));
+    color: rgb(var(--fg) / 0.72);
   }
 
   /* index card used on hubs */
