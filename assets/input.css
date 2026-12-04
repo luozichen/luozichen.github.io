@@ -626,11 +626,23 @@
   navigation: auto;
 }
 
-::view-transition-old(root) {
+/* Only the content column cross-fades. The root snapshot (and with it the
+   graph-paper background) is switched without animation, so the grid stays put
+   instead of dipping while the next page fades in. */
+.nb-wrap {
+  view-transition-name: nb-content;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(nb-content) {
   animation: nb-fade-out 0.16s ease both;
 }
 
-::view-transition-new(root) {
+::view-transition-new(nb-content) {
   animation: nb-fade-in 0.26s ease both;
 }
 
@@ -642,19 +654,22 @@
   from { opacity: 0; }
 }
 
-/* fallback used by site.js when the browser has no view transitions */
-html.nb-leaving body {
+/* fallback used by site.js when the browser has no view transitions.
+   Only the content column fades, so the background grid never dims. */
+html.nb-leaving .nb-wrap {
   opacity: 0;
   transition: opacity 0.16s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
-  ::view-transition-new(root) {
+  ::view-transition-new(root),
+  ::view-transition-old(nb-content),
+  ::view-transition-new(nb-content) {
     animation: none;
   }
 
-  html.nb-leaving body {
+  html.nb-leaving .nb-wrap {
     transition: none;
   }
 }
