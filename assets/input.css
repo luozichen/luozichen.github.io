@@ -347,7 +347,17 @@
   .nb-social a:hover { color: rgb(var(--fg)); }
   .nb-social svg { display: block; height: 13px; width: 13px; fill: currentColor; }
   /* CJK glyphs sit tight against their box, so the label needs its own bearing */
-  .nb-social .rn { font-size: 0.56rem; letter-spacing: 0; text-transform: none; line-height: 1; padding: 0 0.12rem; }
+  /* CJK ink sits ~2 px above the centre of a Latin line box, so the characters
+     read higher than the icon marks beside them; nudge them onto the icons' centre. */
+  .nb-social .rn {
+    font-size: 0.56rem;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1;
+    padding: 0 0.12rem;
+    position: relative;
+    top: 0.18em;
+  }
 
   /* the footer motto is a sentence, not a label: serif, no tracking, so it does
      not read as another piece of metadata next to the copyright */
