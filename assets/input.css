@@ -623,6 +623,12 @@
     margin-inline: auto;
   }
 
+  /* Hold column contents (keeping the opaque paper column) until a saved
+     non-default language is applied, preventing a flash of English text. */
+  html[data-lang-pending] .nb-wrap > * {
+    visibility: hidden;
+  }
+
   /* The gutter guard only makes sense where the window is wider than the column
      plus its gutters. Applying it at every width collapsed a 390 px phone to a
      175 px strip, because 100% - 11rem is subtractive rather than a minimum. */

@@ -215,6 +215,7 @@
         });
 
         document.documentElement.lang = normalized;
+        document.documentElement.removeAttribute('data-lang-pending');
         normaliseButtons(zh);
         try { localStorage.setItem('preferred-lang', normalized); } catch (e) { /* private mode */ }
         if (window.nbRefreshLastUpdated) window.nbRefreshLastUpdated();
