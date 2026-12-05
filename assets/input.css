@@ -109,6 +109,12 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Once the canvas grid is mounted, drop the redundant fixed CSS gradients
+     underneath so scrolling avoids compositing a hidden fixed-attachment layer. */
+  html.nb-grid-on body {
+    background-image: none;
+  }
+
   ::selection {
     background-color: var(--sel);
   }

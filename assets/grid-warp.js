@@ -8,13 +8,13 @@
  *
  * Two renderers, same look:
  *
- *   WebGL2  the lattice is uploaded once as geometry - one thin quad per segment -
- *           and the vertex shader applies the drift and the bend. Per frame the CPU
- *           sets a few numbers and issues two draw calls, and only pixels under the
- *           rules are rasterised. This is the fast path.
+ *   WebGL2  single fullscreen triangle (3 vertices, zero VBOs) whose fragment
+ *           shader inverts the radial warp analytically and draws both strong
+ *           and faint rules with screen-space fwidth() AA. Scissor-clipped to
+ *           only the visible gutters (and bottom strip on short pages).
  *
- *   2D      the older painter: paths rebuilt and stroked per frame. Used when
- *           WebGL2 is unavailable or the shader does not compile.
+ *   2D      canvas fallback when WebGL2 is unavailable, with cached theme
+ *           colours, gutter clipping, and Path2D caching when idle.
  *
  * Runs for everyone with a fine pointer, including visitors whose system asks for
  * reduced motion: the owner's call. `?warp=off` turns it off for one visit.
@@ -28,12 +28,13 @@
     /* Geometry. STEP must match the CSS grid in assets/input.css. */
     var STEP = 24;                      // lattice pitch, CSS px
     var DRIFT_X = 11, DRIFT_Y = 7;      // px/s: a cell every ~2 s on the diagonal
-    var TAU_POS = 0.055, TAU_STR = 0.09;    // easing time constants, seconds
+    var TAU_POS = 0.055, TAU_STR = 0.09; // easing time constants, seconds
     var SNAP = 0.5;                     // closer than this the well sits on the cursor
     var SAMPLE = 4;                     // 2D only: px between samples near the well
-    var SEGMENT = 10;                   // WebGL only: px per geometry segment
-    var MARGIN = 48;                    // geometry overshoot, covers the drift wrap
+    var MARGIN = 48;                    // 2D flat Path2D overshoot for drift wrap
     var CAP = 0.62;                     // a point never moves further than this share of r
+    var INV_ONE_MINUS_CAP = 1 / (1 - CAP);
+    var IDLE_FRAME_MS = 1000 / 30;      // 30 fps while only drifting (full Hz while warping)
 
     var CORE = 280, RMAX = 896, PULL = 42;   // well shape, set by resize()
 
@@ -42,8 +43,10 @@
     var tx = -1e6, ty = -1e6;           // pointer
     var cx = tx, cy = ty;               // eased centre of the well
     var ts = 0, cs = 0;                 // target / eased strength
-    var raf = 0, lastT = 0, sampleFrom = 0;
+    var raf = 0, lastT = 0, lastDraw = 0, activeUntil = 0, sampleFrom = 0;
     var frameTimes = [], quality = 'high';
+    var visibleRects = [];              // CSS-px rects [x, y, w, h] not occluded by .nb-wrap
+    var hasVisible = true;
     var renderer = null;
 
     /* Continue the drift across page loads: without this the lattice restarts at the
@@ -61,6 +64,7 @@
     function cssVar(name) {
         return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     }
+
     /* Custom properties come back serialised however the engine likes - rgb(),
        hsla(), a leading-dot alpha - so let CSS normalise the colour instead of
        parsing the text. A hidden span gives the computed colour back as rgb(). */
@@ -80,64 +84,120 @@
         return { rgb: [n[0] / 255, n[1] / 255, n[2] / 255], alpha: n.length > 3 ? n[3] : 1 };
     }
 
+    /* Compute the unoccluded viewport regions around the opaque .nb-wrap column(s):
+       left gutter, right gutter, and (on short pages) the bottom strip below the column. */
+    function computeVisibleRects() {
+        var wraps = document.querySelectorAll('.nb-wrap');
+        if (!wraps.length) {
+            visibleRects = W > 0 && H > 0 ? [[0, 0, W, H]] : [];
+            hasVisible = visibleRects.length > 0;
+            return 260;
+        }
+
+        var firstRect = wraps[0].getBoundingClientRect();
+        var colLeft = firstRect.left;
+        var colRight = firstRect.right;
+        var maxBottom = firstRect.bottom;
+        for (var i = 1; i < wraps.length; i++) {
+            var b = wraps[i].getBoundingClientRect().bottom;
+            if (b > maxBottom) maxBottom = b;
+        }
+
+        var rects = [];
+        var leftW = Math.min(W, Math.ceil(colLeft) + 1);
+        var rightX = Math.max(0, Math.floor(colRight) - 1);
+        var rightW = W - rightX;
+
+        if (colLeft > 0.5 && leftW > 0) rects.push([0, 0, leftW, H]);
+        if (W - colRight > 0.5 && rightW > 0) rects.push([rightX, 0, rightW, H]);
+
+        /* Only pages shorter than the viewport expose a bottom band below the column. */
+        if (maxBottom < H - 0.5 && document.documentElement.scrollHeight <= H + 1) {
+            var botY = Math.max(0, Math.floor(maxBottom) - 1);
+            var midX = colLeft > 0.5 ? leftW : 0;
+            var midRight = W - colRight > 0.5 ? rightX : W;
+            if (midRight > midX && H > botY) {
+                rects.push([midX, botY, midRight - midX, H - botY]);
+            }
+        }
+
+        visibleRects = rects;
+        hasVisible = rects.length > 0;
+        return Math.max(0, Math.min(colLeft, W - colRight));
+    }
+
     /* --------------------------------------------------------------- WebGL2 */
 
     var VS = `#version 300 es
-    in vec2 aPrev;
-    in vec2 aPos;
-    in vec2 aNext;
-    in float aSide;
-
-    uniform vec2  uOffset;
-    uniform vec2  uCentre;
-    uniform float uStrength;
-    uniform float uPull, uCore, uRMax, uCap;
-    uniform vec2  uRes;
-
-    out float vDist;
-
-    vec2 warpPoint(vec2 p) {
-        vec2 d = p - uCentre;
-        float r = length(d);
-        if (r < 0.001 || r > uRMax || uStrength < 0.001) return p;
-        float fall = 1.0 - (r / uRMax) * (r / uRMax);
-        float m = uPull * uStrength * fall / (1.0 + (r / uCore) * (r / uCore));
-        m = min(m, r * uCap);
-        return p - (d / r) * m;
-    }
-
+    out vec2 vPos;
+    uniform vec2 uRes;
     void main() {
-        vec2 p  = warpPoint(aPos  + uOffset);
-        vec2 pv = warpPoint(aPrev + uOffset);
-        vec2 pn = warpPoint(aNext + uOffset);
-
-        /* Tangent from the deformed neighbours, so the quad stays 1 px wide across
-           the bend and adjacent segments meet without a seam. */
-        vec2 t = pn - pv;
-        float len = length(t);
-        vec2 dir = len > 1e-4 ? t / len : vec2(1.0, 0.0);
-        vec2 nrm = vec2(-dir.y, dir.x);
-
-        vec2 pos = p + nrm * aSide;              // quad half-width: 1 CSS px
-        vDist = aSide;                           // distance from the rule centre
-        gl_Position = vec4(pos.x / uRes.x * 2.0 - 1.0,
-                           1.0 - pos.y / uRes.y * 2.0, 0.0, 1.0);
+        vec2 uv = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+        gl_Position = vec4(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, 0.0, 1.0);
+        vPos = uv * uRes;
     }`;
 
     var FS = `#version 300 es
     precision highp float;
-    in float vDist;
-    uniform vec3  uInk;
-    uniform float uAlpha;
+
+    in vec2 vPos;
+    uniform vec2  uOffset;
+    uniform vec2  uCentre;
+    uniform float uStrength;
+    uniform float uPull, uRMax, uRMax2, uInvCore2, uInvRMax2, uSumInv2, uInvOneMinusCap;
+    uniform float uDpr;
+    uniform vec3  uBg, uStrongInk, uFaintInk;
+    uniform float uStrongAlpha, uFaintAlpha;
     out vec4 outColor;
 
+    /* Exact inverse of f(r) = max(r - g(r), (1 - CAP) * r):
+       since both branches are strictly increasing, f^{-1}(r') = min(h1^{-1}(r'), r'/(1-CAP)).
+       Three Newton steps on h1(r) = r - g(r) = r' reach float machine precision. */
+    vec2 unwarp(vec2 q) {
+        if (uStrength < 0.001) return q;
+        vec2 d = q - uCentre;
+        float rp2 = dot(d, d);
+        if (rp2 >= uRMax2) return q;
+        float rp = sqrt(rp2);
+        if (rp < 0.001) return uCentre + d * uInvOneMinusCap;
+
+        float a = uPull * uStrength;
+        float r = min(rp + a * (1.0 - rp2 * uInvRMax2) / (1.0 + rp2 * uInvCore2), uRMax);
+        for (int i = 0; i < 3; i++) {
+            float r2 = r * r;
+            float denom = 1.0 + r2 * uInvCore2;
+            float g = a * (1.0 - r2 * uInvRMax2) / denom;
+            float dh = 1.0 + 2.0 * a * r * uSumInv2 / (denom * denom);
+            r -= (r - g - rp) / dh;
+        }
+        r = min(r, rp * uInvOneMinusCap);
+        return uCentre + d * (r / rp);
+    }
+
     void main() {
-        /* 1 px rule with an analytic feather: |vDist| is the distance from the rule
-           centre in CSS px (0..1 across the quad), fwidth the per-fragment step. */
-        float w = max(fwidth(vDist), 1e-4);
-        float cov = clamp((0.5 - abs(vDist)) / w + 0.5, 0.0, 1.0);
-        if (cov < 0.004) discard;
-        outColor = vec4(uInk, uAlpha * cov);
+        vec2 p = unwarp(vPos);
+
+        /* Screen-space Jacobian magnitude converts unwarped grid distances to
+           framebuffer pixels so every line holds an exact 1 CSS px width across bends. */
+        vec2 pxStep = vec2(
+            max(length(vec2(dFdx(p.x), dFdy(p.x))), 1e-4),
+            max(length(vec2(dFdx(p.y), dFdy(p.y))), 1e-4)
+        );
+        float halfW = 0.5 * uDpr;
+
+        vec2 g = (p - uOffset + 0.5) / 24.0;
+        vec2 ds = abs(fract(g * 0.5 + 0.5) - 0.5) * 48.0 / pxStep;
+        vec2 df = abs(fract((g - 1.0) * 0.5 + 0.5) - 0.5) * 48.0 / pxStep;
+
+        vec2 covS = clamp(halfW - ds + 0.5, 0.0, 1.0);
+        vec2 covF = clamp(halfW - df + 0.5, 0.0, 1.0);
+
+        vec3 col = uBg;
+        col = mix(col, uStrongInk, uStrongAlpha * covS.x);
+        col = mix(col, uStrongInk, uStrongAlpha * covS.y);
+        col = mix(col, uFaintInk,  uFaintAlpha  * covF.x);
+        col = mix(col, uFaintInk,  uFaintAlpha  * covF.y);
+        outColor = vec4(col, 1.0);
     }`;
 
     function compile(gl, type, src) {
@@ -162,13 +222,36 @@
         } catch (e) { return null; }
         if (!gl) return null;
 
-        var U = {}, A = {}, buffers = null, contextLost = false;
-        var counts = { strong: 0, faint: 0 };
+        var U = {}, vao = null, contextLost = false;
         var colours = {
             faint: { rgb: [0.098, 0.086, 0.075], alpha: 0.055 },
             strong: { rgb: [0.098, 0.086, 0.075], alpha: 0.11 },
             bg: [0.980, 0.976, 0.961]
         };
+
+        function uploadThemeUniforms() {
+            if (contextLost || gl.isContextLost()) return;
+            gl.uniform3fv(U.uBg, colours.bg);
+            gl.uniform3fv(U.uStrongInk, colours.strong.rgb);
+            gl.uniform1f(U.uStrongAlpha, colours.strong.alpha);
+            gl.uniform3fv(U.uFaintInk, colours.faint.rgb);
+            gl.uniform1f(U.uFaintAlpha, colours.faint.alpha);
+        }
+
+        function uploadResizeUniforms() {
+            if (contextLost || gl.isContextLost()) return;
+            var invCore2 = 1 / (CORE * CORE);
+            var invRMax2 = 1 / (RMAX * RMAX);
+            gl.uniform2f(U.uRes, W, H);
+            gl.uniform1f(U.uDpr, dpr);
+            gl.uniform1f(U.uPull, PULL);
+            gl.uniform1f(U.uRMax, RMAX);
+            gl.uniform1f(U.uRMax2, RMAX * RMAX);
+            gl.uniform1f(U.uInvCore2, invCore2);
+            gl.uniform1f(U.uInvRMax2, invRMax2);
+            gl.uniform1f(U.uSumInv2, invCore2 + invRMax2);
+            gl.uniform1f(U.uInvOneMinusCap, INV_ONE_MINUS_CAP);
+        }
 
         function initGL() {
             var vs = compile(gl, gl.VERTEX_SHADER, VS);
@@ -182,14 +265,14 @@
             gl.useProgram(prog);
 
             U = {};
-            A = {};
-            ['uOffset', 'uCentre', 'uStrength', 'uPull', 'uCore', 'uRMax', 'uCap',
-             'uRes', 'uInk', 'uAlpha'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
-            ['aPrev', 'aPos', 'aNext', 'aSide'].forEach(function (n) { A[n] = gl.getAttribLocation(prog, n); });
+            ['uRes', 'uOffset', 'uCentre', 'uStrength', 'uPull', 'uRMax', 'uRMax2',
+             'uInvCore2', 'uInvRMax2', 'uSumInv2', 'uInvOneMinusCap', 'uDpr',
+             'uBg', 'uStrongInk', 'uFaintInk', 'uStrongAlpha', 'uFaintAlpha'
+            ].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
-            gl.enable(gl.BLEND);
-            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-            buffers = { strong: gl.createBuffer(), faint: gl.createBuffer() };
+            vao = gl.createVertexArray();
+            gl.bindVertexArray(vao);
+            gl.disable(gl.BLEND);
             return true;
         }
 
@@ -198,95 +281,19 @@
         cv.addEventListener('webglcontextlost', function (e) {
             e.preventDefault();
             contextLost = true;
+            document.documentElement.classList.remove('nb-grid-on');
             if (raf) { cancelAnimationFrame(raf); raf = 0; }
         });
         cv.addEventListener('webglcontextrestored', function () {
             contextLost = false;
             if (initGL()) {
-                buildGeometry();
+                document.documentElement.classList.add('nb-grid-on');
+                gl.viewport(0, 0, cv.width, cv.height);
+                uploadThemeUniforms();
+                uploadResizeUniforms();
                 kick();
             }
         });
-
-        var FLOATS_PER_VERTEX = 7, VERTS_PER_SEGMENT = 6;
-
-        /* One thin quad per segment. Prev/next are per vertex, taken from the
-           neighbouring samples, so two segments sharing a sample compute the same
-           tangent and their quads meet exactly. */
-        function buildGeometry() {
-            var x0 = -MARGIN, x1 = W + MARGIN, y0 = -MARGIN, y1 = H + MARGIN;
-            var segs = { strong: 0, faint: 0 };
-            var i, k;
-
-            var nV = Math.ceil((y1 - y0) / SEGMENT);
-            for (k = Math.floor((x0 + 0.5) / STEP) - 1; STEP * k - 0.5 <= x1; k++) {
-                segs[(k & 1) ? 'faint' : 'strong'] += nV;
-            }
-            var nH = Math.ceil((x1 - x0) / SEGMENT);
-            for (k = Math.floor((y0 + 0.5) / STEP) - 1; STEP * k - 0.5 <= y1; k++) {
-                segs[(k & 1) ? 'faint' : 'strong'] += nH;
-            }
-
-            var fill = {
-                strong: new Float32Array(segs.strong * VERTS_PER_SEGMENT * FLOATS_PER_VERTEX),
-                faint: new Float32Array(segs.faint * VERTS_PER_SEGMENT * FLOATS_PER_VERTEX)
-            };
-            var at = { strong: 0, faint: 0 };
-
-            function emit(arr, o, ax, ay, bx, by, ux, uy) {
-                var apx = ax - ux * SEGMENT, apy = ay - uy * SEGMENT;
-                var bnx = bx + ux * SEGMENT, bny = by + uy * SEGMENT;
-                /* A vertex, A vertex, B vertex */
-                arr[o] = apx; arr[o + 1] = apy; arr[o + 2] = ax; arr[o + 3] = ay;
-                arr[o + 4] = bx; arr[o + 5] = by; arr[o + 6] = -1;
-                arr[o + 7] = apx; arr[o + 8] = apy; arr[o + 9] = ax; arr[o + 10] = ay;
-                arr[o + 11] = bx; arr[o + 12] = by; arr[o + 13] = 1;
-                arr[o + 14] = ax; arr[o + 15] = ay; arr[o + 16] = bx; arr[o + 17] = by;
-                arr[o + 18] = bnx; arr[o + 19] = bny; arr[o + 20] = 1;
-                /* A vertex, B vertex, B vertex */
-                arr[o + 21] = apx; arr[o + 22] = apy; arr[o + 23] = ax; arr[o + 24] = ay;
-                arr[o + 25] = bx; arr[o + 26] = by; arr[o + 27] = -1;
-                arr[o + 28] = ax; arr[o + 29] = ay; arr[o + 30] = bx; arr[o + 31] = by;
-                arr[o + 32] = bnx; arr[o + 33] = bny; arr[o + 34] = 1;
-                arr[o + 35] = ax; arr[o + 36] = ay; arr[o + 37] = bx; arr[o + 38] = by;
-                arr[o + 39] = bnx; arr[o + 40] = bny; arr[o + 41] = -1;
-                return o + 42;
-            }
-
-            var y, x;
-            for (k = Math.floor((x0 + 0.5) / STEP) - 1; (x = STEP * k - 0.5) <= x1; k++) {
-                var name = (k & 1) ? 'faint' : 'strong';
-                for (y = y0; y < y1; y += SEGMENT) {
-                    at[name] = emit(fill[name], at[name], x, Math.max(y, y0), x,
-                                    Math.min(y + SEGMENT, y1), 0, 1);
-                }
-            }
-            for (k = Math.floor((y0 + 0.5) / STEP) - 1; (y = STEP * k - 0.5) <= y1; k++) {
-                var nm = (k & 1) ? 'faint' : 'strong';
-                for (x = x0; x < x1; x += SEGMENT) {
-                    at[nm] = emit(fill[nm], at[nm], Math.max(x, x0), y,
-                                  Math.min(x + SEGMENT, x1), y, 1, 0);
-                }
-            }
-
-            ['strong', 'faint'].forEach(function (n) {
-                gl.bindBuffer(gl.ARRAY_BUFFER, buffers[n]);
-                gl.bufferData(gl.ARRAY_BUFFER, fill[n], gl.STATIC_DRAW);
-                counts[n] = fill[n].length / FLOATS_PER_VERTEX;
-            });
-        }
-
-        function bind(n) {
-            gl.bindBuffer(gl.ARRAY_BUFFER, buffers[n]);
-            gl.enableVertexAttribArray(A.aPrev);
-            gl.vertexAttribPointer(A.aPrev, 2, gl.FLOAT, false, 28, 0);
-            gl.enableVertexAttribArray(A.aPos);
-            gl.vertexAttribPointer(A.aPos, 2, gl.FLOAT, false, 28, 8);
-            gl.enableVertexAttribArray(A.aNext);
-            gl.vertexAttribPointer(A.aNext, 2, gl.FLOAT, false, 28, 16);
-            gl.enableVertexAttribArray(A.aSide);
-            gl.vertexAttribPointer(A.aSide, 1, gl.FLOAT, false, 28, 24);
-        }
 
         return {
             canvas: cv,
@@ -295,36 +302,39 @@
                 colours.bg = resolveColour('rgb(' + cssVar('--bg') + ')').rgb;
                 colours.faint = resolveColour(cssVar('--grid-line'));
                 colours.strong = resolveColour(cssVar('--grid-strong'));
+                uploadThemeUniforms();
             },
             resize: function () {
                 cv.width = Math.round(W * dpr);
                 cv.height = Math.round(H * dpr);
-                buildGeometry();
+                if (!contextLost && !gl.isContextLost()) {
+                    gl.viewport(0, 0, cv.width, cv.height);
+                    uploadResizeUniforms();
+                }
             },
             draw: function () {
-                if (contextLost || gl.isContextLost()) return;
-                gl.viewport(0, 0, cv.width, cv.height);
+                if (contextLost || gl.isContextLost() || !hasVisible) return;
+
+                gl.disable(gl.SCISSOR_TEST);
                 gl.clearColor(colours.bg[0], colours.bg[1], colours.bg[2], 1);
                 gl.clear(gl.COLOR_BUFFER_BIT);
 
-                gl.uniform2f(U.uRes, W, H);
                 gl.uniform2f(U.uOffset, ((ox % 48) + 48) % 48, ((oy % 48) + 48) % 48);
                 gl.uniform2f(U.uCentre, cx, cy);
                 gl.uniform1f(U.uStrength, cs);
-                gl.uniform1f(U.uPull, PULL);
-                gl.uniform1f(U.uCore, CORE);
-                gl.uniform1f(U.uRMax, RMAX);
-                gl.uniform1f(U.uCap, CAP);
 
-                bind('strong');
-                gl.uniform3fv(U.uInk, colours.strong.rgb);
-                gl.uniform1f(U.uAlpha, colours.strong.alpha);
-                gl.drawArrays(gl.TRIANGLES, 0, counts.strong);
-
-                bind('faint');
-                gl.uniform3fv(U.uInk, colours.faint.rgb);
-                gl.uniform1f(U.uAlpha, colours.faint.alpha);
-                gl.drawArrays(gl.TRIANGLES, 0, counts.faint);
+                gl.enable(gl.SCISSOR_TEST);
+                for (var i = 0; i < visibleRects.length; i++) {
+                    var rc = visibleRects[i];
+                    var sx = Math.floor(rc[0] * dpr);
+                    var sw = Math.min(cv.width - sx, Math.ceil(rc[2] * dpr));
+                    var sh = Math.min(cv.height, Math.ceil(rc[3] * dpr));
+                    var sy = Math.max(0, cv.height - Math.ceil((rc[1] + rc[3]) * dpr));
+                    if (sw <= 0 || sh <= 0) continue;
+                    gl.scissor(sx, sy, sw, sh);
+                    gl.drawArrays(gl.TRIANGLES, 0, 3);
+                }
+                gl.disable(gl.SCISSOR_TEST);
             }
         };
     }
@@ -336,15 +346,18 @@
         cv.id = 'nb-grid';
         cv.setAttribute('aria-hidden', 'true');
         cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none';
-        var ctx = cv.getContext('2d');
+        var ctx = cv.getContext('2d', { alpha: false });
         if (!ctx) return null;
 
         var flat = null;
         var pt = [0, 0];
+        var colours = {
+            bg: 'rgb(250 249 245)',
+            strong: 'rgb(25 22 19 / 0.11)',
+            faint: 'rgb(25 22 19 / 0.055)'
+        };
 
-        function warp(px, py, out) {
-            var dx = px - cx, dy = py - cy;
-            var r = Math.sqrt(dx * dx + dy * dy);
+        function warp(px, py, dx, dy, r, out) {
             if (r < 0.5 || r > RMAX) { out[0] = px; out[1] = py; return; }
             var fall = 1 - (r / RMAX) * (r / RMAX);
             var m = PULL * cs * fall / (1 + (r / CORE) * (r / CORE));
@@ -389,46 +402,64 @@
                 if (vertical) { px = fixed; py = t; } else { px = t; py = fixed; }
                 dx = px - cx; dy = py - cy;
                 r = Math.sqrt(dx * dx + dy * dy);
-                warp(px, py, pt);
+                warp(px, py, dx, dy, r, pt);
                 ctx.lineTo(pt[0], pt[1]);
                 t += SAMPLE + Math.min(16, r / 55);
             }
-            if (vertical) { warp(fixed, b, pt); ctx.lineTo(pt[0], pt[1]); ctx.lineTo(fixed, len); }
-            else { warp(b, fixed, pt); ctx.lineTo(pt[0], pt[1]); ctx.lineTo(len, fixed); }
+            if (vertical) {
+                dx = fixed - cx; dy = b - cy; r = Math.sqrt(dx * dx + dy * dy);
+                warp(fixed, b, dx, dy, r, pt);
+                ctx.lineTo(pt[0], pt[1]); ctx.lineTo(fixed, len);
+            } else {
+                dx = b - cx; dy = fixed - cy; r = Math.sqrt(dx * dx + dy * dy);
+                warp(b, fixed, dx, dy, r, pt);
+                ctx.lineTo(pt[0], pt[1]); ctx.lineTo(len, fixed);
+            }
         }
 
         return {
             canvas: cv,
             kind: 'canvas2d',
-            theme: function () { },
+            theme: function () {
+                colours.bg = 'rgb(' + cssVar('--bg') + ')';
+                colours.strong = cssVar('--grid-strong');
+                colours.faint = cssVar('--grid-line');
+            },
             resize: function () {
                 cv.width = Math.round(W * dpr);
                 cv.height = Math.round(H * dpr);
                 flat = null;
             },
             draw: function () {
+                if (!hasVisible) return;
                 var oxm = ((ox % 48) + 48) % 48;
                 var oym = ((oy % 48) + 48) % 48;
 
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                ctx.fillStyle = 'rgb(' + cssVar('--bg') + ')';
+                ctx.fillStyle = colours.bg;
                 ctx.fillRect(0, 0, W, H);
                 ctx.lineWidth = 1;
+
+                ctx.save();
+                ctx.beginPath();
+                for (var rIdx = 0; rIdx < visibleRects.length; rIdx++) {
+                    var rc = visibleRects[rIdx];
+                    ctx.rect(rc[0], rc[1], rc[2], rc[3]);
+                }
+                ctx.clip();
 
                 if (cs <= 0.002) {
                     if (!flat) buildFlat();
                     ctx.setTransform(dpr, 0, 0, dpr, oxm * dpr, oym * dpr);
-                    ctx.strokeStyle = cssVar('--grid-strong');
+                    ctx.strokeStyle = colours.strong;
                     ctx.stroke(flat.strong);
-                    ctx.strokeStyle = cssVar('--grid-line');
+                    ctx.strokeStyle = colours.faint;
                     ctx.stroke(flat.faint);
-                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    ctx.restore();
                     return;
                 }
-                var strongColour = cssVar('--grid-strong');
-                var faintColour = cssVar('--grid-line');
-                var i, x, y, pass;
 
+                var i, x, y, pass;
                 for (pass = 0; pass < 2; pass++) {
                     ctx.beginPath();
                     for (i = -3; (x = STEP * i + oxm - 0.5) < W + 1; i++) {
@@ -437,9 +468,10 @@
                     for (i = -3; (y = STEP * i + oym - 0.5) < H + 1; i++) {
                         if ((i & 1) === pass) traceLine(false, y);
                     }
-                    ctx.strokeStyle = pass === 0 ? strongColour : faintColour;
+                    ctx.strokeStyle = pass === 0 ? colours.strong : colours.faint;
                     ctx.stroke();
                 }
+                ctx.restore();
             }
         };
     }
@@ -453,7 +485,6 @@
         if (median <= 0.020) return;
         quality = 'low';
         SAMPLE = 7;
-        SEGMENT = 16;
         CORE = Math.round(CORE * 0.8);
         RMAX = Math.round(RMAX * 0.8);
         PULL = Math.round(PULL * 0.85);
@@ -467,36 +498,53 @@
         H = document.documentElement.clientHeight;
         dpr = quality === 'high' ? Math.min(window.devicePixelRatio || 1, 2) : 1;
 
+        var strip = computeVisibleRects();
+
         if (quality === 'high') {
             /* Size the well to the strip it is visible in: 265 px at 1600 wide,
                105 px at 1280, where a fixed 900 px well would hide behind the
                column. */
-            var wrap = document.querySelector('.nb-wrap');
-            var strip = 260;
-            if (wrap) {
-                var r = wrap.getBoundingClientRect();
-                strip = Math.min(r.left, W - r.right);
-            }
             CORE = Math.max(110, Math.min(280, strip * 0.95));
             RMAX = CORE * 3.2;
             PULL = 42 * (CORE / 280);
         }
 
         if (!renderer) return;
+        renderer.canvas.style.display = hasVisible ? '' : 'none';
+        if (!hasVisible) {
+            if (raf) { cancelAnimationFrame(raf); raf = 0; }
+            return;
+        }
         renderer.resize();
         renderer.draw();
+        kick();
+    }
+
+    function isActivelyWarping(now) {
+        if (now < activeUntil) return true;
+        if (Math.abs(ts - cs) > 0.005) return true;
+        if (cs > 0.002 && (Math.abs(tx - cx) > SNAP || Math.abs(ty - cy) > SNAP)) return true;
+        return false;
     }
 
     function frame(now) {
         raf = 0;
+        if (!hasVisible || document.hidden) return;
+
+        var active = isActivelyWarping(now);
+        if (!active && lastDraw && (now - lastDraw) < IDLE_FRAME_MS) {
+            raf = requestAnimationFrame(frame);
+            return;
+        }
+
         var dt = lastT ? (now - lastT) / 1000 : 0.016;
         lastT = now;
-        if (dt > 0.05) dt = 0.05;
+        lastDraw = now;
+        if (dt > 0.1) dt = 0.1;
 
-        /* Ignore the first second: page load and image decode make those frames
-           slow on every machine, and a false positive would lock the session into
-           the low-quality path. */
-        if (quality === 'high') {
+        /* Only benchmark unthrottled active frames (after the first second) so
+           the 30 fps idle throttle never triggers a false low-quality downgrade. */
+        if (quality === 'high' && active) {
             if (!sampleFrom) sampleFrom = now;
             else if (now - sampleFrom > 1000) {
                 frameTimes.push(dt);
@@ -521,7 +569,11 @@
     }
 
     function kick() {
-        if (!raf && !document.hidden) { lastT = 0; raf = requestAnimationFrame(frame); }
+        if (!raf && hasVisible && !document.hidden) {
+            lastT = 0;
+            lastDraw = 0;
+            raf = requestAnimationFrame(frame);
+        }
     }
 
     function onMove(e) {
@@ -530,19 +582,38 @@
         ty = e.clientY;
         if (cs === 0) { cx = tx; cy = ty; }   // start under the pointer, not across the page
         ts = 1;
+        activeUntil = performance.now() + 250;
         kick();
     }
 
-    function onLeave() { ts = 0; kick(); }
+    function onLeave() {
+        ts = 0;
+        activeUntil = performance.now() + 250;
+        kick();
+    }
 
     renderer = makeWebGL() || make2D();
     if (!renderer) return;
     document.body.appendChild(renderer.canvas);
+    document.documentElement.classList.add('nb-grid-on');
     renderer.theme();
     resize();
     window.__gridKind = renderer.kind;
 
-    addEventListener('resize', function () { renderer.theme(); resize(); }, { passive: true });
+    var resizeQueued = false;
+    function scheduleResize() {
+        if (resizeQueued) return;
+        resizeQueued = true;
+        requestAnimationFrame(function () {
+            resizeQueued = false;
+            resize();
+        });
+    }
+
+    addEventListener('resize', scheduleResize, { passive: true });
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(scheduleResize).observe(document.body);
+    }
     addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerleave', onLeave, { passive: true });
     addEventListener('blur', onLeave);
@@ -562,11 +633,11 @@
     });
 
     /* Colours come from CSS custom properties, so a theme switch needs a re-read. */
-    new MutationObserver(function () { renderer.theme(); if (!raf) renderer.draw(); })
+    new MutationObserver(function () { renderer.theme(); if (hasVisible && !raf) renderer.draw(); })
         .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     var scheme = matchMedia('(prefers-color-scheme: dark)');
     if (scheme.addEventListener) scheme.addEventListener('change', function () {
-        renderer.theme(); if (!raf) renderer.draw();
+        renderer.theme(); if (hasVisible && !raf) renderer.draw();
     });
 
     kick();
