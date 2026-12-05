@@ -95,6 +95,48 @@
     });
 })();
 
+/* Footer, on every page: the email reveal and the "last updated" stamp.
+   The stamp is UTC so the date means the same thing to a reader in any timezone,
+   and it is rebuilt here rather than in each page's inline script. */
+(function () {
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+    function refreshLastUpdated() {
+        var el = document.getElementById('last-updated');
+        if (!el || !document.lastModified) return;
+        var d = new Date(document.lastModified);
+        if (isNaN(d.getTime())) return;
+        var time = pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ' UTC';
+        if (document.documentElement.lang === 'zh') {
+            el.textContent = '\u6700\u540e\u66f4\u65b0 ' + d.getUTCFullYear() + ' \u5e74 ' +
+                (d.getUTCMonth() + 1) + ' \u6708 ' + d.getUTCDate() + ' \u65e5 ' + time;
+        } else {
+            el.textContent = 'Last updated ' + d.getUTCDate() + ' ' +
+                MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + ', ' + time;
+        }
+    }
+    window.nbRefreshLastUpdated = refreshLastUpdated;
+
+    var btn = document.getElementById('revealEmail');
+    var box = document.getElementById('emailBox');
+    if (btn && box) {
+        var address = 'zc-luo26' + '@' + 'mails.tsinghua.edu.cn';
+        btn.addEventListener('click', function () {
+            var zh = document.documentElement.lang === 'zh';
+            box.textContent = address;
+            try { navigator.clipboard.writeText(address); } catch (e) { /* no clipboard */ }
+            var original = btn.getAttribute('data-en') || 'Email';
+            btn.textContent = zh ? '\u5df2\u590d\u5236' : 'Copied';
+            setTimeout(function () { btn.textContent = original; }, 1600);
+        });
+    }
+
+    refreshLastUpdated();
+})();
+
 /* Language switch: fade the page, and keep the EN / 中文 state honest.
    The per-page inline changeLang() only restyles the buttons when it runs, so on a
    fresh load neither was marked active - EN looked blue after a toggle and plain on
@@ -105,20 +147,26 @@
     const btnZh = document.getElementById('btn-zh');
     if (!btnEn || !btnZh) return;
 
-    const ACTIVE = 'text-primary font-bold';
-    const IDLE = 'text-muted hover:text-primary';
-
+    // The switch is a segmented control now: one class, no utility soup. Assigning
+    // className wholesale also throws away the `font-sans` the page's own changeLang
+    // puts on these buttons, which changed the typeface between languages.
     function normalise() {
         const zh = document.documentElement.lang === 'zh';
-        btnEn.className = zh ? IDLE : ACTIVE;
-        btnZh.className = zh ? ACTIVE : IDLE;
+        btnEn.className = zh ? '' : 'on';
+        btnZh.className = zh ? 'on' : '';
+        btnEn.setAttribute('aria-pressed', String(!zh));
+        btnZh.setAttribute('aria-pressed', String(zh));
     }
 
     const original = window.changeLang;
     if (typeof original !== 'function') return;
 
     window.changeLang = function (lang) {
-        const swap = () => { original.call(window, lang); normalise(); };
+        const swap = () => {
+            original.call(window, lang);
+            normalise();
+            if (window.nbRefreshLastUpdated) window.nbRefreshLastUpdated();
+        };
 
         // the call on page load should not animate
         if (document.readyState !== 'complete') { swap(); return; }

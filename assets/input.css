@@ -339,7 +339,63 @@
   }
 
   .nb-bar nav { display: flex; gap: 1.5rem; }
-  .nb-bar .util { display: flex; align-items: baseline; gap: 1rem; }
+  .nb-bar .util { display: flex; align-items: center; gap: 0.9rem; }
+
+  /* social links in the bar */
+  .nb-social { display: flex; align-items: center; gap: 0.7rem; }
+  .nb-social a { display: flex; align-items: center; color: inherit; }
+  .nb-social a:hover { color: rgb(var(--fg)); }
+  .nb-social svg { display: block; height: 13px; width: 13px; fill: currentColor; }
+  /* CJK glyphs sit tight against their box, so the label needs its own bearing */
+  .nb-social .rn { font-size: 0.56rem; letter-spacing: 0; text-transform: none; line-height: 1; padding: 0 0.12rem; }
+
+  .nb-hr { width: 1px; height: 0.8rem; background: rgb(var(--border)); display: inline-block; margin: 0 0.1rem; }
+
+  /* language switch: two cells in one hairline box */
+  .nb-lang {
+    display: inline-flex;
+    border: 1px solid rgb(var(--fg) / 0.22);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .nb-lang button {
+    background: none;
+    border: 0;
+    font: inherit;
+    color: rgb(var(--muted));
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.45;
+    padding: 0.16rem 0.5rem 0.1rem;
+    min-width: 3.8em;   /* wide enough for 中文, so both cells match */
+    text-align: center;
+    cursor: pointer;
+  }
+  .nb-lang button:hover { color: rgb(var(--fg)); }
+  .nb-lang button.on { background: rgb(var(--fg) / 0.09); color: rgb(var(--fg)); }
+
+  .nb-theme {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font-size: 0.85rem;
+    line-height: 1;
+    padding: 0;
+  }
+
+  /* On a phone the six nav items alone are wider than the viewport, which used
+     to push the language switch and theme toggle off-screen entirely. Let the bar
+     and the nav wrap, and drop the social row. */
+  @media (max-width: 40rem) {
+    /* Six nav items do not fit 390 px. Give the nav the full width and let it wrap,
+       then put the controls on their own line at the right; before this the nav
+       pushed the language switch and theme toggle off the screen entirely. */
+    .nb-bar { flex-wrap: wrap; gap: 0.45rem 0; }
+    .nb-bar nav { flex: 1 0 100%; flex-wrap: wrap; gap: 0.35rem 1.1rem; }
+    .nb-bar .util { margin-left: auto; }
+    .nb-social, .nb-hr { display: none; }
+  }
 
   .nb-bar a {
     color: inherit;
