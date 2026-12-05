@@ -377,15 +377,38 @@
     margin: 1rem 0 0;
   }
 
-  .nb-lead {
-    margin: 1.1rem 0 0;
-    /* wide enough for the sentence to hold one line at desktop widths
-       (it needs ~722px; 39rem is 741px), and balanced where it must wrap */
-    max-width: 39rem;
+  /* the hero has no eyebrow above the name any more */
+  .nb-hero h1:first-child { margin-top: 0; }
+
+  /* hero bio: four short lines rather than one lead sentence */
+  .nb-bio {
+    margin: 1.15rem 0 0;
+    /* 41 rem = 779 px: the first line needs 744 px, and at 39 rem it broke
+       with "physics." orphaned on its own line */
+    max-width: 41rem;
     font-size: 1.12rem;
-    line-height: 1.72;
+    line-height: 1.55;
     color: rgb(var(--fg) / 0.88);
-    text-wrap: balance;
+  }
+
+  .nb-bio p { margin: 0; }
+
+  /* flags are inline SVG, not emoji: Windows ships no flag glyphs and
+     renders them as the letters GB / CN */
+  .nb-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-left: 0.45rem;
+    vertical-align: -0.03em;
+  }
+
+  .nb-flag svg {
+    display: block;
+    height: 0.72em;
+    width: auto;
+    border-radius: 1px;
+    box-shadow: 0 0 0 0.5px rgb(var(--fg) / 0.22);
   }
 
   .nb-band {
