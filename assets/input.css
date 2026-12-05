@@ -12,6 +12,8 @@
   --border: 231 229 228;
   --muted: 120 113 108;
   --accent: 29 78 216;
+  /* content column width; see .nb-wrap */
+  --wrap: 68rem;
 
   /* neutral ramp used by the existing markup (bg-stone-100 etc.) */
   --stone-50: 250 250 249;
@@ -493,7 +495,9 @@
   .nb-band {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.6rem;
+    /* the column is wider than it used to be; 0.6rem read as a seam between
+       three 375 px photographs rather than a gap */
+    gap: 0.8rem;
     padding: 2rem 0 3.2rem;
   }
 
@@ -605,7 +609,13 @@
   }
 
   /* content column: opaque so the grid only shows in the gutters */
-  .nb-wrap { background-color: rgb(var(--bg)); }
+  .nb-wrap {
+    background-color: rgb(var(--bg));
+    /* one width for the whole site; the second term keeps at least 6rem of
+       gutter each side, which is what the background grid needs to read */
+    max-width: min(var(--wrap), 100% - 11rem);
+    margin-inline: auto;
+  }
 
   /* small mono label above a heading */
   .nb-eyebrow {
