@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="assets/site.css">
 </head>
 
-<body class="bg-background text-foreground font-sans min-h-screen selection:bg-primary/10 selection:text-foreground">
+<body class="bg-background text-foreground font-sans min-h-screen">
 
     <!-- Minimalist Top Academic Header -->
     <div class="nb-wrap mx-auto px-8">
@@ -66,6 +66,7 @@
                    data-zh="在清华大学物理系就读期间整理的学习笔记、数学推导与课程结项作业。仅供交流参考，其中可能包含疏漏或错误。">
                     Informal study notes, derivations, and course write-ups from my undergraduate studies at Tsinghua. Shared for personal reference and discussion; they may contain typos or inaccuracies.
                 </p>
+                <p id="paper-error" role="alert" class="hidden text-xs font-mono text-red-600"></p>
             </section>
 
             <!-- The "What is..." Series -->
@@ -256,23 +257,15 @@
     </div>
 
     <script>
-        // Auto-update date
-        const dateEl = document.getElementById('last-updated');
-        if (document.lastModified && dateEl) {
-            const date = new Date(document.lastModified);
-            const options = { year: 'numeric', month: 'long', day: 'numeric' };
-            const currentLang = localStorage.getItem('preferred-lang') || 'en';
-            const locale = currentLang === 'zh' ? 'zh-CN' : 'en-GB';
-            dateEl.textContent = (currentLang === 'zh' ? '最后更新: ' : 'Last updated: ') + date.toLocaleDateString(locale, options);
-        }
-
         // Fetch the PDF as a blob so the file keeps its /articles/ path out of search results
         async function viewPaper(filename) {
+            const errEl = document.getElementById('paper-error');
+            if (errEl) { errEl.textContent = ''; errEl.classList.add('hidden'); }
             // Open the tab synchronously, before the await: a window opened after an
             // await is treated as a popup and silently blocked by most browsers.
             const win = window.open('', '_blank');
             try {
-                const response = await fetch('articles/' + filename);
+                const response = await fetch('articles/' + encodeURIComponent(filename));
                 if (!response.ok) throw new Error("HTTP error " + response.status);
                 const blob = await response.blob();
                 const url = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
@@ -281,106 +274,18 @@
                 } else {
                     window.location.href = url;
                 }
+                setTimeout(() => URL.revokeObjectURL(url), 60000);
             } catch (error) {
                 if (win) win.close();
-                console.error("Error loading document:", error);
-                const zh = (localStorage.getItem('preferred-lang') || 'en') === 'zh';
-                alert(zh ? '文档加载失败，请稍后重试。'
-                         : 'Sorry, there was an error loading the document. Please try again later.');
-            }
-        }
-
-        // Language Switch logic
-        function changeLang(lang) {
-            document.querySelectorAll('[data-zh]').forEach(el => {
-                let translation = lang === 'zh' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
-                if (translation !== null) {
-                    if (translation.includes('<') || translation.includes('&')) {
-                        el.innerHTML = translation;
-                    } else {
-                        el.textContent = translation;
-                    }
-                }
-            });
-
-            // Toggle button styles
-            const btnEn = document.getElementById('btn-en');
-            const btnZh = document.getElementById('btn-zh');
-
-            if (lang === 'zh') {
-                btnZh.className = "hover:text-primary font-bold text-primary";
-                btnEn.className = "hover:text-primary text-muted font-normal";
-                document.documentElement.lang = 'zh';
-
-                const lastUpdatedEl = document.getElementById('last-updated');
-                if (lastUpdatedEl && document.lastModified) {
-                    const date = new Date(document.lastModified);
-                    lastUpdatedEl.textContent = '最后更新: ' + date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
-                }
-            } else {
-                btnEn.className = "hover:text-primary font-bold text-primary";
-                btnZh.className = "hover:text-primary text-muted font-normal";
-                document.documentElement.lang = 'en';
-
-                const lastUpdatedEl = document.getElementById('last-updated');
-                if (lastUpdatedEl && document.lastModified) {
-                    const date = new Date(document.lastModified);
-                    lastUpdatedEl.textContent = 'Last updated: ' + date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+                if (errEl) {
+                    const zh = document.documentElement.lang === 'zh';
+                    errEl.textContent = zh
+                        ? '文档加载失败，请稍后重试。'
+                        : 'Sorry, there was an error loading the document. Please try again later.';
+                    errEl.classList.remove('hidden');
                 }
             }
-
-            localStorage.setItem('preferred-lang', lang);
         }
-
-        // Initialize state
-        (function() {
-            const preferredLang = localStorage.getItem('preferred-lang') || 'en';
-            
-            // Analytics Tracking & Visitor Counter API
-            (function() {
-                function logPageVisit() {
-                    const payload = {
-                        page: window.location.pathname.split('/').pop() || 'notes.html',
-                        referrer: document.referrer || 'direct',
-                        screen_resolution: `${window.screen.width}x${window.screen.height}`,
-                        language: navigator.language || 'unknown'
-                    };
-
-                    fetch('https://luozichen.pythonanywhere.com/api/track', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify(payload)
-                    })
-                    .catch(err => console.log("Analytics offline:", err));
-                }
-
-                function fetchGlobalCount() {
-                    const visitNumEl = document.getElementById('visit-number');
-                    if (!visitNumEl) return;
-                    
-                    fetch('https://luozichen.pythonanywhere.com/api/counter')
-                        .then(response => {
-                            if (!response.ok) throw new Error("Network error");
-                            return response.json();
-                        })
-                        .then(data => {
-                            visitNumEl.textContent = data.count.toLocaleString();
-                        })
-                        .catch(error => {
-                            console.log("Counter offline:", error);
-                            const box = document.getElementById('visitor-count');
-                            if (box) box.style.display = 'none';
-                        });
-                }
-
-                logPageVisit();
-                fetchGlobalCount();
-            })();
-
-            changeLang(preferredLang);
-        })();
     </script>
     <script src="assets/site.js" defer></script>
     <script src="assets/grid-warp.js" defer></script>

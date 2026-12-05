@@ -162,31 +162,51 @@
         } catch (e) { return null; }
         if (!gl) return null;
 
-        var vs = compile(gl, gl.VERTEX_SHADER, VS);
-        var fs = compile(gl, gl.FRAGMENT_SHADER, FS);
-        if (!vs || !fs) return null;
-        var prog = gl.createProgram();
-        gl.attachShader(prog, vs);
-        gl.attachShader(prog, fs);
-        gl.linkProgram(prog);
-        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
-        gl.useProgram(prog);
-
-        var U = {}, A = {};
-        ['uOffset', 'uCentre', 'uStrength', 'uPull', 'uCore', 'uRMax', 'uCap',
-         'uRes', 'uInk', 'uAlpha'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
-        ['aPrev', 'aPos', 'aNext', 'aSide'].forEach(function (n) { A[n] = gl.getAttribLocation(prog, n); });
-
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-
-        var buffers = { strong: gl.createBuffer(), faint: gl.createBuffer() };
+        var U = {}, A = {}, buffers = null, contextLost = false;
         var counts = { strong: 0, faint: 0 };
         var colours = {
             faint: { rgb: [0.098, 0.086, 0.075], alpha: 0.055 },
             strong: { rgb: [0.098, 0.086, 0.075], alpha: 0.11 },
             bg: [0.980, 0.976, 0.961]
         };
+
+        function initGL() {
+            var vs = compile(gl, gl.VERTEX_SHADER, VS);
+            var fs = compile(gl, gl.FRAGMENT_SHADER, FS);
+            if (!vs || !fs) return false;
+            var prog = gl.createProgram();
+            gl.attachShader(prog, vs);
+            gl.attachShader(prog, fs);
+            gl.linkProgram(prog);
+            if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+            gl.useProgram(prog);
+
+            U = {};
+            A = {};
+            ['uOffset', 'uCentre', 'uStrength', 'uPull', 'uCore', 'uRMax', 'uCap',
+             'uRes', 'uInk', 'uAlpha'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+            ['aPrev', 'aPos', 'aNext', 'aSide'].forEach(function (n) { A[n] = gl.getAttribLocation(prog, n); });
+
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            buffers = { strong: gl.createBuffer(), faint: gl.createBuffer() };
+            return true;
+        }
+
+        if (!initGL()) return null;
+
+        cv.addEventListener('webglcontextlost', function (e) {
+            e.preventDefault();
+            contextLost = true;
+            if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        });
+        cv.addEventListener('webglcontextrestored', function () {
+            contextLost = false;
+            if (initGL()) {
+                buildGeometry();
+                kick();
+            }
+        });
 
         var FLOATS_PER_VERTEX = 7, VERTS_PER_SEGMENT = 6;
 
@@ -282,6 +302,7 @@
                 buildGeometry();
             },
             draw: function () {
+                if (contextLost || gl.isContextLost()) return;
                 gl.viewport(0, 0, cv.width, cv.height);
                 gl.clearColor(colours.bg[0], colours.bg[1], colours.bg[2], 1);
                 gl.clear(gl.COLOR_BUFFER_BIT);
@@ -500,7 +521,7 @@
     }
 
     function kick() {
-        if (!raf) { lastT = 0; raf = requestAnimationFrame(frame); }
+        if (!raf && !document.hidden) { lastT = 0; raf = requestAnimationFrame(frame); }
     }
 
     function onMove(e) {
@@ -525,6 +546,13 @@
     addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerleave', onLeave, { passive: true });
     addEventListener('blur', onLeave);
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+            if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        } else {
+            kick();
+        }
+    });
     addEventListener('pagehide', function () {
         try {
             sessionStorage.setItem('nb-drift', JSON.stringify({

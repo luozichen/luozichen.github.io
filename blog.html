@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="assets/site.css">
 </head>
 
-<body class="bg-background text-foreground font-sans min-h-screen selection:bg-primary/10 selection:text-foreground">
+<body class="bg-background text-foreground font-sans min-h-screen">
 
     <!-- Minimalist Top Academic Header -->
     <div class="nb-wrap mx-auto px-8">
@@ -55,6 +55,7 @@
     </div>
 
     <div class="nb-wrap mx-auto px-8 py-12 space-y-8">
+        <h1 class="sr-only" data-en="Microblog" data-zh="博客">Microblog</h1>
 
         <!-- Category Filters -->
         <section class="flex flex-wrap gap-2 justify-center font-mono text-xs" id="filters-container">
@@ -94,6 +95,15 @@
         let allPosts = [];
         let activeCategory = 'All';
 
+        function currentLang() {
+            if (document.documentElement.lang === 'zh') return 'zh';
+            try { return localStorage.getItem('preferred-lang') === 'zh' ? 'zh' : 'en'; } catch (e) { return 'en'; }
+        }
+
+        function isSafeImagePath(src) {
+            return typeof src === 'string' && /^images\/[A-Za-z0-9._/-]+$/.test(src) && !src.includes('..');
+        }
+
         // Categories are data keys; the badge label depends on the active language
         const CATEGORY_LABELS = {
             'Physics': { en: 'Physics', zh: '物理' },
@@ -111,24 +121,22 @@
                 allPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
                 renderTimeline();
             } catch (error) {
-                console.error("Error loading blog posts:", error);
                 const timeline = document.getElementById('timeline');
-                const lang = localStorage.getItem('preferred-lang') || 'en';
-                timeline.innerHTML = `
-                    <div class="text-center py-12 text-red-600 font-mono text-xs">
-                        ${lang === 'zh' ? '加载动态流失败，请稍后再试。' : 'Failed to load feed. Please try again later.'}
-                    </div>
-                `;
+                const lang = currentLang();
+                const errBox = document.createElement('div');
+                errBox.className = 'text-center py-12 text-red-600 font-mono text-xs';
+                errBox.textContent = lang === 'zh' ? '加载动态流失败，请稍后再试。' : 'Failed to load feed. Please try again later.';
+                timeline.replaceChildren(errBox);
             }
         }
 
         // Render Timeline based on category filters and language selection
         function renderTimeline() {
             const timeline = document.getElementById('timeline');
-            const lang = localStorage.getItem('preferred-lang') || 'en';
-            
-            const filteredPosts = activeCategory === 'All' 
-                ? allPosts 
+            const lang = currentLang();
+
+            const filteredPosts = activeCategory === 'All'
+                ? allPosts
                 : allPosts.filter(post => {
                     if (Array.isArray(post.category)) {
                         return post.category.includes(activeCategory);
@@ -137,75 +145,100 @@
                 });
 
             if (filteredPosts.length === 0) {
-                timeline.innerHTML = `
-                    <div class="text-center py-12 text-muted font-mono text-xs">
-                        ${lang === 'zh' ? '暂无此类别动态。' : 'No posts in this category yet.'}
-                    </div>
-                `;
+                const emptyBox = document.createElement('div');
+                emptyBox.className = 'text-center py-12 text-muted font-mono text-xs';
+                emptyBox.textContent = lang === 'zh' ? '暂无此类别动态。' : 'No posts in this category yet.';
+                timeline.replaceChildren(emptyBox);
                 return;
             }
 
-            timeline.innerHTML = '';
+            const frag = document.createDocumentFragment();
             filteredPosts.forEach(post => {
                 const date = new Date(post.date);
                 const dateStr = formatDate(date, lang, post.timezone);
                 const content = lang === 'zh' ? post.content.zh : post.content.en;
                 const location = post.location ? (lang === 'zh' ? post.location.zh : post.location.en) : '';
-                const locationHtml = location ? ` · ${location}` : '';
-                
-                // Category styling & multiple tag badges generation
-                const categories = Array.isArray(post.category) ? post.category : [post.category];
-                const badgesHtml = categories.map(cat => {
+
+                const postEl = document.createElement('article');
+                postEl.className = 'bg-[#fcfcf9] border border-border rounded p-5 space-y-3 font-serif transition-colors duration-150';
+
+                // Header row
+                const header = document.createElement('div');
+                header.className = 'flex items-start justify-between gap-4';
+
+                const authorRow = document.createElement('div');
+                authorRow.className = 'flex items-center gap-2.5';
+
+                const avatar = document.createElement('img');
+                avatar.src = 'images/profile.jpg';
+                avatar.alt = 'Zichen';
+                avatar.className = 'w-8 h-8 rounded border border-border bg-stone-100 shrink-0';
+                authorRow.appendChild(avatar);
+
+                const metaCol = document.createElement('div');
+                const heading = document.createElement('h2');
+                heading.className = 'text-xs font-bold text-foreground flex flex-wrap items-center gap-1.5 font-serif';
+                heading.appendChild(document.createTextNode(lang === 'zh' ? '罗子辰' : 'Zichen Luo'));
+
+                const categories = Array.isArray(post.category) ? post.category : (post.category ? [post.category] : []);
+                categories.forEach(cat => {
                     let categoryColor = 'text-primary border-primary/20 bg-primary/5';
                     if (cat === 'Running') categoryColor = 'text-emerald-700 border-emerald-600/20 bg-emerald-50';
                     if (cat === 'Physics') categoryColor = 'text-amber-800 border-amber-600/20 bg-amber-50';
                     if (cat === 'Machine Learning') categoryColor = 'text-blue-700 border-blue-600/20 bg-blue-50';
                     if (cat === 'Theory') categoryColor = 'text-indigo-800 border-indigo-600/20 bg-indigo-50';
-                    return `
-                        <span class="text-[9px] font-mono font-medium px-2 py-0.5 rounded border ${categoryColor}">
-                            ${(CATEGORY_LABELS[cat] || {})[lang] || cat}
-                        </span>
-                    `;
-                }).join('');
+                    const badge = document.createElement('span');
+                    badge.className = 'text-[9px] font-mono font-medium px-2 py-0.5 rounded border ' + categoryColor;
+                    badge.textContent = (CATEGORY_LABELS[cat] || {})[lang] || cat;
+                    heading.appendChild(badge);
+                });
+                metaCol.appendChild(heading);
 
-                // Optional attached image rendering
-                let imageHtml = '';
-                if (post.image) {
-                    imageHtml = `
-                        <div class="mt-3 border border-border rounded overflow-hidden max-w-md bg-stone-100/50 flex justify-center">
-                            <img src="${post.image}" alt="Post attachment" class="max-w-full h-auto max-h-[28rem] object-contain cursor-zoom-in hover:opacity-95 transition-opacity duration-150" onclick="openImageModal('${post.image}')">
-                        </div>
-                    `;
+                const metaText = document.createElement('span');
+                metaText.className = 'text-[10px] font-mono text-muted';
+                metaText.textContent = location ? `${dateStr} · ${location}` : dateStr;
+                metaCol.appendChild(metaText);
+
+                authorRow.appendChild(metaCol);
+                header.appendChild(authorRow);
+                postEl.appendChild(header);
+
+                // Post body
+                const bodyP = document.createElement('p');
+                bodyP.className = 'text-xs md:text-sm text-foreground/90 leading-relaxed font-serif whitespace-pre-line';
+                bodyP.textContent = content || '';
+                postEl.appendChild(bodyP);
+
+                // Optional attached image
+                if (isSafeImagePath(post.image)) {
+                    const imgWrap = document.createElement('div');
+                    imgWrap.className = 'mt-3 border border-border rounded overflow-hidden max-w-md bg-stone-100/50 flex justify-center';
+                    const img = document.createElement('img');
+                    img.src = post.image;
+                    img.alt = 'Post attachment';
+                    img.loading = 'lazy';
+                    img.className = 'max-w-full h-auto max-h-[28rem] object-contain cursor-zoom-in hover:opacity-95 transition-opacity duration-150';
+                    img.addEventListener('click', () => openImageModal(post.image));
+                    imgWrap.appendChild(img);
+                    postEl.appendChild(imgWrap);
                 }
 
-                const postEl = document.createElement('article');
-                postEl.className = 'bg-[#fcfcf9] border border-border rounded p-5 space-y-3 font-serif transition-colors duration-150';
-                postEl.innerHTML = `
-                    <div class="flex items-start justify-between gap-4">
-                        <div class="flex items-center gap-2.5">
-                            <img src="images/profile.jpg" alt="Zichen" class="w-8 h-8 rounded border border-border bg-stone-100 shrink-0">
-                            <div>
-                                <h4 class="text-xs font-bold text-foreground flex flex-wrap items-center gap-1.5 font-serif">
-                                    ${lang === 'zh' ? '罗子辰' : 'Zichen Luo'}
-                                    ${badgesHtml}
-                                </h4>
-                                <span class="text-[10px] font-mono text-muted">${dateStr}${locationHtml}</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <p class="text-xs md:text-sm text-foreground/90 leading-relaxed font-serif whitespace-pre-line">
-                        ${content}
-                    </p>
+                // Tags
+                if (Array.isArray(post.tags) && post.tags.length > 0) {
+                    const tagsWrap = document.createElement('div');
+                    tagsWrap.className = 'flex flex-wrap gap-1 font-mono';
+                    post.tags.forEach(tag => {
+                        const tagEl = document.createElement('span');
+                        tagEl.className = 'text-[9px] text-muted px-2 py-0.5 rounded bg-stone-100 border border-border';
+                        tagEl.textContent = '#' + tag;
+                        tagsWrap.appendChild(tagEl);
+                    });
+                    postEl.appendChild(tagsWrap);
+                }
 
-                    ${imageHtml}
-
-                    <div class="flex flex-wrap gap-1 font-mono">
-                        ${post.tags.map(tag => `<span class="text-[9px] text-muted px-2 py-0.5 rounded bg-stone-100 border border-border">#${tag}</span>`).join('')}
-                    </div>
-                `;
-                timeline.appendChild(postEl);
+                frag.appendChild(postEl);
             });
+            timeline.replaceChildren(frag);
         }
 
         function formatDate(date, lang, tz) {
@@ -275,53 +308,9 @@
             renderTimeline();
         }
 
-        // Language Switching
-        function changeLang(lang) {
-            document.querySelectorAll('[data-zh]').forEach(el => {
-                const translation = lang === 'zh' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
-                if (translation !== null) {
-                    if (translation.includes('<') || translation.includes('&')) {
-                        el.innerHTML = translation;
-                    } else {
-                        el.textContent = translation;
-                    }
-                }
-            });
-
-            const btnEn = document.getElementById('btn-en');
-            const btnZh = document.getElementById('btn-zh');
-
-            if (lang === 'zh') {
-                btnZh.className = "hover:text-primary font-bold text-primary font-sans";
-                btnEn.className = "hover:text-primary text-muted font-normal font-sans";
-                document.documentElement.lang = 'zh';
-
-                const lastUpdatedEl = document.getElementById('last-updated');
-                if (lastUpdatedEl && document.lastModified) {
-                    const date = new Date(document.lastModified);
-                    lastUpdatedEl.textContent = '最后更新: ' + date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
-                }
-            } else {
-                btnEn.className = "hover:text-primary font-bold text-primary font-sans";
-                btnZh.className = "hover:text-primary text-muted font-normal font-sans";
-                document.documentElement.lang = 'en';
-
-                const lastUpdatedEl = document.getElementById('last-updated');
-                if (lastUpdatedEl && document.lastModified) {
-                    const date = new Date(document.lastModified);
-                    lastUpdatedEl.textContent = 'Last updated: ' + date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
-                }
-            }
-
-            localStorage.setItem('preferred-lang', lang);
-            
-            if (allPosts.length > 0) {
-                renderTimeline();
-            }
-        }
-
-        // Premium Lightbox Zoom Modal triggers
+        // Lightbox Zoom Modal triggers
         function openImageModal(src) {
+            if (!isSafeImagePath(src)) return;
             const modal = document.getElementById('image-modal');
             const img = document.getElementById('modal-img');
             img.src = src;
@@ -334,6 +323,7 @@
 
         function closeImageModal() {
             const modal = document.getElementById('image-modal');
+            if (modal.classList.contains('hidden')) return;
             modal.classList.add('opacity-0');
             setTimeout(() => {
                 modal.classList.remove('flex');
@@ -341,65 +331,15 @@
             }, 200);
         }
 
-        // Initialize Feed & Preferences
-        (function() {
-            const preferredLang = localStorage.getItem('preferred-lang') || 'en';
-            
-            // Auto-update date
-            const dateEl = document.getElementById('last-updated');
-            if (document.lastModified && dateEl) {
-                const date = new Date(document.lastModified);
-                const options = { year: 'numeric', month: 'long', day: 'numeric' };
-                const locale = preferredLang === 'zh' ? 'zh-CN' : 'en-GB';
-                dateEl.textContent = (preferredLang === 'zh' ? '最后更新: ' : 'Last updated: ') + date.toLocaleDateString(locale, options);
-            }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeImageModal();
+        });
 
-            // Analytics Tracking & Visitor Counter API
-            (function() {
-                function logPageVisit() {
-                    const payload = {
-                        page: window.location.pathname.split('/').pop() || 'blog.html',
-                        referrer: document.referrer || 'direct',
-                        screen_resolution: `${window.screen.width}x${window.screen.height}`,
-                        language: navigator.language || 'unknown'
-                    };
+        window.addEventListener('nb:langchange', () => {
+            if (allPosts.length > 0) renderTimeline();
+        });
 
-                    fetch('https://luozichen.pythonanywhere.com/api/track', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify(payload)
-                    })
-                    .catch(err => console.log("Analytics offline:", err));
-                }
-
-                function fetchGlobalCount() {
-                    const visitNumEl = document.getElementById('visit-number');
-                    if (!visitNumEl) return;
-                    
-                    fetch('https://luozichen.pythonanywhere.com/api/counter')
-                        .then(response => {
-                            if (!response.ok) throw new Error("Network error");
-                            return response.json();
-                        })
-                        .then(data => {
-                            visitNumEl.textContent = data.count.toLocaleString();
-                        })
-                        .catch(error => {
-                            console.log("Counter offline:", error);
-                            const box = document.getElementById('visitor-count');
-                            if (box) box.style.display = 'none';
-                        });
-                }
-
-                logPageVisit();
-                fetchGlobalCount();
-            })();
-
-            loadFeed();
-            changeLang(preferredLang);
-        })();
+        loadFeed();
     </script>
     <script src="assets/site.js" defer></script>
     <script src="assets/grid-warp.js" defer></script>

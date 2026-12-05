@@ -124,72 +124,142 @@
     var box = document.getElementById('emailBox');
     if (btn && box) {
         var address = 'zc-luo26' + '@' + 'mails.tsinghua.edu.cn';
+        var resetTimer = 0;
         btn.addEventListener('click', function () {
             var zh = document.documentElement.lang === 'zh';
             box.textContent = address;
-            try { navigator.clipboard.writeText(address); } catch (e) { /* no clipboard */ }
-            var original = btn.getAttribute('data-en') || 'Email';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(address).catch(function () { /* clipboard denied */ });
+            }
             btn.textContent = zh ? '\u5df2\u590d\u5236' : 'Copied';
-            setTimeout(function () { btn.textContent = original; }, 1600);
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(function () {
+                var nowZh = document.documentElement.lang === 'zh';
+                btn.textContent = btn.getAttribute(nowZh ? 'data-zh' : 'data-en') || (nowZh ? '\u90ae\u7bb1' : 'Email');
+            }, 1600);
         });
     }
 
     refreshLastUpdated();
 })();
 
-/* Language switch: fade the page, and keep the EN / 中文 state honest.
-   The per-page inline changeLang() only restyles the buttons when it runs, so on a
-   fresh load neither was marked active - EN looked blue after a toggle and plain on
-   first load. This wraps whatever the page defined, normalises the pair after every
-   call, and swaps inside a view transition so the text cross-fades. */
+/* Unified bilingual switch (EN / 中文).
+   Owns translation, button state, last-updated stamp, and View Transition cross-fade
+   so individual pages do not duplicate or fight over changeLang(). */
 (function () {
-    const btnEn = document.getElementById('btn-en');
-    const btnZh = document.getElementById('btn-zh');
-    if (!btnEn || !btnZh) return;
+    var ALLOWED_TAGS = { STRONG: true, EM: true, CODE: true, A: true, SPAN: true, BR: true };
 
-    // The switch is a segmented control now: one class, no utility soup. Assigning
-    // className wholesale also throws away the `font-sans` the page's own changeLang
-    // puts on these buttons, which changed the typeface between languages.
-    function normalise() {
-        const zh = document.documentElement.lang === 'zh';
+    function isSafeHref(href) {
+        if (!href) return false;
+        var trimmed = href.trim().toLowerCase();
+        return !trimmed.startsWith('javascript:') && !trimmed.startsWith('data:') && !trimmed.startsWith('vbscript:');
+    }
+
+    function sanitizeNode(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+            return document.createTextNode(node.nodeValue || '');
+        }
+        if (node.nodeType === Node.ELEMENT_NODE && ALLOWED_TAGS[node.tagName]) {
+            var clean = document.createElement(node.tagName.toLowerCase());
+            if (node.hasAttribute('class')) clean.setAttribute('class', node.getAttribute('class'));
+            if (node.tagName === 'A' && isSafeHref(node.getAttribute('href'))) {
+                clean.setAttribute('href', node.getAttribute('href'));
+            }
+            for (var i = 0; i < node.childNodes.length; i++) {
+                var child = sanitizeNode(node.childNodes[i]);
+                if (child) clean.appendChild(child);
+            }
+            return clean;
+        }
+        var frag = document.createDocumentFragment();
+        for (var j = 0; j < node.childNodes.length; j++) {
+            var fallbackChild = sanitizeNode(node.childNodes[j]);
+            if (fallbackChild) frag.appendChild(fallbackChild);
+        }
+        return frag;
+    }
+
+    function setTranslatedContent(el, text) {
+        if (!text.includes('<') && !text.includes('&')) {
+            el.textContent = text;
+            return;
+        }
+        var parsed = new DOMParser().parseFromString(text, 'text/html');
+        var nodes = [];
+        for (var i = 0; i < parsed.body.childNodes.length; i++) {
+            var clean = sanitizeNode(parsed.body.childNodes[i]);
+            if (clean) nodes.push(clean);
+        }
+        el.replaceChildren.apply(el, nodes);
+    }
+
+    function normaliseButtons(zh) {
+        var btnEn = document.getElementById('btn-en');
+        var btnZh = document.getElementById('btn-zh');
+        if (!btnEn || !btnZh) return;
         btnEn.className = zh ? '' : 'on';
         btnZh.className = zh ? 'on' : '';
         btnEn.setAttribute('aria-pressed', String(!zh));
         btnZh.setAttribute('aria-pressed', String(zh));
     }
 
-    const original = window.changeLang;
-    if (typeof original !== 'function') return;
+    function applyLang(lang) {
+        var normalized = lang === 'zh' ? 'zh' : 'en';
+        var zh = normalized === 'zh';
+
+        document.querySelectorAll('[data-zh]').forEach(function (el) {
+            var translation = el.getAttribute(zh ? 'data-zh' : 'data-en');
+            if (translation !== null && translation !== '') {
+                setTranslatedContent(el, translation);
+            }
+        });
+
+        document.documentElement.lang = normalized;
+        normaliseButtons(zh);
+        try { localStorage.setItem('preferred-lang', normalized); } catch (e) { /* private mode */ }
+        if (window.nbRefreshLastUpdated) window.nbRefreshLastUpdated();
+        window.dispatchEvent(new CustomEvent('nb:langchange', { detail: { lang: normalized } }));
+    }
 
     window.changeLang = function (lang) {
-        const swap = () => {
-            original.call(window, lang);
-            normalise();
-            if (window.nbRefreshLastUpdated) window.nbRefreshLastUpdated();
-        };
+        var swap = function () { applyLang(lang); };
 
-        // the call on page load should not animate
+        // Do not animate initial load.
         if (document.readyState !== 'complete') { swap(); return; }
-
         if (document.startViewTransition) { document.startViewTransition(swap); return; }
 
-        const wrap = document.querySelector('.nb-wrap');
-        if (!wrap) { swap(); return; }
-        wrap.style.transition = 'opacity .14s ease';
-        wrap.style.opacity = '0';
+        var wraps = document.querySelectorAll('.nb-wrap');
+        if (!wraps.length) { swap(); return; }
+        wraps.forEach(function (w) {
+            w.style.transition = 'opacity .14s ease';
+            w.style.opacity = '0';
+        });
         setTimeout(function () {
             swap();
-            requestAnimationFrame(function () { wrap.style.opacity = '1'; });
+            requestAnimationFrame(function () {
+                wraps.forEach(function (w) { w.style.opacity = '1'; });
+            });
         }, 140);
     };
 
-    normalise();
+    var preferred = 'en';
+    try { preferred = localStorage.getItem('preferred-lang') || 'en'; } catch (e) { /* private mode */ }
+    applyLang(preferred);
+})();
 
-    // Some pages never apply the stored language themselves (index.html landed in
-    // English every time), so do it here if the page hasn't already.
-    try {
-        if (localStorage.getItem('preferred-lang') === 'zh' && document.documentElement.lang !== 'zh') {
-            window.changeLang('zh');
-        }
-    } catch (e) { /* private mode */ }
+/* Lightweight page-visit ping (centralised so every page reports its full path). */
+(function () {
+    var page = window.location.pathname.replace(/^\/+/, '') || 'index.html';
+    var payload = {
+        page: page,
+        referrer: document.referrer || 'direct',
+        screen_resolution: window.screen.width + 'x' + window.screen.height,
+        language: navigator.language || 'unknown'
+    };
+
+    fetch('https://luozichen.pythonanywhere.com/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    }).catch(function () { /* analytics offline */ });
 })();

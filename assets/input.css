@@ -12,6 +12,9 @@
   --border: 231 229 228;
   --muted: 120 113 108;
   --accent: 29 78 216;
+  /* text selection gets its own alpha per theme: a 14 % tint reads on paper
+     and is invisible on ink */
+  --sel: rgb(29 78 216 / 0.18);
   /* content column width; see .nb-wrap */
   --wrap: 80rem;
 
@@ -40,6 +43,7 @@
   --border: 46 42 38;
   --muted: 168 162 158;
   --accent: 129 165 255;
+  --sel: rgb(129 165 255 / 0.40);
 
   --stone-50: 24 21 19;
   --stone-100: 31 27 24;
@@ -64,6 +68,7 @@
     --border: 46 42 38;
     --muted: 168 162 158;
     --accent: 129 165 255;
+    --sel: rgb(129 165 255 / 0.40);
 
     --stone-50: 24 21 19;
     --stone-100: 31 27 24;
@@ -105,7 +110,7 @@
   }
 
   ::selection {
-    background-color: rgb(var(--accent) / 0.14);
+    background-color: var(--sel);
   }
 
   ::-webkit-scrollbar {
@@ -502,7 +507,10 @@
   }
 
   .nb-band figure { margin: 0; position: relative; overflow: hidden; }
-  .nb-band .ph { height: 13rem; overflow: hidden; }
+  /* the tiles are 4:3 like the photographs themselves; a fixed 13rem height
+     cropped them to 1.9:1 once the column got wider, so they grew sideways
+     without growing down */
+  .nb-band .ph { aspect-ratio: 4 / 3; height: auto; overflow: hidden; }
 
   .nb-band img {
     width: 100%;
@@ -604,7 +612,7 @@
     .nb-hero { padding-top: 3rem; }
     .nb-hero h1 { font-size: 2rem; }
     .nb-band { grid-template-columns: 1fr; }
-    .nb-band .ph { height: 16rem; }
+    .nb-band .ph { height: auto; }
     .nb-row { grid-template-columns: 1fr; gap: 0.5rem; }
   }
 
@@ -706,8 +714,10 @@
 
 [data-theme="dark"] .bg-stone-50 { background-color: rgb(var(--stone-50)); }
 [data-theme="dark"] .bg-stone-100 { background-color: rgb(var(--stone-100)); }
+[data-theme="dark"] .bg-stone-100\/50 { background-color: rgb(var(--stone-100) / 0.5); }
 [data-theme="dark"] .bg-stone-200 { background-color: rgb(var(--stone-200)); }
 [data-theme="dark"] .bg-stone-300 { background-color: rgb(var(--stone-300)); }
+[data-theme="dark"] .hover\:bg-stone-50:hover { background-color: rgb(var(--stone-100)); }
 [data-theme="dark"] .hover\:bg-stone-200:hover { background-color: rgb(var(--stone-200)); }
 [data-theme="dark"] .hover\:bg-stone-300:hover { background-color: rgb(var(--stone-300)); }
 [data-theme="dark"] .text-stone-300 { color: rgb(var(--stone-300)); }
@@ -721,8 +731,10 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .bg-stone-50 { background-color: rgb(var(--stone-50)); }
   :root:not([data-theme="light"]) .bg-stone-100 { background-color: rgb(var(--stone-100)); }
+  :root:not([data-theme="light"]) .bg-stone-100\/50 { background-color: rgb(var(--stone-100) / 0.5); }
   :root:not([data-theme="light"]) .bg-stone-200 { background-color: rgb(var(--stone-200)); }
   :root:not([data-theme="light"]) .bg-stone-300 { background-color: rgb(var(--stone-300)); }
+  :root:not([data-theme="light"]) .hover\:bg-stone-50:hover { background-color: rgb(var(--stone-100)); }
   :root:not([data-theme="light"]) .hover\:bg-stone-200:hover { background-color: rgb(var(--stone-200)); }
   :root:not([data-theme="light"]) .hover\:bg-stone-300:hover { background-color: rgb(var(--stone-300)); }
   :root:not([data-theme="light"]) .text-stone-300 { color: rgb(var(--stone-300)); }

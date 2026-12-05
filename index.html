@@ -38,7 +38,7 @@
     </script>
     <link rel="stylesheet" href="assets/site.css">
 </head>
-<body class="bg-background text-foreground min-h-screen selection:bg-primary/10 selection:text-foreground">
+<body class="bg-background text-foreground min-h-screen">
 
     <div class="nb-wrap mx-auto px-8" id="top">
 
@@ -119,7 +119,7 @@
         </div>
 
         <section class="nb-row nb-reveal">
-            <div class="nb-eyebrow pt-1">Research</div>
+            <div class="nb-eyebrow pt-1" data-en="Research" data-zh="科研">Research</div>
             <div>
                 <p data-en="I'm working on the CSHINE neutron detector array at the moment. The notes go through the scintillators, the PMT bases, and the electronics behind them."
                    data-zh="目前在做 CSHINE 中子探测器阵列。笔记里写了闪烁体、PMT 座子和它们背后的电子学。">
@@ -131,7 +131,7 @@
         </section>
 
         <section class="nb-row nb-reveal">
-            <div class="nb-eyebrow pt-1">Notes</div>
+            <div class="nb-eyebrow pt-1" data-en="Notes" data-zh="笔记">Notes</div>
             <div>
                 <p data-en="Coursework from my degree, written up properly so I can still read it later."
                    data-zh="本科课程的整理，写得清楚一点，以后还能看得懂。">
@@ -143,7 +143,7 @@
         </section>
 
         <section class="nb-row nb-reveal">
-            <div class="nb-eyebrow pt-1">Running</div>
+            <div class="nb-eyebrow pt-1" data-en="Running" data-zh="跑步">Running</div>
             <div>
                 <p data-en="I run middle distance for Tsinghua's team, and pace for the running club. 1500 m in 4:25.93 is the best one so far."
                    data-zh="在清华中长跑队跑中距离，也给跑步协会做领跑。1500 米目前最快 4:25.93。">
@@ -170,121 +170,6 @@
 
     <a class="nb-totop mono" id="totop" href="#top" aria-label="Back to top">↑</a>
 
-<!-- Script block -->
-    <script>
-            // Auto-update date
-            const dateEl = document.getElementById('last-updated');
-            if (dateEl && document.lastModified) {
-                const date = new Date(document.lastModified);
-                const options = { year: 'numeric', month: 'long', day: 'numeric' };
-                const currentLang = localStorage.getItem('preferred-lang') || 'en';
-                const locale = currentLang === 'zh' ? 'zh-CN' : 'en-GB';
-                dateEl.textContent = (currentLang === 'zh' ? '最后更新: ' : 'Last updated: ') + date.toLocaleDateString(locale, options);
-            }
-
-            // Analytics Tracking & Visitor Counter API
-            (function() {
-                function logPageVisit() {
-                    const payload = {
-                        page: window.location.pathname.split('/').pop() || 'index.html',
-                        referrer: document.referrer || 'direct',
-                        screen_resolution: `${window.screen.width}x${window.screen.height}`,
-                        language: navigator.language || 'unknown'
-                    };
-
-                    fetch('https://luozichen.pythonanywhere.com/api/track', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify(payload)
-                    })
-                    .catch(err => console.log("Analytics offline:", err));
-                }
-
-                function fetchGlobalCount() {
-                    const visitNumEl = document.getElementById('visit-number');
-                    if (!visitNumEl) return;
-                    
-                    fetch('https://luozichen.pythonanywhere.com/api/counter')
-                        .then(response => {
-                            if (!response.ok) throw new Error("Network error");
-                            return response.json();
-                        })
-                        .then(data => {
-                            visitNumEl.textContent = data.count.toLocaleString();
-                        })
-                        .catch(error => {
-                            console.log("Counter offline:", error);
-                            const box = document.getElementById('visitor-count');
-                            if (box) box.style.display = 'none';
-                        });
-                }
-
-                logPageVisit();
-                fetchGlobalCount();
-            })();
-
-        // Dynamic Language Switching Logic
-        function changeLang(lang) {
-            document.querySelectorAll('[data-zh]').forEach(el => {
-                const translation = lang === 'zh' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
-                if (translation !== null) {
-                    if (translation.includes('<') || translation.includes('&')) {
-                        el.innerHTML = translation;
-                    } else {
-                        el.textContent = translation;
-                    }
-                }
-            });
-
-            // Toggle button styles
-            const btnEn = document.getElementById('btn-en');
-            const btnZh = document.getElementById('btn-zh');
-
-            if (lang === 'zh') {
-                btnZh.className = "hover:text-primary font-bold text-primary font-sans";
-                btnEn.className = "hover:text-primary text-muted font-normal font-sans";
-                document.documentElement.lang = 'zh';
-                
-                // Update email button text
-                const emailBtn = document.getElementById('revealEmail');
-                if (emailBtn && emailBtn.textContent.trim() !== "Copied!" && emailBtn.textContent.trim() !== "已复制!") {
-                    emailBtn.textContent = "邮箱";
-                }
-                // Update last updated prefix
-                const lastUpdatedEl = document.getElementById('last-updated');
-                if (lastUpdatedEl && document.lastModified) {
-                    const date = new Date(document.lastModified);
-                    lastUpdatedEl.textContent = '最后更新: ' + date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
-                }
-            } else {
-                btnEn.className = "hover:text-primary font-bold text-primary font-sans";
-                btnZh.className = "hover:text-primary text-muted font-normal font-sans";
-                document.documentElement.lang = 'en';
-
-                // Update email button text
-                const emailBtn = document.getElementById('revealEmail');
-                if (emailBtn && emailBtn.textContent.trim() !== "Copied!" && emailBtn.textContent.trim() !== "已复制!") {
-                    emailBtn.textContent = "Email";
-                }
-                // Update last updated prefix
-                const lastUpdatedEl = document.getElementById('last-updated');
-                if (lastUpdatedEl && document.lastModified) {
-                    const date = new Date(document.lastModified);
-                    lastUpdatedEl.textContent = 'Last updated: ' + date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
-                }
-            }
-
-            localStorage.setItem('preferred-lang', lang);
-        }
-
-        // Initialize preferred language
-        (function() {
-            const preferredLang = localStorage.getItem('preferred-lang') || 'en';
-            changeLang(preferredLang);
-        })();
-    </script>
     <script src="assets/site.js" defer></script>
     <script src="assets/grid-warp.js" defer></script>
 </body>

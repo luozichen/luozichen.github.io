@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="../assets/site.css">
 </head>
 
-<body class="bg-background text-foreground font-sans min-h-screen selection:bg-primary/10 selection:text-foreground">
+<body class="bg-background text-foreground font-sans min-h-screen">
 
     <div class="nb-wrap mx-auto px-8">
         <div class="nb-bar">
@@ -177,9 +177,9 @@
                         <span class="nb-eyebrow" data-en="not yet" data-zh="待写">not yet</span>
                     </div>
                     <p class="mt-1.5 text-[0.8rem] leading-[1.65] text-muted"
-                       data-en="CAEN multievent QDC. 35 ps LSB at full scale."
-                       data-zh="CAEN 多事件 QDC。最细量程 35 ps LSB。">
-                        CAEN multievent QDC. 35 ps LSB at full scale.
+                       data-en="CAEN multievent TDC. 35 ps LSB at full scale."
+                       data-zh="CAEN 多事件 TDC。最细量程 35 ps LSB。">
+                        CAEN multievent TDC. 35 ps LSB at full scale.
                     </p>
                 </div>
 
@@ -210,11 +210,7 @@
            data-zh="课程作业与“什么是”系列在<a href='../notes.html' class='nb-link'>笔记</a>页。">
             Coursework write-ups and the “What is” series live under <a href="../notes.html" class="nb-link">Notes</a>.
         </p>
-    </div>
 
-
-
-    <div class="nb-wrap mx-auto px-8">
         <footer class="mt-12 pt-5 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[10.5px] font-mono text-muted">
             <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <button id="revealEmail" class="nb-link bg-transparent border-0 p-0 cursor-pointer"
@@ -231,95 +227,6 @@
 
     <script src="../assets/site.js" defer></script>
     <script src="../assets/grid-warp.js" defer></script>
-    <script>
-        const dateEl = document.getElementById('last-updated');
-        if (document.lastModified && dateEl) {
-            const date = new Date(document.lastModified);
-            const options = { year: 'numeric', month: 'long', day: 'numeric' };
-            const currentLang = localStorage.getItem('preferred-lang') || 'en';
-            const locale = currentLang === 'zh' ? 'zh-CN' : 'en-GB';
-            dateEl.textContent = (currentLang === 'zh' ? '\u6700\u540e\u66f4\u65b0: ' : 'Last updated: ') + date.toLocaleDateString(locale, options);
-        }
-
-        function changeLang(lang) {
-            document.querySelectorAll('[data-zh]').forEach(el => {
-                let translation = lang === 'zh' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
-                if (translation !== null) {
-                    if (translation.includes('<') || translation.includes('&')) {
-                        el.innerHTML = translation;
-                    } else {
-                        el.textContent = translation;
-                    }
-                }
-            });
-
-            const btnEn = document.getElementById('btn-en');
-            const btnZh = document.getElementById('btn-zh');
-
-            if (lang === 'zh') {
-                btnZh.className = "hover:text-primary font-bold text-primary";
-                btnEn.className = "hover:text-primary text-muted font-normal";
-                document.documentElement.lang = 'zh';
-            } else {
-                btnEn.className = "hover:text-primary font-bold text-primary";
-                btnZh.className = "hover:text-primary text-muted font-normal";
-                document.documentElement.lang = 'en';
-            }
-
-            const lastUpdatedEl = document.getElementById('last-updated');
-            if (lastUpdatedEl && document.lastModified) {
-                const date = new Date(document.lastModified);
-                lastUpdatedEl.textContent = (lang === 'zh' ? '\u6700\u540e\u66f4\u65b0: ' : 'Last updated: ') +
-                    date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
-            }
-
-            localStorage.setItem('preferred-lang', lang);
-        }
-
-        (function () {
-            const preferredLang = localStorage.getItem('preferred-lang') || 'en';
-
-            (function () {
-                function logPageVisit() {
-                    const payload = {
-                        page: window.location.pathname.split('/').pop() || 'notes/cshine.html',
-                        referrer: document.referrer || 'direct',
-                        screen_resolution: `${window.screen.width}x${window.screen.height}`,
-                        language: navigator.language || 'unknown'
-                    };
-
-                    fetch('https://luozichen.pythonanywhere.com/api/track', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    }).catch(err => console.log("Analytics offline:", err));
-                }
-
-                function fetchGlobalCount() {
-                    const visitNumEl = document.getElementById('visit-number');
-                    if (!visitNumEl) return;
-
-                    fetch('https://luozichen.pythonanywhere.com/api/counter')
-                        .then(response => {
-                            if (!response.ok) throw new Error("Network error");
-                            return response.json();
-                        })
-                        .then(data => {
-                            visitNumEl.textContent = data.count.toLocaleString();
-                        })
-                        .catch(error => {
-                            console.log("Counter offline:", error);
-                            visitNumEl.textContent = "Offline";
-                        });
-                }
-
-                logPageVisit();
-                fetchGlobalCount();
-            })();
-
-            changeLang(preferredLang);
-        })();
-    </script>
 </body>
 
 </html>
