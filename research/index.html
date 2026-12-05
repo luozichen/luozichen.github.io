@@ -33,7 +33,7 @@
 
 <body class="bg-background text-foreground font-sans min-h-screen">
 
-    <div class="nb-wrap mx-auto px-8">
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
         <div class="nb-bar">
             <nav>
                 <a href="../index.html" data-en="Home" data-zh="主页">Home</a>
@@ -58,9 +58,8 @@
                         aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
             </div>
         </div>
-    </div>
 
-    <div class="nb-wrap mx-auto px-8 pt-10 pb-14">
+        <main class="flex-1 pt-10 pb-12">
 
         <div class="max-w-[40rem]">
             <div class="nb-eyebrow" data-en="Experimental Nuclear Physics Group" data-zh="实验核物理组">Experimental Nuclear Physics Group</div>
@@ -218,8 +217,9 @@
            data-zh="课程作业与“什么是”系列在<a href='../notes.html' class='nb-link'>笔记</a>页。">
             Coursework write-ups and the “What is” series live under <a href="../notes.html" class="nb-link">Notes</a>.
         </p>
+        </main>
 
-        <footer class="mt-12 pt-5 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[10.5px] font-mono text-muted">
+        <footer class="mt-auto pt-5 pb-10 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[10.5px] font-mono text-muted">
             <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <button id="revealEmail" class="nb-link bg-transparent border-0 p-0 cursor-pointer"
                         data-en="Email" data-zh="邮箱">Email</button>

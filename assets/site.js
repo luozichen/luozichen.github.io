@@ -69,6 +69,63 @@
     addEventListener('scroll', () => t.classList.toggle('on', scrollY > 600), { passive: true });
 })();
 
+/* Sidebar TOC scroll-spy: highlights the active section heading while reading. */
+(function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nb-toc a[href^="#"]'));
+    if (!links.length) return;
+
+    var items = links.map(function (a) {
+        var id = a.getAttribute('href').slice(1);
+        return { link: a, target: id ? document.getElementById(id) : null };
+    }).filter(function (it) { return it.target; });
+    if (!items.length) return;
+
+    var current = null;
+    function setActive(link) {
+        if (link === current) return;
+        if (current) {
+            current.classList.remove('is-active');
+            current.removeAttribute('aria-current');
+        }
+        current = link;
+        if (current) {
+            current.classList.add('is-active');
+            current.setAttribute('aria-current', 'location');
+        }
+    }
+
+    var queued = false;
+    function update() {
+        queued = false;
+        var atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24);
+        if (atBottom) {
+            setActive(items[items.length - 1].link);
+            return;
+        }
+        var active = items[0].link;
+        var cutoff = 120;
+        for (var i = 0; i < items.length; i++) {
+            if (items[i].target.getBoundingClientRect().top <= cutoff) {
+                active = items[i].link;
+            }
+        }
+        setActive(active);
+    }
+
+    function schedule() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+    }
+
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule, { passive: true });
+    links.forEach(function (a) {
+        a.addEventListener('click', function () { setActive(a); });
+    });
+    update();
+})();
+
 /* Cross-page fade for browsers without the View Transitions API.
    Same-origin http(s) links only; modified clicks, new-tab links, hash links and
    downloads are left alone so they keep behaving normally. */

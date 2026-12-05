@@ -34,8 +34,7 @@
 
 <body class="bg-background text-foreground font-sans min-h-screen">
 
-    <!-- Minimalist Top Academic Header -->
-    <div class="nb-wrap mx-auto px-8">
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
         <div class="nb-bar">
             <nav>
                 <a href="index.html" data-en="Home" data-zh="主页">Home</a>
@@ -60,25 +59,36 @@
                         aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
             </div>
         </div>
-    </div>
 
-    <div class="nb-wrap mx-auto px-8 py-12 space-y-8">
-        <h1 class="sr-only" data-en="Microblog" data-zh="博客">Microblog</h1>
+        <main class="flex-1 pt-10 pb-12">
 
-        <!-- Category Filters -->
-        <section class="flex flex-wrap gap-2 justify-center font-mono text-xs" id="filters-container">
-            <button onclick="filterPosts('All')" id="filter-all" class="px-3 py-1 border border-primary/30 bg-primary/5 text-primary rounded transition-all font-medium" data-en="All" data-zh="全部">All</button>
-            <button onclick="filterPosts('Physics')" id="filter-physics" class="px-3 py-1 border border-border bg-stone-100 hover:bg-stone-200 text-muted rounded transition-all" data-en="Physics" data-zh="物理">Physics</button>
-            <button onclick="filterPosts('Machine Learning')" id="filter-ml" class="px-3 py-1 border border-border bg-stone-100 hover:bg-stone-200 text-muted rounded transition-all" data-en="ML &amp; AI" data-zh="机器学习">ML & AI</button>
-            <button onclick="filterPosts('Running')" id="filter-running" class="px-3 py-1 border border-border bg-stone-100 hover:bg-stone-200 text-muted rounded transition-all" data-en="Running" data-zh="跑步">Running</button>
-            <button onclick="filterPosts('Theory')" id="filter-theory" class="px-3 py-1 border border-border bg-stone-100 hover:bg-stone-200 text-muted rounded transition-all" data-en="Theory" data-zh="理论">Theory</button>
-        </section>
+            <!-- Masthead -->
+            <div class="max-w-[40rem]">
+                <div class="nb-eyebrow" data-en="Microblog" data-zh="随记">Microblog</div>
+                <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
+                    data-en="Notes along the way" data-zh="日常与记录">Notes along the way</h1>
+                <p class="mt-3 text-sm text-muted leading-relaxed"
+                   data-en="Short updates from the lab, races, and trips — an informal log kept in reverse chronological order."
+                   data-zh="实验室、比赛与旅途里的零散记录，按时间倒序整理。">
+                    Short updates from the lab, races, and trips — an informal log kept in reverse chronological order.
+                </p>
+            </div>
 
-        <!-- Dynamic Timeline Feed -->
-        <main class="space-y-6" id="timeline"></main>
+            <!-- Category Filters -->
+            <section class="mt-8 flex flex-wrap gap-2" id="filters-container" aria-label="Filter posts by category">
+                <button onclick="filterPosts('All')" id="filter-all" class="nb-filter is-on" aria-pressed="true" data-en="All" data-zh="全部">All</button>
+                <button onclick="filterPosts('Physics')" id="filter-physics" class="nb-filter" aria-pressed="false" data-en="Physics" data-zh="物理">Physics</button>
+                <button onclick="filterPosts('Machine Learning')" id="filter-ml" class="nb-filter" aria-pressed="false" data-en="ML &amp; AI" data-zh="机器学习">ML &amp; AI</button>
+                <button onclick="filterPosts('Running')" id="filter-running" class="nb-filter" aria-pressed="false" data-en="Running" data-zh="跑步">Running</button>
+                <button onclick="filterPosts('Theory')" id="filter-theory" class="nb-filter" aria-pressed="false" data-en="Theory" data-zh="理论">Theory</button>
+            </section>
 
-        <!-- Footer -->
-        <footer class="mt-12 pt-5 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[10.5px] font-mono text-muted">
+            <!-- Dynamic Timeline Feed -->
+            <div class="mt-8 max-w-[44rem] space-y-4" id="timeline"></div>
+
+        </main>
+
+        <footer class="mt-auto pt-5 pb-10 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[10.5px] font-mono text-muted">
             <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <button id="revealEmail" class="nb-link bg-transparent border-0 p-0 cursor-pointer"
                         data-en="Email" data-zh="邮箱">Email</button>
@@ -90,12 +100,13 @@
                 <span id="last-updated"></span>
             </div>
         </footer>
-
     </div>
 
+    <a class="nb-totop mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
     <!-- Image Zoom Modal -->
-    <div id="image-modal" onclick="closeImageModal()" class="fixed inset-0 bg-[#1c1917]/90 hidden items-center justify-center z-50 cursor-zoom-out opacity-0 transition-opacity duration-200">
-        <img id="modal-img" alt="Fullscreen preview" class="max-w-[90%] max-h-[90%] object-contain rounded border border-stone-800 shadow-2xl">
+    <div id="image-modal" onclick="closeImageModal()" class="fixed inset-0 bg-black/85 hidden items-center justify-center z-50 cursor-zoom-out opacity-0 transition-opacity duration-200">
+        <img id="modal-img" alt="Fullscreen preview" class="max-w-[90%] max-h-[90%] object-contain rounded border border-border shadow-2xl">
     </div>
 
     <!-- Scripting for Feed Handling -->
@@ -114,10 +125,10 @@
 
         // Categories are data keys; the badge label depends on the active language
         const CATEGORY_LABELS = {
-            'Physics': { en: 'Physics', zh: '物理' },
-            'Machine Learning': { en: 'Machine Learning', zh: '机器学习' },
-            'Running': { en: 'Running', zh: '跑步' },
-            'Theory': { en: 'Theory', zh: '理论' }
+            'Physics': { en: 'Physics', zh: '物理', cls: 'is-physics' },
+            'Machine Learning': { en: 'Machine Learning', zh: '机器学习', cls: 'is-ml' },
+            'Running': { en: 'Running', zh: '跑步', cls: 'is-running' },
+            'Theory': { en: 'Theory', zh: '理论', cls: 'is-theory' }
         };
 
         // Load Blog Posts from JSON
@@ -132,7 +143,7 @@
                 const timeline = document.getElementById('timeline');
                 const lang = currentLang();
                 const errBox = document.createElement('div');
-                errBox.className = 'text-center py-12 text-red-600 font-mono text-xs';
+                errBox.className = 'py-10 nb-error font-mono text-xs';
                 errBox.textContent = lang === 'zh' ? '加载动态流失败，请稍后再试。' : 'Failed to load feed. Please try again later.';
                 timeline.replaceChildren(errBox);
             }
@@ -154,7 +165,7 @@
 
             if (filteredPosts.length === 0) {
                 const emptyBox = document.createElement('div');
-                emptyBox.className = 'text-center py-12 text-muted font-mono text-xs';
+                emptyBox.className = 'py-10 text-muted font-mono text-xs';
                 emptyBox.textContent = lang === 'zh' ? '暂无此类别动态。' : 'No posts in this category yet.';
                 timeline.replaceChildren(emptyBox);
                 return;
@@ -168,59 +179,56 @@
                 const location = post.location ? (lang === 'zh' ? post.location.zh : post.location.en) : '';
 
                 const postEl = document.createElement('article');
-                postEl.className = 'bg-[#fcfcf9] border border-border rounded p-5 space-y-3 font-serif transition-colors duration-150';
+                if (typeof post.id === 'string' && /^[A-Za-z0-9_-]+$/.test(post.id)) {
+                    postEl.id = post.id;
+                }
+                postEl.className = 'nb-post space-y-3';
 
                 // Header row
                 const header = document.createElement('div');
-                header.className = 'flex items-start justify-between gap-4';
-
-                const authorRow = document.createElement('div');
-                authorRow.className = 'flex items-center gap-2.5';
+                header.className = 'flex items-center gap-3';
 
                 const avatar = document.createElement('img');
                 avatar.src = 'images/profile.jpg';
                 avatar.alt = 'Zichen';
-                avatar.className = 'w-8 h-8 rounded border border-border bg-stone-100 shrink-0';
-                authorRow.appendChild(avatar);
+                avatar.className = 'w-8 h-8 rounded border border-border bg-surface shrink-0 object-cover';
+                header.appendChild(avatar);
 
                 const metaCol = document.createElement('div');
+                metaCol.className = 'min-w-0';
+
                 const heading = document.createElement('h2');
-                heading.className = 'text-xs font-bold text-foreground flex flex-wrap items-center gap-1.5 font-serif';
+                heading.className = 'text-[0.86rem] font-bold text-foreground flex flex-wrap items-center gap-1.5';
                 heading.appendChild(document.createTextNode(lang === 'zh' ? '罗子辰' : 'Zichen Luo'));
 
                 const categories = Array.isArray(post.category) ? post.category : (post.category ? [post.category] : []);
                 categories.forEach(cat => {
-                    let categoryColor = 'text-primary border-primary/20 bg-primary/5';
-                    if (cat === 'Running') categoryColor = 'text-emerald-700 border-emerald-600/20 bg-emerald-50';
-                    if (cat === 'Physics') categoryColor = 'text-amber-800 border-amber-600/20 bg-amber-50';
-                    if (cat === 'Machine Learning') categoryColor = 'text-blue-700 border-blue-600/20 bg-blue-50';
-                    if (cat === 'Theory') categoryColor = 'text-indigo-800 border-indigo-600/20 bg-indigo-50';
+                    const meta = CATEGORY_LABELS[cat];
                     const badge = document.createElement('span');
-                    badge.className = 'text-[9px] font-mono font-medium px-2 py-0.5 rounded border ' + categoryColor;
-                    badge.textContent = (CATEGORY_LABELS[cat] || {})[lang] || cat;
+                    badge.className = 'nb-badge' + (meta ? ' ' + meta.cls : '');
+                    badge.textContent = (meta && meta[lang]) || cat;
                     heading.appendChild(badge);
                 });
                 metaCol.appendChild(heading);
 
-                const metaText = document.createElement('span');
-                metaText.className = 'text-[10px] font-mono text-muted';
+                const metaText = document.createElement('div');
+                metaText.className = 'text-[10.5px] font-mono text-muted mt-0.5';
                 metaText.textContent = location ? `${dateStr} · ${location}` : dateStr;
                 metaCol.appendChild(metaText);
 
-                authorRow.appendChild(metaCol);
-                header.appendChild(authorRow);
+                header.appendChild(metaCol);
                 postEl.appendChild(header);
 
                 // Post body
                 const bodyP = document.createElement('p');
-                bodyP.className = 'text-xs md:text-sm text-foreground/90 leading-relaxed font-serif whitespace-pre-line';
+                bodyP.className = 'text-[0.92rem] text-foreground/90 leading-[1.75] whitespace-pre-line';
                 bodyP.textContent = content || '';
                 postEl.appendChild(bodyP);
 
                 // Optional attached image
                 if (isSafeImagePath(post.image)) {
                     const imgWrap = document.createElement('div');
-                    imgWrap.className = 'mt-3 border border-border rounded overflow-hidden max-w-md bg-stone-100/50 flex justify-center';
+                    imgWrap.className = 'mt-3 border border-border rounded overflow-hidden max-w-md bg-surface flex justify-center';
                     const img = document.createElement('img');
                     img.src = post.image;
                     img.alt = 'Post attachment';
@@ -234,10 +242,10 @@
                 // Tags
                 if (Array.isArray(post.tags) && post.tags.length > 0) {
                     const tagsWrap = document.createElement('div');
-                    tagsWrap.className = 'flex flex-wrap gap-1 font-mono';
+                    tagsWrap.className = 'flex flex-wrap gap-1.5 pt-1';
                     post.tags.forEach(tag => {
                         const tagEl = document.createElement('span');
-                        tagEl.className = 'text-[9px] text-muted px-2 py-0.5 rounded bg-stone-100 border border-border';
+                        tagEl.className = 'nb-tag';
                         tagEl.textContent = '#' + tag;
                         tagsWrap.appendChild(tagEl);
                     });
@@ -305,11 +313,9 @@
             Object.keys(filterIds).forEach(cat => {
                 const btn = document.getElementById(filterIds[cat]);
                 if (btn) {
-                    if (cat === category) {
-                        btn.className = "px-3 py-1 border border-primary/30 bg-primary/5 text-primary rounded transition-all font-medium";
-                    } else {
-                        btn.className = "px-3 py-1 border border-border bg-stone-100 hover:bg-stone-200 text-muted rounded transition-all";
-                    }
+                    const on = cat === category;
+                    btn.className = on ? 'nb-filter is-on' : 'nb-filter';
+                    btn.setAttribute('aria-pressed', String(on));
                 }
             });
 

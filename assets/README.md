@@ -35,5 +35,5 @@ and a theme switch is a variable swap:
 - With no attribute, `prefers-color-scheme` decides.
 - The inline script in every `<head>` applies `localStorage.theme` before first paint, so
   there is no flash of the wrong theme.
-- Older pages still use literal `stone-*` / badge utilities; `input.css` carries a dark
-  remap for those until each page is rebuilt on the `nb-*` components.
+- Every page uses the shared `nb-*` primitives and CSS custom properties, so light and dark
+  modes switch cleanly with zero legacy utility overrides.

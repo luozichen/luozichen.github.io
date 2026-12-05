@@ -25,10 +25,25 @@
   --stone-300: 214 211 209;
 
   --rule: rgb(var(--border));
+  --danger: 185 28 28;
   --card-blue-fill: rgb(29 78 216 / 0.045);
   --card-blue-line: rgb(29 78 216 / 0.22);
   --card-amber-fill: rgb(180 83 9 / 0.05);
   --card-amber-line: rgb(180 83 9 / 0.22);
+
+  /* semantic category badge tokens */
+  --badge-amber-fg: #92400e;
+  --badge-amber-bg: rgb(180 83 9 / 0.08);
+  --badge-amber-line: rgb(180 83 9 / 0.24);
+  --badge-emerald-fg: #047857;
+  --badge-emerald-bg: rgb(5 150 105 / 0.08);
+  --badge-emerald-line: rgb(5 150 105 / 0.24);
+  --badge-blue-fg: #1d4ed8;
+  --badge-blue-bg: rgb(29 78 216 / 0.07);
+  --badge-blue-line: rgb(29 78 216 / 0.22);
+  --badge-indigo-fg: #3730a3;
+  --badge-indigo-bg: rgb(67 56 202 / 0.08);
+  --badge-indigo-line: rgb(67 56 202 / 0.24);
 
   /* graph-paper grid, drawn on the page and masked by the content column */
   --grid-line: rgb(25 22 19 / 0.055);
@@ -56,6 +71,20 @@
   --card-blue-line: rgb(147 180 255 / 0.26);
   --card-amber-fill: rgb(251 191 36 / 0.06);
   --card-amber-line: rgb(251 191 36 / 0.24);
+  --danger: 248 113 113;
+
+  --badge-amber-fg: #fcd34d;
+  --badge-amber-bg: rgb(120 53 15 / 0.28);
+  --badge-amber-line: rgb(251 191 36 / 0.28);
+  --badge-emerald-fg: #6ee7b7;
+  --badge-emerald-bg: rgb(6 78 59 / 0.35);
+  --badge-emerald-line: rgb(52 211 153 / 0.28);
+  --badge-blue-fg: #93c5fd;
+  --badge-blue-bg: rgb(30 58 138 / 0.32);
+  --badge-blue-line: rgb(147 197 253 / 0.28);
+  --badge-indigo-fg: #a5b4fc;
+  --badge-indigo-bg: rgb(49 46 129 / 0.32);
+  --badge-indigo-line: rgb(165 180 252 / 0.28);
 
   color-scheme: dark;
 }
@@ -77,10 +106,24 @@
     --grid-line: rgb(233 229 223 / 0.085);
     --grid-strong: rgb(233 229 223 / 0.19);
 
-      --card-blue-fill: rgb(147 180 255 / 0.07);
-      --card-blue-line: rgb(147 180 255 / 0.26);
-      --card-amber-fill: rgb(251 191 36 / 0.06);
-      --card-amber-line: rgb(251 191 36 / 0.24);
+    --card-blue-fill: rgb(147 180 255 / 0.07);
+    --card-blue-line: rgb(147 180 255 / 0.26);
+    --card-amber-fill: rgb(251 191 36 / 0.06);
+    --card-amber-line: rgb(251 191 36 / 0.24);
+    --danger: 248 113 113;
+
+    --badge-amber-fg: #fcd34d;
+    --badge-amber-bg: rgb(120 53 15 / 0.28);
+    --badge-amber-line: rgb(251 191 36 / 0.28);
+    --badge-emerald-fg: #6ee7b7;
+    --badge-emerald-bg: rgb(6 78 59 / 0.35);
+    --badge-emerald-line: rgb(52 211 153 / 0.28);
+    --badge-blue-fg: #93c5fd;
+    --badge-blue-bg: rgb(30 58 138 / 0.32);
+    --badge-blue-line: rgb(147 197 253 / 0.28);
+    --badge-indigo-fg: #a5b4fc;
+    --badge-indigo-bg: rgb(49 46 129 / 0.32);
+    --badge-indigo-line: rgb(165 180 252 / 0.28);
 
     color-scheme: dark;
   }
@@ -310,6 +353,12 @@
   .nb-toc a:hover {
     color: rgb(var(--accent));
     border-left-color: rgb(var(--accent) / 0.3);
+  }
+
+  .nb-toc a.is-active {
+    color: rgb(var(--accent));
+    border-left-color: rgb(var(--accent));
+    font-weight: 500;
   }
 
   .nb-toc a.is-sub {
@@ -544,6 +593,11 @@
 
   .nb-band figure:hover figcaption { opacity: 1; transform: none; }
 
+  /* On touch devices there is no hover, so keep photo captions readable by default. */
+  @media (hover: none) {
+    .nb-band figcaption { opacity: 1; transform: none; }
+  }
+
   .nb-row {
     display: grid;
     grid-template-columns: 8rem minmax(0, 1fr);
@@ -717,70 +771,208 @@
   }
 
   .nb-anchor { scroll-margin-top: 1.6rem; }
-}
 
-/* ------------------------------------------------- legacy class dark remap
-   The pre-redesign pages still use literal stone/amber/emerald utilities.
-   These overrides keep them legible in dark mode until each page is rebuilt
-   on the nb-* primitives.                                                    */
+  /* mono metadata stamp (dates, counts, file hints) */
+  .nb-meta {
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    color: rgb(var(--muted));
+    white-space: nowrap;
+  }
 
-[data-theme="dark"] .bg-stone-50 { background-color: rgb(var(--stone-50)); }
-[data-theme="dark"] .bg-stone-100 { background-color: rgb(var(--stone-100)); }
-[data-theme="dark"] .bg-stone-100\/50 { background-color: rgb(var(--stone-100) / 0.5); }
-[data-theme="dark"] .bg-stone-200 { background-color: rgb(var(--stone-200)); }
-[data-theme="dark"] .bg-stone-300 { background-color: rgb(var(--stone-300)); }
-[data-theme="dark"] .hover\:bg-stone-50:hover { background-color: rgb(var(--stone-100)); }
-[data-theme="dark"] .hover\:bg-stone-200:hover { background-color: rgb(var(--stone-200)); }
-[data-theme="dark"] .hover\:bg-stone-300:hover { background-color: rgb(var(--stone-300)); }
-[data-theme="dark"] .text-stone-300 { color: rgb(var(--stone-300)); }
-[data-theme="dark"] .border-stone-100,
-[data-theme="dark"] .border-stone-200 { border-color: rgb(var(--border)); }
-[data-theme="dark"] .border-stone-300 { border-color: rgb(var(--stone-300)); }
-[data-theme="dark"] .bg-\[\#fcfcf9\] { background-color: rgb(var(--surface)); }
-[data-theme="dark"] .bg-\[\#1c1917\] { background-color: rgb(10 9 8); }
-[data-theme="dark"] .text-red-600 { color: #f87171; }
+  .nb-error {
+    color: rgb(var(--danger));
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .bg-stone-50 { background-color: rgb(var(--stone-50)); }
-  :root:not([data-theme="light"]) .bg-stone-100 { background-color: rgb(var(--stone-100)); }
-  :root:not([data-theme="light"]) .bg-stone-100\/50 { background-color: rgb(var(--stone-100) / 0.5); }
-  :root:not([data-theme="light"]) .bg-stone-200 { background-color: rgb(var(--stone-200)); }
-  :root:not([data-theme="light"]) .bg-stone-300 { background-color: rgb(var(--stone-300)); }
-  :root:not([data-theme="light"]) .hover\:bg-stone-50:hover { background-color: rgb(var(--stone-100)); }
-  :root:not([data-theme="light"]) .hover\:bg-stone-200:hover { background-color: rgb(var(--stone-200)); }
-  :root:not([data-theme="light"]) .hover\:bg-stone-300:hover { background-color: rgb(var(--stone-300)); }
-  :root:not([data-theme="light"]) .text-stone-300 { color: rgb(var(--stone-300)); }
-  :root:not([data-theme="light"]) .border-stone-100,
-  :root:not([data-theme="light"]) .border-stone-200 { border-color: rgb(var(--border)); }
-  :root:not([data-theme="light"]) .border-stone-300 { border-color: rgb(var(--stone-300)); }
-  :root:not([data-theme="light"]) .bg-\[\#fcfcf9\] { background-color: rgb(var(--surface)); }
-  :root:not([data-theme="light"]) .bg-\[\#1c1917\] { background-color: rgb(10 9 8); }
-  :root:not([data-theme="light"]) .text-red-600 { color: #f87171; }
-}
+  /* action buttons (secondary & primary) */
+  .nb-btn,
+  .nb-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.58rem 1rem;
+    border-radius: 4px;
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  }
 
-/* category badges: tinted chips need light-on-dark treatment */
-[data-theme="dark"] .text-amber-800 { color: #fcd34d; }
-[data-theme="dark"] .text-emerald-700 { color: #6ee7b7; }
-[data-theme="dark"] .text-blue-700 { color: #93c5fd; }
-[data-theme="dark"] .text-indigo-800 { color: #a5b4fc; }
-[data-theme="dark"] .text-green-700 { color: #86efac; }
-[data-theme="dark"] .bg-amber-50 { background-color: rgb(120 53 15 / 0.25); }
-[data-theme="dark"] .bg-emerald-50 { background-color: rgb(6 78 59 / 0.35); }
-[data-theme="dark"] .bg-blue-50 { background-color: rgb(30 58 138 / 0.3); }
-[data-theme="dark"] .bg-indigo-50 { background-color: rgb(49 46 129 / 0.3); }
-[data-theme="dark"] .bg-green-50 { background-color: rgb(20 83 45 / 0.3); }
+  .nb-btn {
+    background-color: rgb(var(--surface));
+    border: 1px solid rgb(var(--border));
+    color: rgb(var(--fg));
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .text-amber-800 { color: #fcd34d; }
-  :root:not([data-theme="light"]) .text-emerald-700 { color: #6ee7b7; }
-  :root:not([data-theme="light"]) .text-blue-700 { color: #93c5fd; }
-  :root:not([data-theme="light"]) .text-indigo-800 { color: #a5b4fc; }
-  :root:not([data-theme="light"]) .text-green-700 { color: #86efac; }
-  :root:not([data-theme="light"]) .bg-amber-50 { background-color: rgb(120 53 15 / 0.25); }
-  :root:not([data-theme="light"]) .bg-emerald-50 { background-color: rgb(6 78 59 / 0.35); }
-  :root:not([data-theme="light"]) .bg-blue-50 { background-color: rgb(30 58 138 / 0.3); }
-  :root:not([data-theme="light"]) .bg-indigo-50 { background-color: rgb(49 46 129 / 0.3); }
-  :root:not([data-theme="light"]) .bg-green-50 { background-color: rgb(20 83 45 / 0.3); }
+  .nb-btn:hover {
+    border-color: rgb(var(--accent) / 0.45);
+    background-color: rgb(var(--stone-100));
+    color: rgb(var(--accent));
+  }
+
+  .nb-btn-primary {
+    background-color: rgb(var(--accent));
+    border: 1px solid rgb(var(--accent));
+    color: rgb(var(--bg));
+  }
+
+  .nb-btn-primary:hover {
+    opacity: 0.88;
+  }
+
+  /* callout bar (Garmin profile, external pointers) */
+  .nb-callout {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.9rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 4px;
+    background-color: rgb(var(--surface));
+  }
+
+  @media (min-width: 640px) {
+    .nb-callout {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  /* editorial data table (Personal Bests, Race Results) */
+  .nb-table {
+    width: 100%;
+    text-align: left;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .nb-table thead tr {
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+    border-bottom: 1px solid rgb(var(--stone-300));
+  }
+
+  .nb-table th {
+    padding: 0.65rem 0.75rem;
+    font-weight: 500;
+  }
+
+  .nb-table td {
+    padding: 0.7rem 0.75rem;
+    color: rgb(var(--fg) / 0.9);
+  }
+
+  .nb-table th:first-child,
+  .nb-table td:first-child { padding-left: 0; }
+  .nb-table th:last-child,
+  .nb-table td:last-child { padding-right: 0; }
+
+  .nb-table tbody tr {
+    border-bottom: 1px solid rgb(var(--border));
+    transition: background-color 0.12s ease;
+  }
+
+  .nb-table tbody tr:last-child { border-bottom: 0; }
+  .nb-table tbody tr:hover { background-color: rgb(var(--stone-100) / 0.6); }
+
+  .nb-table .num {
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* microblog filter bar, posts, badges & tags */
+  .nb-filter {
+    padding: 0.3rem 0.72rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 3px;
+    background-color: transparent;
+    color: rgb(var(--muted));
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .nb-filter:hover {
+    border-color: rgb(var(--fg) / 0.28);
+    color: rgb(var(--fg));
+  }
+
+  .nb-filter.is-on {
+    border-color: rgb(var(--accent) / 0.4);
+    background-color: rgb(var(--accent) / 0.08);
+    color: rgb(var(--accent));
+    font-weight: 500;
+  }
+
+  .nb-post {
+    padding: 1.2rem 1.3rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 4px;
+    background-color: rgb(var(--bg));
+    transition: border-color 0.15s ease;
+  }
+
+  .nb-post:hover {
+    border-color: rgb(var(--fg) / 0.18);
+  }
+
+  .nb-badge {
+    display: inline-block;
+    padding: 0.12rem 0.45rem;
+    border-radius: 3px;
+    border: 1px solid rgb(var(--accent) / 0.25);
+    background-color: rgb(var(--accent) / 0.07);
+    color: rgb(var(--accent));
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 9.5px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .nb-badge.is-physics {
+    color: var(--badge-amber-fg);
+    background-color: var(--badge-amber-bg);
+    border-color: var(--badge-amber-line);
+  }
+
+  .nb-badge.is-running {
+    color: var(--badge-emerald-fg);
+    background-color: var(--badge-emerald-bg);
+    border-color: var(--badge-emerald-line);
+  }
+
+  .nb-badge.is-ml {
+    color: var(--badge-blue-fg);
+    background-color: var(--badge-blue-bg);
+    border-color: var(--badge-blue-line);
+  }
+
+  .nb-badge.is-theory {
+    color: var(--badge-indigo-fg);
+    background-color: var(--badge-indigo-bg);
+    border-color: var(--badge-indigo-line);
+  }
+
+  .nb-tag {
+    display: inline-block;
+    padding: 0.14rem 0.48rem;
+    border-radius: 3px;
+    border: 1px solid rgb(var(--border));
+    background-color: rgb(var(--surface));
+    color: rgb(var(--muted));
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 10px;
+  }
 }
 
 /* ------------------------------------------------------- page transitions
