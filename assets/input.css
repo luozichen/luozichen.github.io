@@ -349,6 +349,19 @@
   /* CJK glyphs sit tight against their box, so the label needs its own bearing */
   .nb-social .rn { font-size: 0.56rem; letter-spacing: 0; text-transform: none; line-height: 1; padding: 0 0.12rem; }
 
+  /* the footer motto is a sentence, not a label: serif, no tracking, so it does
+     not read as another piece of metadata next to the copyright */
+  .nb-motto {
+    font-family: "Newsreader", Georgia, Cambria, "Microsoft YaHei", "PingFang SC", serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.005em;
+    color: rgb(var(--fg) / 0.78);
+  }
+
+  /* a full-width ！ carries a wide right side bearing, which opens a gap before
+     the copyright that no other gap in the footer has */
+  html[lang="zh"] .nb-motto { margin-right: -0.18em; }
+
   .nb-hr { width: 1px; height: 0.8rem; background: rgb(var(--border)); display: inline-block; margin: 0 0.1rem; }
 
   /* language switch: two cells in one hairline box */
