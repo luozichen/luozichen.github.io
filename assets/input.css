@@ -644,19 +644,40 @@
 
   .nb-row {
     display: grid;
-    grid-template-columns: 8rem minmax(0, 1fr);
+    grid-template-columns: 8.5rem minmax(0, 1fr);
     gap: 0 2.4rem;
+    align-items: start;
     border-top: 1px solid rgb(var(--border));
     padding: 2.2rem 0 2.5rem;
   }
 
   .nb-row:first-of-type { border-top: 0; }
 
+  .nb-row-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .nb-row-icon {
+    width: 3rem;
+    height: 3rem;
+    color: rgb(var(--fg) / 0.45);
+    transition: color 0.25s ease, transform 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  .nb-row:hover .nb-row-icon {
+    color: rgb(var(--accent));
+    transform: translateY(-1px);
+  }
+
   .nb-row p {
     margin: 0 0 0.85rem;
-    max-width: 35rem;
     font-size: 1.02rem;
     line-height: 1.8;
+    text-wrap: pretty;
     color: rgb(var(--fg) / 0.88);
   }
 
@@ -718,7 +739,9 @@
     .nb-hero h1 { font-size: 2rem; }
     .nb-band { grid-template-columns: 1fr; }
     .nb-band .ph { height: auto; }
-    .nb-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    .nb-row { grid-template-columns: 1fr; gap: 0.75rem; }
+    .nb-row-head { flex-direction: row; align-items: center; gap: 0.65rem; }
+    .nb-row-icon { width: 1.65rem; height: 1.65rem; order: -1; }
   }
 
   /* content column: opaque so the grid only shows in the gutters */
