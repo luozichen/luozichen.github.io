@@ -29,7 +29,7 @@
     /* Geometry. STEP must match the CSS grid in assets/input.css. */
     var STEP = 24;                      // lattice pitch, CSS px
     var DRIFT_X = 11, DRIFT_Y = 7;      // px/s: a cell every ~2 s on the diagonal
-    var TAU_POS = 0.055, TAU_STR = 0.09, TAU_STR_REPEL = 0.055; // easing time constants, seconds
+    var TAU_POS = 0.055, TAU_STR = 0.09, TAU_STR_REPEL = 0.022, TAU_STR_REBOUND = 0.05; // easing time constants, seconds
     var SNAP = 0.5;                     // closer than this the well sits on the cursor
     var SAMPLE = 4;                     // 2D only: px between samples near the well
     var MARGIN = 48;                    // 2D flat Path2D overshoot for drift wrap
@@ -38,7 +38,6 @@
     var INV_ONE_MINUS_CAP = 1 / ONE_MINUS_CAP;
     var REP_CAP = CAP * INV_ONE_MINUS_CAP; // exact reciprocal expansion cap for repulsion
     var REPEL_STRENGTH = -1.35;         // outward push multiplier while clicking/holding
-    var REPEL_PULSE_MS = 340;           // minimum repulsion hold so quick clicks still pop
     var IDLE_FRAME_MS = 1000 / 30;      // 30 fps while only drifting (full Hz while warping)
 
     var CORE = 280, RMAX = 896, PULL = 42;   // well shape, set by resize()
@@ -48,7 +47,7 @@
     var tx = -1e6, ty = -1e6;           // pointer
     var cx = tx, cy = ty;               // eased centre of the well
     var ts = 0, cs = 0;                 // target / eased strength (+ attract, - repel)
-    var pointerIn = false, pressing = false, bgDrag = false, repelUntil = 0;
+    var pointerIn = false, pressing = false, bgDrag = false;
     var raf = 0, lastT = 0, lastDraw = 0, activeUntil = 0, sampleFrom = 0;
     var frameTimes = [], quality = 'high';
     var visibleRects = [];              // CSS-px rects [x, y, w, h] not occluded by .nb-wrap
@@ -548,7 +547,7 @@
     }
 
     function isActivelyWarping(now) {
-        if (pressing || now < repelUntil || now < activeUntil) return true;
+        if (pressing || now < activeUntil) return true;
         if (Math.abs(ts - cs) > 0.005) return true;
         if (Math.abs(cs) > 0.002 && (Math.abs(tx - cx) > SNAP || Math.abs(ty - cy) > SNAP)) return true;
         return false;
@@ -557,11 +556,6 @@
     function frame(now) {
         raf = 0;
         if (!hasVisible || document.hidden) return;
-
-        if (!pressing && ts < 0 && now >= repelUntil) {
-            ts = pointerIn ? 1 : 0;
-            activeUntil = Math.max(activeUntil, now + 250);
-        }
 
         var active = isActivelyWarping(now);
         if (!active && lastDraw && (now - lastDraw) < IDLE_FRAME_MS) {
@@ -590,7 +584,8 @@
         var kp = 1 - Math.exp(-dt / TAU_POS);
         cx += (tx - cx) * kp;
         cy += (ty - cy) * kp;
-        var ks = 1 - Math.exp(-dt / (ts < 0 ? TAU_STR_REPEL : TAU_STR));
+        var tauStr = ts < 0 ? TAU_STR_REPEL : (cs < 0 ? TAU_STR_REBOUND : TAU_STR);
+        var ks = 1 - Math.exp(-dt / tauStr);
         cs += (ts - cs) * ks;
         if (Math.abs(tx - cx) < SNAP) cx = tx;
         if (Math.abs(ty - cy) < SNAP) cy = ty;
@@ -614,9 +609,8 @@
         tx = e.clientX;
         ty = e.clientY;
         if (cs === 0) { cx = tx; cy = ty; }   // start under the pointer, not across the page
-        var now = performance.now();
-        ts = (pressing || now < repelUntil) ? REPEL_STRENGTH : 1;
-        activeUntil = now + 250;
+        ts = pressing ? REPEL_STRENGTH : 1;
+        activeUntil = performance.now() + 250;
         kick();
     }
 
@@ -628,10 +622,9 @@
         tx = e.clientX;
         ty = e.clientY;
         if (cs === 0) { cx = tx; cy = ty; }
-        var now = performance.now();
-        repelUntil = now + REPEL_PULSE_MS;
         ts = REPEL_STRENGTH;
-        activeUntil = repelUntil + 350;
+        activeUntil = performance.now() + 250;
+        lastDraw = 0;
         kick();
     }
 
@@ -639,9 +632,9 @@
         bgDrag = false;
         if (!pressing) return;
         pressing = false;
-        var now = performance.now();
-        if (now >= repelUntil) ts = pointerIn ? 1 : 0;
-        activeUntil = Math.max(activeUntil, now + 250);
+        ts = pointerIn ? 1 : 0;
+        activeUntil = performance.now() + 250;
+        lastDraw = 0;
         kick();
     }
 
@@ -649,7 +642,6 @@
         pointerIn = false;
         pressing = false;
         bgDrag = false;
-        repelUntil = 0;
         ts = 0;
         activeUntil = performance.now() + 250;
         kick();
