@@ -810,12 +810,34 @@
     border-radius: 4px;
     background-color: rgb(var(--bg));
     color: inherit;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.18s ease,
+                background-color 0.18s ease;
   }
 
   .nb-card:hover {
     border-color: rgb(var(--accent) / 0.45);
     background-color: rgb(var(--stone-100) / 0.5);
+  }
+
+  a.nb-card:hover {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: 0 12px 26px -18px rgb(var(--fg) / 0.24);
+  }
+
+  .nb-card-arrow {
+    display: inline-block;
+    transition: transform 0.22s ease, color 0.22s ease;
+  }
+
+  a.nb-card:hover .nb-card-arrow {
+    transform: translateX(3px);
+    color: rgb(var(--accent));
+  }
+
+  a.nb-card.is-amber:hover .nb-card-arrow {
+    color: var(--head-amber);
   }
 
   /* tinted cards: Basics reads blue, Nuclear Electronics reads amber */
@@ -825,9 +847,9 @@
   }
 
   .nb-card.is-blue:hover {
-    border-color: rgb(var(--accent) / 0.55);
+    border-color: rgb(var(--accent) / 0.58);
     background-color: var(--card-blue-fill);
-    box-shadow: 0 10px 30px -24px rgb(29 78 216 / 0.55);
+    box-shadow: 0 14px 28px -18px rgb(var(--accent) / 0.42);
   }
 
   .nb-card.is-amber,
@@ -838,7 +860,7 @@
 
   .nb-card.is-amber:hover {
     border-color: var(--card-amber-hover);
-    box-shadow: 0 10px 30px -24px rgb(146 64 14 / 0.55);
+    box-shadow: 0 14px 28px -18px rgb(180 83 9 / 0.42);
   }
 
   /* mini schematic diagram inside research hub cards */
@@ -876,6 +898,53 @@
     font-size: 8.5px;
     fill: currentColor;
     stroke: none;
+  }
+
+  /* Pure-CSS hover animations for Research hub schematic diagrams */
+  .nb-scint-dot { opacity: 0; }
+  .nb-scint-flash { opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+  .nb-card:is(:hover, :focus-visible) .nb-scint-n { animation: nb-sc-march 2.4s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-scint-dot { animation: nb-sc-neutron 2.4s ease-in infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-scint-flash { animation: nb-sc-vertex 2.4s ease-out infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-scint-p {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: nb-sc-proton 2.4s ease-out infinite;
+  }
+  .nb-card:is(:hover, :focus-visible) .nb-scint-ray {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: nb-sc-photons 2.4s ease-out infinite;
+  }
+  .nb-card:is(:hover, :focus-visible) .nb-scint-bounce { animation: nb-sc-bounces 2.4s ease-out infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-scint-exit {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: nb-sc-exit-rays 2.4s ease-out infinite;
+  }
+
+  .nb-pmt-anim { opacity: 0; }
+  .nb-card:is(:hover, :focus-visible) .nb-pmt-base { opacity: 0.22; transition: opacity 0.2s ease; }
+  .nb-card:is(:hover, :focus-visible) .nb-pmt-s0 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s0 2.4s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-pmt-s1 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s1 2.4s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-pmt-s2 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s2 2.4s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-pmt-s3 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s3 2.4s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-pmt-s4 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s4 2.4s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-pmt-s5 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s5 2.4s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-pmt-s6 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s6 2.4s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-pmt-out { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-out 2.4s linear infinite; }
+
+  .nb-card:is(:hover, :focus-visible) .nb-wire-plug { animation: nb-wire-mate 3s ease-in-out infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-wire-gnd-glow { animation: nb-wire-gnd 3s ease-in-out infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-wire-live-glow { animation: nb-wire-live 3s ease-in-out infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    a.nb-card:hover { transform: none; }
+    .nb-card:is(:hover, :focus-visible) [class*="nb-scint-"],
+    .nb-card:is(:hover, :focus-visible) [class*="nb-pmt-"],
+    .nb-card:is(:hover, :focus-visible) [class*="nb-wire-"] { animation: none; }
+    .nb-card:is(:hover, :focus-visible) .nb-pmt-base { opacity: 1; }
   }
 
   /* section marker: a coloured tick before the heading, so no rule is needed */
@@ -1174,6 +1243,114 @@
 
 @keyframes nb-fade-in {
   from { opacity: 0; }
+}
+
+@keyframes nb-sc-march {
+  from { stroke-dashoffset: 28; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes nb-sc-neutron {
+  0%   { opacity: 0; transform: translateX(0); }
+  4%   { opacity: 1; transform: translateX(0); }
+  26%  { opacity: 1; transform: translateX(96px); }
+  29%  { opacity: 0; transform: translateX(96px); }
+  100% { opacity: 0; transform: translateX(96px); }
+}
+@keyframes nb-sc-vertex {
+  0%, 24% { opacity: 0; transform: scale(0.5); }
+  28%     { opacity: 0.9; transform: scale(2.1); }
+  40%     { opacity: 0; transform: scale(2.8); }
+  100%    { opacity: 0; transform: scale(0.5); }
+}
+@keyframes nb-sc-proton {
+  0%, 26%  { stroke-dashoffset: 1; opacity: 0.2; }
+  27%      { opacity: 1; }
+  46%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100%{ stroke-dashoffset: 0; opacity: 0.2; }
+}
+@keyframes nb-sc-photons {
+  0%, 40%  { stroke-dashoffset: 1; opacity: 0.18; }
+  42%      { opacity: 0.95; }
+  78%, 88% { stroke-dashoffset: 0; opacity: 0.95; }
+  96%, 100%{ stroke-dashoffset: 0; opacity: 0.18; }
+}
+@keyframes nb-sc-bounces {
+  0%, 52%  { opacity: 0.15; }
+  62%, 86% { opacity: 0.95; }
+  96%, 100%{ opacity: 0.15; }
+}
+@keyframes nb-sc-exit-rays {
+  0%, 72%  { stroke-dashoffset: 1; opacity: 0.18; }
+  74%      { opacity: 1; }
+  88%      { stroke-dashoffset: 0; opacity: 1; }
+  97%, 100%{ stroke-dashoffset: 0; opacity: 0.18; }
+}
+
+@keyframes nb-pmt-s0 {
+  0%      { stroke-dashoffset: 1; opacity: 0; }
+  2%      { opacity: 1; }
+  14%, 88%{ stroke-dashoffset: 0; opacity: 1; }
+  96%,100%{ stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes nb-pmt-s1 {
+  0%, 12% { stroke-dashoffset: 1; opacity: 0; }
+  13%     { opacity: 1; }
+  24%, 88%{ stroke-dashoffset: 0; opacity: 1; }
+  96%,100%{ stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes nb-pmt-s2 {
+  0%, 24% { stroke-dashoffset: 1; opacity: 0; }
+  25%     { opacity: 1; }
+  36%, 88%{ stroke-dashoffset: 0; opacity: 1; }
+  96%,100%{ stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes nb-pmt-s3 {
+  0%, 36% { stroke-dashoffset: 1; opacity: 0; }
+  37%     { opacity: 1; }
+  48%, 88%{ stroke-dashoffset: 0; opacity: 1; }
+  96%,100%{ stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes nb-pmt-s4 {
+  0%, 48% { stroke-dashoffset: 1; opacity: 0; }
+  49%     { opacity: 1; }
+  60%, 88%{ stroke-dashoffset: 0; opacity: 1; }
+  96%,100%{ stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes nb-pmt-s5 {
+  0%, 60% { stroke-dashoffset: 1; opacity: 0; }
+  61%     { opacity: 1; }
+  72%, 88%{ stroke-dashoffset: 0; opacity: 1; }
+  96%,100%{ stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes nb-pmt-s6 {
+  0%, 72% { stroke-dashoffset: 1; opacity: 0; }
+  73%     { opacity: 1; }
+  85%, 90%{ stroke-dashoffset: 0; opacity: 1; }
+  97%,100%{ stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes nb-pmt-out {
+  0%, 83% { stroke-dashoffset: 1; opacity: 0; }
+  84%     { opacity: 1; }
+  94%     { stroke-dashoffset: 0; opacity: 1; }
+  100%    { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes nb-wire-mate {
+  0%, 10%  { transform: translateX(0px); }
+  28%, 34% { transform: translateX(10px); }
+  50%, 66% { transform: translateX(24px); }
+  82%, 86% { transform: translateX(10px); }
+  96%, 100%{ transform: translateX(0px); }
+}
+@keyframes nb-wire-gnd {
+  0%, 24%  { opacity: 0; }
+  28%, 85% { opacity: 0.95; }
+  90%, 100%{ opacity: 0; }
+}
+@keyframes nb-wire-live {
+  0%, 46%  { opacity: 0; }
+  52%, 67% { opacity: 1; }
+  74%, 100%{ opacity: 0; }
 }
 
 /* fallback used by site.js when the browser has no view transitions.
