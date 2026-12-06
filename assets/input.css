@@ -939,12 +939,43 @@
   .nb-card:is(:hover, :focus-visible) .nb-wire-gnd-glow { animation: nb-wire-gnd 3s ease-in-out infinite; }
   .nb-card:is(:hover, :focus-visible) .nb-wire-live-glow { animation: nb-wire-live 3s ease-in-out infinite; }
 
+  .nb-el-anim { opacity: 0; }
+  .nb-card:is(:hover, :focus-visible) .nb-el-base { opacity: 0.22; transition: opacity 0.2s ease; }
+
+  .nb-card:is(:hover, :focus-visible) .nb-n625-in-clip { animation: nb-n625-in 2.3s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-n625-box-glow { animation: nb-n625-box 2.3s ease-out infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-n625-out-clip { animation: nb-n625-out 2.3s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-n625-in-g { animation: nb-el-fade-in 2.3s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-n625-out-g { animation: nb-n625-out-vis 2.3s linear infinite; }
+
+  .nb-card:is(:hover, :focus-visible) .nb-cf-sweep-clip { animation: nb-cf-sweep 2.6s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-cf-sweep-g { animation: nb-cf-vis 2.6s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-cf-trig-ring {
+    animation: nb-cf-ring 2.6s ease-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .nb-card:is(:hover, :focus-visible) .nb-cf-vdrop-clip { animation: nb-cf-vdrop 2.6s ease-out infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-cf-vdrop-g { animation: nb-cf-vdrop-vis 2.6s linear infinite; }
+
+  .nb-card:is(:hover, :focus-visible) .nb-n914-in-clip { animation: nb-n914-in 2.8s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-n914-in-g { animation: nb-el-fade-in 2.8s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-n914-fill-clip { animation: nb-n914-fill 2.8s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-n914-fill-g { animation: nb-n914-out-vis 2.8s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-n914-int-glow { animation: nb-n914-int 2.8s ease-out infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-n914-out-clip { animation: nb-n914-out 2.8s linear infinite; }
+  .nb-card:is(:hover, :focus-visible) .nb-n914-out-g { animation: nb-n914-out-vis 2.8s linear infinite; }
+
   @media (prefers-reduced-motion: reduce) {
     a.nb-card:hover { transform: none; }
     .nb-card:is(:hover, :focus-visible) [class*="nb-scint-"],
     .nb-card:is(:hover, :focus-visible) [class*="nb-pmt-"],
-    .nb-card:is(:hover, :focus-visible) [class*="nb-wire-"] { animation: none; }
-    .nb-card:is(:hover, :focus-visible) .nb-pmt-base { opacity: 1; }
+    .nb-card:is(:hover, :focus-visible) [class*="nb-wire-"],
+    .nb-card:is(:hover, :focus-visible) [class*="nb-n625-"],
+    .nb-card:is(:hover, :focus-visible) [class*="nb-cf-"],
+    .nb-card:is(:hover, :focus-visible) [class*="nb-n914-"] { animation: none; }
+    .nb-card:is(:hover, :focus-visible) .nb-pmt-base,
+    .nb-card:is(:hover, :focus-visible) .nb-el-base { opacity: 1; }
   }
 
   /* section marker: a coloured tick before the heading, so no rule is needed */
@@ -1351,6 +1382,78 @@
   0%, 46%  { opacity: 0; }
   52%, 67% { opacity: 1; }
   74%, 100%{ opacity: 0; }
+}
+
+@keyframes nb-n625-in {
+  0%      { transform: translateX(-94px); }
+  34%,100%{ transform: translateX(0px); }
+}
+@keyframes nb-el-fade-in {
+  0%       { opacity: 0; }
+  3%, 88%  { opacity: 1; }
+  96%, 100%{ opacity: 0; }
+}
+@keyframes nb-n625-box {
+  0%, 28% { opacity: 0; }
+  38%     { opacity: 0.9; }
+  52%,100%{ opacity: 0; }
+}
+@keyframes nb-n625-out {
+  0%, 40% { transform: translateX(-124px); }
+  82%,100%{ transform: translateX(0px); }
+}
+@keyframes nb-n625-out-vis {
+  0%, 39% { opacity: 0; }
+  41%, 88%{ opacity: 1; }
+  96%,100%{ opacity: 0; }
+}
+
+@keyframes nb-cf-sweep {
+  0%, 6%  { transform: translateX(-234px); }
+  82%,100%{ transform: translateX(0px); }
+}
+@keyframes nb-cf-vis {
+  0%, 5%  { opacity: 0; }
+  7%, 90% { opacity: 1; }
+  97%,100%{ opacity: 0; }
+}
+@keyframes nb-cf-ring {
+  0%, 17% { opacity: 0; transform: scale(0.5); }
+  20%     { opacity: 0.95; transform: scale(2.1); }
+  32%     { opacity: 0; transform: scale(2.8); }
+  100%    { opacity: 0; transform: scale(0.5); }
+}
+@keyframes nb-cf-vdrop {
+  0%, 17% { transform: translateY(-64px); }
+  25%,100%{ transform: translateY(0px); }
+}
+@keyframes nb-cf-vdrop-vis {
+  0%, 16% { opacity: 0; }
+  18%, 90%{ opacity: 0.92; }
+  97%,100%{ opacity: 0; }
+}
+
+@keyframes nb-n914-in {
+  0%      { transform: translateX(-86px); }
+  30%,100%{ transform: translateX(0px); }
+}
+@keyframes nb-n914-fill {
+  0%, 36% { transform: translateX(-84px); }
+  84%,100%{ transform: translateX(0px); }
+}
+@keyframes nb-n914-int {
+  0%, 34% { opacity: 0; }
+  46%, 60%{ opacity: 0.95; }
+  74%,100%{ opacity: 0; }
+}
+@keyframes nb-n914-out {
+  0%, 36% { transform: translateX(-120px); }
+  84%,100%{ transform: translateX(0px); }
+}
+@keyframes nb-n914-out-vis {
+  0%, 35% { opacity: 0; }
+  37%, 90%{ opacity: 1; }
+  97%,100%{ opacity: 0; }
 }
 
 /* fallback used by site.js when the browser has no view transitions.
