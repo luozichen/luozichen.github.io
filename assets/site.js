@@ -79,6 +79,78 @@
     });
 })();
 
+/* Eased smooth scroll for in-page anchor links (TOC, section jumps, back-to-top).
+   Uses a cubic ease-in-out rAF curve so section jumps accelerate smoothly and
+   decelerate into place, cancelling immediately if the reader scrolls manually. */
+(function () {
+    var animRaf = 0;
+
+    function cancelScroll() {
+        if (animRaf) {
+            cancelAnimationFrame(animRaf);
+            animRaf = 0;
+        }
+    }
+
+    function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function smoothScrollTo(target) {
+        cancelScroll();
+        var startY = window.scrollY;
+        var scrollMargin = parseFloat(getComputedStyle(target).scrollMarginTop) || (target.id === 'top' ? 0 : 24);
+        var rawY = target.getBoundingClientRect().top + startY - scrollMargin;
+        var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        var targetY = Math.max(0, Math.min(maxY, Math.round(rawY)));
+        var delta = targetY - startY;
+        if (Math.abs(delta) < 1) return;
+
+        var duration = Math.max(360, Math.min(780, 260 + Math.sqrt(Math.abs(delta)) * 11));
+        var startT = performance.now();
+
+        function step(now) {
+            var p = Math.min(1, (now - startT) / duration);
+            window.scrollTo(0, startY + delta * easeInOutCubic(p));
+            if (p < 1) {
+                animRaf = requestAnimationFrame(step);
+            } else {
+                animRaf = 0;
+            }
+        }
+        animRaf = requestAnimationFrame(step);
+    }
+
+    addEventListener('wheel', cancelScroll, { passive: true });
+    addEventListener('touchstart', cancelScroll, { passive: true });
+    addEventListener('keydown', function (e) {
+        if (animRaf && (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'PageUp' ||
+            e.key === 'PageDown' || e.key === 'Home' || e.key === 'End' || e.key === ' ')) {
+            cancelScroll();
+        }
+    }, { passive: true });
+
+    document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href');
+        if (!href || href.length < 2) return;
+        var id = href.slice(1);
+        var target = document.getElementById(id);
+        if (!target) return;
+
+        e.preventDefault();
+        var details = a.closest('details.nb-toc-mobile');
+        if (details) details.open = false;
+
+        smoothScrollTo(target);
+        try {
+            if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+        } catch (err) { /* file:// or restricted history */ }
+    });
+})();
+
 /* Back-to-top chip, shown once the reader is well down the page. */
 (function () {
     const t = document.getElementById('totop');
