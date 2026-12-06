@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Working notes from the Experimental Nuclear Physics Group: CSHINE neutron detector array, detector hardware and signal processing.">
+    <meta name="description" content="Working notes on the Neutron Detector Subsystem for CSHINE (Compact Spectrometer for Heavy Ion Experiment) at RIBLL in Lanzhou.">
     <meta name="robots" content="noindex">
-    <title>Zichen Luo | Research — ENPG</title>
+    <title>Zichen Luo | Research — CSHINE Neutron Detector Subsystem</title>
 
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
@@ -61,14 +61,14 @@
 
         <main class="flex-1 pt-10 pb-12">
 
-        <div class="max-w-[40rem]">
+        <div class="max-w-[48rem]">
             <div class="nb-eyebrow" data-en="Experimental Nuclear Physics Group" data-zh="实验核物理组">Experimental Nuclear Physics Group</div>
             <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
-                data-en="CSHINE neutron detector array" data-zh="CSHINE 中子探测器阵列">CSHINE neutron detector array</h1>
+                data-en="Neutron Detector Subsystem for CSHINE" data-zh="CSHINE 中子探测器子系统">Neutron Detector Subsystem for CSHINE</h1>
             <p class="mt-3 text-sm text-muted leading-relaxed"
-               data-en="Plastic scintillator units and the electronics that read them out, written down as I learn the apparatus."
-               data-zh="塑料闪烁体探测器与读出电子学，边学边记。">
-                Plastic scintillator units and the electronics that read them out, written down as I learn the apparatus.
+               data-en="Working notes on the neutron detector subsystem of CSHINE (Compact Spectrometer for Heavy Ion Experiment), built to measure short-range nucleon correlations at RIBLL in Lanzhou. These notes walk through the apparatus from the ground up: how the plastic scintillator and PMT turn a neutron hit into a pulse, how the cabling and NIM/VME electronics shape and time it, and eventually how the whole array gets calibrated."
+               data-zh="关于 CSHINE（重离子实验紧凑型谱仪）中子探测器子系统的工作笔记，该实验建于兰州 RIBLL 装置，用于测量核子之间的短程关联。笔记从最基础的原理写起：塑料闪烁体与光电倍增管如何把中子入射转化为电脉冲，线缆和 NIM/VME 电子学如何对信号整形与定时，以及后续的整套阵列标定。">
+                Working notes on the neutron detector subsystem of CSHINE (Compact Spectrometer for Heavy Ion Experiment), built to measure short-range nucleon correlations at RIBLL in Lanzhou. These notes walk through the apparatus from the ground up: how the plastic scintillator and PMT turn a neutron hit into a pulse, how the cabling and NIM/VME electronics shape and time it, and eventually how the whole array gets calibrated.
             </p>
             <div class="mt-3 nb-eyebrow" data-en="Ongoing · updated Dec 2026" data-zh="进行中 · 更新于 2026.12">Ongoing · updated Dec 2026</div>
         </div>
@@ -78,40 +78,161 @@
                 data-en="The Basics" data-zh="基础部分">The Basics</h2>
 
             <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                <a href="cshine.html#scintillator" class="nb-card is-blue block">
-                    <div class="flex items-baseline justify-between gap-3">
-                        <h3 class="text-[0.98rem] font-bold" data-en="Scintillator" data-zh="闪烁体">Scintillator</h3>
-                        <span class="text-[14px] text-muted">→</span>
+                <a href="cshine.html#scintillator" class="nb-card is-blue flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[0.98rem] font-bold" data-en="Scintillator" data-zh="闪烁体">Scintillator</h3>
+                            <span class="text-[14px] text-muted">→</span>
+                        </div>
+                        <p class="mt-1.5 text-[0.8rem] leading-[1.65] text-muted"
+                           data-en="Light from a recoil proton: the plastic, the wrapping, and what comes out."
+                           data-zh="反冲质子产生的光：塑料、包装，以及最终出来什么。">
+                            Light from a recoil proton: the plastic, the wrapping, and what comes out.
+                        </p>
                     </div>
-                    <p class="mt-1.5 text-[0.8rem] leading-[1.65] text-muted"
-                       data-en="Light from a recoil proton: the plastic, the wrapping, and what comes out."
-                       data-zh="反冲质子产生的光：塑料、包装，以及最终出来什么。">
-                        Light from a recoil proton: the plastic, the wrapping, and what comes out.
-                    </p>
+                    <div class="nb-diagram" aria-hidden="true">
+                        <svg viewBox="0 0 240 86" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Isometric cuboid plastic scintillator block -->
+                            <path d="M68 26 H164 V72 H68 Z" fill="currentColor" fill-opacity="0.04" stroke-width="1.2"/>
+                            <path d="M68 26 L88 14 H184 L164 26 Z" fill="currentColor" fill-opacity="0.06" stroke-width="1.2"/>
+                            <path d="M164 26 L184 14 V60 L164 72 Z" fill="currentColor" fill-opacity="0.03" stroke-width="1.2"/>
+                            <path d="M88 14 V60 H184 M68 72 L88 60" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.28"/>
+                            <!-- PMT exit window on right face -->
+                            <ellipse cx="174" cy="43" rx="6" ry="11" stroke="var(--diag-accent)" stroke-width="1.2" fill="var(--diag-accent)" fill-opacity="0.14"/>
+                            <!-- Incoming fast neutron (dashed) -->
+                            <path d="M12 46 H98" stroke-width="1.3" stroke-dasharray="4 3"/>
+                            <path d="M93 43 L98 46 L93 49" stroke-width="1.2"/>
+                            <text x="20" y="39">n</text>
+                            <!-- Collision vertex + recoil proton track -->
+                            <circle cx="102" cy="46" r="2.2" fill="var(--diag-accent)" stroke="none"/>
+                            <path d="M102 46 L128 56" stroke="var(--diag-accent)" stroke-width="2"/>
+                            <text x="108" y="65" style="fill:var(--diag-accent)">p</text>
+                            <!-- Bouncing optical photon rays toward exit window -->
+                            <path d="M112 50 L134 24 L171 40" stroke="var(--diag-accent)" stroke-width="1.05" opacity="0.85"/>
+                            <path d="M120 53 L145 70 L171 46" stroke="var(--diag-accent)" stroke-width="1.05" opacity="0.85"/>
+                            <path d="M126 55 L170 43" stroke="var(--diag-accent)" stroke-width="1.05" opacity="0.85"/>
+                            <!-- Escaping light -->
+                            <path d="M187 38 L201 34 M188 43 L203 43 M187 48 L201 52" stroke="var(--diag-accent)" stroke-width="1.1"/>
+                            <text x="209" y="46" style="fill:var(--diag-accent)">γ</text>
+                        </svg>
+                    </div>
                 </a>
 
-                <a href="cshine.html#pmt" class="nb-card is-blue block">
-                    <div class="flex items-baseline justify-between gap-3">
-                        <h3 class="text-[0.98rem] font-bold" data-en="PMT" data-zh="光电倍增管">PMT</h3>
-                        <span class="text-[14px] text-muted">→</span>
+                <a href="cshine.html#pmt" class="nb-card is-blue flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[0.98rem] font-bold" data-en="PMT" data-zh="光电倍增管">PMT</h3>
+                            <span class="text-[14px] text-muted">→</span>
+                        </div>
+                        <p class="mt-1.5 text-[0.8rem] leading-[1.65] text-muted"
+                           data-en="How the light becomes electrons, and why the divider chain matters."
+                           data-zh="光如何变成电子，以及分压链为何重要。">
+                            How the light becomes electrons, and why the divider chain matters.
+                        </p>
                     </div>
-                    <p class="mt-1.5 text-[0.8rem] leading-[1.65] text-muted"
-                       data-en="How the light becomes electrons, and why the divider chain matters."
-                       data-zh="光如何变成电子，以及分压链为何重要。">
-                        How the light becomes electrons, and why the divider chain matters.
-                    </p>
+                    <div class="nb-diagram" aria-hidden="true">
+                        <svg viewBox="0 0 240 86" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- PMT glass tube envelope -->
+                            <rect x="34" y="10" width="170" height="48" rx="6" fill="currentColor" fill-opacity="0.03" stroke-width="1.2"/>
+                            <!-- Photocathode -->
+                            <line x1="39" y1="15" x2="39" y2="53" stroke="var(--diag-accent)" stroke-width="2"/>
+                            <!-- Incoming photon -->
+                            <path d="M10 34 Q14 30 18 34 T26 34 L34 34" stroke="var(--diag-accent)" stroke-width="1.2"/>
+                            <path d="M30 31 L34 34 L30 37" stroke="var(--diag-accent)" stroke-width="1.2"/>
+                            <text x="12" y="25" style="fill:var(--diag-accent)">γ</text>
+                            <!-- Curved dynodes -->
+                            <path d="M62 45 Q70 50 78 43" stroke-width="1.5"/>
+                            <path d="M88 23 Q96 18 104 25" stroke-width="1.5"/>
+                            <path d="M114 45 Q122 50 130 43" stroke-width="1.5"/>
+                            <path d="M140 23 Q148 18 156 25" stroke-width="1.5"/>
+                            <path d="M164 45 Q172 50 179 43" stroke-width="1.5"/>
+                            <!-- Anode + output -->
+                            <line x1="192" y1="22" x2="192" y2="46" stroke-width="1.8"/>
+                            <line x1="192" y1="34" x2="224" y2="34" stroke-width="1.2"/>
+                            <text x="214" y="27">e⁻</text>
+                            <!-- Multiplying electron avalanche -->
+                            <g stroke="var(--diag-accent)" stroke-width="0.95" opacity="0.85">
+                                <line x1="40" y1="34" x2="70" y2="45"/>
+                                <line x1="70" y1="45" x2="94" y2="23"/>
+                                <line x1="73" y1="44" x2="98" y2="24"/>
+                                <line x1="95" y1="23" x2="120" y2="45"/>
+                                <line x1="98" y1="24" x2="124" y2="44"/>
+                                <line x1="120" y1="45" x2="145" y2="23"/>
+                                <line x1="122" y1="45" x2="148" y2="23"/>
+                                <line x1="124" y1="44" x2="151" y2="24"/>
+                                <line x1="146" y1="23" x2="169" y2="45"/>
+                                <line x1="148" y1="23" x2="171" y2="45"/>
+                                <line x1="150" y1="24" x2="174" y2="44"/>
+                                <line x1="169" y1="45" x2="191" y2="26"/>
+                                <line x1="171" y1="45" x2="191" y2="32"/>
+                                <line x1="172" y1="44" x2="191" y2="38"/>
+                                <line x1="174" y1="44" x2="191" y2="43"/>
+                            </g>
+                            <!-- Voltage divider chain + decoupling capacitors at final stages -->
+                            <g stroke-width="1" opacity="0.65">
+                                <line x1="39" y1="71" x2="54" y2="71"/>
+                                <rect x="54" y="68" width="16" height="6" rx="1"/>
+                                <line x1="70" y1="71" x2="88" y2="71"/>
+                                <rect x="88" y="68" width="12" height="6" rx="1"/>
+                                <line x1="100" y1="71" x2="116" y2="71"/>
+                                <rect x="116" y="68" width="12" height="6" rx="1"/>
+                                <line x1="128" y1="71" x2="142" y2="71"/>
+                                <rect x="142" y="68" width="12" height="6" rx="1"/>
+                                <line x1="154" y1="71" x2="168" y2="71"/>
+                                <rect x="168" y="68" width="12" height="6" rx="1"/>
+                                <line x1="180" y1="71" x2="194" y2="71"/>
+                                <!-- Parallel capacitors on last two stages -->
+                                <path d="M138 71 V80 H146 M150 80 H158 V71 M146 77 V83 M150 77 V83"/>
+                                <path d="M164 71 V80 H172 M176 80 H184 V71 M172 77 V83 M176 77 V83"/>
+                            </g>
+                            <text x="12" y="74" opacity="0.75">-HV</text>
+                        </svg>
+                    </div>
                 </a>
 
-                <a href="cshine.html#cabling" class="nb-card is-blue block">
-                    <div class="flex items-baseline justify-between gap-3">
-                        <h3 class="text-[0.98rem] font-bold" data-en="Wire" data-zh="线缆">Wire</h3>
-                        <span class="text-[14px] text-muted">→</span>
+                <a href="cshine.html#cabling" class="nb-card is-blue flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[0.98rem] font-bold" data-en="Wire" data-zh="线缆">Wire</h3>
+                            <span class="text-[14px] text-muted">→</span>
+                        </div>
+                        <p class="mt-1.5 text-[0.8rem] leading-[1.65] text-muted"
+                           data-en="HV and signal cabling: SHV, LEMO, first-break-last-make."
+                           data-zh="高压与信号线缆：SHV、LEMO、先断后通。">
+                            HV and signal cabling: SHV, LEMO, first-break-last-make.
+                        </p>
                     </div>
-                    <p class="mt-1.5 text-[0.8rem] leading-[1.65] text-muted"
-                       data-en="HV and signal cabling: SHV, LEMO, first-break-last-make."
-                       data-zh="高压与信号线缆：SHV、LEMO、先断后通。">
-                        HV and signal cabling: SHV, LEMO, first-break-last-make.
-                    </p>
+                    <div class="nb-diagram" aria-hidden="true">
+                        <svg viewBox="0 0 240 86" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Coaxial cross-section -->
+                            <circle cx="44" cy="40" r="25" fill="currentColor" fill-opacity="0.04" stroke-width="1.2"/>
+                            <circle cx="44" cy="40" r="19" stroke-width="1.2" stroke-dasharray="3.5 2.2"/>
+                            <circle cx="44" cy="40" r="13" stroke-width="0.9" opacity="0.45"/>
+                            <circle cx="44" cy="40" r="5" fill="var(--diag-accent)" fill-opacity="0.22" stroke="var(--diag-accent)" stroke-width="1.4"/>
+                            <text x="31" y="79" opacity="0.75">COAX</text>
+
+                            <!-- Divider -->
+                            <line x1="88" y1="14" x2="88" y2="70" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.3"/>
+
+                            <!-- Staggered first-break-last-make connector profile -->
+                            <!-- Plug (left): outer ground sleeve extends farther than recessed live pin -->
+                            <path d="M104 28 H130 V20 H164" stroke-width="1.4"/>
+                            <path d="M104 52 H130 V60 H164" stroke-width="1.4"/>
+                            <line x1="130" y1="28" x2="130" y2="52" stroke-width="1" opacity="0.4"/>
+                            <line x1="104" y1="40" x2="150" y2="40" stroke="var(--diag-accent)" stroke-width="2.4"/>
+
+                            <!-- Receptacle (right): outer ground mates before live socket -->
+                            <path d="M174 20 H208 V28 H228" stroke-width="1.4"/>
+                            <path d="M174 60 H208 V52 H228" stroke-width="1.4"/>
+                            <path d="M188 36 H204 V44 H188" stroke="var(--diag-accent)" stroke-width="1.4" fill="var(--diag-accent)" fill-opacity="0.12"/>
+                            <line x1="204" y1="40" x2="228" y2="40" stroke="var(--diag-accent)" stroke-width="1.6"/>
+
+                            <!-- Stagger alignment guides -->
+                            <line x1="164" y1="14" x2="164" y2="20" stroke-width="0.9" opacity="0.5"/>
+                            <line x1="150" y1="45" x2="150" y2="66" stroke="var(--diag-accent)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.65"/>
+                            <text x="114" y="79" opacity="0.75">GND FIRST · LIVE LAST</text>
+                        </svg>
+                    </div>
                 </a>
             </div>
         </section>
@@ -122,40 +243,114 @@
 
             <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
 
-                <a href="cshine.html#n625" class="nb-card is-amber block">
-                    <div class="flex items-baseline justify-between gap-3">
-                        <h3 class="text-[0.98rem] font-bold font-mono">N625</h3>
-                        <span class="text-[14px] text-muted">→</span>
+                <a href="cshine.html#n625" class="nb-card is-amber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[0.98rem] font-bold font-mono">N625</h3>
+                            <span class="text-[14px] text-muted">→</span>
+                        </div>
+                        <p class="mt-1.5 text-[0.8rem] leading-[1.65] text-muted"
+                           data-en="Quad linear fan-in / fan-out. ±1.6 V, ~4 ns delay."
+                           data-zh="四路线性扇入扇出。±1.6 V，延迟 ~4 ns。">
+                            Quad linear fan-in / fan-out. ±1.6 V, ~4 ns delay.
+                        </p>
                     </div>
-                    <p class="mt-1.5 text-[0.8rem] leading-[1.65] text-muted"
-                       data-en="Quad linear fan-in / fan-out. ±1.6 V, ~4 ns delay."
-                       data-zh="四路线性扇入扇出。±1.6 V，延迟 ~4 ns。">
-                        Quad linear fan-in / fan-out. ±1.6 V, ~4 ns delay.
-                    </p>
+                    <div class="nb-diagram" aria-hidden="true">
+                        <svg viewBox="0 0 240 86" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Input negative analog pulse -->
+                            <path d="M10 42 H28 L33 62 Q42 58 51 42 H84" stroke="var(--diag-accent)" stroke-width="1.5"/>
+                            <path d="M79 39 L84 42 L79 45" stroke="var(--diag-accent)" stroke-width="1.2"/>
+                            <text x="12" y="33" opacity="0.8">IN</text>
+
+                            <!-- Fan-in / fan-out block -->
+                            <rect x="86" y="18" width="44" height="48" rx="4" fill="currentColor" fill-opacity="0.04" stroke-width="1.25"/>
+                            <text x="100" y="39" style="font-size:10px">1→4</text>
+                            <text x="95" y="54" opacity="0.7">~4 ns</text>
+
+                            <!-- 4 identical fan-out outputs -->
+                            <g stroke="var(--diag-accent)" stroke-width="1.25">
+                                <path d="M130 22 H164 L168 33 Q174 31 180 22 H226"/>
+                                <path d="M130 37 H164 L168 48 Q174 46 180 37 H226"/>
+                                <path d="M130 52 H164 L168 63 Q174 61 180 52 H226"/>
+                                <path d="M130 67 H164 L168 78 Q174 76 180 67 H226"/>
+                            </g>
+                        </svg>
+                    </div>
                 </a>
 
-                <a href="cshine.html#cf8000" class="nb-card is-amber block">
-                    <div class="flex items-baseline justify-between gap-3">
-                        <h3 class="text-[0.98rem] font-bold font-mono">CF8000</h3>
-                        <span class="text-[14px] text-muted">→</span>
+                <a href="cshine.html#cf8000" class="nb-card is-amber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[0.98rem] font-bold font-mono">CF8000</h3>
+                            <span class="text-[14px] text-muted">→</span>
+                        </div>
+                        <p class="mt-1.5 text-[0.8rem] leading-[1.65] text-muted"
+                           data-en="Octal constant-fraction discriminator. Timing without walk."
+                           data-zh="八路恒比定时甄别器。消掉走时。">
+                            Octal constant-fraction discriminator. Timing without walk.
+                        </p>
                     </div>
-                    <p class="mt-1.5 text-[0.8rem] leading-[1.65] text-muted"
-                       data-en="Octal constant-fraction discriminator. Timing without walk."
-                       data-zh="八路恒比定时甄别器。消掉走时。">
-                        Octal constant-fraction discriminator. Timing without walk.
-                    </p>
+                    <div class="nb-diagram" aria-hidden="true">
+                        <svg viewBox="0 0 240 86" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Zero baseline -->
+                            <line x1="16" y1="44" x2="146" y2="44" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.35"/>
+                            <text x="8" y="47" opacity="0.65">0</text>
+                            <!-- Inverted 0.4x attenuated copy (above zero) -->
+                            <path d="M20 44 H32 L40 26 Q52 30 68 44 H140" stroke-width="1" stroke-dasharray="3 2.5" opacity="0.48"/>
+                            <!-- Delayed original copy (below zero) -->
+                            <path d="M20 44 H48 L59 74 Q76 66 100 44 H140" stroke-width="1" stroke-dasharray="3 2.5" opacity="0.48"/>
+                            <!-- Bipolar sum waveform crossing zero at x=56 -->
+                            <path d="M20 44 H32 L41 28 L56 44 L67 68 Q84 62 104 44 H140" stroke="var(--diag-accent)" stroke-width="1.6"/>
+                            <!-- Zero-crossing timing marker -->
+                            <line x1="56" y1="15" x2="56" y2="78" stroke="var(--diag-accent)" stroke-width="1" stroke-dasharray="2 2" opacity="0.6"/>
+                            <circle cx="56" cy="44" r="2.6" fill="var(--diag-accent)" stroke="none"/>
+                            <text x="51" y="12" style="fill:var(--diag-accent)">t₀</text>
+
+                            <!-- Arrow to logic output -->
+                            <path d="M148 44 H160 M156 41 L160 44 L156 47" stroke-width="1.1" opacity="0.65"/>
+
+                            <!-- Logic output square pulse -->
+                            <path d="M166 32 H180 V60 H210 V32 H228" stroke="var(--diag-accent)" stroke-width="1.6"/>
+                            <text x="184" y="23" opacity="0.8">LOGIC</text>
+                        </svg>
+                    </div>
                 </a>
 
-                <a href="cshine.html#n914" class="nb-card is-amber block">
-                    <div class="flex items-baseline justify-between gap-3">
-                        <h3 class="text-[0.98rem] font-bold font-mono">N914</h3>
-                        <span class="text-[14px] text-muted">→</span>
+                <a href="cshine.html#n914" class="nb-card is-amber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[0.98rem] font-bold font-mono">N914</h3>
+                            <span class="text-[14px] text-muted">→</span>
+                        </div>
+                        <p class="mt-1.5 text-[0.8rem] leading-[1.65] text-muted"
+                           data-en="8-fold charge preamplifier and discriminator, with linear fan-in."
+                           data-zh="八路电荷前置放大与甄别，带线性扇入。">
+                            8-fold charge preamplifier and discriminator, with linear fan-in.
+                        </p>
                     </div>
-                    <p class="mt-1.5 text-[0.8rem] leading-[1.65] text-muted"
-                       data-en="8-fold charge preamplifier and discriminator, with linear fan-in."
-                       data-zh="八路电荷前置放大与甄别，带线性扇入。">
-                        8-fold charge preamplifier and discriminator, with linear fan-in.
-                    </p>
+                    <div class="nb-diagram" aria-hidden="true">
+                        <svg viewBox="0 0 240 86" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Input narrow PMT current spike -->
+                            <path d="M8 48 H22 L26 68 L32 48 H64" stroke="var(--diag-accent)" stroke-width="1.4"/>
+                            <text x="12" y="38" opacity="0.8">I(t)</text>
+
+                            <!-- Charge-sensitive integrator (op-amp + feedback capacitor) -->
+                            <path d="M64 28 L106 48 L64 68 Z" fill="currentColor" fill-opacity="0.04" stroke-width="1.25"/>
+                            <text x="74" y="52" style="font-size:12px">∫</text>
+                            <path d="M56 48 V14 H80 M80 9 V19 M85 9 V19 M85 14 H112 V48" stroke-width="1.15" opacity="0.75"/>
+
+                            <!-- Output split: OutL (top) and x10 OutH (bottom) -->
+                            <path d="M106 48 H126 V26 H144" stroke-width="1.1" opacity="0.7"/>
+                            <path d="M144 26 L150 18 Q174 20 202 25 H228" stroke="var(--diag-accent)" stroke-width="1.35"/>
+                            <text x="200" y="15" opacity="0.8">OutL</text>
+
+                            <path d="M126 48 V68 H134" stroke-width="1.1" opacity="0.7"/>
+                            <rect x="134" y="60" width="24" height="16" rx="2.5" fill="currentColor" fill-opacity="0.04" stroke-width="1.1"/>
+                            <text x="138" y="71" style="font-size:8px">×10</text>
+                            <path d="M158 68 H164 L170 44 Q194 49 220 66 H228" stroke="var(--diag-accent)" stroke-width="1.65"/>
+                            <text x="200" y="45" style="fill:var(--diag-accent)">OutH</text>
+                        </svg>
+                    </div>
                 </a>
 
                 <div class="nb-slot is-amber">

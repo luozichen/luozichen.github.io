@@ -841,6 +841,43 @@
     box-shadow: 0 10px 30px -24px rgb(146 64 14 / 0.55);
   }
 
+  /* mini schematic diagram inside research hub cards */
+  .nb-diagram {
+    margin-top: 0.9rem;
+    padding-top: 0.7rem;
+    border-top: 1px dashed rgb(var(--border));
+    --diag-accent: rgb(var(--accent));
+  }
+
+  .nb-card.is-blue .nb-diagram {
+    border-top-color: var(--card-blue-line);
+    --diag-accent: rgb(var(--accent));
+  }
+
+  .nb-card.is-amber .nb-diagram {
+    border-top-color: var(--card-amber-line);
+    --diag-accent: var(--head-amber);
+  }
+
+  .nb-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: rgb(var(--fg) / 0.62);
+    transition: color 0.2s ease;
+  }
+
+  .nb-card:hover .nb-diagram svg {
+    color: rgb(var(--fg) / 0.86);
+  }
+
+  .nb-diagram text {
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 8.5px;
+    fill: currentColor;
+    stroke: none;
+  }
+
   /* section marker: a coloured tick before the heading, so no rule is needed */
   .nb-head-blue::before,
   .nb-head-amber::before {
