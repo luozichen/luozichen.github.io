@@ -247,7 +247,7 @@
 
   .nb-prose h3 .num {
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 0.66rem;
+    font-size: 0.74rem;
     font-weight: 400;
     margin-right: 0.55rem;
     vertical-align: 0.12em;
@@ -312,14 +312,14 @@
 
   .nb-module .mf {
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 0.6rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.08em;
     text-align: right;
     color: rgb(var(--muted));
   }
 
-  .nb-module p { font-size: 0.9rem; }
+  .nb-module p { font-size: 0.92rem; }
 
   /* back button at the head of the sidebar */
   .nb-back {
@@ -330,7 +330,7 @@
     border: 1px solid rgb(var(--border));
     border-radius: 3px;
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 10.5px;
+    font-size: 12px;
     letter-spacing: 0.04em;
     color: rgb(var(--muted));
     text-decoration: none;
@@ -344,7 +344,7 @@
 
   /* sidebar table of contents */
   .nb-toc {
-    font-size: 11.5px;
+    font-size: 13px;
     line-height: 1.5;
   }
 
@@ -369,12 +369,12 @@
 
   .nb-toc a.is-sub {
     padding-left: 1rem;
-    font-size: 10.5px;
+    font-size: 12px;
   }
 
   .nb-toc a.is-part {
     margin-top: 0.7rem;
-    font-size: 11px;
+    font-size: 12.5px;
     font-weight: 500;
     letter-spacing: 0.01em;
     color: rgb(var(--fg));
@@ -395,7 +395,7 @@
     align-items: center;
     justify-content: space-between;
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 10.5px;
+    font-size: 12px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: rgb(var(--muted));
@@ -438,8 +438,8 @@
     gap: 2rem;
     padding: 1.2rem 0;
     border-bottom: 1px solid rgb(var(--border));
-    font-size: 0.64rem;
-    letter-spacing: 0.1em;
+    font-size: 0.74rem;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
     color: rgb(var(--muted));
   }
@@ -451,25 +451,25 @@
   .nb-social { display: flex; align-items: center; gap: 0.7rem; }
   .nb-social a { display: flex; align-items: center; color: inherit; }
   .nb-social a:hover { color: rgb(var(--fg)); }
-  .nb-social svg { display: block; height: 13px; width: 13px; fill: currentColor; }
+  .nb-social svg { display: block; height: 14px; width: 14px; fill: currentColor; }
   /* CJK glyphs sit tight against their box, so the label needs its own bearing */
   /* CJK ink sits ~2 px above the centre of a Latin line box, so the characters
      read higher than the icon marks beside them; nudge them onto the icons' centre. */
   .nb-social .rn {
-    font-size: 0.56rem;
+    font-size: 0.66rem;
     letter-spacing: 0;
     text-transform: none;
     line-height: 1;
     padding: 0 0.12rem;
     position: relative;
-    top: 0.18em;
+    top: 0.16em;
   }
 
   /* the footer motto is a sentence, not a label: serif, no tracking, so it does
      not read as another piece of metadata next to the copyright */
   .nb-motto {
     font-family: "Newsreader", Georgia, Cambria, "Microsoft YaHei", "PingFang SC", serif;
-    font-size: 0.68rem;
+    font-size: 0.78rem;
     letter-spacing: 0.005em;
     color: rgb(var(--fg) / 0.78);
   }
@@ -508,7 +508,7 @@
     border: 0;
     color: inherit;
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: 0.95rem;
     line-height: 1;
     padding: 0;
   }
@@ -626,7 +626,7 @@
     position: absolute;
     inset: auto 0 0 0;
     padding: 0.7rem 0.8rem;
-    font-size: 0.62rem;
+    font-size: 0.74rem;
     line-height: 1.45;
     color: rgb(250 249 245 / 0.96);
     background: linear-gradient(transparent, rgb(10 8 6 / 0.75));
@@ -707,17 +707,17 @@
 
   /* the home page rows use the mono label as the heading: give it heading weight */
   .nb-row .nb-eyebrow {
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    color: rgb(var(--fg) / 0.85);
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: rgb(var(--fg) / 0.88);
   }
 
   .nb-more {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     color: rgb(var(--accent));
     text-decoration: none;
     border-bottom: 1px solid transparent;
@@ -795,10 +795,18 @@
 
   /* small mono label above a heading */
   .nb-eyebrow {
-    font-size: 12px;
-    letter-spacing: 0.13em;
+    font-size: 13.5px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgb(var(--fg) / 0.72);
+    color: rgb(var(--fg) / 0.75);
+  }
+
+  /* section headings on hub pages (The Basics, Nuclear Electronics, etc.) */
+  h2.nb-eyebrow {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: rgb(var(--fg) / 0.9);
   }
 
   /* index card used on hubs */
@@ -983,11 +991,11 @@
   .nb-head-amber::before {
     content: "";
     display: inline-block;
-    width: 7px;
-    height: 7px;
+    width: 9px;
+    height: 9px;
     margin-right: 0.6rem;
-    border-radius: 1px;
-    vertical-align: 0.08em;
+    border-radius: 1.5px;
+    vertical-align: 0.06em;
   }
 
   .nb-head-blue::before { background: rgb(var(--accent) / 0.85); }
@@ -1006,7 +1014,7 @@
   /* mono metadata stamp (dates, counts, file hints) */
   .nb-meta {
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 10.5px;
+    font-size: 12px;
     color: rgb(var(--muted));
     white-space: nowrap;
   }
@@ -1025,7 +1033,7 @@
     padding: 0.58rem 1rem;
     border-radius: 4px;
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 500;
     letter-spacing: 0.02em;
     text-decoration: none;
@@ -1084,8 +1092,8 @@
 
   .nb-table thead tr {
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 10.5px;
-    letter-spacing: 0.1em;
+    font-size: 12px;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
     color: rgb(var(--muted));
     border-bottom: 1px solid rgb(var(--stone-300));
@@ -1127,7 +1135,7 @@
     background-color: transparent;
     color: rgb(var(--muted));
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 11px;
+    font-size: 12.5px;
     letter-spacing: 0.03em;
     cursor: pointer;
     transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
@@ -1183,7 +1191,7 @@
     background-color: rgb(var(--accent) / 0.07);
     color: rgb(var(--accent));
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 9.5px;
+    font-size: 11px;
     font-weight: 500;
     line-height: 1.4;
   }
@@ -1222,7 +1230,7 @@
     background-color: rgb(var(--surface));
     color: rgb(var(--muted));
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 10px;
+    font-size: 11.5px;
     cursor: pointer;
     transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
   }

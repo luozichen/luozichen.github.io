@@ -2,9 +2,10 @@
  *
  * The page background is a 24 px lattice with a stronger line every 48 px, drawn
  * in CSS (assets/input.css) and masked by the opaque content column. This paints
- * the same lattice behind everything and bends it toward the pointer, so the
- * margins read as a sheet with a mass sitting on it. It also drifts slowly, so the
- * page looks like it is travelling over that sheet.
+ * the same lattice behind everything and bends it toward the pointer (or pushes
+ * it away when clicking or holding on the background), so the margins read as a
+ * sheet with a mass or charge sitting on it. It also drifts slowly, so the page
+ * looks like it is travelling over that sheet.
  *
  * Two renderers, same look:
  *
@@ -28,12 +29,16 @@
     /* Geometry. STEP must match the CSS grid in assets/input.css. */
     var STEP = 24;                      // lattice pitch, CSS px
     var DRIFT_X = 11, DRIFT_Y = 7;      // px/s: a cell every ~2 s on the diagonal
-    var TAU_POS = 0.055, TAU_STR = 0.09; // easing time constants, seconds
+    var TAU_POS = 0.055, TAU_STR = 0.09, TAU_STR_REPEL = 0.055; // easing time constants, seconds
     var SNAP = 0.5;                     // closer than this the well sits on the cursor
     var SAMPLE = 4;                     // 2D only: px between samples near the well
     var MARGIN = 48;                    // 2D flat Path2D overshoot for drift wrap
-    var CAP = 0.62;                     // a point never moves further than this share of r
-    var INV_ONE_MINUS_CAP = 1 / (1 - CAP);
+    var CAP = 0.62;                     // attractive cap: a point never pulls closer than (1-CAP)*r
+    var ONE_MINUS_CAP = 1 - CAP;
+    var INV_ONE_MINUS_CAP = 1 / ONE_MINUS_CAP;
+    var REP_CAP = CAP * INV_ONE_MINUS_CAP; // exact reciprocal expansion cap for repulsion
+    var REPEL_STRENGTH = -1.35;         // outward push multiplier while clicking/holding
+    var REPEL_PULSE_MS = 340;           // minimum repulsion hold so quick clicks still pop
     var IDLE_FRAME_MS = 1000 / 30;      // 30 fps while only drifting (full Hz while warping)
 
     var CORE = 280, RMAX = 896, PULL = 42;   // well shape, set by resize()
@@ -42,7 +47,8 @@
     var ox = 0, oy = 0;                 // lattice offset, unwrapped; only the modulo is drawn
     var tx = -1e6, ty = -1e6;           // pointer
     var cx = tx, cy = ty;               // eased centre of the well
-    var ts = 0, cs = 0;                 // target / eased strength
+    var ts = 0, cs = 0;                 // target / eased strength (+ attract, - repel)
+    var pointerIn = false, pressing = false, repelUntil = 0;
     var raf = 0, lastT = 0, lastDraw = 0, activeUntil = 0, sampleFrom = 0;
     var frameTimes = [], quality = 'high';
     var visibleRects = [];              // CSS-px rects [x, y, w, h] not occluded by .nb-wrap
@@ -144,34 +150,51 @@
     uniform vec2  uOffset;
     uniform vec2  uCentre;
     uniform float uStrength;
-    uniform float uPull, uRMax, uRMax2, uInvCore2, uInvRMax2, uSumInv2, uInvOneMinusCap;
+    uniform float uPull, uRMax, uRMax2, uInvCore2, uInvRMax2, uSumInv2, uOneMinusCap, uInvOneMinusCap;
     uniform float uDpr;
     uniform vec3  uBg, uStrongInk, uFaintInk;
     uniform float uStrongAlpha, uFaintAlpha;
     out vec4 outColor;
 
-    /* Exact inverse of f(r) = max(r - g(r), (1 - CAP) * r):
-       since both branches are strictly increasing, f^{-1}(r') = min(h1^{-1}(r'), r'/(1-CAP)).
-       Three Newton steps on h1(r) = r - g(r) = r' reach float machine precision. */
+    /* Exact inverse of the radial warp:
+       - Attractive (a > 0): f(r) = max(r - g(r), (1 - CAP) * r)
+         -> f^{-1}(r') = min(h^{-1}(r'), r' / (1 - CAP))
+       - Repulsive  (a < 0): f(r) = min(r - g(r), r / (1 - CAP))
+         -> f^{-1}(r') = max(h^{-1}(r'), r' * (1 - CAP))
+       Newton steps on h(r) = r - g(r) = r' reach float machine precision. */
     vec2 unwarp(vec2 q) {
-        if (uStrength < 0.001) return q;
+        if (abs(uStrength) < 0.001) return q;
         vec2 d = q - uCentre;
         float rp2 = dot(d, d);
         if (rp2 >= uRMax2) return q;
         float rp = sqrt(rp2);
-        if (rp < 0.001) return uCentre + d * uInvOneMinusCap;
-
         float a = uPull * uStrength;
-        float r = min(rp + a * (1.0 - rp2 * uInvRMax2) / (1.0 + rp2 * uInvCore2), uRMax);
-        for (int i = 0; i < 3; i++) {
-            float r2 = r * r;
-            float denom = 1.0 + r2 * uInvCore2;
-            float g = a * (1.0 - r2 * uInvRMax2) / denom;
-            float dh = 1.0 + 2.0 * a * r * uSumInv2 / (denom * denom);
-            r -= (r - g - rp) / dh;
+
+        if (a > 0.0) {
+            if (rp < 0.001) return uCentre + d * uInvOneMinusCap;
+            float r = min(rp + a * (1.0 - rp2 * uInvRMax2) / (1.0 + rp2 * uInvCore2), uRMax);
+            for (int i = 0; i < 3; i++) {
+                float r2 = r * r;
+                float denom = 1.0 + r2 * uInvCore2;
+                float g = a * (1.0 - r2 * uInvRMax2) / denom;
+                float dh = 1.0 + 2.0 * a * r * uSumInv2 / (denom * denom);
+                r -= (r - g - rp) / dh;
+            }
+            r = min(r, rp * uInvOneMinusCap);
+            return uCentre + d * (r / rp);
+        } else {
+            if (rp < 0.001) return uCentre + d * uOneMinusCap;
+            float r = max(0.0, rp + a * (1.0 - rp2 * uInvRMax2) / (1.0 + rp2 * uInvCore2));
+            for (int i = 0; i < 4; i++) {
+                float r2 = r * r;
+                float denom = 1.0 + r2 * uInvCore2;
+                float g = a * (1.0 - r2 * uInvRMax2) / denom;
+                float dh = 1.0 + 2.0 * a * r * uSumInv2 / (denom * denom);
+                r = max(0.0, r - (r - g - rp) / dh);
+            }
+            r = max(r, rp * uOneMinusCap);
+            return uCentre + d * (r / rp);
         }
-        r = min(r, rp * uInvOneMinusCap);
-        return uCentre + d * (r / rp);
     }
 
     void main() {
@@ -250,6 +273,7 @@
             gl.uniform1f(U.uInvCore2, invCore2);
             gl.uniform1f(U.uInvRMax2, invRMax2);
             gl.uniform1f(U.uSumInv2, invCore2 + invRMax2);
+            gl.uniform1f(U.uOneMinusCap, ONE_MINUS_CAP);
             gl.uniform1f(U.uInvOneMinusCap, INV_ONE_MINUS_CAP);
         }
 
@@ -266,7 +290,7 @@
 
             U = {};
             ['uRes', 'uOffset', 'uCentre', 'uStrength', 'uPull', 'uRMax', 'uRMax2',
-             'uInvCore2', 'uInvRMax2', 'uSumInv2', 'uInvOneMinusCap', 'uDpr',
+             'uInvCore2', 'uInvRMax2', 'uSumInv2', 'uOneMinusCap', 'uInvOneMinusCap', 'uDpr',
              'uBg', 'uStrongInk', 'uFaintInk', 'uStrongAlpha', 'uFaintAlpha'
             ].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
@@ -361,8 +385,13 @@
             if (r < 0.5 || r > RMAX) { out[0] = px; out[1] = py; return; }
             var fall = 1 - (r / RMAX) * (r / RMAX);
             var m = PULL * cs * fall / (1 + (r / CORE) * (r / CORE));
-            var cap = r * CAP;
-            if (m > cap) m = cap;
+            if (m >= 0) {
+                var cap = r * CAP;
+                if (m > cap) m = cap;
+            } else {
+                var rcap = r * REP_CAP;
+                if (m < -rcap) m = -rcap;
+            }
             out[0] = px - (dx / r) * m;
             out[1] = py - (dy / r) * m;
         }
@@ -448,7 +477,7 @@
                 }
                 ctx.clip();
 
-                if (cs <= 0.002) {
+                if (Math.abs(cs) <= 0.002) {
                     if (!flat) buildFlat();
                     ctx.setTransform(dpr, 0, 0, dpr, oxm * dpr, oym * dpr);
                     ctx.strokeStyle = colours.strong;
@@ -519,15 +548,20 @@
     }
 
     function isActivelyWarping(now) {
-        if (now < activeUntil) return true;
+        if (pressing || now < repelUntil || now < activeUntil) return true;
         if (Math.abs(ts - cs) > 0.005) return true;
-        if (cs > 0.002 && (Math.abs(tx - cx) > SNAP || Math.abs(ty - cy) > SNAP)) return true;
+        if (Math.abs(cs) > 0.002 && (Math.abs(tx - cx) > SNAP || Math.abs(ty - cy) > SNAP)) return true;
         return false;
     }
 
     function frame(now) {
         raf = 0;
         if (!hasVisible || document.hidden) return;
+
+        if (!pressing && ts < 0 && now >= repelUntil) {
+            ts = pointerIn ? 1 : 0;
+            activeUntil = Math.max(activeUntil, now + 250);
+        }
 
         var active = isActivelyWarping(now);
         if (!active && lastDraw && (now - lastDraw) < IDLE_FRAME_MS) {
@@ -556,11 +590,11 @@
         var kp = 1 - Math.exp(-dt / TAU_POS);
         cx += (tx - cx) * kp;
         cy += (ty - cy) * kp;
-        var ks = 1 - Math.exp(-dt / TAU_STR);
+        var ks = 1 - Math.exp(-dt / (ts < 0 ? TAU_STR_REPEL : TAU_STR));
         cs += (ts - cs) * ks;
         if (Math.abs(tx - cx) < SNAP) cx = tx;
         if (Math.abs(ty - cy) < SNAP) cy = ty;
-        if (Math.abs(ts - cs) < 0.01) cs = ts;
+        if (Math.abs(ts - cs) < 0.005) cs = ts;
 
         renderer.draw();
         raf = requestAnimationFrame(frame);
@@ -576,15 +610,44 @@
 
     function onMove(e) {
         if (e.pointerType === 'touch') return;
+        pointerIn = true;
         tx = e.clientX;
         ty = e.clientY;
         if (cs === 0) { cx = tx; cy = ty; }   // start under the pointer, not across the page
-        ts = 1;
-        activeUntil = performance.now() + 250;
+        var now = performance.now();
+        ts = (pressing || now < repelUntil) ? REPEL_STRENGTH : 1;
+        activeUntil = now + 250;
+        kick();
+    }
+
+    function onDown(e) {
+        if (e.pointerType === 'touch' || e.button !== 0) return;
+        if (e.target && e.target.closest && e.target.closest('a, button, input, textarea, select, summary, label, [role="button"]')) return;
+        pointerIn = true;
+        pressing = true;
+        tx = e.clientX;
+        ty = e.clientY;
+        if (cs === 0) { cx = tx; cy = ty; }
+        var now = performance.now();
+        repelUntil = now + REPEL_PULSE_MS;
+        ts = REPEL_STRENGTH;
+        activeUntil = repelUntil + 350;
+        kick();
+    }
+
+    function onUp() {
+        if (!pressing) return;
+        pressing = false;
+        var now = performance.now();
+        if (now >= repelUntil) ts = pointerIn ? 1 : 0;
+        activeUntil = Math.max(activeUntil, now + 250);
         kick();
     }
 
     function onLeave() {
+        pointerIn = false;
+        pressing = false;
+        repelUntil = 0;
         ts = 0;
         activeUntil = performance.now() + 250;
         kick();
@@ -613,6 +676,9 @@
         new ResizeObserver(scheduleResize).observe(document.body);
     }
     addEventListener('pointermove', onMove, { passive: true });
+    addEventListener('pointerdown', onDown, { passive: true });
+    addEventListener('pointerup', onUp, { passive: true });
+    addEventListener('pointercancel', onUp, { passive: true });
     document.addEventListener('pointerleave', onLeave, { passive: true });
     addEventListener('blur', onLeave);
     document.addEventListener('visibilitychange', function () {
