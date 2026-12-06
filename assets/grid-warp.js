@@ -48,7 +48,7 @@
     var tx = -1e6, ty = -1e6;           // pointer
     var cx = tx, cy = ty;               // eased centre of the well
     var ts = 0, cs = 0;                 // target / eased strength (+ attract, - repel)
-    var pointerIn = false, pressing = false, repelUntil = 0;
+    var pointerIn = false, pressing = false, bgDrag = false, repelUntil = 0;
     var raf = 0, lastT = 0, lastDraw = 0, activeUntil = 0, sampleFrom = 0;
     var frameTimes = [], quality = 'high';
     var visibleRects = [];              // CSS-px rects [x, y, w, h] not occluded by .nb-wrap
@@ -636,6 +636,7 @@
     }
 
     function onUp() {
+        bgDrag = false;
         if (!pressing) return;
         pressing = false;
         var now = performance.now();
@@ -647,10 +648,26 @@
     function onLeave() {
         pointerIn = false;
         pressing = false;
+        bgDrag = false;
         repelUntil = 0;
         ts = 0;
         activeUntil = performance.now() + 250;
         kick();
+    }
+
+    /* Prevent text-selection drag when pressing/holding on the background grid
+       outside .nb-wrap, while keeping normal selection inside the page column. */
+    function onMouseDown(e) {
+        if (e.button !== 0) return;
+        if (e.target && e.target.closest && e.target.closest('.nb-wrap')) return;
+        bgDrag = true;
+        var sel = window.getSelection && window.getSelection();
+        if (sel && sel.rangeCount) sel.removeAllRanges();
+        e.preventDefault();
+    }
+
+    function onSelectStart(e) {
+        if (bgDrag) e.preventDefault();
     }
 
     renderer = makeWebGL() || make2D();
@@ -679,6 +696,9 @@
     addEventListener('pointerdown', onDown, { passive: true });
     addEventListener('pointerup', onUp, { passive: true });
     addEventListener('pointercancel', onUp, { passive: true });
+    addEventListener('mousedown', onMouseDown);
+    addEventListener('mouseup', onUp, { passive: true });
+    document.addEventListener('selectstart', onSelectStart);
     document.addEventListener('pointerleave', onLeave, { passive: true });
     addEventListener('blur', onLeave);
     document.addEventListener('visibilitychange', function () {
