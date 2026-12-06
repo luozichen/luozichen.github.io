@@ -103,11 +103,12 @@
         </footer>
     </div>
 
-    <a class="nb-totop mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
 
     <!-- Image Zoom Modal -->
-    <div id="image-modal" onclick="closeImageModal()" class="fixed inset-0 bg-black/85 hidden items-center justify-center z-50 cursor-zoom-out opacity-0 transition-opacity duration-200">
-        <img id="modal-img" alt="Fullscreen preview" class="max-w-[90%] max-h-[90%] object-contain rounded border border-border shadow-2xl">
+    <div id="image-modal" role="dialog" aria-modal="true" aria-label="Image preview" onclick="closeImageModal()" class="fixed inset-0 bg-black/85 hidden items-center justify-center z-50 cursor-zoom-out opacity-0 transition-opacity duration-200 p-4">
+        <button id="modal-close" type="button" onclick="event.stopPropagation(); closeImageModal();" aria-label="Close preview" class="absolute top-4 right-4 px-2.5 py-1 rounded border border-white/25 bg-black/60 text-white/90 hover:text-white hover:border-white/50 font-mono text-xs cursor-pointer">ESC ×</button>
+        <img id="modal-img" alt="Fullscreen preview" onclick="event.stopPropagation()" class="max-w-[90%] max-h-[90%] object-contain rounded border border-border shadow-2xl cursor-default">
     </div>
 
     <!-- Scripting for Feed Handling -->
@@ -289,13 +290,19 @@
                     permalink.className = 'nb-permalink';
                     permalink.title = lang === 'zh' ? '复制直达链接' : 'Copy link to post';
                     permalink.textContent = dateStr;
+                    let copyTimer = 0;
                     permalink.addEventListener('click', () => {
                         highlightedPostId = validId;
                         document.querySelectorAll('.nb-post.is-target').forEach(el => el.classList.remove('is-target'));
                         postEl.classList.add('is-target');
                         const url = window.location.origin + window.location.pathname + '#' + validId;
                         if (navigator.clipboard && navigator.clipboard.writeText) {
-                            navigator.clipboard.writeText(url).catch(() => {});
+                            navigator.clipboard.writeText(url).then(() => {
+                                const nowZh = currentLang() === 'zh';
+                                permalink.textContent = nowZh ? '已复制链接' : 'Link copied';
+                                clearTimeout(copyTimer);
+                                copyTimer = setTimeout(() => { permalink.textContent = dateStr; }, 1400);
+                            }).catch(() => {});
                         }
                     });
                     metaRow.appendChild(permalink);
@@ -324,13 +331,18 @@
                 if (isSafeImagePath(post.image)) {
                     const imgWrap = document.createElement('div');
                     imgWrap.className = 'mt-3 border border-border rounded overflow-hidden max-w-md bg-surface flex justify-center';
+                    const imgBtn = document.createElement('button');
+                    imgBtn.type = 'button';
+                    imgBtn.className = 'block w-full p-0 border-0 bg-transparent cursor-zoom-in flex justify-center';
+                    imgBtn.setAttribute('aria-label', lang === 'zh' ? '放大查看图片' : 'Zoom image');
                     const img = document.createElement('img');
                     img.src = post.image;
                     img.alt = 'Post attachment';
                     img.loading = 'lazy';
-                    img.className = 'max-w-full h-auto max-h-[28rem] object-contain cursor-zoom-in hover:opacity-95 transition-opacity duration-150';
-                    img.addEventListener('click', () => openImageModal(post.image));
-                    imgWrap.appendChild(img);
+                    img.className = 'max-w-full h-auto max-h-[28rem] object-contain hover:opacity-95 transition-opacity duration-150';
+                    imgBtn.addEventListener('click', () => openImageModal(post.image, imgBtn));
+                    imgBtn.appendChild(img);
+                    imgWrap.appendChild(imgBtn);
                     postEl.appendChild(imgWrap);
                 }
 
@@ -373,25 +385,32 @@
                 day: 'numeric'
             }).format(date);
 
-            // Timezone suffix abbreviation (CST, JST, GMT, BST, ...)
+            // Timezone suffix abbreviation (CST, SGT, JST, GMT, BST, UTC, ...)
             let tzName = ' CST';
-            try {
-                const parts = new Intl.DateTimeFormat('en-GB', {
-                    timeZone: targetTz,
-                    timeZoneName: 'short'
-                }).formatToParts(date);
-                const tzPart = parts.find(p => p.type === 'timeZoneName');
-                if (tzPart) {
-                    let val = tzPart.value;
-                    if (val === 'GMT+8' || val === 'GMT+08:00') val = 'CST';
-                    else if (val === 'GMT+9' || val === 'GMT+09:00') val = 'JST';
-                    else if (val === 'GMT+1' || val === 'GMT+01:00') val = 'BST';
-                    else if (val === 'GMT' || val === 'GMT+0' || val === 'GMT+00:00') val = 'GMT';
-                    tzName = ` ${val}`;
+            const TZ_ABBR = {
+                'Asia/Shanghai': 'CST',
+                'Asia/Singapore': 'SGT',
+                'Asia/Tokyo': 'JST',
+                'UTC': 'UTC'
+            };
+            if (TZ_ABBR[targetTz]) {
+                tzName = ` ${TZ_ABBR[targetTz]}`;
+            } else {
+                try {
+                    const parts = new Intl.DateTimeFormat('en-GB', {
+                        timeZone: targetTz,
+                        timeZoneName: 'short'
+                    }).formatToParts(date);
+                    const tzPart = parts.find(p => p.type === 'timeZoneName');
+                    if (tzPart) {
+                        let val = tzPart.value;
+                        if (val === 'GMT+1' || val === 'GMT+01:00') val = 'BST';
+                        else if (val === 'GMT' || val === 'GMT+0' || val === 'GMT+00:00') val = 'GMT';
+                        tzName = ` ${val}`;
+                    }
+                } catch (e) {
+                    if (targetTz === 'Europe/London') tzName = ' GMT/BST';
                 }
-            } catch (e) {
-                if (targetTz === 'Asia/Tokyo') tzName = ' JST';
-                else if (targetTz === 'Europe/London') tzName = ' GMT/BST';
             }
 
             return lang === 'zh'
@@ -412,15 +431,20 @@
         }
 
         // Lightbox Zoom Modal triggers
-        function openImageModal(src) {
+        let modalTriggerEl = null;
+
+        function openImageModal(src, triggerEl) {
             if (!isSafeImagePath(src)) return;
+            modalTriggerEl = triggerEl || document.activeElement;
             const modal = document.getElementById('image-modal');
             const img = document.getElementById('modal-img');
+            const closeBtn = document.getElementById('modal-close');
             img.src = src;
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             setTimeout(() => {
                 modal.classList.remove('opacity-0');
+                if (closeBtn) closeBtn.focus();
             }, 10);
         }
 
@@ -431,6 +455,10 @@
             setTimeout(() => {
                 modal.classList.remove('flex');
                 modal.classList.add('hidden');
+                if (modalTriggerEl && typeof modalTriggerEl.focus === 'function') {
+                    modalTriggerEl.focus();
+                }
+                modalTriggerEl = null;
             }, 200);
         }
 

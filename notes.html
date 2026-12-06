@@ -281,7 +281,7 @@
         </footer>
     </div>
 
-    <a class="nb-totop mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
 
     <script>
         // Fetch the PDF as a blob so the file keeps its /articles/ path out of search results
@@ -314,7 +314,6 @@
                 } else {
                     window.location.href = url;
                 }
-                setTimeout(() => URL.revokeObjectURL(url), 60000);
             } catch (error) {
                 if (win) win.close();
                 if (errEl) {

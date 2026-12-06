@@ -5,19 +5,33 @@
     const root = document.documentElement;
     const btn = document.getElementById('theme-toggle');
 
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+
     function current() {
         const set = root.getAttribute('data-theme');
         if (set === 'dark' || set === 'light') return set;
         return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
+    function syncThemeMeta(mode) {
+        if (themeMeta) {
+            themeMeta.setAttribute('content', mode === 'dark' ? '#141210' : '#faf9f5');
+        }
+    }
+
     function label() {
+        const mode = current();
+        syncThemeMeta(mode);
         if (!btn) return;
-        const next = current() === 'dark' ? 'light' : 'dark';
+        const next = mode === 'dark' ? 'light' : 'dark';
+        const zh = root.lang === 'zh';
         // NB: do not write data-zh/data-en here - changeLang() would then replace
         // the glyph with the label text.
-        btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
-        btn.setAttribute('title', 'Switch to ' + next + ' mode');
+        const text = zh
+            ? (next === 'dark' ? '切换到深色模式' : '切换到浅色模式')
+            : ('Switch to ' + next + ' mode');
+        btn.setAttribute('aria-label', text);
+        btn.setAttribute('title', text);
     }
 
     window.toggleTheme = function () {
@@ -28,10 +42,13 @@
     };
 
     label();
+    window.addEventListener('nb:langchange', label);
 
     // follow the system only until the visitor makes a choice
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
-        if (!localStorage.getItem('theme')) label();
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) { /* private mode */ }
+        if (!saved) label();
     });
 })();
 
@@ -69,28 +86,40 @@
     addEventListener('scroll', () => t.classList.toggle('on', scrollY > 600), { passive: true });
 })();
 
-/* Sidebar TOC scroll-spy: highlights the active section heading while reading. */
+/* Sidebar & mobile TOC scroll-spy: highlights the active section heading while reading. */
 (function () {
     var links = Array.prototype.slice.call(document.querySelectorAll('.nb-toc a[href^="#"]'));
     if (!links.length) return;
 
-    var items = links.map(function (a) {
+    var byId = Object.create(null);
+    var items = [];
+    links.forEach(function (a) {
         var id = a.getAttribute('href').slice(1);
-        return { link: a, target: id ? document.getElementById(id) : null };
-    }).filter(function (it) { return it.target; });
+        var target = id ? document.getElementById(id) : null;
+        if (!target) return;
+        if (!byId[id]) {
+            byId[id] = { id: id, target: target, links: [] };
+            items.push(byId[id]);
+        }
+        byId[id].links.push(a);
+    });
     if (!items.length) return;
 
-    var current = null;
-    function setActive(link) {
-        if (link === current) return;
-        if (current) {
-            current.classList.remove('is-active');
-            current.removeAttribute('aria-current');
+    var currentId = null;
+    function setActive(id) {
+        if (id === currentId) return;
+        if (currentId && byId[currentId]) {
+            byId[currentId].links.forEach(function (a) {
+                a.classList.remove('is-active');
+                a.removeAttribute('aria-current');
+            });
         }
-        current = link;
-        if (current) {
-            current.classList.add('is-active');
-            current.setAttribute('aria-current', 'location');
+        currentId = id;
+        if (currentId && byId[currentId]) {
+            byId[currentId].links.forEach(function (a) {
+                a.classList.add('is-active');
+                a.setAttribute('aria-current', 'location');
+            });
         }
     }
 
@@ -99,14 +128,14 @@
         queued = false;
         var atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24);
         if (atBottom) {
-            setActive(items[items.length - 1].link);
+            setActive(items[items.length - 1].id);
             return;
         }
-        var active = items[0].link;
+        var active = items[0].id;
         var cutoff = 120;
         for (var i = 0; i < items.length; i++) {
             if (items[i].target.getBoundingClientRect().top <= cutoff) {
-                active = items[i].link;
+                active = items[i].id;
             }
         }
         setActive(active);
@@ -121,7 +150,12 @@
     addEventListener('scroll', schedule, { passive: true });
     addEventListener('resize', schedule, { passive: true });
     links.forEach(function (a) {
-        a.addEventListener('click', function () { setActive(a); });
+        a.addEventListener('click', function () {
+            var id = a.getAttribute('href').slice(1);
+            if (byId[id]) setActive(id);
+            var details = a.closest('details.nb-toc-mobile');
+            if (details) details.open = false;
+        });
     });
     update();
 })();

@@ -30,6 +30,8 @@
   --card-blue-line: rgb(29 78 216 / 0.22);
   --card-amber-fill: rgb(180 83 9 / 0.05);
   --card-amber-line: rgb(180 83 9 / 0.22);
+  --card-amber-hover: rgb(180 83 9 / 0.5);
+  --head-amber: rgb(180 83 9 / 0.85);
 
   /* semantic category badge tokens */
   --badge-amber-fg: #92400e;
@@ -71,6 +73,8 @@
   --card-blue-line: rgb(147 180 255 / 0.26);
   --card-amber-fill: rgb(251 191 36 / 0.06);
   --card-amber-line: rgb(251 191 36 / 0.24);
+  --card-amber-hover: rgb(251 191 36 / 0.52);
+  --head-amber: rgb(251 191 36 / 0.85);
   --danger: 248 113 113;
 
   --badge-amber-fg: #fcd34d;
@@ -110,6 +114,8 @@
     --card-blue-line: rgb(147 180 255 / 0.26);
     --card-amber-fill: rgb(251 191 36 / 0.06);
     --card-amber-line: rgb(251 191 36 / 0.24);
+    --card-amber-hover: rgb(251 191 36 / 0.52);
+    --head-amber: rgb(251 191 36 / 0.85);
     --danger: 248 113 113;
 
     --badge-amber-fg: #fcd34d;
@@ -372,6 +378,44 @@
     font-weight: 500;
     letter-spacing: 0.01em;
     color: rgb(var(--fg));
+  }
+
+  /* collapsible table of contents on smaller screens */
+  .nb-toc-mobile {
+    border: 1px solid rgb(var(--border));
+    border-radius: 4px;
+    background-color: rgb(var(--surface));
+    padding: 0.65rem 0.9rem;
+  }
+
+  .nb-toc-mobile summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+
+  .nb-toc-mobile summary::-webkit-details-marker { display: none; }
+
+  .nb-toc-mobile summary::after {
+    content: "+";
+    font-size: 13px;
+    line-height: 1;
+    color: rgb(var(--muted));
+  }
+
+  .nb-toc-mobile[open] summary::after { content: "−"; }
+
+  .nb-toc-mobile .nb-toc {
+    margin-top: 0.6rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgb(var(--border));
   }
 
   /* one link style across the site */
@@ -658,6 +702,7 @@
     color: rgb(var(--muted));
     display: grid;
     place-items: center;
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
     font-size: 0.78rem;
     text-decoration: none;
     opacity: 0;
@@ -743,7 +788,7 @@
   }
 
   .nb-card.is-amber:hover {
-    border-color: rgb(180 83 9 / 0.5);
+    border-color: var(--card-amber-hover);
     box-shadow: 0 10px 30px -24px rgb(146 64 14 / 0.55);
   }
 
@@ -759,8 +804,8 @@
     vertical-align: 0.08em;
   }
 
-  .nb-head-blue::before { background: rgb(29 78 216 / 0.8); }
-  .nb-head-amber::before { background: rgb(180 83 9 / 0.85); }
+  .nb-head-blue::before { background: rgb(var(--accent) / 0.85); }
+  .nb-head-amber::before { background: var(--head-amber); }
 
   /* empty slot on the research hub: a place for the next note */
   .nb-slot {
@@ -1039,10 +1084,6 @@
 
 ::view-transition-new(root) {
   animation: nb-fade-in 0.24s ease both;
-}
-
-@keyframes nb-fade-out {
-  to { opacity: 0; }
 }
 
 @keyframes nb-fade-in {

@@ -485,9 +485,6 @@
         if (median <= 0.020) return;
         quality = 'low';
         SAMPLE = 7;
-        CORE = Math.round(CORE * 0.8);
-        RMAX = Math.round(RMAX * 0.8);
-        PULL = Math.round(PULL * 0.85);
         resize();
     }
 
@@ -500,14 +497,15 @@
 
         var strip = computeVisibleRects();
 
-        if (quality === 'high') {
-            /* Size the well to the strip it is visible in: 265 px at 1600 wide,
-               105 px at 1280, where a fixed 900 px well would hide behind the
-               column. */
-            CORE = Math.max(110, Math.min(280, strip * 0.95));
-            RMAX = CORE * 3.2;
-            PULL = 42 * (CORE / 280);
-        }
+        /* Size the well to the strip it is visible in: 265 px at 1600 wide,
+           105 px at 1280, where a fixed 900 px well would hide behind the
+           column. Low quality trims radius and pull proportionally on resize too. */
+        var baseCore = Math.max(110, Math.min(280, strip * 0.95));
+        var scale = quality === 'low' ? 0.8 : 1;
+        var pullScale = quality === 'low' ? 0.85 : 1;
+        CORE = baseCore * scale;
+        RMAX = CORE * 3.2;
+        PULL = 42 * (baseCore / 280) * pullScale;
 
         if (!renderer) return;
         renderer.canvas.style.display = hasVisible ? '' : 'none';

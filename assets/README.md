@@ -7,7 +7,8 @@ in this folder — no CDN, no `node_modules`.
 |---|---|
 | `input.css` | design tokens (CSS vars, light + dark), base reset, the `nb-*` components. **Edit this, not `site.css`.** |
 | `site.css` | generated, minified Tailwind build. Committed so GitHub Pages can serve it. |
-| `site.js` | theme toggle (`toggleTheme()`); loaded with `defer` on every page. |
+| `site.js` | theme toggle, bilingual switching, footer email/timestamp, scroll-reveal, TOC scroll-spy, and visit ping; loaded with `defer` on every page. |
+| `grid-warp.js` | WebGL2 / Canvas 2D drifting graph-paper background that warps toward the cursor (`?warp=off` disables it). |
 
 ## Rebuilding site.css
 
