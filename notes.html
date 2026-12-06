@@ -95,10 +95,10 @@
                                 An intuitive look at electric charge, Coulomb's law, and gauge invariance. Available in English and Chinese.
                             </p>
                         </div>
-                        <div class="pt-2.5 flex items-center gap-3 text-[11px] font-mono border-t border-border">
-                            <a href="#" onclick="viewPaper('en-electric-charge.dat'); return false;" class="nb-link" data-en="English PDF" data-zh="英文 PDF">English PDF</a>
+                        <div class="pt-2.5 flex flex-wrap items-center gap-3 text-[11px] font-mono border-t border-border">
+                            <a href="#" onclick="viewPaper('en-electric-charge.dat', this); return false;" class="nb-link" data-en="English PDF · 13 pp" data-zh="英文 PDF · 13 页">English PDF · 13 pp</a>
                             <span class="text-muted/40" aria-hidden="true">/</span>
-                            <a href="#" onclick="viewPaper('cn-electric-charge.dat'); return false;" class="nb-link" data-en="中文 PDF" data-zh="中文 PDF">中文 PDF</a>
+                            <a href="#" onclick="viewPaper('cn-electric-charge.dat', this); return false;" class="nb-link" data-en="中文 PDF · 13 pp" data-zh="中文 PDF · 13 页">中文 PDF · 13 pp</a>
                         </div>
                     </div>
                 </div>
@@ -111,7 +111,7 @@
                 <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
 
                     <!-- 1. Canonical vs Path Integral Quantization -->
-                    <a href="#" onclick="viewPaper('正则量子化与路径积分量子化.dat'); return false;" class="nb-card flex flex-col justify-between gap-2">
+                    <a href="#" onclick="viewPaper('正则量子化与路径积分量子化.dat', this); return false;" class="nb-card flex flex-col justify-between gap-2">
                         <div>
                             <div class="flex items-baseline justify-between gap-3">
                                 <h3 class="text-[0.98rem] font-bold"
@@ -125,11 +125,14 @@
                                 Derivations comparing canonical operator quantization with Feynman's path integral formulation in non-relativistic quantum mechanics.
                             </p>
                         </div>
-                        <span class="text-[11px] font-mono text-primary/80 pt-1" data-en="Open PDF →" data-zh="打开 PDF →">Open PDF →</span>
+                        <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[11px]">
+                            <span class="nb-meta" data-en="ZH · PDF · 16 pp" data-zh="中文 · PDF · 16 页">ZH · PDF · 16 pp</span>
+                            <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">Open →</span>
+                        </div>
                     </a>
 
                     <!-- 2. Black Hole Thermodynamics -->
-                    <a href="#" onclick="viewPaper('A_Brief_Overview_of_Black_Hole_Thermodynamics (2).dat'); return false;" class="nb-card flex flex-col justify-between gap-2">
+                    <a href="#" onclick="viewPaper('A_Brief_Overview_of_Black_Hole_Thermodynamics (2).dat', this); return false;" class="nb-card flex flex-col justify-between gap-2">
                         <div>
                             <div class="flex items-baseline justify-between gap-3">
                                 <h3 class="text-[0.98rem] font-bold"
@@ -143,11 +146,14 @@
                                 A brief survey of the four laws of black hole mechanics, Bekenstein–Hawking entropy, and Hawking radiation.
                             </p>
                         </div>
-                        <span class="text-[11px] font-mono text-primary/80 pt-1" data-en="Open PDF →" data-zh="打开 PDF →">Open PDF →</span>
+                        <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[11px]">
+                            <span class="nb-meta" data-en="EN · PDF · 5 pp" data-zh="英文 · PDF · 5 页">EN · PDF · 5 pp</span>
+                            <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">Open →</span>
+                        </div>
                     </a>
 
                     <!-- 3. Quantum Harmonic Ensemble -->
-                    <a href="#" onclick="viewPaper('Statistical_Mechanics_of_the_Quantum_Harmonic_Ensemble_in_Energy__Position__and_Momentum_Representations (1).dat'); return false;" class="nb-card flex flex-col justify-between gap-2">
+                    <a href="#" onclick="viewPaper('Statistical_Mechanics_of_the_Quantum_Harmonic_Ensemble_in_Energy__Position__and_Momentum_Representations (1).dat', this); return false;" class="nb-card flex flex-col justify-between gap-2">
                         <div>
                             <div class="flex items-baseline justify-between gap-3">
                                 <h3 class="text-[0.98rem] font-bold"
@@ -161,11 +167,14 @@
                                 Deriving the partition function for a canonical ensemble of quantum harmonic oscillators across energy, coordinate, and momentum representations.
                             </p>
                         </div>
-                        <span class="text-[11px] font-mono text-primary/80 pt-1" data-en="Open PDF →" data-zh="打开 PDF →">Open PDF →</span>
+                        <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[11px]">
+                            <span class="nb-meta" data-en="EN · PDF · 11 pp" data-zh="英文 · PDF · 11 页">EN · PDF · 11 pp</span>
+                            <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">Open →</span>
+                        </div>
                     </a>
 
                     <!-- 4. Neutrino Mass & Oscillations -->
-                    <a href="#" onclick="viewPaper('中微子质量与振荡.dat'); return false;" class="nb-card flex flex-col justify-between gap-2">
+                    <a href="#" onclick="viewPaper('中微子质量与振荡.dat', this); return false;" class="nb-card flex flex-col justify-between gap-2">
                         <div>
                             <div class="flex items-baseline justify-between gap-3">
                                 <h3 class="text-[0.98rem] font-bold"
@@ -179,11 +188,14 @@
                                 Review of experimental evidence for neutrino flavour oscillations (Super-K, SNO), mass mechanisms, and PMNS mixing.
                             </p>
                         </div>
-                        <span class="text-[11px] font-mono text-primary/80 pt-1" data-en="Open PDF →" data-zh="打开 PDF →">Open PDF →</span>
+                        <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[11px]">
+                            <span class="nb-meta" data-en="ZH · PDF · 15 pp" data-zh="中文 · PDF · 15 页">ZH · PDF · 15 pp</span>
+                            <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">Open →</span>
+                        </div>
                     </a>
 
                     <!-- 5. Action Principle in Electrodynamics -->
-                    <a href="#" onclick="viewPaper('The_Action_Principle_in_Sourceless_Classical_Electrodynamics_v2.dat'); return false;" class="nb-card flex flex-col justify-between gap-2">
+                    <a href="#" onclick="viewPaper('The_Action_Principle_in_Sourceless_Classical_Electrodynamics_v2.dat', this); return false;" class="nb-card flex flex-col justify-between gap-2">
                         <div>
                             <div class="flex items-baseline justify-between gap-3">
                                 <h3 class="text-[0.98rem] font-bold"
@@ -197,11 +209,14 @@
                                 Deriving Maxwell’s equations in vacuum from the relativistic Lagrangian density, gauge invariance, and Noether currents.
                             </p>
                         </div>
-                        <span class="text-[11px] font-mono text-primary/80 pt-1" data-en="Open PDF →" data-zh="打开 PDF →">Open PDF →</span>
+                        <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[11px]">
+                            <span class="nb-meta" data-en="EN · PDF · 7 pp" data-zh="英文 · PDF · 7 页">EN · PDF · 7 pp</span>
+                            <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">Open →</span>
+                        </div>
                     </a>
 
                     <!-- 6. Polarised Deuteron Breakup -->
-                    <a href="#" onclick="viewPaper('Polarised_Deuteron_Breakup_as_a_Probe_of_the_Nuclear_Symmetry_Energy (2).dat'); return false;" class="nb-card flex flex-col justify-between gap-2">
+                    <a href="#" onclick="viewPaper('Polarised_Deuteron_Breakup_as_a_Probe_of_the_Nuclear_Symmetry_Energy (2).dat', this); return false;" class="nb-card flex flex-col justify-between gap-2">
                         <div>
                             <div class="flex items-baseline justify-between gap-3">
                                 <h3 class="text-[0.98rem] font-bold"
@@ -215,11 +230,14 @@
                                 Report on polarised deuteron scattering observables and polarimeter design for probing nuclear symmetry energy (undergraduate research training).
                             </p>
                         </div>
-                        <span class="text-[11px] font-mono text-primary/80 pt-1" data-en="Open PDF →" data-zh="打开 PDF →">Open PDF →</span>
+                        <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[11px]">
+                            <span class="nb-meta" data-en="EN · PDF · 7 pp" data-zh="英文 · PDF · 7 页">EN · PDF · 7 pp</span>
+                            <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">Open →</span>
+                        </div>
                     </a>
 
                     <!-- 7. Complex Scalar Klein-Gordon Field -->
-                    <a href="#" onclick="viewPaper('复标量克莱因–戈尔登场v2.dat'); return false;" class="nb-card flex flex-col justify-between gap-2">
+                    <a href="#" onclick="viewPaper('复标量克莱因–戈尔登场v2.dat', this); return false;" class="nb-card flex flex-col justify-between gap-2">
                         <div>
                             <div class="flex items-baseline justify-between gap-3">
                                 <h3 class="text-[0.98rem] font-bold"
@@ -233,7 +251,10 @@
                                 Derivation of canonical momenta, quantization commutation relations, and global U(1) Noether symmetry for a complex Klein–Gordon field.
                             </p>
                         </div>
-                        <span class="text-[11px] font-mono text-primary/80 pt-1" data-en="Open PDF →" data-zh="打开 PDF →">Open PDF →</span>
+                        <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[11px]">
+                            <span class="nb-meta" data-en="ZH · PDF · 16 pp" data-zh="中文 · PDF · 16 页">ZH · PDF · 16 pp</span>
+                            <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">Open →</span>
+                        </div>
                     </a>
 
                 </div>
@@ -264,9 +285,22 @@
 
     <script>
         // Fetch the PDF as a blob so the file keeps its /articles/ path out of search results
-        async function viewPaper(filename) {
+        async function viewPaper(filename, triggerEl) {
+            if (triggerEl && triggerEl.dataset.loading === '1') return;
             const errEl = document.getElementById('paper-error');
             if (errEl) { errEl.textContent = ''; errEl.classList.add('hidden'); }
+
+            const zh = document.documentElement.lang === 'zh';
+            const cueEl = triggerEl ? (triggerEl.querySelector('[data-cue]') || triggerEl) : null;
+            if (triggerEl) {
+                triggerEl.dataset.loading = '1';
+                triggerEl.classList.add('is-loading');
+                triggerEl.setAttribute('aria-busy', 'true');
+            }
+            if (cueEl) {
+                cueEl.textContent = zh ? '正在加载…' : 'Loading…';
+            }
+
             // Open the tab synchronously, before the await: a window opened after an
             // await is treated as a popup and silently blocked by most browsers.
             const win = window.open('', '_blank');
@@ -284,11 +318,21 @@
             } catch (error) {
                 if (win) win.close();
                 if (errEl) {
-                    const zh = document.documentElement.lang === 'zh';
-                    errEl.textContent = zh
+                    const nowZh = document.documentElement.lang === 'zh';
+                    errEl.textContent = nowZh
                         ? '文档加载失败，请稍后重试。'
                         : 'Sorry, there was an error loading the document. Please try again later.';
                     errEl.classList.remove('hidden');
+                }
+            } finally {
+                if (triggerEl) {
+                    delete triggerEl.dataset.loading;
+                    triggerEl.classList.remove('is-loading');
+                    triggerEl.removeAttribute('aria-busy');
+                }
+                if (cueEl) {
+                    const nowZh = document.documentElement.lang === 'zh';
+                    cueEl.textContent = cueEl.getAttribute(nowZh ? 'data-zh' : 'data-en') || cueEl.textContent;
                 }
             }
         }

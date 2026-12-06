@@ -75,13 +75,14 @@
             </div>
 
             <!-- Category Filters -->
-            <section class="mt-8 flex flex-wrap gap-2" id="filters-container" aria-label="Filter posts by category">
+            <section class="mt-8 flex flex-wrap items-center gap-2" id="filters-container" aria-label="Filter posts by category">
                 <button onclick="filterPosts('All')" id="filter-all" class="nb-filter is-on" aria-pressed="true" data-en="All" data-zh="全部">All</button>
                 <button onclick="filterPosts('Physics')" id="filter-physics" class="nb-filter" aria-pressed="false" data-en="Physics" data-zh="物理">Physics</button>
                 <button onclick="filterPosts('Machine Learning')" id="filter-ml" class="nb-filter" aria-pressed="false" data-en="ML &amp; AI" data-zh="机器学习">ML &amp; AI</button>
                 <button onclick="filterPosts('Running')" id="filter-running" class="nb-filter" aria-pressed="false" data-en="Running" data-zh="跑步">Running</button>
                 <button onclick="filterPosts('Theory')" id="filter-theory" class="nb-filter" aria-pressed="false" data-en="Theory" data-zh="理论">Theory</button>
             </section>
+            <div id="active-tag-bar" class="hidden mt-3 flex items-center gap-2 text-xs font-mono text-muted"></div>
 
             <!-- Dynamic Timeline Feed -->
             <div class="mt-8 max-w-[44rem] space-y-4" id="timeline"></div>
@@ -113,6 +114,8 @@
     <script>
         let allPosts = [];
         let activeCategory = 'All';
+        let activeTag = null;
+        let highlightedPostId = null;
 
         function currentLang() {
             if (document.documentElement.lang === 'zh') return 'zh';
@@ -123,6 +126,10 @@
             return typeof src === 'string' && /^images\/[A-Za-z0-9._/-]+$/.test(src) && !src.includes('..');
         }
 
+        function isSafePostId(id) {
+            return typeof id === 'string' && /^[A-Za-z0-9_-]+$/.test(id);
+        }
+
         // Categories are data keys; the badge label depends on the active language
         const CATEGORY_LABELS = {
             'Physics': { en: 'Physics', zh: '物理', cls: 'is-physics' },
@@ -130,6 +137,59 @@
             'Running': { en: 'Running', zh: '跑步', cls: 'is-running' },
             'Theory': { en: 'Theory', zh: '理论', cls: 'is-theory' }
         };
+
+        function updateActiveTagBar() {
+            const bar = document.getElementById('active-tag-bar');
+            if (!bar) return;
+            if (!activeTag) {
+                bar.classList.add('hidden');
+                bar.replaceChildren();
+                return;
+            }
+            const lang = currentLang();
+            const label = document.createElement('span');
+            label.textContent = lang === 'zh' ? '标签筛选：' : 'Filtered by tag:';
+            const clearBtn = document.createElement('button');
+            clearBtn.type = 'button';
+            clearBtn.className = 'nb-tag is-on';
+            clearBtn.title = lang === 'zh' ? '清除标签筛选' : 'Clear tag filter';
+            clearBtn.textContent = '#' + activeTag + ' ×';
+            clearBtn.addEventListener('click', () => filterByTag(null));
+            bar.replaceChildren(label, clearBtn);
+            bar.classList.remove('hidden');
+        }
+
+        function syncCategoryButtons() {
+            const filterIds = {
+                'All': 'filter-all',
+                'Physics': 'filter-physics',
+                'Machine Learning': 'filter-ml',
+                'Running': 'filter-running',
+                'Theory': 'filter-theory'
+            };
+            Object.keys(filterIds).forEach(cat => {
+                const btn = document.getElementById(filterIds[cat]);
+                if (btn) {
+                    const on = !activeTag && cat === activeCategory;
+                    btn.className = on ? 'nb-filter is-on' : 'nb-filter';
+                    btn.setAttribute('aria-pressed', String(on));
+                }
+            });
+        }
+
+        function focusHashPost(smooth) {
+            const raw = (window.location.hash || '').slice(1);
+            if (!isSafePostId(raw)) return;
+            const target = document.getElementById(raw);
+            if (!target) return;
+            if (highlightedPostId) {
+                const prev = document.getElementById(highlightedPostId);
+                if (prev) prev.classList.remove('is-target');
+            }
+            highlightedPostId = raw;
+            target.classList.add('is-target');
+            target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+        }
 
         // Load Blog Posts from JSON
         async function loadFeed() {
@@ -139,6 +199,9 @@
                 allPosts = await response.json();
                 allPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
                 renderTimeline();
+                if (window.location.hash) {
+                    requestAnimationFrame(() => focusHashPost(false));
+                }
             } catch (error) {
                 const timeline = document.getElementById('timeline');
                 const lang = currentLang();
@@ -149,12 +212,14 @@
             }
         }
 
-        // Render Timeline based on category filters and language selection
+        // Render Timeline based on category/tag filters and language selection
         function renderTimeline() {
             const timeline = document.getElementById('timeline');
             const lang = currentLang();
+            updateActiveTagBar();
+            syncCategoryButtons();
 
-            const filteredPosts = activeCategory === 'All'
+            let filteredPosts = activeCategory === 'All'
                 ? allPosts
                 : allPosts.filter(post => {
                     if (Array.isArray(post.category)) {
@@ -163,10 +228,16 @@
                     return post.category === activeCategory;
                 });
 
+            if (activeTag) {
+                filteredPosts = filteredPosts.filter(post =>
+                    Array.isArray(post.tags) && post.tags.includes(activeTag)
+                );
+            }
+
             if (filteredPosts.length === 0) {
                 const emptyBox = document.createElement('div');
                 emptyBox.className = 'py-10 text-muted font-mono text-xs';
-                emptyBox.textContent = lang === 'zh' ? '暂无此类别动态。' : 'No posts in this category yet.';
+                emptyBox.textContent = lang === 'zh' ? '暂无匹配动态。' : 'No matching posts found.';
                 timeline.replaceChildren(emptyBox);
                 return;
             }
@@ -179,10 +250,9 @@
                 const location = post.location ? (lang === 'zh' ? post.location.zh : post.location.en) : '';
 
                 const postEl = document.createElement('article');
-                if (typeof post.id === 'string' && /^[A-Za-z0-9_-]+$/.test(post.id)) {
-                    postEl.id = post.id;
-                }
-                postEl.className = 'nb-post space-y-3';
+                const validId = isSafePostId(post.id) ? post.id : null;
+                if (validId) postEl.id = validId;
+                postEl.className = 'nb-post space-y-3' + (validId && validId === highlightedPostId ? ' is-target' : '');
 
                 // Header row
                 const header = document.createElement('div');
@@ -211,10 +281,35 @@
                 });
                 metaCol.appendChild(heading);
 
-                const metaText = document.createElement('div');
-                metaText.className = 'text-[10.5px] font-mono text-muted mt-0.5';
-                metaText.textContent = location ? `${dateStr} · ${location}` : dateStr;
-                metaCol.appendChild(metaText);
+                const metaRow = document.createElement('div');
+                metaRow.className = 'text-[10.5px] font-mono text-muted mt-0.5 flex flex-wrap items-baseline gap-x-1.5';
+                if (validId) {
+                    const permalink = document.createElement('a');
+                    permalink.href = '#' + validId;
+                    permalink.className = 'nb-permalink';
+                    permalink.title = lang === 'zh' ? '复制直达链接' : 'Copy link to post';
+                    permalink.textContent = dateStr;
+                    permalink.addEventListener('click', () => {
+                        highlightedPostId = validId;
+                        document.querySelectorAll('.nb-post.is-target').forEach(el => el.classList.remove('is-target'));
+                        postEl.classList.add('is-target');
+                        const url = window.location.origin + window.location.pathname + '#' + validId;
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            navigator.clipboard.writeText(url).catch(() => {});
+                        }
+                    });
+                    metaRow.appendChild(permalink);
+                } else {
+                    const dateSpan = document.createElement('span');
+                    dateSpan.textContent = dateStr;
+                    metaRow.appendChild(dateSpan);
+                }
+                if (location) {
+                    const locSpan = document.createElement('span');
+                    locSpan.textContent = '· ' + location;
+                    metaRow.appendChild(locSpan);
+                }
+                metaCol.appendChild(metaRow);
 
                 header.appendChild(metaCol);
                 postEl.appendChild(header);
@@ -239,15 +334,19 @@
                     postEl.appendChild(imgWrap);
                 }
 
-                // Tags
+                // Clickable tags
                 if (Array.isArray(post.tags) && post.tags.length > 0) {
                     const tagsWrap = document.createElement('div');
                     tagsWrap.className = 'flex flex-wrap gap-1.5 pt-1';
                     post.tags.forEach(tag => {
-                        const tagEl = document.createElement('span');
-                        tagEl.className = 'nb-tag';
-                        tagEl.textContent = '#' + tag;
-                        tagsWrap.appendChild(tagEl);
+                        const tagBtn = document.createElement('button');
+                        tagBtn.type = 'button';
+                        const isSelected = activeTag === tag;
+                        tagBtn.className = isSelected ? 'nb-tag is-on' : 'nb-tag';
+                        tagBtn.setAttribute('aria-pressed', String(isSelected));
+                        tagBtn.textContent = '#' + tag;
+                        tagBtn.addEventListener('click', () => filterByTag(isSelected ? null : tag));
+                        tagsWrap.appendChild(tagBtn);
                     });
                     postEl.appendChild(tagsWrap);
                 }
@@ -302,23 +401,13 @@
 
         function filterPosts(category) {
             activeCategory = category;
-            const filterIds = {
-                'All': 'filter-all',
-                'Physics': 'filter-physics',
-                'Machine Learning': 'filter-ml',
-                'Running': 'filter-running',
-                'Theory': 'filter-theory'
-            };
+            activeTag = null;
+            renderTimeline();
+        }
 
-            Object.keys(filterIds).forEach(cat => {
-                const btn = document.getElementById(filterIds[cat]);
-                if (btn) {
-                    const on = cat === category;
-                    btn.className = on ? 'nb-filter is-on' : 'nb-filter';
-                    btn.setAttribute('aria-pressed', String(on));
-                }
-            });
-
+        function filterByTag(tag) {
+            activeTag = tag;
+            if (tag) activeCategory = 'All';
             renderTimeline();
         }
 
@@ -347,6 +436,17 @@
 
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') closeImageModal();
+        });
+
+        window.addEventListener('hashchange', () => {
+            const raw = (window.location.hash || '').slice(1);
+            if (!isSafePostId(raw)) return;
+            if (!document.getElementById(raw) && (activeCategory !== 'All' || activeTag)) {
+                activeCategory = 'All';
+                activeTag = null;
+                renderTimeline();
+            }
+            focusHashPost(true);
         });
 
         window.addEventListener('nb:langchange', () => {
