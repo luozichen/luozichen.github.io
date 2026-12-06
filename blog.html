@@ -63,11 +63,11 @@
         <main class="flex-1 pt-10 pb-12">
 
             <!-- Masthead -->
-            <div class="max-w-[40rem]">
+            <div class="max-w-[50rem]">
                 <div class="nb-eyebrow" data-en="Microblog" data-zh="随记">Microblog</div>
                 <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
                     data-en="Notes along the way" data-zh="日常与记录">Notes along the way</h1>
-                <p class="mt-3 text-[0.95rem] text-muted leading-relaxed"
+                <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
                    data-en="Short updates from the lab, races, and trips — an informal log kept in reverse chronological order."
                    data-zh="实验室、比赛与旅途里的零散记录，按时间倒序整理。">
                     Short updates from the lab, races, and trips — an informal log kept in reverse chronological order.
@@ -85,7 +85,7 @@
             <div id="active-tag-bar" class="hidden mt-3 flex items-center gap-2 text-[12.5px] font-mono text-muted"></div>
 
             <!-- Dynamic Timeline Feed -->
-            <div class="mt-8 max-w-[44rem] space-y-4" id="timeline"></div>
+            <div class="mt-8 max-w-[52rem] space-y-4" id="timeline"></div>
 
         </main>
 
@@ -269,7 +269,7 @@
                 metaCol.className = 'min-w-0';
 
                 const heading = document.createElement('h2');
-                heading.className = 'text-[0.96rem] font-bold text-foreground flex flex-wrap items-center gap-1.5';
+                heading.className = 'text-[1.08rem] font-bold text-foreground flex flex-wrap items-center gap-1.5';
                 heading.appendChild(document.createTextNode(lang === 'zh' ? '罗子辰' : 'Zichen Luo'));
 
                 const categories = Array.isArray(post.category) ? post.category : (post.category ? [post.category] : []);
@@ -323,7 +323,7 @@
 
                 // Post body
                 const bodyP = document.createElement('p');
-                bodyP.className = 'text-[0.92rem] text-foreground/90 leading-[1.75] whitespace-pre-line';
+                bodyP.className = 'text-[1.12rem] text-foreground/90 leading-[1.75] whitespace-pre-line';
                 bodyP.textContent = content || '';
                 postEl.appendChild(bodyP);
 

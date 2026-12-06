@@ -61,61 +61,63 @@
         </div>
 
         <main class="flex-1 pt-10 pb-12">
-            <div class="max-w-[40rem]">
+            <div class="max-w-[54rem]">
                 <div class="nb-eyebrow" data-en="Machine Learning" data-zh="机器学习">Machine Learning</div>
                 <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
                     data-en="NeonBench: LLM architecture research" data-zh="NeonBench：大语言模型架构研究">NeonBench: LLM architecture research</h1>
-                <p class="mt-3 text-[0.95rem] text-muted leading-relaxed"
+                <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
                    data-en="&lt;strong class='text-foreground'&gt;NeonBench&lt;/strong&gt; is an experimental setup I built to test architectural variants on small language models (~5.0M non-embedding parameters) under fixed compute and parameter budgets. Key concepts under investigation:"
                    data-zh="&lt;strong class='text-foreground'&gt;NeonBench&lt;/strong&gt; 是我搭建的一个实验性测试框架，用于在固定算力与参数预算下，探索小规模语言模型（约 500 万非嵌入层参数）的架构设计。主要研究方向包括：">
                     <strong class="text-foreground">NeonBench</strong> is an experimental setup I built to test architectural variants on small language models (~5.0M non-embedding parameters) under fixed compute and parameter budgets. Key concepts under investigation:
                 </p>
             </div>
 
-            <section class="mt-10 max-w-[40rem] nb-prose">
+            <section class="mt-12 nb-prose">
                 <h2 class="nb-eyebrow nb-head-blue pb-2" data-en="Architecture Directions" data-zh="核心架构方向">Architecture Directions</h2>
 
-                <!-- Concept 1 -->
-                <div class="nb-sect">
-                    <h3><span class="num">01</span><span data-en="Quasi-Encoder &amp; Lookahead Attention" data-zh="拟编码器与前瞻注意力 (Lookahead Attention)">Quasi-Encoder &amp; Lookahead Attention</span></h3>
-                    <p data-en="Splits standard causal attention into a primary causal stream and a bounded lookahead stream that can access local future tokens up to a specified window depth. This provides bidirectional contextual representations during training while preserving autoregressive generation."
-                       data-zh="将标准因果注意力拆分为因果主流与有界前瞻流（允许在特定窗口深度内查看后续 Token），在保留自回归生成特性的同时，于训练阶段引入双向上下文表征。">
-                        Splits standard causal attention into a primary causal stream and a bounded lookahead stream that can access local future tokens up to a specified window depth. This provides bidirectional contextual representations during training while preserving autoregressive generation.
-                    </p>
-                    <p data-en="Experiments evaluating different lookahead ratios (25%, 50%, 100%) show clear trade-offs between training throughput and downstream perplexity."
-                       data-zh="针对不同前瞻比例（25%、50%、100%）的对比测试展示了训练吞吐效率与验证集困惑度之间的明确权衡。">
-                        Experiments evaluating different lookahead ratios (25%, 50%, 100%) show clear trade-offs between training throughput and downstream perplexity.
-                    </p>
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+                    <!-- Concept 1 -->
+                    <div class="nb-sect !my-0">
+                        <h3><span class="num">01</span><span data-en="Quasi-Encoder &amp; Lookahead Attention" data-zh="拟编码器与前瞻注意力 (Lookahead Attention)">Quasi-Encoder &amp; Lookahead Attention</span></h3>
+                        <p data-en="Splits standard causal attention into a primary causal stream and a bounded lookahead stream that can access local future tokens up to a specified window depth. This provides bidirectional contextual representations during training while preserving autoregressive generation."
+                           data-zh="将标准因果注意力拆分为因果主流与有界前瞻流（允许在特定窗口深度内查看后续 Token），在保留自回归生成特性的同时，于训练阶段引入双向上下文表征。">
+                            Splits standard causal attention into a primary causal stream and a bounded lookahead stream that can access local future tokens up to a specified window depth. This provides bidirectional contextual representations during training while preserving autoregressive generation.
+                        </p>
+                        <p data-en="Experiments evaluating different lookahead ratios (25%, 50%, 100%) show clear trade-offs between training throughput and downstream perplexity."
+                           data-zh="针对不同前瞻比例（25%、50%、100%）的对比测试展示了训练吞吐效率与验证集困惑度之间的明确权衡。">
+                            Experiments evaluating different lookahead ratios (25%, 50%, 100%) show clear trade-offs between training throughput and downstream perplexity.
+                        </p>
+                    </div>
+
+                    <!-- Concept 2 -->
+                    <div class="nb-sect !my-0">
+                        <h3><span class="num">02</span><span data-en="Learned Intent Streams" data-zh="学习意图流 (Learned Intent Streams)">Learned Intent Streams</span></h3>
+                        <p data-en="Maintains a parallel stream of residual vectors ('intent stream') alongside token representations across layers. Instead of recomputing full sequence context from scratch at each block, the intent stream aggregates multi-layer representations and modulates query projections in deeper attention layers."
+                           data-zh="在各网络层中维护一条与 Token 表征并行的残差向量流（意图流）。该机制不断汇聚深层上下文特征，并作为反馈输入调节后续注意力层的 Query 投影。">
+                            Maintains a parallel stream of residual vectors ('intent stream') alongside token representations across layers. Instead of recomputing full sequence context from scratch at each block, the intent stream aggregates multi-layer representations and modulates query projections in deeper attention layers.
+                        </p>
+                        <p data-en="This helps retain global context in deeper networks and improves multi-token associative recall without increasing the input sequence length."
+                           data-zh="这有助于在深层网络中保留全局语境，并在不增加输入序列长度的前提下改善多步关联推理能力。">
+                            This helps retain global context in deeper networks and improves multi-token associative recall without increasing the input sequence length.
+                        </p>
+                    </div>
+
+                    <!-- Concept 3 -->
+                    <div class="nb-sect !my-0 md:col-span-2">
+                        <h3><span class="num">03</span><span data-en="Controlled Ablations &amp; Parameter Parity" data-zh="参数均等与消融实验">Controlled Ablations &amp; Parameter Parity</span></h3>
+                        <p data-en="All model variants are evaluated under strict parameter-parity bounds (~5.0M params) by adjusting the feed-forward dimension (&lt;code&gt;d_ff&lt;/code&gt;) when adding lookahead, intent, or convolutional mixing modules."
+                           data-zh="所有对比模型均在严格的参数对齐约束（约 500 万参数）下进行评估。当引入前瞻注意力、意图流或卷积混合模块时，通过动态微调前馈层维度（&lt;code&gt;d_ff&lt;/code&gt;）来确保参数量一致。">
+                            All model variants are evaluated under strict parameter-parity bounds (~5.0M params) by adjusting the feed-forward dimension (<code>d_ff</code>) when adding lookahead, intent, or convolutional mixing modules.
+                        </p>
+                        <ul>
+                            <li data-en="&lt;strong&gt;Phase 6&lt;/strong&gt;: Lookahead mask depth and visibility windows (50% vs 100%)." data-zh="&lt;strong&gt;阶段 6&lt;/strong&gt;：评估前瞻掩码深度与可见窗口大小（50% 对比 100%）。"><strong>Phase 6</strong>: Lookahead mask depth and visibility windows (50% vs 100%).</li>
+                            <li data-en="&lt;strong&gt;Phase 7&lt;/strong&gt;: Combining lookahead attention with learned intent streams." data-zh="&lt;strong&gt;阶段 7&lt;/strong&gt;：结合前瞻注意力与学习意图流。"><strong>Phase 7</strong>: Combining lookahead attention with learned intent streams.</li>
+                            <li data-en="&lt;strong&gt;Phase 8 &amp; 9 (Current)&lt;/strong&gt;: Isolated ablations (intent-only vs conv-mixing) to compare validation loss and throughput." data-zh="&lt;strong&gt;阶段 8 &amp; 9（当前）&lt;/strong&gt;：纯意图流与纯卷积混合的消融对比，测试验证集 Loss 与吞吐量。"><strong>Phase 8 &amp; 9 (Current)</strong>: Isolated ablations (intent-only vs conv-mixing) to compare validation loss and throughput.</li>
+                        </ul>
+                    </div>
                 </div>
 
-                <!-- Concept 2 -->
-                <div class="nb-sect">
-                    <h3><span class="num">02</span><span data-en="Learned Intent Streams" data-zh="学习意图流 (Learned Intent Streams)">Learned Intent Streams</span></h3>
-                    <p data-en="Maintains a parallel stream of residual vectors ('intent stream') alongside token representations across layers. Instead of recomputing full sequence context from scratch at each block, the intent stream aggregates multi-layer representations and modulates query projections in deeper attention layers."
-                       data-zh="在各网络层中维护一条与 Token 表征并行的残差向量流（意图流）。该机制不断汇聚深层上下文特征，并作为反馈输入调节后续注意力层的 Query 投影。">
-                        Maintains a parallel stream of residual vectors ('intent stream') alongside token representations across layers. Instead of recomputing full sequence context from scratch at each block, the intent stream aggregates multi-layer representations and modulates query projections in deeper attention layers.
-                    </p>
-                    <p data-en="This helps retain global context in deeper networks and improves multi-token associative recall without increasing the input sequence length."
-                       data-zh="这有助于在深层网络中保留全局语境，并在不增加输入序列长度的前提下改善多步关联推理能力。">
-                        This helps retain global context in deeper networks and improves multi-token associative recall without increasing the input sequence length.
-                    </p>
-                </div>
-
-                <!-- Concept 3 -->
-                <div class="nb-sect">
-                    <h3><span class="num">03</span><span data-en="Controlled Ablations &amp; Parameter Parity" data-zh="参数均等与消融实验">Controlled Ablations &amp; Parameter Parity</span></h3>
-                    <p data-en="All model variants are evaluated under strict parameter-parity bounds (~5.0M params) by adjusting the feed-forward dimension (&lt;code&gt;d_ff&lt;/code&gt;) when adding lookahead, intent, or convolutional mixing modules."
-                       data-zh="所有对比模型均在严格的参数对齐约束（约 500 万参数）下进行评估。当引入前瞻注意力、意图流或卷积混合模块时，通过动态微调前馈层维度（&lt;code&gt;d_ff&lt;/code&gt;）来确保参数量一致。">
-                        All model variants are evaluated under strict parameter-parity bounds (~5.0M params) by adjusting the feed-forward dimension (<code>d_ff</code>) when adding lookahead, intent, or convolutional mixing modules.
-                    </p>
-                    <ul>
-                        <li data-en="&lt;strong&gt;Phase 6&lt;/strong&gt;: Lookahead mask depth and visibility windows (50% vs 100%)." data-zh="&lt;strong&gt;阶段 6&lt;/strong&gt;：评估前瞻掩码深度与可见窗口大小（50% 对比 100%）。"><strong>Phase 6</strong>: Lookahead mask depth and visibility windows (50% vs 100%).</li>
-                        <li data-en="&lt;strong&gt;Phase 7&lt;/strong&gt;: Combining lookahead attention with learned intent streams." data-zh="&lt;strong&gt;阶段 7&lt;/strong&gt;：结合前瞻注意力与学习意图流。"><strong>Phase 7</strong>: Combining lookahead attention with learned intent streams.</li>
-                        <li data-en="&lt;strong&gt;Phase 8 &amp; 9 (Current)&lt;/strong&gt;: Isolated ablations (intent-only vs conv-mixing) to compare validation loss and throughput." data-zh="&lt;strong&gt;阶段 8 &amp; 9（当前）&lt;/strong&gt;：纯意图流与纯卷积混合的消融对比，测试验证集 Loss 与吞吐量。"><strong>Phase 8 &amp; 9 (Current)</strong>: Isolated ablations (intent-only vs conv-mixing) to compare validation loss and throughput.</li>
-                    </ul>
-                </div>
-
-                <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <a href="https://github.com/luozichen/neonbench" target="_blank" rel="noopener"
                        class="nb-btn" data-en="View Scripts on GitHub →" data-zh="在 GitHub 查看脚本 →">
                         View Scripts on GitHub →

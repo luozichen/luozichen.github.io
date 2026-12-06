@@ -195,11 +195,11 @@
 /* --------------------------------------------------------------- components */
 
 @layer components {
-  /* Long-form note body. One class carries the whole reading rhythm. */
+  /* Long-form note body. Matches the front-page bio size (1.12rem). */
   .nb-prose p {
-    margin: 0.85rem 0;
-    font-size: 0.95rem;
-    line-height: 1.8;
+    margin: 0.9rem 0;
+    font-size: 1.12rem;
+    line-height: 1.78;
     color: rgb(var(--fg) / 0.9);
   }
 
@@ -215,16 +215,16 @@
 
   .nb-prose ul,
   .nb-prose ol {
-    margin: 0.8rem 0;
-    padding-left: 1.15rem;
+    margin: 0.85rem 0;
+    padding-left: 1.25rem;
   }
 
   .nb-prose ul { list-style: disc; }
   .nb-prose ol { list-style: decimal; }
 
   .nb-prose li {
-    margin: 0.4rem 0;
-    font-size: 0.93rem;
+    margin: 0.45rem 0;
+    font-size: 1.08rem;
     line-height: 1.75;
     color: rgb(var(--fg) / 0.9);
   }
@@ -239,32 +239,32 @@
 
   .nb-prose h3 {
     margin-top: 1.9rem;
-    margin-bottom: 0.3rem;
-    font-size: 1.02rem;
+    margin-bottom: 0.4rem;
+    font-size: 1.24rem;
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.38;
   }
 
   .nb-prose h3 .num {
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     font-weight: 400;
     margin-right: 0.55rem;
-    vertical-align: 0.12em;
-    color: rgb(var(--accent) / 0.45);
+    vertical-align: 0.14em;
+    color: rgb(var(--accent) / 0.48);
   }
 
   /* marginal note */
   .nb-aside {
     margin: 1.15rem 0;
-    padding: 0.7rem 1rem;
+    padding: 0.75rem 1.05rem;
     border-left: 2px solid rgb(var(--accent) / 0.35);
     background-color: rgb(var(--stone-100) / 0.7);
   }
 
   .nb-aside p {
     margin: 0;
-    font-size: 0.88rem;
+    font-size: 1.04rem;
     color: rgb(var(--muted));
   }
 
@@ -304,7 +304,7 @@
 
   .nb-module .mn {
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 0.82rem;
+    font-size: 1.02rem;
     font-weight: 500;
     letter-spacing: -0.01em;
     color: rgb(var(--fg));
@@ -312,14 +312,19 @@
 
   .nb-module .mf {
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     text-align: right;
     color: rgb(var(--muted));
   }
 
-  .nb-module p { font-size: 0.92rem; }
+  .nb-module p { font-size: 1.12rem; }
+
+  /* subtle arrival glow on a section/module box after an anchor scroll lands */
+  .nb-arrived {
+    animation: nb-arrive-glow 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
   /* back button at the head of the sidebar */
   .nb-back {
@@ -1087,7 +1092,7 @@
     width: 100%;
     text-align: left;
     border-collapse: collapse;
-    font-size: 0.9rem;
+    font-size: 1.08rem;
   }
 
   .nb-table thead tr {
@@ -1282,6 +1287,21 @@
 
 @keyframes nb-fade-in {
   from { opacity: 0; }
+}
+
+@keyframes nb-arrive-glow {
+  0% {
+    border-color: rgb(var(--border));
+    box-shadow: 0 0 0 0 rgb(var(--accent) / 0);
+  }
+  28% {
+    border-color: rgb(var(--accent) / 0.56);
+    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.14), 0 10px 26px -16px rgb(var(--accent) / 0.36);
+  }
+  100% {
+    border-color: rgb(var(--border));
+    box-shadow: 0 0 0 0 rgb(var(--accent) / 0);
+  }
 }
 
 @keyframes nb-sc-march {
