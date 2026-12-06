@@ -545,14 +545,72 @@
                     </div>
                 </a>
 
-                <div class="nb-slot is-amber">
-                    <div class="flex items-baseline justify-between gap-3">
-                        <h3 class="text-[1.16rem] font-bold font-mono">N405</h3>
-                        <span class="nb-eyebrow" data-en="not yet" data-zh="待写">not yet</span>
+                <div class="nb-slot is-amber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold font-mono">N405</h3>
+                            <span class="nb-eyebrow" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="3-fold logic unit. AND, OR, majority, and veto."
+                           data-zh="三路逻辑单元。与、或、多数符合与反符合。">3-fold logic unit. AND, OR, majority, and veto.</p>
                     </div>
-                    <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
-                       data-en="3-fold logic unit. AND, OR, majority, and veto."
-                       data-zh="三路逻辑单元。与、或、多数符合与反符合。">3-fold logic unit. AND, OR, majority, and veto.</p>
+                    <div class="nb-diagram" aria-hidden="true">
+                        <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <defs>
+                                <clipPath id="nb-cp-n405-scope"><rect class="nb-n405-sweep-clip" x="33" y="0" width="232" height="102"/></clipPath>
+                                <clipPath id="nb-cp-n405-vdrop"><rect class="nb-n405-vdrop-clip" x="99" y="13" width="10" height="78"/></clipPath>
+                            </defs>
+                            <!-- Channel labels & baseline guides -->
+                            <text x="5" y="21" opacity="0.76">IN1</text>
+                            <text x="5" y="39" opacity="0.76">IN2</text>
+                            <text x="5" y="57" opacity="0.76">IN3</text>
+                            <text x="5" y="83" opacity="0.82">OUT</text>
+                            <line x1="34" y1="14" x2="264" y2="14" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.25"/>
+                            <line x1="34" y1="32" x2="264" y2="32" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.25"/>
+                            <line x1="34" y1="50" x2="264" y2="50" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.25"/>
+                            <line x1="34" y1="66.5" x2="264" y2="66.5" stroke-width="0.7" opacity="0.16"/>
+                            <line x1="34" y1="73" x2="264" y2="73" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.25"/>
+                            <text x="106" y="9.5" style="fill:var(--diag-accent)">AND</text>
+                            <!-- Static ghost base -->
+                            <g class="nb-el-base">
+                                <rect x="104" y="13" width="20" height="48.5" fill="var(--diag-accent)" fill-opacity="0.13" stroke="none"/>
+                                <path d="M34 14 H50 V24 H124 V14 H264" stroke="currentColor" stroke-width="1.35"/>
+                                <path d="M34 32 H76 V42 H162 V32 H264" stroke="currentColor" stroke-width="1.35"/>
+                                <path d="M34 50 H104 V60 H144 V50 H264" stroke="currentColor" stroke-width="1.35"/>
+                                <line x1="104" y1="13" x2="104" y2="91" stroke="var(--diag-accent)" stroke-width="1" stroke-dasharray="2.5 2" opacity="0.72"/>
+                                <path d="M34 73 H104 V88 H206 V73 H264" stroke="var(--diag-accent)" stroke-width="1.75"/>
+                                <g opacity="0.75" stroke="var(--diag-accent)" stroke-width="0.85">
+                                    <path d="M105 95 H130 M108 93 L105 95 L108 97"/>
+                                    <path d="M180 95 H205 M202 93 L205 95 L202 97"/>
+                                </g>
+                                <text x="134" y="97.5" style="fill:var(--diag-accent);font-size:8px">fixed Δt</text>
+                            </g>
+                            <!-- Real-time 4-channel lockstep sweep -->
+                            <g class="nb-el-anim nb-n405-sweep-g" clip-path="url(#nb-cp-n405-scope)">
+                                <rect x="104" y="13" width="20" height="48.5" fill="var(--diag-accent)" fill-opacity="0.22" stroke="none"/>
+                                <path d="M34 14 H50 V24 H124 V14 H264" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M34 32 H76 V42 H162 V32 H264" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M34 50 H104 V60 H144 V50 H264" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M34 73 H104 V88 H206 V73 H264" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                            </g>
+                            <!-- Animated dashed vertical coincidence trigger drop -->
+                            <g class="nb-el-anim nb-n405-vdrop-g" clip-path="url(#nb-cp-n405-vdrop)">
+                                <line x1="104" y1="13" x2="104" y2="91" stroke="var(--diag-accent)" stroke-width="1.25" stroke-dasharray="2.5 2"/>
+                            </g>
+                            <circle class="nb-n405-trig-ring" cx="104" cy="73" r="3" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+                            <circle cx="104" cy="73" r="2.6" fill="var(--diag-accent)" stroke="none"/>
+                            <g class="nb-el-anim nb-n405-dt-g">
+                                <g stroke="var(--diag-accent)" stroke-width="0.9">
+                                    <path d="M105 95 H130 M108 93 L105 95 L108 97"/>
+                                    <path d="M180 95 H205 M202 93 L205 95 L202 97"/>
+                                </g>
+                                <text x="134" y="97.5" style="fill:var(--diag-accent);font-size:8px">fixed Δt</text>
+                            </g>
+                            <path d="M236 95.5 H262 M258 93 L262 95.5 L258 98" stroke-width="0.95" opacity="0.55"/>
+                            <text x="225" y="98.5" opacity="0.6">t</text>
+                        </svg>
+                    </div>
                 </div>
 
                 <div class="nb-slot is-amber">
