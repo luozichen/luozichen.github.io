@@ -908,89 +908,132 @@
     color: rgb(var(--fg) / 0.86);
   }
 
-  .nb-diagram text {
+  .nb-diagram text,
+  .nb-diagram-box text {
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
     font-size: 8.5px;
     fill: currentColor;
     stroke: none;
   }
 
-  /* Pure-CSS hover animations for Research hub schematic diagrams */
+  /* Framed schematic card inside detailed note sections (under title, before text) */
+  .nb-diagram-box {
+    margin: 0.85rem 0 1.05rem;
+    padding: 0.9rem 1.15rem;
+    border: 1px solid var(--card-blue-line);
+    border-radius: 5px;
+    background-color: var(--card-blue-fill);
+    --diag-accent: rgb(var(--accent));
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .nb-diagram-box:is(:hover, :focus-visible, .is-playing) {
+    border-color: rgb(var(--accent) / 0.56);
+    box-shadow: 0 10px 24px -18px rgb(var(--accent) / 0.36);
+  }
+
+  .nb-diagram-box.is-amber {
+    border-color: var(--card-amber-line);
+    background-color: var(--card-amber-fill);
+    --diag-accent: var(--head-amber);
+  }
+
+  .nb-diagram-box.is-amber:is(:hover, :focus-visible, .is-playing) {
+    border-color: var(--card-amber-hover);
+    box-shadow: 0 10px 24px -18px rgb(180 83 9 / 0.36);
+  }
+
+  .nb-diagram-box svg {
+    display: block;
+    width: 100%;
+    max-width: 28rem;
+    margin-inline: auto;
+    height: auto;
+    color: rgb(var(--fg) / 0.68);
+    transition: color 0.2s ease;
+  }
+
+  .nb-diagram-box:is(:hover, :focus-visible, .is-playing) svg {
+    color: rgb(var(--fg) / 0.9);
+  }
+
+  /* Pure-CSS hover animations for Research hub & detailed article schematic diagrams */
   .nb-scint-dot { opacity: 0; }
   .nb-scint-flash { opacity: 0; transform-box: fill-box; transform-origin: center; }
 
-  .nb-card:is(:hover, :focus-visible) .nb-scint-n { animation: nb-sc-march 2.4s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-scint-dot { animation: nb-sc-neutron 2.4s ease-in infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-scint-flash { animation: nb-sc-vertex 2.4s ease-out infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-scint-p {
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-scint-n { animation: nb-sc-march 2.4s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-scint-dot { animation: nb-sc-neutron 2.4s ease-in infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-scint-flash { animation: nb-sc-vertex 2.4s ease-out infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-scint-p {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     animation: nb-sc-proton 2.4s ease-out infinite;
   }
-  .nb-card:is(:hover, :focus-visible) .nb-scint-ray {
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-scint-ray {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     animation: nb-sc-photons 2.4s ease-out infinite;
   }
-  .nb-card:is(:hover, :focus-visible) .nb-scint-bounce { animation: nb-sc-bounces 2.4s ease-out infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-scint-exit {
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-scint-bounce { animation: nb-sc-bounces 2.4s ease-out infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-scint-exit {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     animation: nb-sc-exit-rays 2.4s ease-out infinite;
   }
 
   .nb-pmt-anim { opacity: 0; }
-  .nb-card:is(:hover, :focus-visible) .nb-pmt-base { opacity: 0.22; transition: opacity 0.2s ease; }
-  .nb-card:is(:hover, :focus-visible) .nb-pmt-s0 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s0 2.4s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-pmt-s1 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s1 2.4s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-pmt-s2 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s2 2.4s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-pmt-s3 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s3 2.4s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-pmt-s4 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s4 2.4s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-pmt-s5 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s5 2.4s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-pmt-s6 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s6 2.4s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-pmt-out { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-out 2.4s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-pmt-base { opacity: 0.22; transition: opacity 0.2s ease; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-pmt-s0 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s0 2.4s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-pmt-s1 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s1 2.4s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-pmt-s2 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s2 2.4s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-pmt-s3 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s3 2.4s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-pmt-s4 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s4 2.4s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-pmt-s5 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s5 2.4s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-pmt-s6 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-s6 2.4s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-pmt-out { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nb-pmt-out 2.4s linear infinite; }
 
-  .nb-card:is(:hover, :focus-visible) .nb-wire-plug { animation: nb-wire-mate 3s ease-in-out infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-wire-gnd-glow { animation: nb-wire-gnd 3s ease-in-out infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-wire-live-glow { animation: nb-wire-live 3s ease-in-out infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-wire-plug { animation: nb-wire-mate 3s ease-in-out infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-wire-gnd-glow { animation: nb-wire-gnd 3s ease-in-out infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-wire-live-glow { animation: nb-wire-live 3s ease-in-out infinite; }
 
   .nb-el-anim { opacity: 0; }
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-el-base { opacity: 0.22; transition: opacity 0.2s ease; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-el-base { opacity: 0.22; transition: opacity 0.2s ease; }
 
-  .nb-card:is(:hover, :focus-visible) .nb-n625-in-clip { animation: nb-n625-in 2.3s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-n625-box-glow { animation: nb-n625-box 2.3s ease-out infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-n625-out-clip { animation: nb-n625-out 2.3s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-n625-in-g { animation: nb-el-fade-in 2.3s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-n625-out-g { animation: nb-n625-out-vis 2.3s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n625-in-clip { animation: nb-n625-in 2.3s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n625-box-glow { animation: nb-n625-box 2.3s ease-out infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n625-out-clip { animation: nb-n625-out 2.3s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n625-in-g { animation: nb-el-fade-in 2.3s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n625-out-g { animation: nb-n625-out-vis 2.3s linear infinite; }
 
-  .nb-card:is(:hover, :focus-visible) .nb-cf-sweep-clip { animation: nb-cf-sweep 2.6s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-cf-sweep-g { animation: nb-cf-vis 2.6s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-cf-trig-ring {
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-cf-sweep-clip { animation: nb-cf-sweep 2.6s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-cf-sweep-g { animation: nb-cf-vis 2.6s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-cf-trig-ring {
     animation: nb-cf-ring 2.6s ease-out infinite;
     transform-box: fill-box;
     transform-origin: center;
   }
-  .nb-card:is(:hover, :focus-visible) .nb-cf-vdrop-clip { animation: nb-cf-vdrop 2.6s ease-out infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-cf-vdrop-g { animation: nb-cf-vdrop-vis 2.6s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-cf-vdrop-clip { animation: nb-cf-vdrop 2.6s ease-out infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-cf-vdrop-g { animation: nb-cf-vdrop-vis 2.6s linear infinite; }
 
-  .nb-card:is(:hover, :focus-visible) .nb-n914-in-clip { animation: nb-n914-in 2.8s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-n914-in-g { animation: nb-el-fade-in 2.8s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-n914-fill-clip { animation: nb-n914-fill 2.8s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-n914-fill-g { animation: nb-n914-out-vis 2.8s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-n914-int-glow { animation: nb-n914-int 2.8s ease-out infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-n914-out-clip { animation: nb-n914-out 2.8s linear infinite; }
-  .nb-card:is(:hover, :focus-visible) .nb-n914-out-g { animation: nb-n914-out-vis 2.8s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n914-in-clip { animation: nb-n914-in 2.8s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n914-in-g { animation: nb-el-fade-in 2.8s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n914-fill-clip { animation: nb-n914-fill 2.8s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n914-fill-g { animation: nb-n914-out-vis 2.8s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n914-int-glow { animation: nb-n914-int 2.8s ease-out infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n914-out-clip { animation: nb-n914-out 2.8s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n914-out-g { animation: nb-n914-out-vis 2.8s linear infinite; }
 
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-n405-sweep-clip { animation: nb-n405-sweep 2.8s linear infinite; }
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-n405-sweep-g { animation: nb-n405-vis 2.8s linear infinite; }
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-n405-vdrop-clip { animation: nb-n405-vdrop 2.8s ease-out infinite; }
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-n405-vdrop-g { animation: nb-n405-vdrop-vis 2.8s linear infinite; }
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-n405-trig-ring {
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n405-sweep-clip { animation: nb-n405-sweep 2.8s linear infinite; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n405-sweep-g { animation: nb-n405-vis 2.8s linear infinite; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n405-vdrop-clip { animation: nb-n405-vdrop 2.8s ease-out infinite; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n405-vdrop-g { animation: nb-n405-vdrop-vis 2.8s linear infinite; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n405-trig-ring {
     animation: nb-n405-ring 2.8s ease-out infinite;
     transform-box: fill-box;
     transform-origin: center;
   }
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-n405-dt-g { animation: nb-n405-dt-vis 2.8s linear infinite; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n405-dt-g { animation: nb-n405-dt-vis 2.8s linear infinite; }
 
   .nb-v785-p1 { --nb-d: 0s; }
   .nb-v785-p2 { --nb-d: 1.6s; }
@@ -1006,23 +1049,23 @@
     transform-origin: center;
     opacity: 0;
   }
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-pulse { animation: nb-v785-pulse 6.4s linear var(--nb-d, 0s) infinite backwards; }
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-meas { animation: nb-v785-meas 6.4s ease-out var(--nb-d, 0s) infinite backwards; }
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-hit { animation: nb-v785-hit 6.4s linear var(--nb-d, 0s) infinite backwards; }
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-ring { animation: nb-v785-ring 6.4s ease-out var(--nb-d, 0s) infinite backwards; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-v785-pulse { animation: nb-v785-pulse 6.4s linear var(--nb-d, 0s) infinite backwards; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-v785-meas { animation: nb-v785-meas 6.4s ease-out var(--nb-d, 0s) infinite backwards; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-v785-hit { animation: nb-v785-hit 6.4s linear var(--nb-d, 0s) infinite backwards; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-v785-ring { animation: nb-v785-ring 6.4s ease-out var(--nb-d, 0s) infinite backwards; }
 
   @media (prefers-reduced-motion: reduce) {
     a.nb-card:hover { transform: none; }
-    .nb-card:is(:hover, :focus-visible) [class*="nb-scint-"],
-    .nb-card:is(:hover, :focus-visible) [class*="nb-pmt-"],
-    .nb-card:is(:hover, :focus-visible) [class*="nb-wire-"],
-    .nb-card:is(:hover, :focus-visible) [class*="nb-n625-"],
-    .nb-card:is(:hover, :focus-visible) [class*="nb-cf-"],
-    .nb-card:is(:hover, :focus-visible) [class*="nb-n914-"],
-    :is(.nb-card, .nb-slot):is(:hover, :focus-visible) [class*="nb-n405-"],
-    :is(.nb-card, .nb-slot):is(:hover, :focus-visible) [class*="nb-v785-"] { animation: none; }
-    .nb-card:is(:hover, :focus-visible) .nb-pmt-base,
-    :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-el-base { opacity: 1; }
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-scint-"],
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-pmt-"],
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-wire-"],
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-n625-"],
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-cf-"],
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-n914-"],
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-n405-"],
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-v785-"] { animation: none; }
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-pmt-base,
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-el-base { opacity: 1; }
   }
 
   /* section marker: a coloured tick before the heading, so no rule is needed */

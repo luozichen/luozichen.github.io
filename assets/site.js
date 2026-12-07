@@ -172,6 +172,14 @@
     });
 })();
 
+/* Click/tap toggle for framed animated diagrams inside detailed article pages. */
+(function () {
+    document.addEventListener('click', function (e) {
+        var box = e.target && e.target.closest ? e.target.closest('.nb-diagram-box') : null;
+        if (box) box.classList.toggle('is-playing');
+    });
+})();
+
 /* Back-to-top chip, shown once the reader is well down the page. */
 (function () {
     const t = document.getElementById('totop');
