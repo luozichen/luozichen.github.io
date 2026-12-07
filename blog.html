@@ -366,6 +366,7 @@
                 frag.appendChild(postEl);
             });
             timeline.replaceChildren(frag);
+            if (window.nbRenderMath) window.nbRenderMath(timeline);
         }
 
         function formatDate(date, lang, tz) {

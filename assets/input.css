@@ -1110,6 +1110,16 @@
     font-weight: 600;
   }
 
+  .nb-fig.is-amber .nb-dyn-tab:hover {
+    border-color: var(--card-amber-hover);
+  }
+
+  .nb-fig.is-amber .nb-dyn-tab.is-on {
+    background-color: var(--card-amber-fill);
+    border-color: var(--card-amber-hover);
+    color: var(--head-amber);
+  }
+
   .nb-dyn-pane { display: none; }
   .nb-dyn-pane.is-on { display: block; }
 
@@ -1167,6 +1177,23 @@
   .nb-fig:hover .nb-cfd-t4-clip    { animation: nb-cfd-t4 4.4s linear infinite; }
   .nb-fig:hover .nb-cfd-t4-g       { animation: nb-cfd-t4-vis 4.4s linear infinite; }
   .nb-fig:hover .nb-cfd-dt-g       { animation: nb-cfd-dt-vis 4.4s linear infinite; }
+
+  /* 4. N625 4-input linear summation (+SUM / -SUM tabs, hover-only animation) */
+  .nb-sum-base { transition: opacity 0.2s ease; }
+  .nb-sum-anim { opacity: 0; }
+  .nb-sum-wire {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-sum-base     { opacity: 0.16; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-sum-in-clip  { animation: nb-sum-in 3.6s linear infinite; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-sum-in-g     { animation: nb-sum-in-vis 3.6s linear infinite; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-sum-wire     { animation: nb-sum-wire 3.6s ease-out infinite; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-sum-box-glow { animation: nb-sum-box 3.6s ease-out infinite; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-sum-out-clip { animation: nb-sum-out 3.6s linear infinite; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-sum-out-g    { animation: nb-sum-out-vis 3.6s linear infinite; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-sum-lbl      { animation: nb-sum-lbl 3.6s linear infinite; }
 
   /* Pure-CSS hover animations for Research hub & detailed article schematic diagrams */
   .nb-scint-dot { opacity: 0; }
@@ -1299,11 +1326,13 @@
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-gg-"],
     .nb-fig:hover [class*="nb-scm-"],
     .nb-fig:hover [class*="nb-pm-"],
-    .nb-fig:hover [class*="nb-cfd-"] { animation: none; }
+    .nb-fig:hover [class*="nb-cfd-"],
+    .nb-fig:hover [class*="nb-sum-"] { animation: none; }
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-pmt-base,
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-el-base,
     .nb-fig:hover .nb-scm-base,
-    .nb-fig:hover .nb-cfd-base { opacity: 1; }
+    .nb-fig:hover .nb-cfd-base,
+    .nb-fig:hover .nb-dyn-pane.is-on .nb-sum-base { opacity: 1; }
     .nb-fig:hover .nb-dyn-pane.is-on .nb-pm-in,
     .nb-fig:hover .nb-dyn-pane.is-on .nb-pm-out,
     .nb-fig:hover .nb-dyn-pane.is-on .nb-pm-cap-q { stroke-dashoffset: 0; opacity: 0.85; }
@@ -1573,6 +1602,18 @@
   .is-loading {
     opacity: 0.65;
     cursor: progress;
+  }
+
+  /* KaTeX math typesetting integration */
+  .katex {
+    font-size: 1.03em;
+  }
+
+  .katex-display {
+    margin: 1rem 0;
+    padding: 0.25rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
   }
 
   @media (max-width: 640px) {
@@ -1939,6 +1980,14 @@
 @keyframes nb-cfd-t4       { 0%, 56% { transform: translateX(-266px); } 78%, 100% { transform: translateX(0px); } }
 @keyframes nb-cfd-t4-vis   { 0%, 55% { opacity: 0; } 57%, 91% { opacity: 1; } 97%, 100% { opacity: 0; } }
 @keyframes nb-cfd-dt-vis   { 0%, 66% { opacity: 0; } 71%, 91% { opacity: 0.92; } 97%, 100% { opacity: 0; } }
+
+@keyframes nb-sum-in       { 0%, 2% { transform: translateX(-158px); } 42%, 100% { transform: translateX(0px); } }
+@keyframes nb-sum-in-vis   { 0%, 1% { opacity: 0; } 3%, 91% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes nb-sum-wire     { 0%, 34% { stroke-dashoffset: 1; opacity: 0; } 35% { stroke-dashoffset: 1; opacity: 0.95; } 48%, 91% { stroke-dashoffset: 0; opacity: 0.85; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-sum-box      { 0%, 38% { opacity: 0; } 48% { opacity: 0.95; } 64%, 100% { opacity: 0; } }
+@keyframes nb-sum-out      { 0%, 46% { transform: translateX(-158px); } 86%, 100% { transform: translateX(0px); } }
+@keyframes nb-sum-out-vis  { 0%, 45% { opacity: 0; } 47%, 91% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes nb-sum-lbl      { 0%, 64% { opacity: 0; } 72%, 91% { opacity: 0.88; } 97%, 100% { opacity: 0; } }
 
 /* fallback used by site.js when the browser has no view transitions.
    Only the content column fades, so the background grid never dims. */
