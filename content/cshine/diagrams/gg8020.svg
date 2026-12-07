@@ -1,0 +1,95 @@
+<svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Channel labels & baseline guides -->
+                            <text x="8" y="25" opacity="0.78">IN</text>
+                            <text x="4" y="75" opacity="0.82">OUT</text>
+                            <text x="242" y="11" opacity="0.55" style="font-size:7.5px">NIM</text>
+                            <line x1="34" y1="16" x2="264" y2="16" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.26"/>
+                            <line x1="34" y1="62" x2="264" y2="62" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.26"/>
+                            <line x1="50" y1="12" x2="50" y2="54" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2.5 2" opacity="0.45"/>
+                            <!-- Static resting base -->
+                            <g class="nb-el-base">
+                                <path d="M34 16 H50 V32 H80 V16 H264" stroke="currentColor" stroke-width="1.5"/>
+                                <line x1="50" y1="48" x2="108" y2="48" stroke="var(--diag-accent)" stroke-width="1.25"/>
+                                <path d="M104 45.5 L108 48 L104 50.5" stroke="var(--diag-accent)" stroke-width="1.1"/>
+                                <text x="67" y="43.5" style="fill:var(--diag-accent);font-size:7.8px">delay</text>
+                                <line x1="108" y1="43" x2="108" y2="85" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.7"/>
+                                <path d="M34 62 H108 V82 H216 V62 H264" stroke="var(--diag-accent)" stroke-width="1.8"/>
+                                <circle cx="108" cy="62" r="2.4" fill="var(--diag-accent)" stroke="none"/>
+                                <g opacity="0.78" stroke="var(--diag-accent)" stroke-width="0.85">
+                                    <path d="M109 93.5 H147 M112 91.5 L109 93.5 L112 95.5"/>
+                                    <path d="M177 93.5 H215 M212 91.5 L215 93.5 L212 95.5"/>
+                                </g>
+                                <text x="150" y="96" style="fill:var(--diag-accent);font-size:7.8px">width</text>
+                            </g>
+                            <!-- Step 1: short delay, medium width -->
+                            <g class="nb-gg-s1">
+                                <g class="nb-el-anim nb-gg-in-wave">
+                                    <path d="M34 16 H50 V32 H80 V16 H264" stroke="currentColor" stroke-width="1.6"/>
+                                    <line x1="34" y1="62" x2="92" y2="62" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                </g>
+                                <line class="nb-gg-delay-line" pathLength="1" x1="50" y1="48" x2="92" y2="48" stroke="var(--diag-accent)" stroke-width="1.45"/>
+                                <g class="nb-el-anim nb-gg-delay-lbl">
+                                    <path d="M88 45.5 L92 48 L88 50.5" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                                    <text x="59" y="43.5" style="fill:var(--diag-accent);font-size:7.8px">delay</text>
+                                    <line x1="92" y1="43" x2="92" y2="85" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.75"/>
+                                </g>
+                                <path class="nb-gg-out-wave" pathLength="1" d="M92 62 V82 H166 V62 H264" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                <circle class="nb-gg-ring" cx="92" cy="62" r="2.8" stroke="var(--diag-accent)" stroke-width="1.15" fill="none"/>
+                                <g class="nb-el-anim nb-gg-width-g">
+                                    <circle cx="92" cy="62" r="2.5" fill="var(--diag-accent)" stroke="none"/>
+                                    <g stroke="var(--diag-accent)" stroke-width="0.9">
+                                        <path d="M93 93.5 H114 M96 91.5 L93 93.5 L96 95.5"/>
+                                        <path d="M144 93.5 H165 M162 91.5 L165 93.5 L162 95.5"/>
+                                    </g>
+                                    <text x="117" y="96" style="fill:var(--diag-accent);font-size:7.8px">width</text>
+                                </g>
+                            </g>
+                            <!-- Step 2: long delay, narrow width -->
+                            <g class="nb-gg-s2">
+                                <g class="nb-el-anim nb-gg-in-wave">
+                                    <path d="M34 16 H50 V32 H80 V16 H264" stroke="currentColor" stroke-width="1.6"/>
+                                    <line x1="34" y1="62" x2="136" y2="62" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                </g>
+                                <line class="nb-gg-delay-line" pathLength="1" x1="50" y1="48" x2="136" y2="48" stroke="var(--diag-accent)" stroke-width="1.45"/>
+                                <g class="nb-el-anim nb-gg-delay-lbl">
+                                    <path d="M132 45.5 L136 48 L132 50.5" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                                    <text x="81" y="43.5" style="fill:var(--diag-accent);font-size:7.8px">delay</text>
+                                    <line x1="136" y1="43" x2="136" y2="85" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.75"/>
+                                </g>
+                                <path class="nb-gg-out-wave" pathLength="1" d="M136 62 V82 H184 V62 H264" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                <circle class="nb-gg-ring" cx="136" cy="62" r="2.8" stroke="var(--diag-accent)" stroke-width="1.15" fill="none"/>
+                                <g class="nb-el-anim nb-gg-width-g">
+                                    <circle cx="136" cy="62" r="2.5" fill="var(--diag-accent)" stroke="none"/>
+                                    <g stroke="var(--diag-accent)" stroke-width="0.9">
+                                        <path d="M137 93.5 H145 M139.5 91.5 L137 93.5 L139.5 95.5"/>
+                                        <path d="M175 93.5 H183 M180.5 91.5 L183 93.5 L180.5 95.5"/>
+                                    </g>
+                                    <text x="148" y="96" style="fill:var(--diag-accent);font-size:7.8px">width</text>
+                                </g>
+                            </g>
+                            <!-- Step 3: medium delay, wide width -->
+                            <g class="nb-gg-s3">
+                                <g class="nb-el-anim nb-gg-in-wave">
+                                    <path d="M34 16 H50 V32 H80 V16 H264" stroke="currentColor" stroke-width="1.6"/>
+                                    <line x1="34" y1="62" x2="108" y2="62" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                </g>
+                                <line class="nb-gg-delay-line" pathLength="1" x1="50" y1="48" x2="108" y2="48" stroke="var(--diag-accent)" stroke-width="1.45"/>
+                                <g class="nb-el-anim nb-gg-delay-lbl">
+                                    <path d="M104 45.5 L108 48 L104 50.5" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                                    <text x="67" y="43.5" style="fill:var(--diag-accent);font-size:7.8px">delay</text>
+                                    <line x1="108" y1="43" x2="108" y2="85" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.75"/>
+                                </g>
+                                <path class="nb-gg-out-wave" pathLength="1" d="M108 62 V82 H216 V62 H264" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                <circle class="nb-gg-ring" cx="108" cy="62" r="2.8" stroke="var(--diag-accent)" stroke-width="1.15" fill="none"/>
+                                <g class="nb-el-anim nb-gg-width-g">
+                                    <circle cx="108" cy="62" r="2.5" fill="var(--diag-accent)" stroke="none"/>
+                                    <g stroke="var(--diag-accent)" stroke-width="0.9">
+                                        <path d="M109 93.5 H147 M112 91.5 L109 93.5 L112 95.5"/>
+                                        <path d="M177 93.5 H215 M212 91.5 L215 93.5 L212 95.5"/>
+                                    </g>
+                                    <text x="150" y="96" style="fill:var(--diag-accent);font-size:7.8px">width</text>
+                                </g>
+                            </g>
+                            <path d="M238 94.5 H264 M260 92 L264 94.5 L260 97" stroke-width="0.95" opacity="0.55"/>
+                            <text x="228" y="97.5" opacity="0.6">t</text>
+                        </svg>

@@ -1,0 +1,142 @@
+<svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- PMT glass tube envelope -->
+                            <rect x="34" y="8" width="212" height="48" rx="6" fill="currentColor" fill-opacity="0.03" stroke-width="1.2"/>
+                            <!-- Photocathode -->
+                            <line x1="39" y1="13" x2="39" y2="51" stroke="var(--diag-accent)" stroke-width="2.2"/>
+                            <!-- Incoming photon -->
+                            <path class="nb-pmt-base" d="M8 32 H32" stroke="var(--diag-accent)" stroke-width="1.2"/>
+                            <path class="nb-pmt-anim nb-pmt-s0" pathLength="1" d="M8 32 H32" stroke="var(--diag-accent)" stroke-width="1.4"/>
+                            <path d="M28 29 L32 32 L28 35" stroke="var(--diag-accent)" stroke-width="1.2"/>
+                            <text x="8" y="23" style="fill:var(--diag-accent)">γ</text>
+                            <!-- 5 Dynodes + Anode -->
+                            <path d="M71 45 Q80 51 89 43" stroke-width="1.6"/>
+                            <path d="M103 20 Q112 14 121 22" stroke-width="1.6"/>
+                            <path d="M135 45 Q144 51 153 43" stroke-width="1.6"/>
+                            <path d="M167 20 Q176 14 185 22" stroke-width="1.6"/>
+                            <path d="M199 45 Q208 51 217 43" stroke-width="1.6"/>
+                            <line x1="238" y1="14" x2="238" y2="50" stroke-width="1.9"/>
+                            <line x1="238" y1="32" x2="270" y2="32" stroke-width="1.2"/>
+                            <line class="nb-pmt-anim nb-pmt-out" pathLength="1" x1="238" y1="32" x2="270" y2="32" stroke="var(--diag-accent)" stroke-width="1.8"/>
+                            <text x="256" y="25">e⁻</text>
+                            <!-- Static Fibonacci cascade (dims smoothly while hover cascade plays) -->
+                            <g class="nb-pmt-base" stroke="var(--diag-accent)">
+                                <line x1="40" y1="32" x2="80" y2="46" stroke-width="1.05" opacity="0.92"/>
+                                <g stroke-width="1" opacity="0.9">
+                                    <line x1="78" y1="46" x2="108" y2="19"/>
+                                    <line x1="82" y1="45" x2="115" y2="20"/>
+                                </g>
+                                <g stroke-width="0.95" opacity="0.88">
+                                    <line x1="108" y1="19" x2="139" y2="46"/>
+                                    <line x1="112" y1="19" x2="144" y2="46"/>
+                                    <line x1="116" y1="20" x2="149" y2="44.5"/>
+                                </g>
+                                <g stroke-width="0.88" opacity="0.86">
+                                    <line x1="139" y1="46" x2="170" y2="19.5"/>
+                                    <line x1="141.5" y1="46.2" x2="173" y2="19"/>
+                                    <line x1="144" y1="46.2" x2="176" y2="18.8"/>
+                                    <line x1="146.5" y1="45.6" x2="179" y2="19.4"/>
+                                    <line x1="149" y1="44.5" x2="182" y2="20.5"/>
+                                </g>
+                                <g stroke-width="0.78" opacity="0.84">
+                                    <line x1="170" y1="19.5" x2="200.5" y2="45.4"/>
+                                    <line x1="171.8" y1="19" x2="202.6" y2="46"/>
+                                    <line x1="173.7" y1="18.8" x2="204.7" y2="46.3"/>
+                                    <line x1="175.6" y1="18.8" x2="206.8" y2="46.3"/>
+                                    <line x1="177.5" y1="19" x2="208.9" y2="46"/>
+                                    <line x1="179.3" y1="19.4" x2="211" y2="45.5"/>
+                                    <line x1="181.2" y1="20" x2="213" y2="44.8"/>
+                                    <line x1="183" y1="20.8" x2="215" y2="44"/>
+                                </g>
+                                <g stroke-width="0.68" opacity="0.82">
+                                    <line x1="200.5" y1="45.4" x2="237" y2="16"/>
+                                    <line x1="201.8" y1="45.8" x2="237" y2="18.7"/>
+                                    <line x1="203" y1="46.1" x2="237" y2="21.3"/>
+                                    <line x1="204.3" y1="46.3" x2="237" y2="24"/>
+                                    <line x1="205.5" y1="46.4" x2="237" y2="26.7"/>
+                                    <line x1="206.8" y1="46.3" x2="237" y2="29.3"/>
+                                    <line x1="208" y1="46.1" x2="237" y2="32"/>
+                                    <line x1="209.3" y1="45.9" x2="237" y2="34.7"/>
+                                    <line x1="210.5" y1="45.5" x2="237" y2="37.3"/>
+                                    <line x1="211.8" y1="45.1" x2="237" y2="40"/>
+                                    <line x1="213" y1="44.7" x2="237" y2="42.7"/>
+                                    <line x1="214.3" y1="44.2" x2="237" y2="45.3"/>
+                                    <line x1="215.5" y1="43.7" x2="237" y2="48"/>
+                                </g>
+                            </g>
+                            <!-- Animated stage-by-stage Fibonacci cascade (1 -> 2 -> 3 -> 5 -> 8 -> 13) -->
+                            <g stroke="var(--diag-accent)">
+                                <line pathLength="1" class="nb-pmt-anim nb-pmt-s1" x1="40" y1="32" x2="80" y2="46" stroke-width="1.2"/>
+                                <g stroke-width="1.1">
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s2" x1="78" y1="46" x2="108" y2="19"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s2" x1="82" y1="45" x2="115" y2="20"/>
+                                </g>
+                                <g stroke-width="1">
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s3" x1="108" y1="19" x2="139" y2="46"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s3" x1="112" y1="19" x2="144" y2="46"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s3" x1="116" y1="20" x2="149" y2="44.5"/>
+                                </g>
+                                <g stroke-width="0.95">
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s4" x1="139" y1="46" x2="170" y2="19.5"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s4" x1="141.5" y1="46.2" x2="173" y2="19"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s4" x1="144" y1="46.2" x2="176" y2="18.8"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s4" x1="146.5" y1="45.6" x2="179" y2="19.4"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s4" x1="149" y1="44.5" x2="182" y2="20.5"/>
+                                </g>
+                                <g stroke-width="0.85">
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s5" x1="170" y1="19.5" x2="200.5" y2="45.4"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s5" x1="171.8" y1="19" x2="202.6" y2="46"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s5" x1="173.7" y1="18.8" x2="204.7" y2="46.3"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s5" x1="175.6" y1="18.8" x2="206.8" y2="46.3"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s5" x1="177.5" y1="19" x2="208.9" y2="46"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s5" x1="179.3" y1="19.4" x2="211" y2="45.5"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s5" x1="181.2" y1="20" x2="213" y2="44.8"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s5" x1="183" y1="20.8" x2="215" y2="44"/>
+                                </g>
+                                <g stroke-width="0.78">
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s6" x1="200.5" y1="45.4" x2="237" y2="16"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s6" x1="201.8" y1="45.8" x2="237" y2="18.7"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s6" x1="203" y1="46.1" x2="237" y2="21.3"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s6" x1="204.3" y1="46.3" x2="237" y2="24"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s6" x1="205.5" y1="46.4" x2="237" y2="26.7"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s6" x1="206.8" y1="46.3" x2="237" y2="29.3"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s6" x1="208" y1="46.1" x2="237" y2="32"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s6" x1="209.3" y1="45.9" x2="237" y2="34.7"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s6" x1="210.5" y1="45.5" x2="237" y2="37.3"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s6" x1="211.8" y1="45.1" x2="237" y2="40"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s6" x1="213" y1="44.7" x2="237" y2="42.7"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s6" x1="214.3" y1="44.2" x2="237" y2="45.3"/>
+                                    <line pathLength="1" class="nb-pmt-anim nb-pmt-s6" x1="215.5" y1="43.7" x2="237" y2="48"/>
+                                </g>
+                            </g>
+                            <!-- Vertical taps into 2R / R / C voltage divider -->
+                            <g stroke-width="0.95" opacity="0.6">
+                                <line x1="39" y1="56" x2="39" y2="77"/>
+                                <line x1="80" y1="48" x2="80" y2="77"/>
+                                <line x1="112" y1="56" x2="112" y2="77"/>
+                                <line x1="144" y1="48" x2="144" y2="77"/>
+                                <line x1="176" y1="56" x2="176" y2="77"/>
+                                <line x1="208" y1="48" x2="208" y2="77"/>
+                                <line x1="238" y1="56" x2="238" y2="77"/>
+                                <line x1="39" y1="77" x2="48" y2="77"/>
+                                <rect x="48" y="74" width="23" height="6" rx="1"/>
+                                <line x1="71" y1="77" x2="88" y2="77"/>
+                                <rect x="88" y="74" width="16" height="6" rx="1"/>
+                                <line x1="104" y1="77" x2="120" y2="77"/>
+                                <rect x="120" y="74" width="16" height="6" rx="1"/>
+                                <line x1="136" y1="77" x2="152" y2="77"/>
+                                <rect x="152" y="74" width="16" height="6" rx="1"/>
+                                <line x1="168" y1="77" x2="184" y2="77"/>
+                                <rect x="184" y="74" width="16" height="6" rx="1"/>
+                                <line x1="200" y1="77" x2="215" y2="77"/>
+                                <rect x="215" y="74" width="16" height="6" rx="1"/>
+                                <line x1="231" y1="77" x2="238" y2="77"/>
+                                <path d="M149 77 V91 H158 M162 91 H171 V77 M158 87 V95 M162 87 V95"/>
+                                <path d="M181 77 V91 H190 M194 91 H203 V77 M190 87 V95 M194 87 V95"/>
+                                <path d="M212 77 V91 H221 M225 91 H234 V77 M221 87 V95 M225 87 V95"/>
+                            </g>
+                            <text x="53" y="70" opacity="0.72">2R</text>
+                            <text x="93" y="70" opacity="0.72">R</text>
+                            <text x="125" y="70" opacity="0.72">R</text>
+                            <text x="243" y="94" opacity="0.72">C</text>
+                            <text x="8" y="80" opacity="0.78">-HV</text>
+                        </svg>

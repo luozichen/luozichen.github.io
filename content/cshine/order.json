@@ -1,0 +1,57 @@
+{
+  "parts": [
+    {
+      "id": "part-1",
+      "eyebrow_en": "Part 1",
+      "eyebrow_zh": "第一部分",
+      "title_en": "The detector unit",
+      "title_zh": "探测器模块",
+      "toc_en": "Part 1 · The detector unit",
+      "toc_zh": "第一部分 · 探测器模块",
+      "accent": "blue",
+      "sections": [
+        "01-scintillator.md",
+        "02-pmt.md",
+        "03-cabling.md",
+        "04-signal.md"
+      ]
+    },
+    {
+      "id": "part-2",
+      "eyebrow_en": "Part 2",
+      "eyebrow_zh": "第二部分",
+      "title_en": "Signal processing and physical modules",
+      "title_zh": "信号处理与电子学模块",
+      "toc_en": "Part 2 · Signal processing",
+      "toc_zh": "第二部分 · 信号处理",
+      "intro_en": "Module-by-module notes taken while learning the electronics chain, in signal order. Sections without content yet are listed at the end.",
+      "intro_zh": "按信号流程逐个模块整理的电子学链路笔记。尚未填写的模块列在文末。",
+      "accent": "amber",
+      "sections": [
+        "n625.md",
+        "cf8000.md",
+        "n914.md",
+        "n405.md",
+        "gg8020.md",
+        "v785.md"
+      ],
+      "not_yet_written": [
+        {
+          "name": "N568E",
+          "desc_en": "16-channel preamplifier",
+          "desc_zh": "16 路前置放大器"
+        },
+        {
+          "name": "V775",
+          "desc_en": "multievent TDC",
+          "desc_zh": "多事件 TDC"
+        },
+        {
+          "name": "VME8002",
+          "desc_en": "VME readout",
+          "desc_zh": "VME 读出"
+        }
+      ]
+    }
+  ]
+}

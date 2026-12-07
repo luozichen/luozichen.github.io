@@ -803,6 +803,12 @@
     visibility: hidden;
   }
 
+  /* Fallback bilingual blocks when EN and ZH sections have different structures */
+  html[lang="zh"] [data-lang-block="en"],
+  html:not([lang="zh"]) [data-lang-block="zh"] {
+    display: none;
+  }
+
   /* The gutter guard only makes sense where the window is wider than the column
      plus its gutters. Applying it at every width collapsed a 390 px phone to a
      175 px strip, because 100% - 11rem is subtractive rather than a minimum. */

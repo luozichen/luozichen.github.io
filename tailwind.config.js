@@ -11,6 +11,8 @@ module.exports = {
     "./*.html",
     "./notes/**/*.html",
     "./research/**/*.html",
+    "./content/**/*.html",
+    "./scripts/*.py",
     "./assets/*.js",
     "./blog/*.json",
   ],

@@ -1,0 +1,177 @@
+<div class="nb-fig">
+                    <div class="nb-fig-head">
+                        <span class="nb-fig-title" data-en="Figure · Dynode voltage under avalanche load" data-zh="图示 · 雪崩负载下的打拿极电压变化">Figure · Dynode voltage under avalanche load</span>
+                        <span class="nb-fig-cue" data-en="hover to animate" data-zh="悬停播放">hover to animate</span>
+                    </div>
+                    <div class="nb-dyn-tabs" role="tablist" aria-label="PMT dynode regimes">
+                        <button type="button" class="nb-dyn-tab is-on" data-tab="small" role="tab" aria-selected="true" data-en="1. Small electron pulse" data-zh="1. 少量电子（前级）">1. Small electron pulse</button>
+                        <button type="button" class="nb-dyn-tab" data-tab="dip" role="tab" aria-selected="false" data-en="2. Large avalanche (no C)" data-zh="2. 大雪崩（无电容）">2. Large avalanche (no C)</button>
+                        <button type="button" class="nb-dyn-tab" data-tab="cap" role="tab" aria-selected="false" data-en="3. Large avalanche (+ C)" data-zh="3. 大雪崩（并联电容）">3. Large avalanche (+ C)</button>
+                    </div>
+
+                    <div class="nb-dyn-pane is-on" data-pane="small">
+                        <svg viewBox="0 0 460 144" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <defs><clipPath id="nb-cp-dyn-1"><rect class="nb-pm-sweep" x="256" y="0" width="190" height="144"/></clipPath></defs>
+                            <text x="10" y="16" opacity="0.65" style="font-size:8.5px">DYNODE STAGE (EARLY)</text>
+                            <path d="M74 52 Q92 64 110 49" stroke-width="2.2"/>
+                            <text x="72" y="45" style="font-size:9px">Dₖ</text>
+                            <path d="M168 34 Q186 24 204 37" stroke-width="2.2"/>
+                            <text x="172" y="21" style="font-size:9px">Dₖ₊₁</text>
+                            <g stroke-width="1.15" opacity="0.7">
+                                <line x1="92" y1="57" x2="92" y2="104"/>
+                                <line x1="186" y1="36" x2="186" y2="104"/>
+                                <line x1="34" y1="104" x2="112" y2="104"/>
+                                <rect x="112" y="99" width="46" height="10" rx="1.5" fill="currentColor" fill-opacity="0.06"/>
+                                <line x1="158" y1="104" x2="216" y2="104"/>
+                            </g>
+                            <text x="131" y="94" opacity="0.78">R</text>
+                            <text x="12" y="107" opacity="0.65">-HV</text>
+                            <g stroke="var(--fig-accent)" stroke-width="1.35">
+                                <line class="nb-pm-in" pathLength="1" x1="20" y1="30" x2="88" y2="54"/>
+                                <line class="nb-pm-in" pathLength="1" x1="22" y1="38" x2="95" y2="54"/>
+                                <line class="nb-pm-out" pathLength="1" x1="88" y1="54" x2="177" y2="33"/>
+                                <line class="nb-pm-out" pathLength="1" x1="92" y1="55" x2="184" y2="32"/>
+                                <line class="nb-pm-out" pathLength="1" x1="96" y1="54" x2="191" y2="33"/>
+                                <line class="nb-pm-out" pathLength="1" x1="100" y1="52" x2="196" y2="35"/>
+                            </g>
+                            <text x="20" y="24" style="fill:var(--fig-accent);font-size:8.5px">few e⁻</text>
+                            <text x="120" y="72" style="fill:var(--fig-ok);font-size:8.5px">ΔV steady</text>
+                            <line x1="234" y1="12" x2="234" y2="132" stroke-width="0.9" stroke-dasharray="2.5 3" opacity="0.25"/>
+                            <text x="252" y="16" opacity="0.65" style="font-size:8.5px">DYNODE VOLTAGE V_dyn(t)</text>
+                            <path d="M258 118 V24 M255.5 28 L258 24 L260.5 28" stroke-width="0.95" opacity="0.6"/>
+                            <path d="M258 118 H446 M442 115.5 L446 118 L442 120.5" stroke-width="0.95" opacity="0.6"/>
+                            <text x="242" y="30" opacity="0.72">V</text>
+                            <text x="441" y="131" opacity="0.72">t</text>
+                            <line x1="258" y1="42" x2="444" y2="42" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.38"/>
+                            <text x="262" y="37" opacity="0.6" style="font-size:8px">V₀ (nominal)</text>
+                            <path d="M258.0 42.0 L261.7 42.0 L265.4 42.0 L269.2 42.0 L272.9 42.0 L276.6 42.0 L280.3 42.0 L284.0 42.0 L287.8 42.0 L291.5 42.0 L295.2 42.0 L298.9 42.0 L302.6 42.0 L306.4 43.9 L310.1 45.4 L313.8 45.9 L317.5 46.0 L321.2 45.9 L325.0 45.7 L328.7 45.5 L332.4 45.3 L336.1 45.1 L339.8 44.8 L343.6 44.7 L347.3 44.5 L351.0 44.3 L354.7 44.1 L358.4 44.0 L362.2 43.9 L365.9 43.7 L369.6 43.6 L373.3 43.5 L377.0 43.4 L380.8 43.3 L384.5 43.2 L388.2 43.1 L391.9 43.0 L395.6 43.0 L399.4 42.9 L403.1 42.8 L406.8 42.8 L410.5 42.7 L414.2 42.7 L418.0 42.6 L421.7 42.6 L425.4 42.5 L429.1 42.5 L432.8 42.5 L436.6 42.4 L440.3 42.4 L444.0 42.4" stroke="var(--fig-ok)" stroke-width="1.3" opacity="0.24"/>
+                            <g clip-path="url(#nb-cp-dyn-1)">
+                                <path d="M258.0 42.0 L261.7 42.0 L265.4 42.0 L269.2 42.0 L272.9 42.0 L276.6 42.0 L280.3 42.0 L284.0 42.0 L287.8 42.0 L291.5 42.0 L295.2 42.0 L298.9 42.0 L302.6 42.0 L306.4 43.9 L310.1 45.4 L313.8 45.9 L317.5 46.0 L321.2 45.9 L325.0 45.7 L328.7 45.5 L332.4 45.3 L336.1 45.1 L339.8 44.8 L343.6 44.7 L347.3 44.5 L351.0 44.3 L354.7 44.1 L358.4 44.0 L362.2 43.9 L365.9 43.7 L369.6 43.6 L373.3 43.5 L377.0 43.4 L380.8 43.3 L384.5 43.2 L388.2 43.1 L391.9 43.0 L395.6 43.0 L399.4 42.9 L403.1 42.8 L406.8 42.8 L410.5 42.7 L414.2 42.7 L418.0 42.6 L421.7 42.6 L425.4 42.5 L429.1 42.5 L432.8 42.5 L436.6 42.4 L440.3 42.4 L444.0 42.4" stroke="var(--fig-ok)" stroke-width="2.1"/>
+                            </g>
+                            <text class="nb-pm-dip-lbl" x="310" y="64" style="fill:var(--fig-ok);font-size:8.5px">negligible dip (ΔV ≈ 0)</text>
+                        </svg>
+                        <div class="nb-dyn-note" data-en="Early stages carry few electrons, so the charge drawn from Dₖ is tiny. Divider current through R easily keeps V_dyn flat and electron acceleration unchanged." data-zh="早期级电子数很少，从打拿极 Dₖ 抽走的电荷微乎其微，分压电阻 R 的电流足以维持电压平稳，电子加速不受影响。">Early stages carry few electrons, so the charge drawn from Dₖ is tiny. Divider current through R easily keeps V_dyn flat and electron acceleration unchanged.</div>
+                    </div>
+
+                    <div class="nb-dyn-pane" data-pane="dip">
+                        <svg viewBox="0 0 460 144" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <defs><clipPath id="nb-cp-dyn-2"><rect class="nb-pm-sweep" x="256" y="0" width="190" height="144"/></clipPath></defs>
+                            <text x="10" y="16" opacity="0.65" style="font-size:8.5px">LATE STAGE — NO CAPACITOR</text>
+                            <path d="M74 52 Q92 64 110 49" stroke-width="2.2"/>
+                            <path class="nb-pm-dyn-flash" d="M74 52 Q92 64 110 49" stroke="var(--fig-danger)" stroke-width="3.2" opacity="0"/>
+                            <text x="72" y="45" style="font-size:9px">Dₖ</text>
+                            <path d="M168 34 Q186 24 204 37" stroke-width="2.2"/>
+                            <text x="172" y="21" style="font-size:9px">Dₖ₊₁</text>
+                            <g stroke-width="1.15" opacity="0.7">
+                                <line x1="92" y1="57" x2="92" y2="104"/>
+                                <line x1="186" y1="36" x2="186" y2="104"/>
+                                <line x1="34" y1="104" x2="112" y2="104"/>
+                                <rect x="112" y="99" width="46" height="10" rx="1.5" fill="currentColor" fill-opacity="0.06"/>
+                                <line x1="158" y1="104" x2="216" y2="104"/>
+                            </g>
+                            <text x="122" y="94" opacity="0.78">R (slow refill)</text>
+                            <text x="12" y="107" opacity="0.65">-HV</text>
+                            <g stroke="var(--fig-accent)" stroke-width="1.15">
+                                <line class="nb-pm-in" pathLength="1" x1="16" y1="22" x2="80" y2="53"/>
+                                <line class="nb-pm-in" pathLength="1" x1="16" y1="27" x2="84" y2="54"/>
+                                <line class="nb-pm-in" pathLength="1" x1="16" y1="32" x2="88" y2="55"/>
+                                <line class="nb-pm-in" pathLength="1" x1="16" y1="37" x2="92" y2="55.5"/>
+                                <line class="nb-pm-in" pathLength="1" x1="16" y1="42" x2="96" y2="54.5"/>
+                                <line class="nb-pm-in" pathLength="1" x1="16" y1="47" x2="100" y2="53"/>
+                            </g>
+                            <g class="nb-pm-acc-sag" stroke="var(--fig-danger)" stroke-width="1.05">
+                                <line class="nb-pm-out" pathLength="1" x1="80" y1="53" x2="171" y2="33"/>
+                                <line class="nb-pm-out" pathLength="1" x1="83" y1="54" x2="174" y2="32"/>
+                                <line class="nb-pm-out" pathLength="1" x1="86" y1="55" x2="178" y2="31"/>
+                                <line class="nb-pm-out" pathLength="1" x1="89" y1="55.5" x2="182" y2="30.5"/>
+                                <line class="nb-pm-out" pathLength="1" x1="92" y1="55.5" x2="186" y2="30.5"/>
+                                <line class="nb-pm-out" pathLength="1" x1="95" y1="55" x2="190" y2="31"/>
+                                <line class="nb-pm-out" pathLength="1" x1="98" y1="54" x2="194" y2="32"/>
+                                <line class="nb-pm-out" pathLength="1" x1="101" y1="52.5" x2="198" y2="34"/>
+                                <line class="nb-pm-out" pathLength="1" x1="104" y1="51" x2="201" y2="35.5"/>
+                            </g>
+                            <text x="16" y="18" style="fill:var(--fig-accent);font-size:8.5px">many e⁻</text>
+                            <text class="nb-pm-dip-lbl" x="106" y="72" style="fill:var(--fig-danger);font-size:8.5px">−ΔQ depleted!</text>
+                            <line x1="234" y1="12" x2="234" y2="132" stroke-width="0.9" stroke-dasharray="2.5 3" opacity="0.25"/>
+                            <text x="252" y="16" opacity="0.65" style="font-size:8.5px">DYNODE VOLTAGE V_dyn(t)</text>
+                            <path d="M258 118 V24 M255.5 28 L258 24 L260.5 28" stroke-width="0.95" opacity="0.6"/>
+                            <path d="M258 118 H446 M442 115.5 L446 118 L442 120.5" stroke-width="0.95" opacity="0.6"/>
+                            <text x="242" y="30" opacity="0.72">V</text>
+                            <text x="441" y="131" opacity="0.72">t</text>
+                            <line x1="258" y1="42" x2="444" y2="42" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.38"/>
+                            <text x="262" y="37" opacity="0.6" style="font-size:8px">V₀ (nominal)</text>
+                            <path d="M258.0 42.0 L261.7 42.0 L265.4 42.0 L269.2 42.0 L272.9 42.0 L276.6 42.0 L280.3 42.0 L284.0 42.0 L287.8 42.0 L291.5 42.0 L295.2 42.0 L298.9 42.0 L302.6 42.0 L306.4 69.3 L310.1 90.8 L313.8 98.6 L317.5 100.0 L321.2 98.5 L325.0 95.8 L328.7 92.6 L332.4 89.4 L336.1 86.3 L339.8 83.3 L343.6 80.4 L347.3 77.8 L351.0 75.3 L354.7 73.0 L358.4 70.9 L362.2 68.9 L365.9 67.0 L369.6 65.3 L373.3 63.7 L377.0 62.2 L380.8 60.8 L384.5 59.5 L388.2 58.3 L391.9 57.2 L395.6 56.1 L399.4 55.2 L403.1 54.2 L406.8 53.4 L410.5 52.6 L414.2 51.9 L418.0 51.2 L421.7 50.6 L425.4 50.0 L429.1 49.4 L432.8 48.9 L436.6 48.4 L440.3 48.0 L444.0 47.6" stroke="var(--fig-danger)" stroke-width="1.3" opacity="0.22"/>
+                            <g clip-path="url(#nb-cp-dyn-2)">
+                                <path d="M258.0 42.0 L261.7 42.0 L265.4 42.0 L269.2 42.0 L272.9 42.0 L276.6 42.0 L280.3 42.0 L284.0 42.0 L287.8 42.0 L291.5 42.0 L295.2 42.0 L298.9 42.0 L302.6 42.0 L306.4 69.3 L310.1 90.8 L313.8 98.6 L317.5 100.0 L321.2 98.5 L325.0 95.8 L328.7 92.6 L332.4 89.4 L336.1 86.3 L339.8 83.3 L343.6 80.4 L347.3 77.8 L351.0 75.3 L354.7 73.0 L358.4 70.9 L362.2 68.9 L365.9 67.0 L369.6 65.3 L373.3 63.7 L377.0 62.2 L380.8 60.8 L384.5 59.5 L388.2 58.3 L391.9 57.2 L395.6 56.1 L399.4 55.2 L403.1 54.2 L406.8 53.4 L410.5 52.6 L414.2 51.9 L418.0 51.2 L421.7 50.6 L425.4 50.0 L429.1 49.4 L432.8 48.9 L436.6 48.4 L440.3 48.0 L444.0 47.6" stroke="var(--fig-danger)" stroke-width="2.2"/>
+                            </g>
+                            <g class="nb-pm-dip-lbl">
+                                <line x1="317.5" y1="43" x2="317.5" y2="99" stroke="var(--fig-danger)" stroke-width="1" stroke-dasharray="2 2"/>
+                                <text x="325" y="109" style="fill:var(--fig-danger);font-size:8.5px">ΔV = ΔQ / C_dyn (voltage dip)</text>
+                            </g>
+                        </svg>
+                        <div class="nb-dyn-note" data-en="At late stages, the exponential avalanche draws a large burst of charge out of Dₖ faster than divider resistor R can replenish it. V_dyn dips sharply, perturbing electron acceleration." data-zh="到了末几级，指数倍增的雪崩瞬间从 Dₖ 抽走大量电荷，分压电阻 R 来不及补给，导致打拿极电压明显下陷，干扰电子加速。">At late stages, the exponential avalanche draws a large burst of charge out of Dₖ faster than divider resistor R can replenish it. V_dyn dips sharply, perturbing electron acceleration.</div>
+                    </div>
+
+                    <div class="nb-dyn-pane" data-pane="cap">
+                        <svg viewBox="0 0 460 144" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <defs><clipPath id="nb-cp-dyn-3"><rect class="nb-pm-sweep" x="256" y="0" width="190" height="144"/></clipPath></defs>
+                            <text x="10" y="16" opacity="0.65" style="font-size:8.5px">LATE STAGE — WITH CAPACITOR C</text>
+                            <path d="M74 52 Q92 64 110 49" stroke-width="2.2"/>
+                            <text x="72" y="45" style="font-size:9px">Dₖ</text>
+                            <path d="M168 34 Q186 24 204 37" stroke-width="2.2"/>
+                            <text x="172" y="21" style="font-size:9px">Dₖ₊₁</text>
+                            <g stroke-width="1.15" opacity="0.7">
+                                <line x1="92" y1="57" x2="92" y2="104"/>
+                                <line x1="186" y1="36" x2="186" y2="104"/>
+                                <line x1="34" y1="104" x2="112" y2="104"/>
+                                <rect x="112" y="99" width="46" height="10" rx="1.5" fill="currentColor" fill-opacity="0.06"/>
+                                <line x1="158" y1="104" x2="216" y2="104"/>
+                            </g>
+                            <text x="131" y="94" opacity="0.78">R</text>
+                            <text x="12" y="107" opacity="0.65">-HV</text>
+                            <g stroke="var(--fig-ok)" stroke-width="1.5">
+                                <path d="M104 104 V126 H130 M140 126 H172 V104"/>
+                                <line x1="130" y1="119" x2="130" y2="133" stroke-width="2"/>
+                                <line x1="140" y1="119" x2="140" y2="133" stroke-width="2"/>
+                            </g>
+                            <text x="148" y="136" style="fill:var(--fig-ok);font-weight:600">C</text>
+                            <path class="nb-pm-cap-q" pathLength="1" d="M130 126 H104 V104 H92 V58" stroke="var(--fig-ok)" stroke-width="2.4"/>
+                            <text class="nb-pm-dip-lbl" x="14" y="84" style="fill:var(--fig-ok);font-size:8px">+ΔQ from C</text>
+                            <g stroke="var(--fig-accent)" stroke-width="1.15">
+                                <line class="nb-pm-in" pathLength="1" x1="16" y1="22" x2="80" y2="53"/>
+                                <line class="nb-pm-in" pathLength="1" x1="16" y1="27" x2="84" y2="54"/>
+                                <line class="nb-pm-in" pathLength="1" x1="16" y1="32" x2="88" y2="55"/>
+                                <line class="nb-pm-in" pathLength="1" x1="16" y1="37" x2="92" y2="55.5"/>
+                                <line class="nb-pm-in" pathLength="1" x1="16" y1="42" x2="96" y2="54.5"/>
+                                <line class="nb-pm-in" pathLength="1" x1="16" y1="47" x2="100" y2="53"/>
+                            </g>
+                            <g stroke="var(--fig-accent)" stroke-width="1.05">
+                                <line class="nb-pm-out" pathLength="1" x1="80" y1="53" x2="171" y2="33"/>
+                                <line class="nb-pm-out" pathLength="1" x1="83" y1="54" x2="174" y2="32"/>
+                                <line class="nb-pm-out" pathLength="1" x1="86" y1="55" x2="178" y2="31"/>
+                                <line class="nb-pm-out" pathLength="1" x1="89" y1="55.5" x2="182" y2="30.5"/>
+                                <line class="nb-pm-out" pathLength="1" x1="92" y1="55.5" x2="186" y2="30.5"/>
+                                <line class="nb-pm-out" pathLength="1" x1="95" y1="55" x2="190" y2="31"/>
+                                <line class="nb-pm-out" pathLength="1" x1="98" y1="54" x2="194" y2="32"/>
+                                <line class="nb-pm-out" pathLength="1" x1="101" y1="52.5" x2="198" y2="34"/>
+                                <line class="nb-pm-out" pathLength="1" x1="104" y1="51" x2="201" y2="35.5"/>
+                            </g>
+                            <text x="16" y="18" style="fill:var(--fig-accent);font-size:8.5px">many e⁻</text>
+                            <line x1="234" y1="12" x2="234" y2="132" stroke-width="0.9" stroke-dasharray="2.5 3" opacity="0.25"/>
+                            <text x="252" y="16" opacity="0.65" style="font-size:8.5px">DYNODE VOLTAGE V_dyn(t)</text>
+                            <path d="M258 118 V24 M255.5 28 L258 24 L260.5 28" stroke-width="0.95" opacity="0.6"/>
+                            <path d="M258 118 H446 M442 115.5 L446 118 L442 120.5" stroke-width="0.95" opacity="0.6"/>
+                            <text x="242" y="30" opacity="0.72">V</text>
+                            <text x="441" y="131" opacity="0.72">t</text>
+                            <line x1="258" y1="42" x2="444" y2="42" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.38"/>
+                            <text x="262" y="37" opacity="0.6" style="font-size:8px">V₀ (nominal)</text>
+                            <path d="M258.0 42.0 L302.6 42.0 L306.4 69.3 L310.1 90.8 L313.8 98.6 L317.5 100.0 L325.0 95.8 L336.1 86.3 L351.0 75.3 L369.6 65.3 L391.9 57.2 L418.0 51.2 L444.0 47.6" stroke="var(--fig-danger)" stroke-width="1.15" stroke-dasharray="3 2.5" opacity="0.32"/>
+                            <text x="326" y="103" style="fill:var(--fig-danger);font-size:8px" opacity="0.6">without C</text>
+                            <g clip-path="url(#nb-cp-dyn-3)">
+                                <path d="M258.0 42.0 L261.7 42.0 L265.4 42.0 L269.2 42.0 L272.9 42.0 L276.6 42.0 L280.3 42.0 L284.0 42.0 L287.8 42.0 L291.5 42.0 L295.2 42.0 L298.9 42.0 L302.6 42.0 L306.4 43.6 L310.1 44.9 L313.8 45.4 L317.5 45.5 L321.2 45.4 L325.0 45.2 L328.7 45.1 L332.4 44.9 L336.1 44.7 L339.8 44.5 L343.6 44.3 L347.3 44.2 L351.0 44.0 L354.7 43.9 L358.4 43.7 L362.2 43.6 L365.9 43.5 L369.6 43.4 L373.3 43.3 L377.0 43.2 L380.8 43.1 L384.5 43.1 L388.2 43.0 L391.9 42.9 L395.6 42.9 L399.4 42.8 L403.1 42.7 L406.8 42.7 L410.5 42.6 L414.2 42.6 L418.0 42.6 L421.7 42.5 L425.4 42.5 L429.1 42.4 L432.8 42.4 L436.6 42.4 L440.3 42.4 L444.0 42.3" stroke="var(--fig-ok)" stroke-width="2.2"/>
+                            </g>
+                            <text class="nb-pm-dip-lbl" x="314" y="61" style="fill:var(--fig-ok);font-size:8.5px">with C: V_dyn held steady!</text>
+                        </svg>
+                        <div class="nb-dyn-note" data-en="With capacitor C wired in parallel across R, the capacitor instantly supplies the burst charge to Dₖ (C ≫ C_dyn), keeping V_dyn steady and the avalanche gain linear." data-zh="在电阻 R 两端并联电容 C 后，电容可瞬间向 Dₖ 补给雪崩所需电荷（C ≫ C_dyn），从而稳住打拿极电压并保持倍增线性。">With capacitor C wired in parallel across R, the capacitor instantly supplies the burst charge to Dₖ (C ≫ C_dyn), keeping V_dyn steady and the avalanche gain linear.</div>
+                    </div>
+                </div>

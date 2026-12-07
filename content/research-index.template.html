@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Working notes on the Neutron Detector Subsystem for CSHINE (Compact Spectrometer for Heavy Ion Experiment) at RIBLL in Lanzhou.">
+    <meta name="robots" content="noindex">
+    <title>Zichen Luo | Research — CSHINE Neutron Detector Subsystem</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+    <meta name="theme-color" content="#faf9f5">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script>
+        // Apply saved theme and hold untranslated text before first paint if Chinese is saved.
+        try {
+            const t = localStorage.getItem('theme');
+            if (t) document.documentElement.setAttribute('data-theme', t);
+            if (localStorage.getItem('preferred-lang') === 'zh') {
+                document.documentElement.setAttribute('data-lang-pending', '');
+                setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
+            }
+        } catch (e) { }
+    </script>
+    <link rel="stylesheet" href="../assets/site.css">
+    <script src="../assets/site.js" defer></script>
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        <div class="nb-bar">
+            <nav>
+                <a href="../index.html" data-en="Home" data-zh="主页">Home</a>
+                <a href="../research/index.html" data-en="Research" data-zh="科研" style="color:rgb(var(--fg));font-weight:700">Research</a>
+                <a href="../notes.html" data-en="Notes" data-zh="笔记">Notes</a>
+                <a href="../running.html" data-en="Running" data-zh="跑步">Running</a>
+                <a href="../ml.html" data-en="ML" data-zh="机器学习">ML</a>
+                <a href="../blog.html" data-en="Blog" data-zh="博客">Blog</a>
+            </nav>
+            <div class="util">
+                <div class="nb-social">
+                    <a href="https://github.com/luozichen" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+                    <a href="https://x.com/luozhangzichen" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="https://www.xiaohongshu.com/user/profile/68308c8e000000000a03c72a" target="_blank" rel="noopener" aria-label="小红书" title="小红书"><span class="rn">小红书</span></a>
+                </div>
+                <span class="nb-hr" aria-hidden="true"></span>
+                <div class="nb-lang">
+                    <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+                    <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+                </div>
+                <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme"
+                        aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+            </div>
+        </div>
+
+        <main class="flex-1 pt-10 pb-12">
+
+        <div class="max-w-[54rem]">
+            <div class="nb-eyebrow" data-en="Experimental Nuclear Physics Group" data-zh="实验核物理组">Experimental Nuclear Physics Group</div>
+            <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
+                data-en="Neutron Detector Subsystem for CSHINE" data-zh="CSHINE 中子探测器子系统">Neutron Detector Subsystem for CSHINE</h1>
+            <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
+               data-en="Working notes on the neutron detector subsystem of CSHINE (Compact Spectrometer for Heavy Ion Experiment), built to measure short-range nucleon correlations at RIBLL in Lanzhou. These notes walk through the apparatus from the ground up: how the plastic scintillator and PMT turn a neutron hit into a pulse, how the cabling and NIM/VME electronics shape and time it, and eventually how the whole array gets calibrated."
+               data-zh="关于 CSHINE（重离子实验紧凑型谱仪）中子探测器子系统的工作笔记，该实验建于兰州 RIBLL 装置，用于测量核子之间的短程关联。笔记从最基础的原理写起：塑料闪烁体与光电倍增管如何把中子入射转化为电脉冲，线缆和 NIM/VME 电子学如何对信号整形与定时，以及后续的整套阵列标定。">
+                Working notes on the neutron detector subsystem of CSHINE (Compact Spectrometer for Heavy Ion Experiment), built to measure short-range nucleon correlations at RIBLL in Lanzhou. These notes walk through the apparatus from the ground up: how the plastic scintillator and PMT turn a neutron hit into a pulse, how the cabling and NIM/VME electronics shape and time it, and eventually how the whole array gets calibrated.
+            </p>
+            <div class="mt-3 nb-eyebrow" data-en="Ongoing · updated Dec 2026" data-zh="进行中 · 更新于 2026.12">Ongoing · updated Dec 2026</div>
+        </div>
+
+        <section class="mt-14">
+            <h2 class="nb-eyebrow nb-head-blue pb-2"
+                data-en="The Basics" data-zh="基础部分">The Basics</h2>
+
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <a href="cshine.html#scintillator" class="nb-card is-blue flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Scintillator" data-zh="闪烁体">Scintillator</h3>
+                            <span class="nb-card-arrow text-[14px] text-muted">→</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Light from a recoil proton: the plastic, the wrapping, and what comes out."
+                           data-zh="反冲质子产生的光：塑料、包装，以及最终出来什么。">
+                            Light from a recoil proton: the plastic, the wrapping, and what comes out.
+                        </p>
+                    </div>
+                    <div class="nb-diagram" aria-hidden="true">
+                        {{diagram:scintillator}}
+                    </div>
+                </a>
+
+                <a href="cshine.html#pmt" class="nb-card is-blue flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="PMT" data-zh="光电倍增管">PMT</h3>
+                            <span class="nb-card-arrow text-[14px] text-muted">→</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="How the light becomes electrons, and why the divider chain matters."
+                           data-zh="光如何变成电子，以及分压链为何重要。">
+                            How the light becomes electrons, and why the divider chain matters.
+                        </p>
+                    </div>
+                    <div class="nb-diagram" aria-hidden="true">
+                        {{diagram:pmt}}
+                    </div>
+                </a>
+
+                <a href="cshine.html#cabling" class="nb-card is-blue flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Wire" data-zh="线缆">Wire</h3>
+                            <span class="nb-card-arrow text-[14px] text-muted">→</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="HV and signal cabling: SHV, LEMO, first-break-last-make."
+                           data-zh="高压与信号线缆：SHV、LEMO、先断后通。">
+                            HV and signal cabling: SHV, LEMO, first-break-last-make.
+                        </p>
+                    </div>
+                    <div class="nb-diagram" aria-hidden="true">
+                        {{diagram:cabling}}
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="mt-16">
+            <h2 class="nb-eyebrow nb-head-amber pb-2"
+                data-en="Nuclear Electronics" data-zh="核电子学">Nuclear Electronics</h2>
+
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+
+                <a href="cshine.html#n625" class="nb-card is-amber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold font-mono">N625</h3>
+                            <span class="nb-card-arrow text-[14px] text-muted">→</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Quad linear fan-in / fan-out. ±1.6 V, ~4 ns delay."
+                           data-zh="四路线性扇入扇出。±1.6 V，延迟 ~4 ns。">
+                            Quad linear fan-in / fan-out. ±1.6 V, ~4 ns delay.
+                        </p>
+                    </div>
+                    <div class="nb-diagram" aria-hidden="true">
+                        {{diagram:n625}}
+                    </div>
+                </a>
+
+                <a href="cshine.html#cf8000" class="nb-card is-amber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold font-mono">CF8000</h3>
+                            <span class="nb-card-arrow text-[14px] text-muted">→</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Octal constant-fraction discriminator. Timing without walk."
+                           data-zh="八路恒比定时甄别器。消掉走时。">
+                            Octal constant-fraction discriminator. Timing without walk.
+                        </p>
+                    </div>
+                    <div class="nb-diagram" aria-hidden="true">
+                        {{diagram:cf8000}}
+                    </div>
+                </a>
+
+                <a href="cshine.html#n914" class="nb-card is-amber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold font-mono">N914</h3>
+                            <span class="nb-card-arrow text-[14px] text-muted">→</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="8-fold charge preamplifier and discriminator, with linear fan-in."
+                           data-zh="八路电荷前置放大与甄别，带线性扇入。">
+                            8-fold charge preamplifier and discriminator, with linear fan-in.
+                        </p>
+                    </div>
+                    <div class="nb-diagram" aria-hidden="true">
+                        {{diagram:n914}}
+                    </div>
+                </a>
+
+                <a href="cshine.html#n405" class="nb-slot is-amber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold font-mono">N405</h3>
+                            <span class="nb-eyebrow" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="3-fold logic unit. AND, OR, majority, and veto."
+                           data-zh="三路逻辑单元。与、或、多数符合与反符合。">3-fold logic unit. AND, OR, majority, and veto.</p>
+                    </div>
+                    <div class="nb-diagram" aria-hidden="true">
+                        {{diagram:n405}}
+                    </div>
+                </a>
+
+                <a href="cshine.html#gg8020" class="nb-slot is-amber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold font-mono">GG8020</h3>
+                            <span class="nb-eyebrow" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Octal gate generator."
+                           data-zh="八路门产生器。">Octal gate generator.</p>
+                    </div>
+                    <div class="nb-diagram" aria-hidden="true">
+                        {{diagram:gg8020}}
+                    </div>
+                </a>
+
+                <div class="nb-slot is-amber">
+                    <div class="flex items-baseline justify-between gap-3">
+                        <h3 class="text-[1.16rem] font-bold font-mono">N568E</h3>
+                        <span class="nb-eyebrow" data-en="not yet" data-zh="待写">not yet</span>
+                    </div>
+                    <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                       data-en="16-channel preamplifier."
+                       data-zh="16 路前置放大器。">16-channel preamplifier.</p>
+                </div>
+
+                <div class="nb-slot is-amber">
+                    <div class="flex items-baseline justify-between gap-3">
+                        <h3 class="text-[1.16rem] font-bold font-mono">V775</h3>
+                        <span class="nb-eyebrow" data-en="not yet" data-zh="待写">not yet</span>
+                    </div>
+                    <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                       data-en="CAEN multievent TDC. 35 ps LSB at full scale."
+                       data-zh="CAEN 多事件 TDC。最细量程 35 ps LSB。">
+                        CAEN multievent TDC. 35 ps LSB at full scale.
+                    </p>
+                </div>
+
+                <a href="cshine.html#v785" class="nb-slot is-amber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold font-mono">V785</h3>
+                            <span class="nb-eyebrow" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Peak-sensing ADC."
+                           data-zh="峰值敏感 ADC。">Peak-sensing ADC.</p>
+                    </div>
+                    <div class="nb-diagram" aria-hidden="true">
+                        {{diagram:v785}}
+                    </div>
+                </a>
+
+                <div class="nb-slot is-amber">
+                    <div class="flex items-baseline justify-between gap-3">
+                        <h3 class="text-[1.16rem] font-bold font-mono">VME8002</h3>
+                        <span class="nb-eyebrow" data-en="not yet" data-zh="待写">not yet</span>
+                    </div>
+                    <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                       data-en="VME readout."
+                       data-zh="VME 读出。">VME readout.</p>
+                </div>
+            </div>
+        </section>
+
+        <p class="mt-12 text-[12px] text-muted"
+           data-en="Coursework write-ups and the “What is” series live under <a href='../notes.html' class='nb-link'>Notes</a>."
+           data-zh="课程作业与“什么是”系列在<a href='../notes.html' class='nb-link'>笔记</a>页。">
+            Coursework write-ups and the “What is” series live under <a href="../notes.html" class="nb-link">Notes</a>.
+        </p>
+        </main>
+
+        <footer class="mt-auto pt-5 pb-10 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[12px] font-mono text-muted">
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <button id="revealEmail" class="nb-link bg-transparent border-0 p-0 cursor-pointer"
+                        data-en="Email" data-zh="邮箱">Email</button>
+                <span id="emailBox" class="text-primary select-all"></span>
+            </div>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span class="nb-motto" data-en="Never stop learning. Never stop growing." data-zh="好好学习，天天向上！">Never stop learning. Never stop growing.</span>
+                <span data-en="&copy; 2026 Zichen Luo" data-zh="&copy; 2026 罗子辰">&copy; 2026 Zichen Luo</span>
+                <span id="last-updated"></span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../assets/grid-warp.js" defer></script>
+</body>
+
+</html>

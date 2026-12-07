@@ -1,0 +1,49 @@
+<svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <defs>
+                                <clipPath id="nb-cp-cf-scope"><rect class="nb-cf-sweep-clip" x="31" y="0" width="235" height="102"/></clipPath>
+                                <clipPath id="nb-cp-cf-vdrop"><rect class="nb-cf-vdrop-clip" x="64" y="30" width="10" height="64"/></clipPath>
+                            </defs>
+                            <!-- 2-channel oscilloscope layout sharing horizontal time axis -->
+                            <text x="8" y="17" opacity="0.78">IN</text>
+                            <text x="5" y="71" opacity="0.78">OUT</text>
+                            <line x1="32" y1="14" x2="264" y2="14" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.28"/>
+                            <line x1="32" y1="68" x2="264" y2="68" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.28"/>
+                            <!-- 0.4x peak reference line -->
+                            <line x1="32" y1="30.8" x2="210" y2="30.8" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="3 2.5" opacity="0.6"/>
+                            <text x="214" y="33.5" style="fill:var(--diag-accent)">0.4× peak</text>
+                            <!-- Static ghost base -->
+                            <g class="nb-el-base">
+                                <path d="M32.0 14.0 L37.3 14.0 L42.5 14.0 L47.8 14.0 L53.1 14.2 L58.4 15.6 L63.6 21.0 L68.9 30.8 L74.2 41.7 L79.5 50.1 L84.7 54.7 L90.0 56.0 L95.3 55.0 L100.5 52.8 L105.8 49.9 L111.1 46.8 L116.4 43.7 L121.6 40.6 L126.9 37.8 L132.2 35.0 L137.5 32.5 L142.7 30.2 L148.0 28.0 L153.3 26.0 L158.5 24.2 L163.8 22.6 L169.1 21.1 L174.4 19.8 L179.6 18.7 L184.9 17.8 L190.2 17.0 L195.5 16.3 L200.7 15.8 L206.0 15.4 L211.3 15.0 L216.5 14.8 L221.8 14.6 L227.1 14.4 L232.4 14.3 L237.6 14.2 L242.9 14.1 L248.2 14.1 L253.5 14.1 L258.7 14.0 L264.0 14.0" stroke="var(--diag-accent)" stroke-width="1.65"/>
+                                <line x1="68.9" y1="8" x2="68.9" y2="91" stroke="var(--diag-accent)" stroke-width="1" stroke-dasharray="2.5 2" opacity="0.68"/>
+                                <path d="M32 68 H68.9 V88 H156 V68 H264" stroke="var(--diag-accent)" stroke-width="1.7"/>
+                                <g opacity="0.75" stroke="var(--diag-accent)" stroke-width="0.85">
+                                    <path d="M70 95 H90 M73 93 L70 95 L73 97"/>
+                                    <path d="M135 95 H155 M152 93 L155 95 L152 97"/>
+                                </g>
+                                <text x="93" y="97.5" style="fill:var(--diag-accent);font-size:8px">fixed Δt</text>
+                            </g>
+                            <!-- Lockstep 2-channel timebase sweep -->
+                            <g class="nb-el-anim nb-cf-sweep-g" clip-path="url(#nb-cp-cf-scope)">
+                                <path d="M32.0 14.0 L37.3 14.0 L42.5 14.0 L47.8 14.0 L53.1 14.2 L58.4 15.6 L63.6 21.0 L68.9 30.8 L74.2 41.7 L79.5 50.1 L84.7 54.7 L90.0 56.0 L95.3 55.0 L100.5 52.8 L105.8 49.9 L111.1 46.8 L116.4 43.7 L121.6 40.6 L126.9 37.8 L132.2 35.0 L137.5 32.5 L142.7 30.2 L148.0 28.0 L153.3 26.0 L158.5 24.2 L163.8 22.6 L169.1 21.1 L174.4 19.8 L179.6 18.7 L184.9 17.8 L190.2 17.0 L195.5 16.3 L200.7 15.8 L206.0 15.4 L211.3 15.0 L216.5 14.8 L221.8 14.6 L227.1 14.4 L232.4 14.3 L237.6 14.2 L242.9 14.1 L248.2 14.1 L253.5 14.1 L258.7 14.0 L264.0 14.0" stroke="var(--diag-accent)" stroke-width="1.85"/>
+                                <path d="M32 68 H68.9 V88 H156 V68 H264" stroke="var(--diag-accent)" stroke-width="1.9"/>
+                            </g>
+                            <!-- Dashed vertical timing drop from 0.4x peak to logic edge -->
+                            <g class="nb-el-anim nb-cf-vdrop-g" clip-path="url(#nb-cp-cf-vdrop)">
+                                <line x1="68.9" y1="30.8" x2="68.9" y2="91" stroke="var(--diag-accent)" stroke-width="1.25" stroke-dasharray="2.5 2"/>
+                            </g>
+                            <circle class="nb-cf-trig-ring" cx="68.9" cy="30.8" r="3" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+                            <circle cx="68.9" cy="30.8" r="2.8" fill="var(--diag-accent)" stroke="none"/>
+                            <text x="73" y="10" style="fill:var(--diag-accent)">t₀</text>
+                            <text x="264" y="9.5" text-anchor="end" opacity="0.52" style="font-size:6.8px">simplified</text>
+                            <text x="166" y="82" opacity="0.72">LOGIC</text>
+                            <g class="nb-el-anim nb-cf-dt-g">
+                                <g stroke="var(--diag-accent)" stroke-width="0.9">
+                                    <path d="M70 95 H90 M73 93 L70 95 L73 97"/>
+                                    <path d="M135 95 H155 M152 93 L155 95 L152 97"/>
+                                </g>
+                                <text x="93" y="97.5" style="fill:var(--diag-accent);font-size:8px">fixed Δt</text>
+                            </g>
+                            <!-- Time axis cue -->
+                            <path d="M236 95.5 H262 M258 93 L262 95.5 L258 98" stroke-width="0.95" opacity="0.55"/>
+                            <text x="225" y="98.5" opacity="0.6">t</text>
+                        </svg>

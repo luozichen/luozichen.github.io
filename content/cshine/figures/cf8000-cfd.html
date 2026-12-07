@@ -1,0 +1,102 @@
+<div class="nb-fig is-amber">
+                    <div class="nb-fig-head">
+                        <span class="nb-fig-title" data-en="Figure · Inside the constant-fraction discriminator" data-zh="图示 · 恒比定时甄别器内部流程">Figure · Inside the constant-fraction discriminator</span>
+                        <span class="nb-fig-cue" data-en="hover to animate" data-zh="悬停播放">hover to animate</span>
+                    </div>
+                    <svg viewBox="0 0 460 206" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <defs>
+                            <clipPath id="nb-cp-cfd-t1"><rect class="nb-cfd-t1-clip" x="93" y="10" width="346" height="52"/></clipPath>
+                            <clipPath id="nb-cp-cfd-t1i"><rect class="nb-cfd-t1i-clip" x="93" y="10" width="346" height="52"/></clipPath>
+                            <clipPath id="nb-cp-cfd-t2"><rect class="nb-cfd-t2-clip" x="93" y="62" width="346" height="46"/></clipPath>
+                            <clipPath id="nb-cp-cfd-t3"><rect class="nb-cfd-t3-clip" x="93" y="110" width="346" height="44"/></clipPath>
+                            <clipPath id="nb-cp-cfd-vdrop"><rect class="nb-cfd-vdrop-clip" x="170" y="128" width="10" height="60"/></clipPath>
+                            <clipPath id="nb-cp-cfd-t4"><rect class="nb-cfd-t4-clip" x="174" y="160" width="266" height="30"/></clipPath>
+                        </defs>
+                        <!-- Left track labels -->
+                        <text x="8" y="24" style="fill:rgb(var(--accent));font-size:8.5px">−0.4× IN</text>
+                        <text x="8" y="40" opacity="0.82" style="font-size:8.5px">1. IN</text>
+                        <text x="8" y="79" opacity="0.82" style="font-size:8.5px">2. DELAY</text>
+                        <text x="8" y="90" opacity="0.6" style="font-size:7.8px">IN(t − t<tspan dy="2" style="font-size:6px">d</tspan><tspan dy="-2">)</tspan></text>
+                        <text x="8" y="131" style="fill:var(--fig-accent);font-size:8.5px">3. SUM</text>
+                        <text x="8" y="142" opacity="0.6" style="font-size:7.5px">−0.4·IN + del</text>
+                        <text x="8" y="172" style="fill:var(--fig-accent);font-size:8.5px">4. OUT</text>
+                        <text x="8" y="183" opacity="0.6" style="font-size:7.8px">NIM</text>
+                        <!-- 0 V baselines for all 4 tracks -->
+                        <g stroke-width="0.75" stroke-dasharray="2.5 2.5" opacity="0.26">
+                            <line x1="94" y1="30" x2="438" y2="30"/>
+                            <line x1="94" y1="76" x2="438" y2="76"/>
+                            <line x1="94" y1="128" x2="438" y2="128"/>
+                            <line x1="94" y1="166" x2="438" y2="166"/>
+                        </g>
+                        <!-- Threshold reference on Track 1 (IN exceeds it well before t_z) -->
+                        <line x1="94" y1="42" x2="394" y2="42" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.34"/>
+                        <text x="398" y="44.5" opacity="0.54" style="font-size:7.5px">thresh</text>
+                        <!-- Subtle vertical alignment guide at t_z from Track 1 to Track 3 -->
+                        <line x1="175.3" y1="18" x2="175.3" y2="128" stroke="var(--fig-accent)" stroke-width="0.75" stroke-dasharray="2 3" opacity="0.26"/>
+                        <!-- Subtle peak guides for delay t_d -->
+                        <line x1="162.8" y1="56" x2="162.8" y2="70" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.3"/>
+                        <line x1="204.1" y1="64" x2="204.1" y2="101.9" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.3"/>
+                        <!-- Pre-trigger baseline on Track 4 -->
+                        <line x1="94" y1="166" x2="175.3" y2="166" stroke="var(--fig-accent)" stroke-width="1.5" opacity="0.78"/>
+                        <!-- Complete static resting state (dims cleanly on hover) -->
+                        <g class="nb-cfd-base">
+                            <!-- Track 1: IN + inverted & attenuated -0.4x IN -->
+                            <path d="M94.0 30.0 L99.4 30.0 L104.8 30.0 L110.1 30.0 L115.5 30.2 L120.9 31.1 L126.2 33.5 L131.6 37.6 L137.0 42.7 L142.4 47.7 L147.8 51.7 L153.1 54.4 L158.5 55.7 L163.9 56.0 L169.2 55.5 L174.6 54.5 L180.0 53.3 L185.4 51.8 L190.8 50.4 L196.1 48.9 L201.5 47.4 L206.9 46.0 L212.2 44.7 L217.6 43.4 L223.0 42.1 L228.4 41.0 L233.8 39.9 L239.1 38.9 L244.5 37.9 L249.9 37.0 L255.2 36.2 L260.6 35.4 L266.0 34.7 L271.4 34.1 L276.8 33.5 L282.1 33.0 L287.5 32.5 L292.9 32.1 L298.2 31.8 L303.6 31.4 L309.0 31.2 L314.4 31.0 L319.8 30.8 L325.1 30.6 L330.5 30.5 L335.9 30.4 L341.2 30.3 L346.6 30.2 L352.0 30.2 L357.4 30.1 L362.8 30.1 L368.1 30.1 L373.5 30.1 L378.9 30.0 L384.2 30.0 L389.6 30.0 L395.0 30.0 L400.4 30.0 L405.8 30.0 L411.1 30.0 L416.5 30.0 L421.9 30.0 L427.2 30.0 L432.6 30.0 L438.0 30.0" stroke="currentColor" stroke-width="1.55" opacity="0.86"/>
+                            <path d="M94.0 30.0 L99.4 30.0 L104.8 30.0 L110.1 30.0 L115.5 29.9 L120.9 29.6 L126.2 28.6 L131.6 27.0 L137.0 24.9 L142.4 22.9 L147.8 21.3 L153.1 20.2 L158.5 19.7 L163.9 19.6 L169.2 19.8 L174.6 20.2 L180.0 20.7 L185.4 21.3 L190.8 21.9 L196.1 22.5 L201.5 23.0 L206.9 23.6 L212.2 24.1 L217.6 24.7 L223.0 25.1 L228.4 25.6 L233.8 26.0 L239.1 26.5 L244.5 26.8 L249.9 27.2 L255.2 27.5 L260.6 27.8 L266.0 28.1 L271.4 28.4 L276.8 28.6 L282.1 28.8 L287.5 29.0 L292.9 29.2 L298.2 29.3 L303.6 29.4 L309.0 29.5 L314.4 29.6 L319.8 29.7 L325.1 29.7 L330.5 29.8 L335.9 29.8 L341.2 29.9 L346.6 29.9 L352.0 29.9 L357.4 29.9 L362.8 30.0 L368.1 30.0 L373.5 30.0 L378.9 30.0 L384.2 30.0 L389.6 30.0 L395.0 30.0 L400.4 30.0 L405.8 30.0 L411.1 30.0 L416.5 30.0 L421.9 30.0 L427.2 30.0 L432.6 30.0 L438.0 30.0" stroke="rgb(var(--accent))" stroke-width="1.6"/>
+                            <!-- Delay t_d cue -->
+                            <path d="M164 67 H202.5 M198.5 64.5 L202.5 67 L198.5 69.5" stroke="var(--fig-accent)" stroke-width="1.1"/>
+                            <text x="208" y="69.5" style="fill:var(--fig-accent);font-size:8px">delay t<tspan dy="2" style="font-size:6px">d</tspan></text>
+                            <!-- Track 2: Delayed copy IN(t - t_d) -->
+                            <path d="M94.0 76.0 L99.4 76.0 L104.8 76.0 L110.1 76.0 L115.5 76.0 L120.9 76.0 L126.2 76.0 L131.6 76.0 L137.0 76.0 L142.4 76.0 L147.8 76.0 L153.1 76.0 L158.5 76.4 L163.9 77.7 L169.2 80.6 L174.6 85.1 L180.0 90.4 L185.4 95.1 L190.8 98.7 L196.1 100.9 L201.5 101.9 L206.9 101.9 L212.2 101.2 L217.6 100.1 L223.0 98.8 L228.4 97.4 L233.8 95.9 L239.1 94.4 L244.5 93.0 L249.9 91.6 L255.2 90.2 L260.6 89.0 L266.0 87.8 L271.4 86.6 L276.8 85.5 L282.1 84.5 L287.5 83.6 L292.9 82.7 L298.2 81.9 L303.6 81.2 L309.0 80.5 L314.4 79.9 L319.8 79.3 L325.1 78.8 L330.5 78.4 L335.9 78.0 L341.2 77.6 L346.6 77.4 L352.0 77.1 L357.4 76.9 L362.8 76.7 L368.1 76.6 L373.5 76.5 L378.9 76.4 L384.2 76.3 L389.6 76.2 L395.0 76.2 L400.4 76.1 L405.8 76.1 L411.1 76.1 L416.5 76.1 L421.9 76.0 L427.2 76.0 L432.6 76.0 L438.0 76.0" stroke="currentColor" stroke-width="1.55" opacity="0.86"/>
+                            <!-- Track 3: Bipolar SUM + 0.5x amplitude ghost sharing exact zero crossing -->
+                            <path d="M94.0 128.0 L99.4 128.0 L104.8 128.0 L110.1 128.0 L115.5 128.0 L120.9 127.8 L126.2 127.3 L131.6 126.5 L137.0 125.5 L142.4 124.5 L147.8 123.7 L153.1 123.1 L158.5 123.0 L163.9 123.6 L169.2 125.2 L174.6 127.7 L180.0 130.5 L185.4 133.2 L190.8 135.3 L196.1 136.7 L201.5 137.5 L206.9 137.7 L212.2 137.7 L217.6 137.4 L223.0 137.0 L228.4 136.5 L233.8 136.0 L239.1 135.4 L244.5 134.9 L249.9 134.4 L255.2 133.9 L260.6 133.4 L266.0 132.9 L271.4 132.5 L276.8 132.1 L282.1 131.7 L287.5 131.3 L292.9 130.9 L298.2 130.6 L303.6 130.3 L309.0 130.0 L314.4 129.7 L319.8 129.5 L325.1 129.3 L330.5 129.1 L335.9 128.9 L341.2 128.8 L346.6 128.6 L352.0 128.5 L357.4 128.4 L362.8 128.3 L368.1 128.3 L373.5 128.2 L378.9 128.2 L384.2 128.1 L389.6 128.1 L395.0 128.1 L400.4 128.1 L405.8 128.0 L411.1 128.0 L416.5 128.0 L421.9 128.0 L427.2 128.0 L432.6 128.0 L438.0 128.0" stroke="var(--fig-accent)" stroke-width="1.05" stroke-dasharray="3 2.5" opacity="0.55"/>
+                            <path d="M94.0 128.0 L99.4 128.0 L104.8 128.0 L110.1 128.0 L115.5 127.9 L120.9 127.6 L126.2 126.6 L131.6 125.0 L137.0 122.9 L142.4 120.9 L147.8 119.3 L153.1 118.3 L158.5 118.1 L163.9 119.3 L169.2 122.4 L174.6 127.3 L180.0 133.1 L185.4 138.4 L190.8 142.6 L196.1 145.4 L201.5 146.9 L206.9 147.5 L212.2 147.4 L217.6 146.8 L223.0 146.0 L228.4 145.0 L233.8 143.9 L239.1 142.9 L244.5 141.8 L249.9 140.8 L255.2 139.8 L260.6 138.8 L266.0 137.9 L271.4 137.0 L276.8 136.2 L282.1 135.4 L287.5 134.6 L292.9 133.9 L298.2 133.2 L303.6 132.6 L309.0 132.0 L314.4 131.5 L319.8 131.0 L325.1 130.6 L330.5 130.2 L335.9 129.8 L341.2 129.5 L346.6 129.3 L352.0 129.0 L357.4 128.8 L362.8 128.7 L368.1 128.5 L373.5 128.4 L378.9 128.3 L384.2 128.3 L389.6 128.2 L395.0 128.2 L400.4 128.1 L405.8 128.1 L411.1 128.1 L416.5 128.1 L421.9 128.0 L427.2 128.0 L432.6 128.0 L438.0 128.0" stroke="var(--fig-accent)" stroke-width="1.85"/>
+                            <!-- Dashed vertical zero-crossing drop & Track 4 NIM OUT -->
+                            <line x1="175.3" y1="128" x2="175.3" y2="186" stroke="var(--fig-accent)" stroke-width="1.15" stroke-dasharray="2.5 2" opacity="0.78"/>
+                            <path d="M175.3 166 V184 H288 V166 H438" stroke="var(--fig-accent)" stroke-width="1.8"/>
+                            <g opacity="0.78" stroke="var(--fig-accent)" stroke-width="0.9">
+                                <path d="M177 195 H203 M180 193 L177 195 L180 197"/>
+                                <path d="M256 195 H286 M283 193 L286 195 L283 197"/>
+                            </g>
+                            <text x="208" y="198" style="fill:var(--fig-accent);font-size:8.2px">fixed Δt</text>
+                        </g>
+                        <!-- Animated step-by-step pass (hover-only) -->
+                        <g class="nb-cfd-anim nb-cfd-t1-g" clip-path="url(#nb-cp-cfd-t1)">
+                            <path d="M94.0 30.0 L99.4 30.0 L104.8 30.0 L110.1 30.0 L115.5 30.2 L120.9 31.1 L126.2 33.5 L131.6 37.6 L137.0 42.7 L142.4 47.7 L147.8 51.7 L153.1 54.4 L158.5 55.7 L163.9 56.0 L169.2 55.5 L174.6 54.5 L180.0 53.3 L185.4 51.8 L190.8 50.4 L196.1 48.9 L201.5 47.4 L206.9 46.0 L212.2 44.7 L217.6 43.4 L223.0 42.1 L228.4 41.0 L233.8 39.9 L239.1 38.9 L244.5 37.9 L249.9 37.0 L255.2 36.2 L260.6 35.4 L266.0 34.7 L271.4 34.1 L276.8 33.5 L282.1 33.0 L287.5 32.5 L292.9 32.1 L298.2 31.8 L303.6 31.4 L309.0 31.2 L314.4 31.0 L319.8 30.8 L325.1 30.6 L330.5 30.5 L335.9 30.4 L341.2 30.3 L346.6 30.2 L352.0 30.2 L357.4 30.1 L362.8 30.1 L368.1 30.1 L373.5 30.1 L378.9 30.0 L384.2 30.0 L389.6 30.0 L395.0 30.0 L400.4 30.0 L405.8 30.0 L411.1 30.0 L416.5 30.0 L421.9 30.0 L427.2 30.0 L432.6 30.0 L438.0 30.0" stroke="currentColor" stroke-width="1.75"/>
+                        </g>
+                        <g class="nb-cfd-anim nb-cfd-t1i-g" clip-path="url(#nb-cp-cfd-t1i)">
+                            <path d="M94.0 30.0 L99.4 30.0 L104.8 30.0 L110.1 30.0 L115.5 29.9 L120.9 29.6 L126.2 28.6 L131.6 27.0 L137.0 24.9 L142.4 22.9 L147.8 21.3 L153.1 20.2 L158.5 19.7 L163.9 19.6 L169.2 19.8 L174.6 20.2 L180.0 20.7 L185.4 21.3 L190.8 21.9 L196.1 22.5 L201.5 23.0 L206.9 23.6 L212.2 24.1 L217.6 24.7 L223.0 25.1 L228.4 25.6 L233.8 26.0 L239.1 26.5 L244.5 26.8 L249.9 27.2 L255.2 27.5 L260.6 27.8 L266.0 28.1 L271.4 28.4 L276.8 28.6 L282.1 28.8 L287.5 29.0 L292.9 29.2 L298.2 29.3 L303.6 29.4 L309.0 29.5 L314.4 29.6 L319.8 29.7 L325.1 29.7 L330.5 29.8 L335.9 29.8 L341.2 29.9 L346.6 29.9 L352.0 29.9 L357.4 29.9 L362.8 30.0 L368.1 30.0 L373.5 30.0 L378.9 30.0 L384.2 30.0 L389.6 30.0 L395.0 30.0 L400.4 30.0 L405.8 30.0 L411.1 30.0 L416.5 30.0 L421.9 30.0 L427.2 30.0 L432.6 30.0 L438.0 30.0" stroke="rgb(var(--accent))" stroke-width="1.85"/>
+                        </g>
+                        <path class="nb-cfd-td-arrow" pathLength="1" d="M164 67 H202.5 M198.5 64.5 L202.5 67 L198.5 69.5" stroke="var(--fig-accent)" stroke-width="1.3"/>
+                        <text class="nb-cfd-anim nb-cfd-td-lbl" x="208" y="69.5" style="fill:var(--fig-accent);font-size:8px">delay t<tspan dy="2" style="font-size:6px">d</tspan></text>
+                        <g class="nb-cfd-anim nb-cfd-t2-g" clip-path="url(#nb-cp-cfd-t2)">
+                            <path d="M94.0 76.0 L99.4 76.0 L104.8 76.0 L110.1 76.0 L115.5 76.0 L120.9 76.0 L126.2 76.0 L131.6 76.0 L137.0 76.0 L142.4 76.0 L147.8 76.0 L153.1 76.0 L158.5 76.4 L163.9 77.7 L169.2 80.6 L174.6 85.1 L180.0 90.4 L185.4 95.1 L190.8 98.7 L196.1 100.9 L201.5 101.9 L206.9 101.9 L212.2 101.2 L217.6 100.1 L223.0 98.8 L228.4 97.4 L233.8 95.9 L239.1 94.4 L244.5 93.0 L249.9 91.6 L255.2 90.2 L260.6 89.0 L266.0 87.8 L271.4 86.6 L276.8 85.5 L282.1 84.5 L287.5 83.6 L292.9 82.7 L298.2 81.9 L303.6 81.2 L309.0 80.5 L314.4 79.9 L319.8 79.3 L325.1 78.8 L330.5 78.4 L335.9 78.0 L341.2 77.6 L346.6 77.4 L352.0 77.1 L357.4 76.9 L362.8 76.7 L368.1 76.6 L373.5 76.5 L378.9 76.4 L384.2 76.3 L389.6 76.2 L395.0 76.2 L400.4 76.1 L405.8 76.1 L411.1 76.1 L416.5 76.1 L421.9 76.0 L427.2 76.0 L432.6 76.0 L438.0 76.0" stroke="currentColor" stroke-width="1.75"/>
+                        </g>
+                        <g class="nb-cfd-anim nb-cfd-t3-g" clip-path="url(#nb-cp-cfd-t3)">
+                            <path d="M94.0 128.0 L99.4 128.0 L104.8 128.0 L110.1 128.0 L115.5 128.0 L120.9 127.8 L126.2 127.3 L131.6 126.5 L137.0 125.5 L142.4 124.5 L147.8 123.7 L153.1 123.1 L158.5 123.0 L163.9 123.6 L169.2 125.2 L174.6 127.7 L180.0 130.5 L185.4 133.2 L190.8 135.3 L196.1 136.7 L201.5 137.5 L206.9 137.7 L212.2 137.7 L217.6 137.4 L223.0 137.0 L228.4 136.5 L233.8 136.0 L239.1 135.4 L244.5 134.9 L249.9 134.4 L255.2 133.9 L260.6 133.4 L266.0 132.9 L271.4 132.5 L276.8 132.1 L282.1 131.7 L287.5 131.3 L292.9 130.9 L298.2 130.6 L303.6 130.3 L309.0 130.0 L314.4 129.7 L319.8 129.5 L325.1 129.3 L330.5 129.1 L335.9 128.9 L341.2 128.8 L346.6 128.6 L352.0 128.5 L357.4 128.4 L362.8 128.3 L368.1 128.3 L373.5 128.2 L378.9 128.2 L384.2 128.1 L389.6 128.1 L395.0 128.1 L400.4 128.1 L405.8 128.0 L411.1 128.0 L416.5 128.0 L421.9 128.0 L427.2 128.0 L432.6 128.0 L438.0 128.0" stroke="var(--fig-accent)" stroke-width="1.15" stroke-dasharray="3 2.5" opacity="0.65"/>
+                            <path d="M94.0 128.0 L99.4 128.0 L104.8 128.0 L110.1 128.0 L115.5 127.9 L120.9 127.6 L126.2 126.6 L131.6 125.0 L137.0 122.9 L142.4 120.9 L147.8 119.3 L153.1 118.3 L158.5 118.1 L163.9 119.3 L169.2 122.4 L174.6 127.3 L180.0 133.1 L185.4 138.4 L190.8 142.6 L196.1 145.4 L201.5 146.9 L206.9 147.5 L212.2 147.4 L217.6 146.8 L223.0 146.0 L228.4 145.0 L233.8 143.9 L239.1 142.9 L244.5 141.8 L249.9 140.8 L255.2 139.8 L260.6 138.8 L266.0 137.9 L271.4 137.0 L276.8 136.2 L282.1 135.4 L287.5 134.6 L292.9 133.9 L298.2 133.2 L303.6 132.6 L309.0 132.0 L314.4 131.5 L319.8 131.0 L325.1 130.6 L330.5 130.2 L335.9 129.8 L341.2 129.5 L346.6 129.3 L352.0 129.0 L357.4 128.8 L362.8 128.7 L368.1 128.5 L373.5 128.4 L378.9 128.3 L384.2 128.3 L389.6 128.2 L395.0 128.2 L400.4 128.1 L405.8 128.1 L411.1 128.1 L416.5 128.1 L421.9 128.0 L427.2 128.0 L432.6 128.0 L438.0 128.0" stroke="var(--fig-accent)" stroke-width="2.05"/>
+                        </g>
+                        <g class="nb-cfd-anim nb-cfd-vdrop-g" clip-path="url(#nb-cp-cfd-vdrop)">
+                            <line x1="175.3" y1="128" x2="175.3" y2="186" stroke="var(--fig-accent)" stroke-width="1.35" stroke-dasharray="2.5 2"/>
+                        </g>
+                        <g class="nb-cfd-anim nb-cfd-t4-g" clip-path="url(#nb-cp-cfd-t4)">
+                            <path d="M175.3 166 V184 H288 V166 H438" stroke="var(--fig-accent)" stroke-width="2"/>
+                        </g>
+                        <g class="nb-cfd-anim nb-cfd-dt-g">
+                            <g stroke="var(--fig-accent)" stroke-width="0.95">
+                                <path d="M177 195 H203 M180 193 L177 195 L180 197"/>
+                                <path d="M256 195 H286 M283 193 L286 195 L283 197"/>
+                            </g>
+                            <text x="208" y="198" style="fill:var(--fig-accent);font-size:8.2px">fixed Δt</text>
+                        </g>
+                        <!-- Persistent zero-crossing marker & callouts -->
+                        <circle class="nb-cfd-ring" cx="175.3" cy="128" r="3.4" stroke="var(--fig-accent)" stroke-width="1.25" fill="none"/>
+                        <circle cx="175.3" cy="128" r="3.1" fill="var(--fig-accent)" stroke="none"/>
+                        <text x="183" y="121" style="fill:var(--fig-accent);font-size:8.2px;font-weight:600">zero cross t<tspan dy="2" style="font-size:6.2px">z</tspan></text>
+                        <text x="292" y="149" opacity="0.72" style="fill:var(--fig-accent);font-size:7.8px">0.5× amp → same t<tspan dy="2" style="font-size:6px">z</tspan></text>
+                        <!-- Time axis cue -->
+                        <text x="406" y="198" opacity="0.6" style="font-size:8.5px">t</text>
+                        <path d="M416 195 H438 M434 192.5 L438 195 L434 197.5" stroke-width="0.95" opacity="0.55"/>
+                    </svg>
+                    <p class="nb-dyn-note" data-en="Scaling the input pulse height scales the bipolar sum vertically without shifting the zero crossing, so both a full-height pulse and a half-height pulse (dashed) cross zero at the exact same instant and fire the NIM output with no amplitude walk." data-zh="改变输入脉冲幅度只会纵向缩放双极性和信号，不会移动过零点：全幅度脉冲与半幅度脉冲（虚线）在完全相同的时刻过零并触发定宽 NIM 输出，从而消除幅度游移。">Scaling the input pulse height scales the bipolar sum vertically without shifting the zero crossing, so both a full-height pulse and a half-height pulse (dashed) cross zero at the exact same instant and fire the NIM output with no amplitude walk.</p>
+                </div>

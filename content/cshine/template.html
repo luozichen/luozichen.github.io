@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CSHINE neutron detector array: plastic scintillator unit characterisation and signal-processing module notes.">
+    <meta name="robots" content="noindex">
+    <title>Zichen Luo | CSHINE Neutron Detector Notes</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+    <meta name="theme-color" content="#faf9f5">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script>
+        // Apply saved theme and hold untranslated text before first paint if Chinese is saved.
+        try {
+            const t = localStorage.getItem('theme');
+            if (t) document.documentElement.setAttribute('data-theme', t);
+            if (localStorage.getItem('preferred-lang') === 'zh') {
+                document.documentElement.setAttribute('data-lang-pending', '');
+                setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
+            }
+        } catch (e) { }
+    </script>
+    <link rel="stylesheet" href="../assets/site.css">
+    <script src="../assets/site.js" defer></script>
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        <div class="nb-bar">
+            <nav>
+                <a href="../index.html" data-en="Home" data-zh="主页">Home</a>
+                <a href="../research/index.html" data-en="Research" data-zh="科研" style="color:rgb(var(--fg));font-weight:700">Research</a>
+                <a href="../notes.html" data-en="Notes" data-zh="笔记">Notes</a>
+                <a href="../running.html" data-en="Running" data-zh="跑步">Running</a>
+                <a href="../ml.html" data-en="ML" data-zh="机器学习">ML</a>
+                <a href="../blog.html" data-en="Blog" data-zh="博客">Blog</a>
+            </nav>
+            <div class="util">
+                <div class="nb-social">
+                    <a href="https://github.com/luozichen" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+                    <a href="https://x.com/luozhangzichen" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="https://www.xiaohongshu.com/user/profile/68308c8e000000000a03c72a" target="_blank" rel="noopener" aria-label="小红书" title="小红书"><span class="rn">小红书</span></a>
+                </div>
+                <span class="nb-hr" aria-hidden="true"></span>
+                <div class="nb-lang">
+                    <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+                    <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+                </div>
+                <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme"
+                        aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+            </div>
+        </div>
+
+        <div class="flex-1 pt-10 pb-12">
+
+        <nav class="text-[12.5px] font-mono text-muted flex flex-wrap items-center gap-2 mb-6">
+            <a href="../research/index.html" class="hover:text-primary" data-en="Research" data-zh="科研">Research</a>
+            <span class="text-muted/40">/</span>
+            <span data-en="ENPG" data-zh="ENPG">ENPG</span>
+            <span class="text-muted/40">/</span>
+            <a href="#part-1" class="hover:text-primary" data-en="CSHINE" data-zh="CSHINE">CSHINE</a>
+        </nav>
+
+        <div class="max-w-[54rem]">
+            <h1 class="text-[1.55rem] md:text-[1.7rem] font-bold leading-[1.25] text-foreground font-serif"
+                style="text-wrap: balance;"
+                data-en="Characterisation of Plastic Scintillator Detector Units"
+                data-zh="塑料闪烁体探测器模块性能表征">Characterisation of Plastic Scintillator Detector Units</h1>
+            <p class="mt-1.5 text-[1.12rem] text-muted font-serif italic"
+               data-en="for the CSHINE neutron detector array"
+               data-zh="——用于 CSHINE 中子探测器阵列">for the CSHINE neutron detector array</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-mono text-muted border-t border-border pt-3">
+                <span data-en="Zichen Luo" data-zh="罗子辰">Zichen Luo</span>
+                <span class="text-muted/40">|</span>
+                <span data-en="Working notes &#183; 2026" data-zh="工作笔记 &#183; 2026">Working notes &#183; 2026</span>
+                <span class="text-muted/40">|</span>
+                <span data-en="Experimental Nuclear Physics Group" data-zh="实验核物理组">Experimental Nuclear Physics Group</span>
+            </div>
+        </div>
+
+        <details class="nb-toc-mobile lg:hidden mt-6 max-w-[40rem]">
+            <summary data-en="Contents" data-zh="目录">Contents</summary>
+            <div class="nb-toc font-mono">
+                {{MOBILE_TOC}}
+            </div>
+        </details>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-x-12 gap-y-8 items-start mt-10">
+
+            <aside class="hidden lg:block lg:sticky lg:top-8">
+            <a href="../research/index.html" class="nb-back" data-en="&#8592; All notes" data-zh="&#8592; 全部笔记">&#8592; All notes</a>
+            <div class="nb-toc font-mono mt-4">
+                <div class="text-[11px] uppercase tracking-[0.14em] text-muted/70 mb-1" data-en="Contents" data-zh="目录">Contents</div>
+                {{SIDEBAR_TOC}}
+            </div>
+            </aside>
+
+            <main class="nb-prose min-w-0 max-w-[48rem]">
+
+
+                {{SECTIONS_BODY}}
+
+                <div class="mt-14 pt-6 border-t border-border flex flex-wrap items-center justify-between gap-3 text-[12.5px] font-mono">
+                    <a href="../research/index.html" class="nb-link" data-en="&#8592; All notes" data-zh="&#8592; 全部笔记">&#8592; All notes</a>
+                    <a href="#top" class="text-muted hover:text-primary" data-en="Back to top" data-zh="回到顶部">Back to top</a>
+                </div>
+
+            </main>
+        </div>
+        </div>
+
+        <footer class="mt-auto pt-5 pb-10 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[12px] font-mono text-muted">
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <button id="revealEmail" class="nb-link bg-transparent border-0 p-0 cursor-pointer"
+                        data-en="Email" data-zh="邮箱">Email</button>
+                <span id="emailBox" class="text-primary select-all"></span>
+            </div>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span class="nb-motto" data-en="Never stop learning. Never stop growing." data-zh="好好学习，天天向上！">Never stop learning. Never stop growing.</span>
+                <span data-en="&copy; 2026 Zichen Luo" data-zh="&copy; 2026 罗子辰">&copy; 2026 Zichen Luo</span>
+                <span id="last-updated"></span>
+            </div>
+        </footer>
+    </div>
+
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+    <script src="../assets/grid-warp.js" defer></script>
+</body>
+
+</html>
