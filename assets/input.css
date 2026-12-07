@@ -992,6 +992,10 @@
   }
   :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-n405-dt-g { animation: nb-n405-dt-vis 2.8s linear infinite; }
 
+  .nb-v785-p1 { --nb-d: 0s; }
+  .nb-v785-p2 { --nb-d: 1.6s; }
+  .nb-v785-p3 { --nb-d: 3.2s; }
+  .nb-v785-p4 { --nb-d: 4.8s; }
   .nb-v785-meas {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
@@ -1002,14 +1006,10 @@
     transform-origin: center;
     opacity: 0;
   }
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-pulse { animation: nb-v785-pulse 6.4s linear infinite; }
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-meas { animation: nb-v785-meas 6.4s ease-out infinite; }
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-hit { animation: nb-v785-hit 6.4s linear infinite; }
-  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-ring { animation: nb-v785-ring 6.4s ease-out infinite; }
-  .nb-v785-p1 .nb-v785-pulse, .nb-v785-p1 .nb-v785-meas, .nb-v785-p1 .nb-v785-hit, .nb-v785-p1 .nb-v785-ring { animation-delay: 0s; }
-  .nb-v785-p2 .nb-v785-pulse, .nb-v785-p2 .nb-v785-meas, .nb-v785-p2 .nb-v785-hit, .nb-v785-p2 .nb-v785-ring { animation-delay: 1.6s; }
-  .nb-v785-p3 .nb-v785-pulse, .nb-v785-p3 .nb-v785-meas, .nb-v785-p3 .nb-v785-hit, .nb-v785-p3 .nb-v785-ring { animation-delay: 3.2s; }
-  .nb-v785-p4 .nb-v785-pulse, .nb-v785-p4 .nb-v785-meas, .nb-v785-p4 .nb-v785-hit, .nb-v785-p4 .nb-v785-ring { animation-delay: 4.8s; }
+  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-pulse { animation: nb-v785-pulse 6.4s linear var(--nb-d, 0s) infinite backwards; }
+  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-meas { animation: nb-v785-meas 6.4s ease-out var(--nb-d, 0s) infinite backwards; }
+  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-hit { animation: nb-v785-hit 6.4s linear var(--nb-d, 0s) infinite backwards; }
+  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-ring { animation: nb-v785-ring 6.4s ease-out var(--nb-d, 0s) infinite backwards; }
 
   @media (prefers-reduced-motion: reduce) {
     a.nb-card:hover { transform: none; }
