@@ -610,7 +610,7 @@
     padding: 2rem 0 3.2rem;
   }
 
-  .nb-band figure { margin: 0; position: relative; overflow: hidden; }
+  .nb-band figure { margin: 0; position: relative; overflow: hidden; border-radius: 8px; }
   /* the tiles are 4:3 like the photographs themselves; a fixed 13rem height
      cropped them to 1.9:1 once the column got wider, so they grew sideways
      without growing down */
