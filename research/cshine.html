@@ -128,10 +128,10 @@
             <main class="nb-prose min-w-0 max-w-[48rem]">
 
 
-                <section id="part-1" class="mt-9">
-                    <div class="pb-2 border-b border-border">
-                        <div class="text-[12px] font-mono uppercase tracking-[0.14em] text-muted" data-en="Part 1" data-zh="第一部分">Part 1</div>
-                        <h2 class="text-xl font-bold font-serif mt-1" data-en="The detector unit" data-zh="探测器模块">The detector unit</h2>
+                <section id="part-1" class="mt-10">
+                    <div class="pb-3 border-b-2 border-border">
+                        <div class="nb-eyebrow nb-head-blue" data-en="Part 1" data-zh="第一部分">Part 1</div>
+                        <h2 class="text-[1.75rem] font-bold font-serif mt-1.5 leading-tight" data-en="The detector unit" data-zh="探测器模块">The detector unit</h2>
                     </div>
 
                     
@@ -192,7 +192,10 @@
                 <p data-en="The detector is a photomultiplier tube (PMT) coupled to a block of plastic scintillator (15&#8239;cm &#215;&#8239;15&#8239;cm &#215;&#8239;10&#8239;cm) with optical grease, held in place by a mechanical structure." data-zh="该探测器由一块塑料闪烁体（15&#8239;cm &#215;&#8239;15&#8239;cm &#215;&#8239;10&#8239;cm）与一支光电倍增管（PMT）组成，两者以光学硅脂耦合，并由机械结构固定。">The detector is a photomultiplier tube (PMT) coupled to a block of plastic scintillator (15&#8239;cm &#215;&#8239;15&#8239;cm &#215;&#8239;10&#8239;cm) with optical grease, held in place by a mechanical structure.</p>
                 <p data-en="Plastic scintillators are organic hydrocarbon polymers. When a fast neutron enters the plastic scintillator, it collides repeatedly with hydrogen nuclei, depositing energy into the protons at each collision and setting them in motion as recoil protons. As a charged proton travels through the medium, it excites the material, and as the material de-excites it releases optical photons." data-zh="塑料闪烁体属于有机碳氢聚合物。快中子进入闪烁体后与氢核反复碰撞，每次碰撞都把能量交给质子，使其成为反冲质子。带电质子在介质中穿行时使材料受激，材料退激时释放光子。">Plastic scintillators are organic hydrocarbon polymers. When a fast neutron enters the plastic scintillator, it collides repeatedly with hydrogen nuclei, depositing energy into the protons at each collision and setting them in motion as recoil protons. As a charged proton travels through the medium, it excites the material, and as the material de-excites it releases optical photons.</p>
                 <div class="nb-fig">
-                    <span class="nb-fig-title" data-en="Repeated n–p collisions, recoil protons &amp; scintillation" data-zh="中子多次碰撞氢核、反冲质子激发与发光">Repeated n–p collisions, recoil protons &amp; scintillation</span>
+                    <div class="nb-fig-head">
+                        <span class="nb-fig-title" data-en="Figure · Repeated n–p collisions &amp; scintillation" data-zh="图示 · 中子多次碰撞氢核与闪烁发光">Figure · Repeated n–p collisions &amp; scintillation</span>
+                        <span class="nb-fig-cue" data-en="hover to animate" data-zh="悬停播放">hover to animate</span>
+                    </div>
                     <svg viewBox="0 0 460 156" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <defs>
                             <clipPath id="nb-cp-sc-micro-n"><rect class="nb-scm-n-clip" x="10" y="0" width="430" height="140"/></clipPath>
@@ -213,16 +216,28 @@
                         <text x="108" y="65" opacity="0.65" style="font-size:8px">H</text>
                         <text x="225" y="45" opacity="0.65" style="font-size:8px">H</text>
                         <text x="335" y="90" opacity="0.65" style="font-size:8px">H</text>
-                        <g opacity="0.18">
-                            <path d="M12 72 L122 72 L238 52 L348 96 L436 72" stroke-width="1.2" stroke-dasharray="4 3"/>
-                            <path d="M122 72 L142 126" stroke="var(--fig-accent)" stroke-width="2.2"/>
+                        <!-- Complete static resting state (dims cleanly on hover while animated pass plays) -->
+                        <g class="nb-scm-base">
+                            <path d="M12 72 L122 72 L238 52 L348 96 L436 72" stroke="currentColor" stroke-width="1.45" stroke-dasharray="4.5 3" opacity="0.82"/>
+                            <path d="M122 72 L142 126" stroke="var(--fig-accent)" stroke-width="2.3"/>
                             <path d="M238 52 L262 18" stroke="var(--fig-accent)" stroke-width="2.1"/>
                             <path d="M348 96 L358 128" stroke="var(--fig-accent)" stroke-width="2"/>
+                            <g stroke="var(--fig-warn)" stroke-width="1" fill="var(--fig-warn)" fill-opacity="0.16" opacity="0.72">
+                                <circle cx="129" cy="91" r="3.8"/><circle cx="136" cy="110" r="3.8"/>
+                                <circle cx="247" cy="39" r="3.6"/><circle cx="255" cy="28" r="3.4"/>
+                                <circle cx="353" cy="112" r="3.4"/>
+                            </g>
+                            <g stroke="var(--fig-warn)" stroke-width="1.15" opacity="0.78">
+                                <path d="M129 91 L98 104 M129 91 L164 84 M136 110 L176 112 M136 110 L108 126"/>
+                                <path d="M247 39 L208 26 M247 39 L288 46 M255 28 L294 22"/>
+                                <path d="M353 112 L318 118 M353 112 L392 104"/>
+                            </g>
                         </g>
-                        <g class="nb-scm-n-g" clip-path="url(#nb-cp-sc-micro-n)">
+                        <!-- Animated pass (only plays on hover) -->
+                        <g class="nb-scm-anim nb-scm-n-g" clip-path="url(#nb-cp-sc-micro-n)">
                             <path d="M12 72 L122 72 L238 52 L348 96 L436 72" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4.5 3"/>
                         </g>
-                        <path d="M430 70.5 L436 72 L431.5 76" stroke-width="1.2" opacity="0.5"/>
+                        <path d="M430 70.5 L436 72 L431.5 76" stroke-width="1.2" opacity="0.55"/>
                         <text x="16" y="64" style="font-weight:600">fast n</text>
                         <circle class="nb-scm-v1" cx="122" cy="72" r="4" stroke="var(--fig-warn)" stroke-width="1.4" fill="none"/>
                         <circle class="nb-scm-v2" cx="238" cy="52" r="4" stroke="var(--fig-warn)" stroke-width="1.4" fill="none"/>
@@ -425,7 +440,10 @@
                 <p data-en="Each time an electron strikes a dynode, charge conservation requires that the emitted electrons be drawn from the dynode material itself. The dynode is transiently depleted, which lowers its voltage (<em>Q</em>&#8239;=&#8239;<em>CV</em>, and the dynode structure has its own capacitance). At the early stages this is negligible." data-zh="每当电子轰击打拿极，由电荷守恒，被击出的电子电荷必须取自打拿极材料本身。打拿极的电荷被瞬时抽走，其电压随之下降（<em>Q</em>&#8239;=&#8239;<em>CV</em>，打拿极结构自身有电容）。在早期级这一效应可以忽略。">Each time an electron strikes a dynode, charge conservation requires that the emitted electrons be drawn from the dynode material itself. The dynode is transiently depleted, which lowers its voltage (<em>Q</em>&#8239;=&#8239;<em>CV</em>, and the dynode structure has its own capacitance). At the early stages this is negligible.</p>
                 <p data-en="In a sense each dynode voltage serves two purposes. The potential difference between successive dynodes accelerates the electrons (1&#8239;eV is the energy an electron gains across 1&#8239;V). The voltage on a dynode also supplies the charge lost when the avalanche is drawn out of the material." data-zh="可以说每一级打拿极的电压有两个作用。相邻打拿极之间的电位差加速电子（电子跨过 1&#8239;V 电位差获得 1&#8239;eV 能量）；打拿极上的电压同时还提供雪崩从材料中被抽走的那部分电荷。">In a sense each dynode voltage serves two purposes. The potential difference between successive dynodes accelerates the electrons (1&#8239;eV is the energy an electron gains across 1&#8239;V). The voltage on a dynode also supplies the charge lost when the avalanche is drawn out of the material.</p>
                 <div class="nb-fig">
-                    <span class="nb-fig-title" data-en="Dynode voltage under avalanche load" data-zh="雪崩负载下的打拿极电压变化">Dynode voltage under avalanche load</span>
+                    <div class="nb-fig-head">
+                        <span class="nb-fig-title" data-en="Figure · Dynode voltage under avalanche load" data-zh="图示 · 雪崩负载下的打拿极电压变化">Figure · Dynode voltage under avalanche load</span>
+                        <span class="nb-fig-cue" data-en="hover to animate" data-zh="悬停播放">hover to animate</span>
+                    </div>
                     <div class="nb-dyn-tabs" role="tablist" aria-label="PMT dynode regimes">
                         <button type="button" class="nb-dyn-tab is-on" data-tab="small" role="tab" aria-selected="true" data-en="1. Small electron pulse" data-zh="1. 少量电子（前级）">1. Small electron pulse</button>
                         <button type="button" class="nb-dyn-tab" data-tab="dip" role="tab" aria-selected="false" data-en="2. Large avalanche (no C)" data-zh="2. 大雪崩（无电容）">2. Large avalanche (no C)</button>
@@ -690,10 +708,10 @@
                     </div>
                 </section>
 
-                <section id="part-2" class="mt-14">
-                    <div class="pb-2 border-b border-border">
-                        <div class="text-[12px] font-mono uppercase tracking-[0.14em] text-muted" data-en="Part 2" data-zh="第二部分">Part 2</div>
-                        <h2 class="text-xl font-bold font-serif mt-1" data-en="Signal processing and physical modules" data-zh="信号处理与电子学模块">Signal processing and physical modules</h2>
+                <section id="part-2" class="mt-20 pt-8 border-t-2 border-border">
+                    <div class="pb-3 border-b-2 border-border">
+                        <div class="nb-eyebrow nb-head-amber" data-en="Part 2" data-zh="第二部分">Part 2</div>
+                        <h2 class="text-[1.75rem] font-bold font-serif mt-1.5 leading-tight" data-en="Signal processing and physical modules" data-zh="信号处理与电子学模块">Signal processing and physical modules</h2>
                     </div>
                     <p class="text-[1.12rem] text-muted font-serif mt-3"
                        data-en="Module-by-module notes taken while learning the electronics chain, in signal order. Sections without content yet are listed at the end."

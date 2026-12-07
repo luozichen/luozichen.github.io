@@ -238,26 +238,27 @@
   .nb-prose strong { font-weight: 600; }
 
   .nb-prose h3 {
-    margin-top: 1.9rem;
-    margin-bottom: 0.4rem;
-    font-size: 1.24rem;
+    margin-top: 2rem;
+    margin-bottom: 0.65rem;
+    font-size: 1.42rem;
     font-weight: 700;
-    line-height: 1.38;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
   }
 
   .nb-prose h3 .num {
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    font-weight: 400;
-    margin-right: 0.55rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    margin-right: 0.6rem;
     vertical-align: 0.14em;
-    color: rgb(var(--accent) / 0.48);
+    color: rgb(var(--accent) / 0.55);
   }
 
   /* marginal note */
   .nb-aside {
-    margin: 1.15rem 0;
-    padding: 0.75rem 1.05rem;
+    margin: 1.35rem 0;
+    padding: 0.8rem 1.1rem;
     border-left: 2px solid rgb(var(--accent) / 0.35);
     background-color: rgb(var(--stone-100) / 0.7);
   }
@@ -270,14 +271,19 @@
 
   /* a section of a note, boxed so the eye can find the boundaries */
   .nb-sect {
-    margin: 1.4rem 0;
-    padding: 1.1rem 1.2rem 0.6rem;
+    margin: 2.4rem 0;
+    padding: 1.5rem 1.55rem 1rem;
     border: 1px solid rgb(var(--border));
-    border-radius: 4px;
+    border-radius: 6px;
     background-color: rgb(var(--bg));
   }
 
-  .nb-sect > h3 { margin-top: 0; }
+  .nb-sect > h3 {
+    margin-top: 0;
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid rgb(var(--stone-200));
+  }
 
   .nb-sect p:last-child,
   .nb-sect ol:last-child,
@@ -285,10 +291,10 @@
 
   /* instrument card: model number + function label */
   .nb-module {
-    margin: 1.5rem 0;
-    padding: 1rem 1.15rem 0.35rem;
+    margin: 2.4rem 0;
+    padding: 1.45rem 1.55rem 0.9rem;
     border: 1px solid rgb(var(--border));
-    border-radius: 4px;
+    border-radius: 6px;
     background-color: rgb(var(--bg));
   }
 
@@ -297,22 +303,22 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 0.75rem;
-    padding-bottom: 0.55rem;
-    margin-bottom: 0.15rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.65rem;
     border-bottom: 1px solid rgb(var(--stone-200));
   }
 
   .nb-module .mn {
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 1.02rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
     color: rgb(var(--fg));
   }
 
   .nb-module .mf {
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     text-align: right;
@@ -958,27 +964,55 @@
     color: rgb(var(--fg) / 0.9);
   }
 
-  /* Inline interactive/animated physics figures inside detailed article prose */
+  /* Inline interactive/animated deep-dive figures inside detailed article prose.
+     Visually distinct from the tinted top-of-section .nb-diagram-box overview cards:
+     neutral paper inset with a crisp left accent bar and hover-triggered animation. */
   .nb-fig {
-    margin: 1.15rem 0 1.35rem;
-    padding: 0.95rem 1.1rem;
-    border: 1px solid var(--card-blue-line);
-    border-radius: 6px;
-    background-color: var(--card-blue-fill);
+    margin: 1.4rem 0 1.55rem;
+    padding: 1.05rem 1.25rem;
+    border: 1px solid rgb(var(--border));
+    border-left: 3px solid rgb(var(--accent) / 0.55);
+    border-radius: 4px 6px 6px 4px;
+    background-color: rgb(var(--surface));
     --fig-accent: rgb(var(--accent));
     --fig-warn: var(--head-amber);
     --fig-danger: rgb(var(--danger));
     --fig-ok: var(--badge-emerald-fg);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .nb-fig:hover {
+    border-left-color: rgb(var(--accent));
+    box-shadow: 0 10px 26px -20px rgb(var(--fg) / 0.26);
+  }
+
+  .nb-fig-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
   }
 
   .nb-fig-title {
-    display: block;
-    margin-bottom: 0.55rem;
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
     font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: rgb(var(--muted));
+  }
+
+  .nb-fig-cue {
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: rgb(var(--muted) / 0.8);
+    transition: color 0.2s ease;
+  }
+
+  .nb-fig:hover .nb-fig-cue {
+    color: rgb(var(--accent));
   }
 
   .nb-fig svg {
@@ -995,7 +1029,9 @@
     stroke: none;
   }
 
-  /* 1. Scintillator microscopic n-p collisions & optical photons (3.8s loop) */
+  /* 1. Scintillator microscopic n-p collisions & optical photons (hover-only animation) */
+  .nb-scm-base { transition: opacity 0.2s ease; }
+  .nb-scm-anim { opacity: 0; }
   .nb-scm-p1, .nb-scm-p2, .nb-scm-p3,
   .nb-scm-g1, .nb-scm-g2, .nb-scm-g3 {
     stroke-dasharray: 1;
@@ -1008,34 +1044,35 @@
     transform-origin: center;
     opacity: 0;
   }
-  .nb-scm-n-clip { animation: nb-scm-n-sweep 3.8s linear infinite; }
-  .nb-scm-n-g    { animation: nb-scm-n-vis 3.8s linear infinite; }
-  .nb-scm-v1 { animation: nb-scm-flash-1 3.8s ease-out infinite; }
-  .nb-scm-v2 { animation: nb-scm-flash-2 3.8s ease-out infinite; }
-  .nb-scm-v3 { animation: nb-scm-flash-3 3.8s ease-out infinite; }
-  .nb-scm-p1 { animation: nb-scm-p-1 3.8s ease-out infinite; }
-  .nb-scm-p2 { animation: nb-scm-p-2 3.8s ease-out infinite; }
-  .nb-scm-p3 { animation: nb-scm-p-3 3.8s ease-out infinite; }
-  .nb-scm-ex1 { animation: nb-scm-ex-1 3.8s ease-out infinite; }
-  .nb-scm-ex2 { animation: nb-scm-ex-2 3.8s ease-out infinite; }
-  .nb-scm-ex3 { animation: nb-scm-ex-3 3.8s ease-out infinite; }
-  .nb-scm-g1 { animation: nb-scm-g-1 3.8s ease-out infinite; }
-  .nb-scm-g2 { animation: nb-scm-g-2 3.8s ease-out infinite; }
-  .nb-scm-g3 { animation: nb-scm-g-3 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-scm-base   { opacity: 0.16; }
+  .nb-fig:hover .nb-scm-n-clip { animation: nb-scm-n-sweep 3.8s linear infinite; }
+  .nb-fig:hover .nb-scm-n-g    { animation: nb-scm-n-vis 3.8s linear infinite; }
+  .nb-fig:hover .nb-scm-v1 { animation: nb-scm-flash-1 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-scm-v2 { animation: nb-scm-flash-2 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-scm-v3 { animation: nb-scm-flash-3 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-scm-p1 { animation: nb-scm-p-1 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-scm-p2 { animation: nb-scm-p-2 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-scm-p3 { animation: nb-scm-p-3 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-scm-ex1 { animation: nb-scm-ex-1 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-scm-ex2 { animation: nb-scm-ex-2 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-scm-ex3 { animation: nb-scm-ex-3 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-scm-g1 { animation: nb-scm-g-1 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-scm-g2 { animation: nb-scm-g-2 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-scm-g3 { animation: nb-scm-g-3 3.8s ease-out infinite; }
 
-  /* 2. PMT 3-tab dynode voltage dip & capacitor stabilization */
+  /* 2. PMT 3-tab dynode voltage dip & capacitor stabilization (hover-only animation) */
   .nb-dyn-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.75rem;
   }
 
   .nb-dyn-tab {
     padding: 0.3rem 0.68rem;
     border-radius: 4px;
-    border: 1px solid var(--card-blue-line);
-    background-color: transparent;
+    border: 1px solid rgb(var(--border));
+    background-color: rgb(var(--bg));
     color: rgb(var(--muted));
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
     font-size: 11.5px;
@@ -1049,8 +1086,8 @@
   }
 
   .nb-dyn-tab.is-on {
-    background-color: rgb(var(--accent) / 0.14);
-    border-color: rgb(var(--accent) / 0.65);
+    background-color: rgb(var(--accent) / 0.12);
+    border-color: rgb(var(--accent) / 0.6);
     color: rgb(var(--accent));
     font-weight: 600;
   }
@@ -1059,26 +1096,28 @@
   .nb-dyn-pane.is-on { display: block; }
 
   .nb-dyn-note {
-    margin-top: 0.6rem;
-    padding-top: 0.55rem;
-    border-top: 1px dashed var(--card-blue-line);
-    font-size: 0.92rem;
+    margin-top: 0.65rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed rgb(var(--border));
+    font-size: 0.94rem;
     line-height: 1.55;
     color: rgb(var(--muted));
   }
 
+  /* Resting static state is crisp & legible; hover triggers live animated cycle */
   .nb-pm-in, .nb-pm-out, .nb-pm-cap-q {
     stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    opacity: 0;
+    stroke-dashoffset: 0;
+    opacity: 0.85;
   }
-  .nb-dyn-pane.is-on .nb-pm-in        { animation: nb-pm-in 2.8s linear infinite; }
-  .nb-dyn-pane.is-on .nb-pm-out       { animation: nb-pm-out 2.8s linear infinite; }
-  .nb-dyn-pane.is-on .nb-pm-cap-q     { animation: nb-pm-cap 2.8s ease-out infinite; }
-  .nb-dyn-pane.is-on .nb-pm-sweep     { animation: nb-pm-sweep 2.8s linear infinite; }
-  .nb-dyn-pane.is-on .nb-pm-dip-lbl   { animation: nb-pm-lbl 2.8s linear infinite; }
-  .nb-dyn-pane.is-on .nb-pm-dyn-flash { animation: nb-pm-dyn-flash 2.8s ease-out infinite; }
-  .nb-dyn-pane.is-on .nb-pm-acc-sag   { animation: nb-pm-acc-sag 2.8s ease-out infinite; }
+  .nb-pm-dip-lbl { opacity: 0.9; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-pm-in        { stroke-dashoffset: 1; opacity: 0; animation: nb-pm-in 2.8s linear infinite; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-pm-out       { stroke-dashoffset: 1; opacity: 0; animation: nb-pm-out 2.8s linear infinite; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-pm-cap-q     { stroke-dashoffset: 1; opacity: 0; animation: nb-pm-cap 2.8s ease-out infinite; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-pm-sweep     { animation: nb-pm-sweep 2.8s linear infinite; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-pm-dip-lbl   { animation: nb-pm-lbl 2.8s linear infinite; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-pm-dyn-flash { animation: nb-pm-dyn-flash 2.8s ease-out infinite; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-pm-acc-sag   { animation: nb-pm-acc-sag 2.8s ease-out infinite; }
 
   /* Pure-CSS hover animations for Research hub & detailed article schematic diagrams */
   .nb-scint-dot { opacity: 0; }
@@ -1208,9 +1247,15 @@
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-n914-"],
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-n405-"],
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-v785-"],
-    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-gg-"] { animation: none; }
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-gg-"],
+    .nb-fig:hover [class*="nb-scm-"],
+    .nb-fig:hover [class*="nb-pm-"] { animation: none; }
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-pmt-base,
-    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-el-base { opacity: 1; }
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-el-base,
+    .nb-fig:hover .nb-scm-base { opacity: 1; }
+    .nb-fig:hover .nb-dyn-pane.is-on .nb-pm-in,
+    .nb-fig:hover .nb-dyn-pane.is-on .nb-pm-out,
+    .nb-fig:hover .nb-dyn-pane.is-on .nb-pm-cap-q { stroke-dashoffset: 0; opacity: 0.85; }
   }
 
   /* section marker: a coloured tick before the heading, so no rule is needed */
