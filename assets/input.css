@@ -143,6 +143,12 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  @media (max-width: 640px) {
+    html {
+      font-size: 15px;
+    }
+  }
+
 
   body {
     background-color: rgb(var(--bg));
@@ -770,15 +776,18 @@
   .nb-totop:hover { color: rgb(var(--accent)); border-color: rgb(var(--accent)); }
 
   @media (max-width: 640px) {
-    .nb-hero { padding-top: 3rem; }
+    .nb-bar { font-size: 0.8rem; }
+    .nb-hero { padding-top: 2.6rem; }
     .nb-hero h1 { font-size: 2rem; }
     .nb-band { grid-template-columns: 1fr; }
     .nb-band .ph { height: auto; }
-    .nb-row { grid-template-columns: minmax(0, 1fr) auto; gap: 0.65rem 1rem; padding: 1.75rem 0.5rem; margin-inline: -0.5rem; }
+    .nb-row { grid-template-columns: minmax(0, 1fr) auto; gap: 0.65rem 1rem; padding: 1.5rem 0.5rem; margin-inline: -0.5rem; }
     .nb-row-head { flex-direction: row; align-items: center; gap: 0.65rem; grid-column: 1; }
     .nb-row-body { grid-column: 1 / -1; }
     .nb-row-arrow { grid-column: 2; grid-row: 1; line-height: 1.2; align-self: center; }
     .nb-row-icon { width: 1.65rem; height: 1.65rem; order: -1; }
+    .nb-row .nb-eyebrow { font-size: 14px; }
+    .nb-sect, .nb-module { margin: 1.6rem 0; padding: 1.15rem 1.05rem 0.8rem; }
   }
 
   /* content column: opaque so the grid only shows in the gutters */
@@ -1522,6 +1531,12 @@
   .is-loading {
     opacity: 0.65;
     cursor: progress;
+  }
+
+  @media (max-width: 640px) {
+    .nb-eyebrow { font-size: 12px; }
+    h2.nb-eyebrow { font-size: 15px; }
+    .nb-fig { margin: 1.1rem 0 1.2rem; padding: 0.85rem 0.9rem; }
   }
 }
 
