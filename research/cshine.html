@@ -98,6 +98,9 @@
                 <a href="#n625" class="is-sub" data-en="N625" data-zh="N625">N625</a>
                 <a href="#cf8000" class="is-sub" data-en="CF8000" data-zh="CF8000">CF8000</a>
                 <a href="#n914" class="is-sub" data-en="N914" data-zh="N914">N914</a>
+                <a href="#n405" class="is-sub" data-en="N405" data-zh="N405">N405</a>
+                <a href="#gg8020" class="is-sub" data-en="GG8020" data-zh="GG8020">GG8020</a>
+                <a href="#v785" class="is-sub" data-en="V785" data-zh="V785">V785</a>
             </div>
         </details>
 
@@ -116,6 +119,9 @@
                 <a href="#n625" class="is-sub" data-en="N625" data-zh="N625">N625</a>
                 <a href="#cf8000" class="is-sub" data-en="CF8000" data-zh="CF8000">CF8000</a>
                 <a href="#n914" class="is-sub" data-en="N914" data-zh="N914">N914</a>
+                <a href="#n405" class="is-sub" data-en="N405" data-zh="N405">N405</a>
+                <a href="#gg8020" class="is-sub" data-en="GG8020" data-zh="GG8020">GG8020</a>
+                <a href="#v785" class="is-sub" data-en="V785" data-zh="V785">V785</a>
             </div>
             </aside>
 
@@ -606,15 +612,273 @@
             <p data-en="A PMT signal is fundamentally a current. Connecting a PMT directly to an oscilloscope converts it to a voltage through the 50&#8239;&#937; impedance of the LEMO input, but that is not a good enough way to convert a current pulse into a voltage pulse for charge measurement." data-zh="PMT 信号本质上是电流。把 PMT 直接接到示波器上，是靠 LEMO 输入的 50&#8239;&#937; 阻抗把它转成电压；但要用于电荷测量，这种电流脉冲转电压的方式并不够好。">A PMT signal is fundamentally a current. Connecting a PMT directly to an oscilloscope converts it to a voltage through the 50&#8239;&#937; impedance of the LEMO input, but that is not a good enough way to convert a current pulse into a voltage pulse for charge measurement.</p>
                     </div>
 
+
+                    <div class="nb-module nb-anchor" id="n405">
+                        <div class="mh">
+                            <span class="mn">N405</span>
+                            <span class="mf" data-en="3-fold logic unit" data-zh="三路逻辑单元">3-fold logic unit</span>
+                        </div>
+                        <div class="nb-diagram-box is-amber" aria-hidden="true">
+                            <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <defs>
+                                <clipPath id="nb-cp-n405-scope"><rect class="nb-n405-sweep-clip" x="33" y="0" width="232" height="102"/></clipPath>
+                                <clipPath id="nb-cp-n405-vdrop"><rect class="nb-n405-vdrop-clip" x="99" y="13" width="10" height="78"/></clipPath>
+                            </defs>
+                            <!-- Channel labels & baseline guides -->
+                            <text x="5" y="21" opacity="0.76">IN1</text>
+                            <text x="5" y="39" opacity="0.76">IN2</text>
+                            <text x="5" y="57" opacity="0.76">IN3</text>
+                            <text x="5" y="83" opacity="0.82">OUT</text>
+                            <line x1="34" y1="14" x2="264" y2="14" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.25"/>
+                            <line x1="34" y1="32" x2="264" y2="32" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.25"/>
+                            <line x1="34" y1="50" x2="264" y2="50" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.25"/>
+                            <line x1="34" y1="66.5" x2="264" y2="66.5" stroke-width="0.7" opacity="0.16"/>
+                            <line x1="34" y1="73" x2="264" y2="73" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.25"/>
+                            <text x="106" y="9.5" style="fill:var(--diag-accent)">AND</text>
+                            <!-- Static ghost base -->
+                            <g class="nb-el-base">
+                                <rect x="104" y="13" width="20" height="48.5" fill="var(--diag-accent)" fill-opacity="0.13" stroke="none"/>
+                                <path d="M34 14 H50 V24 H124 V14 H264" stroke="currentColor" stroke-width="1.35"/>
+                                <path d="M34 32 H76 V42 H162 V32 H264" stroke="currentColor" stroke-width="1.35"/>
+                                <path d="M34 50 H104 V60 H144 V50 H264" stroke="currentColor" stroke-width="1.35"/>
+                                <line x1="104" y1="13" x2="104" y2="91" stroke="var(--diag-accent)" stroke-width="1" stroke-dasharray="2.5 2" opacity="0.72"/>
+                                <path d="M34 73 H104 V88 H206 V73 H264" stroke="var(--diag-accent)" stroke-width="1.75"/>
+                                <g opacity="0.75" stroke="var(--diag-accent)" stroke-width="0.85">
+                                    <path d="M105 95 H130 M108 93 L105 95 L108 97"/>
+                                    <path d="M180 95 H205 M202 93 L205 95 L202 97"/>
+                                </g>
+                                <text x="134" y="97.5" style="fill:var(--diag-accent);font-size:8px">fixed Δt</text>
+                            </g>
+                            <!-- Real-time 4-channel lockstep sweep -->
+                            <g class="nb-el-anim nb-n405-sweep-g" clip-path="url(#nb-cp-n405-scope)">
+                                <rect x="104" y="13" width="20" height="48.5" fill="var(--diag-accent)" fill-opacity="0.22" stroke="none"/>
+                                <path d="M34 14 H50 V24 H124 V14 H264" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M34 32 H76 V42 H162 V32 H264" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M34 50 H104 V60 H144 V50 H264" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M34 73 H104 V88 H206 V73 H264" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                            </g>
+                            <!-- Animated dashed vertical coincidence trigger drop -->
+                            <g class="nb-el-anim nb-n405-vdrop-g" clip-path="url(#nb-cp-n405-vdrop)">
+                                <line x1="104" y1="13" x2="104" y2="91" stroke="var(--diag-accent)" stroke-width="1.25" stroke-dasharray="2.5 2"/>
+                            </g>
+                            <circle class="nb-n405-trig-ring" cx="104" cy="73" r="3" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+                            <circle cx="104" cy="73" r="2.6" fill="var(--diag-accent)" stroke="none"/>
+                            <g class="nb-el-anim nb-n405-dt-g">
+                                <g stroke="var(--diag-accent)" stroke-width="0.9">
+                                    <path d="M105 95 H130 M108 93 L105 95 L108 97"/>
+                                    <path d="M180 95 H205 M202 93 L205 95 L202 97"/>
+                                </g>
+                                <text x="134" y="97.5" style="fill:var(--diag-accent);font-size:8px">fixed Δt</text>
+                            </g>
+                            <path d="M236 95.5 H262 M258 93 L262 95.5 L258 98" stroke-width="0.95" opacity="0.55"/>
+                            <text x="225" y="98.5" opacity="0.6">t</text>
+                        </svg>
+                        </div>
+                        <p class="text-muted italic" data-en="Notes coming soon." data-zh="笔记待补充。">Notes coming soon.</p>
+                    </div>
+
+                    <div class="nb-module nb-anchor" id="gg8020">
+                        <div class="mh">
+                            <span class="mn">GG8020</span>
+                            <span class="mf" data-en="Octal gate generator" data-zh="八路门产生器">Octal gate generator</span>
+                        </div>
+                        <div class="nb-diagram-box is-amber" aria-hidden="true">
+                            <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Channel labels & baseline guides -->
+                            <text x="8" y="25" opacity="0.78">IN</text>
+                            <text x="4" y="75" opacity="0.82">OUT</text>
+                            <text x="242" y="11" opacity="0.55" style="font-size:7.5px">NIM</text>
+                            <line x1="34" y1="16" x2="264" y2="16" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.26"/>
+                            <line x1="34" y1="62" x2="264" y2="62" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.26"/>
+                            <line x1="50" y1="12" x2="50" y2="54" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2.5 2" opacity="0.45"/>
+                            <!-- Static resting base -->
+                            <g class="nb-el-base">
+                                <path d="M34 16 H50 V32 H80 V16 H264" stroke="currentColor" stroke-width="1.5"/>
+                                <line x1="50" y1="48" x2="108" y2="48" stroke="var(--diag-accent)" stroke-width="1.25"/>
+                                <path d="M104 45.5 L108 48 L104 50.5" stroke="var(--diag-accent)" stroke-width="1.1"/>
+                                <text x="67" y="43.5" style="fill:var(--diag-accent);font-size:7.8px">delay</text>
+                                <line x1="108" y1="43" x2="108" y2="85" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.7"/>
+                                <path d="M34 62 H108 V82 H216 V62 H264" stroke="var(--diag-accent)" stroke-width="1.8"/>
+                                <circle cx="108" cy="62" r="2.4" fill="var(--diag-accent)" stroke="none"/>
+                                <g opacity="0.78" stroke="var(--diag-accent)" stroke-width="0.85">
+                                    <path d="M109 93.5 H147 M112 91.5 L109 93.5 L112 95.5"/>
+                                    <path d="M177 93.5 H215 M212 91.5 L215 93.5 L212 95.5"/>
+                                </g>
+                                <text x="150" y="96" style="fill:var(--diag-accent);font-size:7.8px">width</text>
+                            </g>
+                            <!-- Step 1: short delay, medium width -->
+                            <g class="nb-gg-s1">
+                                <g class="nb-el-anim nb-gg-in-wave">
+                                    <path d="M34 16 H50 V32 H80 V16 H264" stroke="currentColor" stroke-width="1.6"/>
+                                    <line x1="34" y1="62" x2="92" y2="62" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                </g>
+                                <line class="nb-gg-delay-line" pathLength="1" x1="50" y1="48" x2="92" y2="48" stroke="var(--diag-accent)" stroke-width="1.45"/>
+                                <g class="nb-el-anim nb-gg-delay-lbl">
+                                    <path d="M88 45.5 L92 48 L88 50.5" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                                    <text x="59" y="43.5" style="fill:var(--diag-accent);font-size:7.8px">delay</text>
+                                    <line x1="92" y1="43" x2="92" y2="85" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.75"/>
+                                </g>
+                                <path class="nb-gg-out-wave" pathLength="1" d="M92 62 V82 H166 V62 H264" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                <circle class="nb-gg-ring" cx="92" cy="62" r="2.8" stroke="var(--diag-accent)" stroke-width="1.15" fill="none"/>
+                                <g class="nb-el-anim nb-gg-width-g">
+                                    <circle cx="92" cy="62" r="2.5" fill="var(--diag-accent)" stroke="none"/>
+                                    <g stroke="var(--diag-accent)" stroke-width="0.9">
+                                        <path d="M93 93.5 H114 M96 91.5 L93 93.5 L96 95.5"/>
+                                        <path d="M144 93.5 H165 M162 91.5 L165 93.5 L162 95.5"/>
+                                    </g>
+                                    <text x="117" y="96" style="fill:var(--diag-accent);font-size:7.8px">width</text>
+                                </g>
+                            </g>
+                            <!-- Step 2: long delay, narrow width -->
+                            <g class="nb-gg-s2">
+                                <g class="nb-el-anim nb-gg-in-wave">
+                                    <path d="M34 16 H50 V32 H80 V16 H264" stroke="currentColor" stroke-width="1.6"/>
+                                    <line x1="34" y1="62" x2="136" y2="62" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                </g>
+                                <line class="nb-gg-delay-line" pathLength="1" x1="50" y1="48" x2="136" y2="48" stroke="var(--diag-accent)" stroke-width="1.45"/>
+                                <g class="nb-el-anim nb-gg-delay-lbl">
+                                    <path d="M132 45.5 L136 48 L132 50.5" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                                    <text x="81" y="43.5" style="fill:var(--diag-accent);font-size:7.8px">delay</text>
+                                    <line x1="136" y1="43" x2="136" y2="85" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.75"/>
+                                </g>
+                                <path class="nb-gg-out-wave" pathLength="1" d="M136 62 V82 H184 V62 H264" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                <circle class="nb-gg-ring" cx="136" cy="62" r="2.8" stroke="var(--diag-accent)" stroke-width="1.15" fill="none"/>
+                                <g class="nb-el-anim nb-gg-width-g">
+                                    <circle cx="136" cy="62" r="2.5" fill="var(--diag-accent)" stroke="none"/>
+                                    <g stroke="var(--diag-accent)" stroke-width="0.9">
+                                        <path d="M137 93.5 H145 M139.5 91.5 L137 93.5 L139.5 95.5"/>
+                                        <path d="M175 93.5 H183 M180.5 91.5 L183 93.5 L180.5 95.5"/>
+                                    </g>
+                                    <text x="148" y="96" style="fill:var(--diag-accent);font-size:7.8px">width</text>
+                                </g>
+                            </g>
+                            <!-- Step 3: medium delay, wide width -->
+                            <g class="nb-gg-s3">
+                                <g class="nb-el-anim nb-gg-in-wave">
+                                    <path d="M34 16 H50 V32 H80 V16 H264" stroke="currentColor" stroke-width="1.6"/>
+                                    <line x1="34" y1="62" x2="108" y2="62" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                </g>
+                                <line class="nb-gg-delay-line" pathLength="1" x1="50" y1="48" x2="108" y2="48" stroke="var(--diag-accent)" stroke-width="1.45"/>
+                                <g class="nb-el-anim nb-gg-delay-lbl">
+                                    <path d="M104 45.5 L108 48 L104 50.5" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                                    <text x="67" y="43.5" style="fill:var(--diag-accent);font-size:7.8px">delay</text>
+                                    <line x1="108" y1="43" x2="108" y2="85" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.75"/>
+                                </g>
+                                <path class="nb-gg-out-wave" pathLength="1" d="M108 62 V82 H216 V62 H264" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                <circle class="nb-gg-ring" cx="108" cy="62" r="2.8" stroke="var(--diag-accent)" stroke-width="1.15" fill="none"/>
+                                <g class="nb-el-anim nb-gg-width-g">
+                                    <circle cx="108" cy="62" r="2.5" fill="var(--diag-accent)" stroke="none"/>
+                                    <g stroke="var(--diag-accent)" stroke-width="0.9">
+                                        <path d="M109 93.5 H147 M112 91.5 L109 93.5 L112 95.5"/>
+                                        <path d="M177 93.5 H215 M212 91.5 L215 93.5 L212 95.5"/>
+                                    </g>
+                                    <text x="150" y="96" style="fill:var(--diag-accent);font-size:7.8px">width</text>
+                                </g>
+                            </g>
+                            <path d="M238 94.5 H264 M260 92 L264 94.5 L260 97" stroke-width="0.95" opacity="0.55"/>
+                            <text x="228" y="97.5" opacity="0.6">t</text>
+                        </svg>
+                        </div>
+                        <p class="text-muted italic" data-en="Notes coming soon." data-zh="笔记待补充。">Notes coming soon.</p>
+                    </div>
+
+                    <div class="nb-module nb-anchor" id="v785">
+                        <div class="mh">
+                            <span class="mn">V785</span>
+                            <span class="mf" data-en="Peak-sensing ADC" data-zh="峰值敏感 ADC">Peak-sensing ADC</span>
+                        </div>
+                        <div class="nb-diagram-box is-amber" aria-hidden="true">
+                            <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Left axes: -V (down) vs t (top baseline) -->
+                            <path d="M18 20 V90 M15.5 86 L18 90 L20.5 86" stroke-width="0.95" opacity="0.65"/>
+                            <path d="M18 20 H114 M110 17.5 L114 20 L110 22.5" stroke-width="0.95" opacity="0.65"/>
+                            <text x="3" y="92" opacity="0.78">−V</text>
+                            <text x="108" y="13" opacity="0.72">t</text>
+                            <!-- Middle arrow -->
+                            <path d="M120 52 H144 M140 49 L144 52 L140 55" stroke-width="1.05" opacity="0.58"/>
+                            <text x="122" y="45" opacity="0.7" style="font-size:7.5px">peak</text>
+                            <!-- Right axes: Count vs V (Landau spectrum) -->
+                            <path d="M154 84 V14 M151.5 18 L154 14 L156.5 18" stroke-width="0.95" opacity="0.65"/>
+                            <path d="M154 84 H268 M264 81.5 L268 84 L264 86.5" stroke-width="0.95" opacity="0.65"/>
+                            <text x="160" y="16" opacity="0.72">Count</text>
+                            <text x="261" y="96" opacity="0.78">V</text>
+                            <!-- Persistent Landau distribution -->
+                            <path d="M154.0 84.0 L156.5 84.0 L158.9 84.0 L161.4 84.0 L163.8 84.0 L166.3 83.9 L168.7 83.4 L171.2 82.1 L173.7 79.1 L176.1 74.1 L178.6 66.9 L181.0 58.1 L183.5 48.7 L186.0 39.9 L188.4 32.5 L190.9 27.0 L193.3 23.6 L195.8 22.1 L198.2 22.3 L200.7 23.9 L203.2 26.4 L205.6 29.6 L208.1 33.2 L210.5 37.0 L213.0 40.8 L215.5 44.5 L217.9 48.1 L220.4 51.4 L222.8 54.6 L225.3 57.4 L227.7 60.1 L230.2 62.5 L232.7 64.7 L235.1 66.7 L237.6 68.5 L240.0 70.1 L242.5 71.6 L245.0 72.9 L247.4 74.0 L249.9 75.1 L252.3 76.0 L254.8 76.9 L257.2 77.6 L259.7 78.3 L262.2 78.9 L262.2 84.0 L154.0 84.0 Z" fill="var(--diag-accent)" fill-opacity="0.12" stroke="none"/>
+                            <path d="M154.0 84.0 L156.5 84.0 L158.9 84.0 L161.4 84.0 L163.8 84.0 L166.3 83.9 L168.7 83.4 L171.2 82.1 L173.7 79.1 L176.1 74.1 L178.6 66.9 L181.0 58.1 L183.5 48.7 L186.0 39.9 L188.4 32.5 L190.9 27.0 L193.3 23.6 L195.8 22.1 L198.2 22.3 L200.7 23.9 L203.2 26.4 L205.6 29.6 L208.1 33.2 L210.5 37.0 L213.0 40.8 L215.5 44.5 L217.9 48.1 L220.4 51.4 L222.8 54.6 L225.3 57.4 L227.7 60.1 L230.2 62.5 L232.7 64.7 L235.1 66.7 L237.6 68.5 L240.0 70.1 L242.5 71.6 L245.0 72.9 L247.4 74.0 L249.9 75.1 L252.3 76.0 L254.8 76.9 L257.2 77.6 L259.7 78.3 L262.2 78.9" stroke="var(--diag-accent)" stroke-width="1.45" opacity="0.82"/>
+                            <text x="216" y="34" opacity="0.65" style="font-size:7.5px">Landau</text>
+                            <!-- Static resting base -->
+                            <g class="nb-el-base">
+                                <path d="M20.0 20.0 L26.0 20.0 L28.3 22.7 L30.7 31.6 L33.0 43.9 L35.3 56.0 L37.7 65.9 L40.0 72.6 L42.3 76.1 L44.7 76.7 L47.0 74.9 L49.3 71.6 L51.7 67.2 L54.0 62.2 L56.3 57.1 L58.7 52.1 L61.0 47.4 L63.3 43.2 L65.7 39.4 L68.0 36.0 L70.3 33.2 L72.7 30.8 L75.0 28.7 L77.3 27.0 L79.7 25.6 L82.0 24.5 L84.3 23.6 L86.7 22.8 L89.0 22.2 L91.3 21.7 L93.7 21.4 L96.0 21.1 L98.3 20.8 L100.7 20.6 L103.0 20.5 L105.3 20.4 L107.7 20.3 L110.0 20.2" stroke="currentColor" stroke-width="1" stroke-dasharray="2.5 2" opacity="0.4"/>
+                                <path d="M20.0 20.0 L26.0 20.0 L28.3 21.3 L30.7 25.6 L33.0 31.4 L35.3 37.2 L37.7 41.9 L40.0 45.1 L42.3 46.7 L44.7 47.0 L47.0 46.2 L49.3 44.6 L51.7 42.5 L54.0 40.1 L56.3 37.7 L58.7 35.3 L61.0 33.1 L63.3 31.0 L65.7 29.2 L68.0 27.6 L70.3 26.3 L72.7 25.1 L75.0 24.2 L77.3 23.3 L79.7 22.7 L82.0 22.1 L84.3 21.7 L86.7 21.3 L89.0 21.1 L91.3 20.8 L93.7 20.6 L96.0 20.5 L98.3 20.4 L100.7 20.3 L103.0 20.2 L105.3 20.2 L107.7 20.1 L110.0 20.1" stroke="currentColor" stroke-width="1.4"/>
+                                <line x1="44" y1="20" x2="44" y2="47" stroke="var(--diag-accent)" stroke-width="1.9"/>
+                                <circle cx="44" cy="47" r="2.2" fill="var(--diag-accent)" stroke="none"/>
+                                <line x1="154" y1="84" x2="196.6" y2="84" stroke="var(--diag-accent)" stroke-width="2.2"/>
+                                <line x1="196.6" y1="84" x2="196.6" y2="22" stroke="var(--diag-accent)" stroke-width="0.9" stroke-dasharray="2.5 2" opacity="0.65"/>
+                                <circle cx="196.6" cy="22" r="2.4" fill="var(--diag-accent)" stroke="none"/>
+                            </g>
+                            <!-- Pulse 1: Medium A (v=0.35) -->
+                            <g class="nb-v785-p1">
+                                <path class="nb-el-anim nb-v785-pulse" d="M20.0 20.0 L26.0 20.0 L28.3 21.1 L30.7 24.7 L33.0 29.7 L35.3 34.6 L37.7 38.7 L40.0 41.4 L42.3 42.8 L44.7 43.1 L47.0 42.4 L49.3 41.0 L51.7 39.2 L54.0 37.2 L56.3 35.1 L58.7 33.1 L61.0 31.2 L63.3 29.4 L65.7 27.9 L68.0 26.5 L70.3 25.4 L72.7 24.4 L75.0 23.5 L77.3 22.9 L79.7 22.3 L82.0 21.8 L84.3 21.4 L86.7 21.1 L89.0 20.9 L91.3 20.7 L93.7 20.6 L96.0 20.4 L98.3 20.3 L100.7 20.3 L103.0 20.2 L105.3 20.2 L107.7 20.1 L110.0 20.1" stroke="currentColor" stroke-width="1.55"/>
+                                <line class="nb-v785-meas" pathLength="1" x1="44" y1="20" x2="44" y2="43.1" stroke="var(--diag-accent)" stroke-width="2.1"/>
+                                <line class="nb-v785-meas" pathLength="1" x1="154" y1="84" x2="190.4" y2="84" stroke="var(--diag-accent)" stroke-width="2.4"/>
+                                <g class="nb-el-anim nb-v785-hit">
+                                    <circle cx="44" cy="43.1" r="2.3" fill="var(--diag-accent)" stroke="none"/>
+                                    <circle cx="190.4" cy="84" r="2.1" fill="var(--diag-accent)" stroke="none"/>
+                                    <line x1="190.4" y1="84" x2="190.4" y2="27.9" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.72"/>
+                                    <circle cx="190.4" cy="27.9" r="2.6" fill="var(--diag-accent)" stroke="none"/>
+                                </g>
+                                <circle class="nb-v785-ring" cx="190.4" cy="27.9" r="2.8" stroke="var(--diag-accent)" stroke-width="1.15" fill="none"/>
+                            </g>
+                            <!-- Pulse 2: Medium B (v=0.41, Landau MPV) -->
+                            <g class="nb-v785-p2">
+                                <path class="nb-el-anim nb-v785-pulse" d="M20.0 20.0 L26.0 20.0 L28.3 21.3 L30.7 25.6 L33.0 31.4 L35.3 37.2 L37.7 41.9 L40.0 45.1 L42.3 46.7 L44.7 47.0 L47.0 46.2 L49.3 44.6 L51.7 42.5 L54.0 40.1 L56.3 37.7 L58.7 35.3 L61.0 33.1 L63.3 31.0 L65.7 29.2 L68.0 27.6 L70.3 26.3 L72.7 25.1 L75.0 24.2 L77.3 23.3 L79.7 22.7 L82.0 22.1 L84.3 21.7 L86.7 21.3 L89.0 21.1 L91.3 20.8 L93.7 20.6 L96.0 20.5 L98.3 20.4 L100.7 20.3 L103.0 20.2 L105.3 20.2 L107.7 20.1 L110.0 20.1" stroke="currentColor" stroke-width="1.55"/>
+                                <line class="nb-v785-meas" pathLength="1" x1="44" y1="20" x2="44" y2="47.1" stroke="var(--diag-accent)" stroke-width="2.1"/>
+                                <line class="nb-v785-meas" pathLength="1" x1="154" y1="84" x2="196.6" y2="84" stroke="var(--diag-accent)" stroke-width="2.4"/>
+                                <g class="nb-el-anim nb-v785-hit">
+                                    <circle cx="44" cy="47.1" r="2.3" fill="var(--diag-accent)" stroke="none"/>
+                                    <circle cx="196.6" cy="84" r="2.1" fill="var(--diag-accent)" stroke="none"/>
+                                    <line x1="196.6" y1="84" x2="196.6" y2="22.0" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.72"/>
+                                    <circle cx="196.6" cy="22.0" r="2.6" fill="var(--diag-accent)" stroke="none"/>
+                                </g>
+                                <circle class="nb-v785-ring" cx="196.6" cy="22.0" r="2.8" stroke="var(--diag-accent)" stroke-width="1.15" fill="none"/>
+                            </g>
+                            <!-- Pulse 3: Medium C (v=0.48) -->
+                            <g class="nb-v785-p3">
+                                <path class="nb-el-anim nb-v785-pulse" d="M20.0 20.0 L26.0 20.0 L28.3 21.5 L30.7 26.5 L33.0 33.3 L35.3 40.1 L37.7 45.6 L40.0 49.4 L42.3 51.3 L44.7 51.6 L47.0 50.7 L49.3 48.8 L51.7 46.3 L54.0 43.6 L56.3 40.7 L58.7 37.9 L61.0 35.3 L63.3 32.9 L65.7 30.8 L68.0 29.0 L70.3 27.4 L72.7 26.0 L75.0 24.9 L77.3 23.9 L79.7 23.1 L82.0 22.5 L84.3 22.0 L86.7 21.6 L89.0 21.2 L91.3 21.0 L93.7 20.8 L96.0 20.6 L98.3 20.5 L100.7 20.4 L103.0 20.3 L105.3 20.2 L107.7 20.2 L110.0 20.1" stroke="currentColor" stroke-width="1.55"/>
+                                <line class="nb-v785-meas" pathLength="1" x1="44" y1="20" x2="44" y2="51.7" stroke="var(--diag-accent)" stroke-width="2.1"/>
+                                <line class="nb-v785-meas" pathLength="1" x1="154" y1="84" x2="203.9" y2="84" stroke="var(--diag-accent)" stroke-width="2.4"/>
+                                <g class="nb-el-anim nb-v785-hit">
+                                    <circle cx="44" cy="51.7" r="2.3" fill="var(--diag-accent)" stroke="none"/>
+                                    <circle cx="203.9" cy="84" r="2.1" fill="var(--diag-accent)" stroke="none"/>
+                                    <line x1="203.9" y1="84" x2="203.9" y2="27.3" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.72"/>
+                                    <circle cx="203.9" cy="27.3" r="2.6" fill="var(--diag-accent)" stroke="none"/>
+                                </g>
+                                <circle class="nb-v785-ring" cx="203.9" cy="27.3" r="2.8" stroke="var(--diag-accent)" stroke-width="1.15" fill="none"/>
+                            </g>
+                            <!-- Pulse 4: Large tail event (v=0.86) -->
+                            <g class="nb-v785-p4">
+                                <path class="nb-el-anim nb-v785-pulse" d="M20.0 20.0 L26.0 20.0 L28.3 22.7 L30.7 31.6 L33.0 43.9 L35.3 56.0 L37.7 65.9 L40.0 72.6 L42.3 76.1 L44.7 76.7 L47.0 74.9 L49.3 71.6 L51.7 67.2 L54.0 62.2 L56.3 57.1 L58.7 52.1 L61.0 47.4 L63.3 43.2 L65.7 39.4 L68.0 36.0 L70.3 33.2 L72.7 30.8 L75.0 28.7 L77.3 27.0 L79.7 25.6 L82.0 24.5 L84.3 23.6 L86.7 22.8 L89.0 22.2 L91.3 21.7 L93.7 21.4 L96.0 21.1 L98.3 20.8 L100.7 20.6 L103.0 20.5 L105.3 20.4 L107.7 20.3 L110.0 20.2" stroke="currentColor" stroke-width="1.65"/>
+                                <line class="nb-v785-meas" pathLength="1" x1="44" y1="20" x2="44" y2="76.8" stroke="var(--diag-accent)" stroke-width="2.1"/>
+                                <line class="nb-v785-meas" pathLength="1" x1="154" y1="84" x2="243.4" y2="84" stroke="var(--diag-accent)" stroke-width="2.4"/>
+                                <g class="nb-el-anim nb-v785-hit">
+                                    <circle cx="44" cy="76.8" r="2.3" fill="var(--diag-accent)" stroke="none"/>
+                                    <circle cx="243.4" cy="84" r="2.1" fill="var(--diag-accent)" stroke="none"/>
+                                    <line x1="243.4" y1="84" x2="243.4" y2="72.1" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.72"/>
+                                    <circle cx="243.4" cy="72.1" r="2.6" fill="var(--diag-accent)" stroke="none"/>
+                                </g>
+                                <circle class="nb-v785-ring" cx="243.4" cy="72.1" r="2.8" stroke="var(--diag-accent)" stroke-width="1.15" fill="none"/>
+                            </g>
+                        </svg>
+                        </div>
+                        <p class="text-muted italic" data-en="Notes coming soon." data-zh="笔记待补充。">Notes coming soon.</p>
+                    </div>
+
                     <div class="mt-8 pt-5 border-t border-dashed border-border">
                         <h3 class="text-[12.5px] font-mono uppercase tracking-[0.12em] text-muted mb-2"
                             data-en="Not yet written" data-zh="尚未撰写">Not yet written</h3>
                         <ul class="space-y-1 list-none !pl-0">
-                        <li class="flex items-baseline gap-2"><span class="mn">N405</span> <span class="text-[12px] font-mono text-muted/70" data-en="3-fold logic unit" data-zh="三路逻辑单元">3-fold logic unit</span></li>
-                        <li class="flex items-baseline gap-2"><span class="mn">GG8020</span> <span class="text-[12px] font-mono text-muted/70" data-en="octal gate generator" data-zh="八路门产生器">octal gate generator</span></li>
                         <li class="flex items-baseline gap-2"><span class="mn">N568E</span> <span class="text-[12px] font-mono text-muted/70" data-en="16-channel preamplifier" data-zh="16 路前置放大器">16-channel preamplifier</span></li>
                         <li class="flex items-baseline gap-2"><span class="mn">V775</span> <span class="text-[12px] font-mono text-muted/70" data-en="multievent TDC" data-zh="多事件 TDC">multievent TDC</span></li>
-                        <li class="flex items-baseline gap-2"><span class="mn">V785</span> <span class="text-[12px] font-mono text-muted/70" data-en="peak-sensing ADC" data-zh="峰值敏感 ADC">peak-sensing ADC</span></li>
                         <li class="flex items-baseline gap-2"><span class="mn">VME8002</span> <span class="text-[12px] font-mono text-muted/70" data-en="VME readout" data-zh="VME 读出">VME readout</span></li>
                         </ul>
                     </div>
