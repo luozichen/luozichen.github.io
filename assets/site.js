@@ -111,8 +111,11 @@
     function smoothScrollTo(target) {
         cancelScroll();
         var startY = window.scrollY;
-        var scrollMargin = parseFloat(getComputedStyle(target).scrollMarginTop) || (target.id === 'top' ? 0 : 24);
-        var rawY = target.getBoundingClientRect().top + startY - scrollMargin;
+        var scrollEl = (target.id !== 'top' && target.closest) ? (target.closest('.nb-sect') || target) : target;
+        var scrollMargin = target.id === 'top'
+            ? 0
+            : (parseFloat(getComputedStyle(target).scrollMarginTop) || Math.round(Math.min(160, Math.max(76, window.innerHeight * 0.15))));
+        var rawY = scrollEl.getBoundingClientRect().top + startY - scrollMargin;
         var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
         var targetY = Math.max(0, Math.min(maxY, Math.round(rawY)));
         var delta = targetY - startY;
@@ -248,7 +251,7 @@
             return;
         }
         var active = items[0].id;
-        var cutoff = 120;
+        var cutoff = Math.max(190, Math.round(window.innerHeight * 0.25));
         for (var i = 0; i < items.length; i++) {
             if (items[i].target.getBoundingClientRect().top <= cutoff) {
                 active = items[i].id;
