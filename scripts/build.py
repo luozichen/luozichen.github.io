@@ -22,10 +22,42 @@ from typing import Any
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = REPO / "content"
+PARTIALS_DIR = CONTENT / "partials"
 CSHINE_DIR = CONTENT / "cshine"
 DIAGRAMS_DIR = CSHINE_DIR / "diagrams"
 FIGURES_DIR = CSHINE_DIR / "figures"
 SECTIONS_DIR = CSHINE_DIR / "sections"
+
+NAV_KEYS = ("home", "research", "notes", "running", "ml", "blog")
+ACTIVE_ATTR = ' style="color:rgb(var(--fg));font-weight:700"'
+
+
+def render_nav(active: str, prefix: str = "") -> str:
+    tpl = (PARTIALS_DIR / "nav.html").read_text(encoding="utf-8").strip()
+    out = tpl.replace("{{PREFIX}}", prefix)
+    for key in NAV_KEYS:
+        out = out.replace(f"{{{{ACTIVE_{key.upper()}}}}}", ACTIVE_ATTR if key == active else "")
+    return out
+
+
+def render_footer(margin: str = "mt-auto") -> str:
+    tpl = (PARTIALS_DIR / "footer.html").read_text(encoding="utf-8").strip()
+    return tpl.replace("{{MARGIN}}", margin)
+
+
+def apply_partials(text: str) -> str:
+    def repl_nav(m: re.Match[str]) -> str:
+        active = m.group(1)
+        prefix = m.group(2) or ""
+        return indent_block(render_nav(active, prefix), 8).lstrip()
+
+    def repl_footer(m: re.Match[str]) -> str:
+        margin = m.group(1) or "mt-auto"
+        return indent_block(render_footer(margin), 8).lstrip()
+
+    text = re.sub(r"\{\{NAV:([a-z]+)(?::([^}]*))?\}\}", repl_nav, text)
+    text = re.sub(r"\{\{FOOTER(?::([^}]*))?\}\}", repl_footer, text)
+    return text
 
 
 def attr_escape(text: str) -> str:
@@ -460,6 +492,7 @@ def build_cshine() -> None:
     out = out.replace("{{SIDEBAR_TOC}}", indent_block(toc_html, 16).lstrip())
     out = out.replace("{{SECTIONS_BODY}}", indent_block("\n\n".join(sections_html), 16).lstrip())
 
+    out = apply_partials(out)
     dest = REPO / "research/cshine.html"
     dest.write_text(out, encoding="utf-8")
     print(f"Built {dest.relative_to(REPO)} ({len(out.splitlines())} lines)")
@@ -474,14 +507,184 @@ def build_research_index() -> None:
         return indent_block(load_diagram(name), 24).lstrip()
 
     out = re.sub(r"\{\{\s*diagram\s*:\s*([A-Za-z0-9_-]+)\s*\}\}", repl, tpl)
+    out = apply_partials(out)
     dest = REPO / "research/index.html"
     dest.write_text(out, encoding="utf-8")
     print(f"Built {dest.relative_to(REPO)} ({len(out.splitlines())} lines)")
 
 
+def js_str_escape(s: str) -> str:
+    return s.replace("\\", "\\\\").replace("'", "\\'")
+
+
+def build_notes() -> None:
+    data = json.loads((CONTENT / "notes.json").read_text(encoding="utf-8"))
+    tpl = (CONTENT / "notes.template.html").read_text(encoding="utf-8")
+
+    what_is_blocks: list[str] = []
+    for item in data.get("what_is_series", []):
+        file_links: list[str] = []
+        for idx, f in enumerate(item["files"]):
+            if idx > 0:
+                file_links.append('        <span class="text-muted/40" aria-hidden="true">/</span>')
+            fn = js_str_escape(f["file"])
+            file_links.append(
+                f'        <a href="#" onclick="viewPaper(\'{fn}\', this); return false;" class="nb-link" '
+                f'data-en="{attr_escape(f["label_en"])}" data-zh="{attr_escape(f["label_zh"])}">'
+                f'{html.escape(f["label_en"])}</a>'
+            )
+        card = "\n".join([
+            '<div class="nb-card is-blue flex flex-col justify-between gap-3">',
+            "    <div>",
+            '        <div class="flex items-baseline justify-between gap-3">',
+            f'            <h3 class="text-[1.16rem] font-bold" data-en="{attr_escape(item["title_en"])}" data-zh="{attr_escape(item["title_zh"])}">{html.escape(item["title_en"])}</h3>',
+            f'            <span class="nb-meta" data-en="{attr_escape(item["date_en"])}" data-zh="{attr_escape(item["date_zh"])}">{html.escape(item["date_en"])}</span>',
+            "        </div>",
+            f'        <p class="mt-1.5 text-[1.04rem] leading-[1.6] text-muted" data-en="{attr_escape(item["desc_en"])}" data-zh="{attr_escape(item["desc_zh"])}">{html.escape(item["desc_en"])}</p>',
+            "    </div>",
+            '    <div class="pt-2.5 flex flex-wrap items-center gap-3 text-[12.5px] font-mono border-t border-border">',
+            *file_links,
+            "    </div>",
+            "</div>",
+        ])
+        what_is_blocks.append(card)
+
+    writeup_blocks: list[str] = []
+    for item in data.get("writeups", []):
+        fn = js_str_escape(item["file"])
+        card = "\n".join([
+            f'<a href="#" onclick="viewPaper(\'{fn}\', this); return false;" class="nb-card flex flex-col justify-between gap-2">',
+            "    <div>",
+            '        <div class="flex items-baseline justify-between gap-3">',
+            f'            <h3 class="text-[1.16rem] font-bold" data-en="{attr_escape(item["title_en"])}" data-zh="{attr_escape(item["title_zh"])}">{html.escape(item["title_en"])}</h3>',
+            f'            <span class="nb-meta" data-en="{attr_escape(item["date_en"])}" data-zh="{attr_escape(item["date_zh"])}">{html.escape(item["date_en"])}</span>',
+            "        </div>",
+            f'        <p class="mt-1.5 text-[1.04rem] leading-[1.6] text-muted" data-en="{attr_escape(item["desc_en"])}" data-zh="{attr_escape(item["desc_zh"])}">{html.escape(item["desc_en"])}</p>',
+            "    </div>",
+            '    <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[12.5px]">',
+            f'        <span class="nb-meta" data-en="{attr_escape(item["meta_en"])}" data-zh="{attr_escape(item["meta_zh"])}">{html.escape(item["meta_en"])}</span>',
+            '        <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">Open →</span>',
+            "    </div>",
+            "</a>",
+        ])
+        writeup_blocks.append(card)
+
+    out = tpl
+    out = out.replace("{{WHAT_IS_CARDS}}", indent_block("\n\n".join(what_is_blocks), 20).lstrip())
+    out = out.replace("{{WRITEUP_CARDS}}", indent_block("\n\n".join(writeup_blocks), 20).lstrip())
+    out = apply_partials(out)
+    dest = REPO / "notes.html"
+    dest.write_text(out, encoding="utf-8")
+    print(f"Built {dest.relative_to(REPO)} ({len(out.splitlines())} lines)")
+
+
+def build_running() -> None:
+    data = json.loads((CONTENT / "running.json").read_text(encoding="utf-8"))
+    tpl = (CONTENT / "running.template.html").read_text(encoding="utf-8")
+
+    photo_blocks: list[str] = []
+    for p in data.get("photos", []):
+        photo_blocks.append("\n".join([
+            '<figure class="m-0 group">',
+            '    <div class="aspect-[3/2] overflow-hidden rounded-lg border border-border bg-surface">',
+            f'        <img src="{attr_escape(p["src"])}"',
+            f'             alt="{attr_escape(p["alt"])}"',
+            '             class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">',
+            "    </div>",
+            f'    <figcaption class="mt-2.5 text-[0.92rem] leading-[1.55] text-muted" data-en="{attr_escape(p["caption_en"])}" data-zh="{attr_escape(p["caption_zh"])}">{html.escape(p["caption_en"])}</figcaption>',
+            "</figure>",
+        ]))
+
+    pb_rows: list[str] = []
+    for r in data.get("personal_bests", []):
+        if r.get("distance_zh"):
+            dist_td = f'<td class="font-medium" data-en="{attr_escape(r["distance_en"])}" data-zh="{attr_escape(r["distance_zh"])}">{html.escape(r["distance_en"])}</td>'
+        else:
+            dist_td = f'<td class="font-medium">{html.escape(r["distance_en"])}</td>'
+        pb_rows.append("\n".join([
+            "<tr>",
+            f"    {dist_td}",
+            f'    <td class="num text-primary font-bold">{html.escape(r["time"])}</td>',
+            f'    <td class="num text-[0.94rem] text-muted" data-en="{attr_escape(r["date_en"])}" data-zh="{attr_escape(r["date_zh"])}">{html.escape(r["date_en"])}</td>',
+            f'    <td class="text-muted text-[0.94rem]" data-en="{attr_escape(r["notes_en"])}" data-zh="{attr_escape(r["notes_zh"])}">{html.escape(r["notes_en"])}</td>',
+            "</tr>",
+        ]))
+
+    goal_items: list[str] = []
+    for g in data.get("goals", []):
+        goal_items.append(
+            f'<li data-en="{html_attr_raw(g["en"])}" data-zh="{html_attr_raw(g["zh"])}">{g["en"]}</li>'
+        )
+
+    result_rows: list[str] = []
+    for r in data.get("race_results", []):
+        hi = r.get("highlight", False)
+        ev_cls = ' class="font-medium"' if hi else ""
+        pl_cls = "text-right num text-primary font-bold" if hi else "text-right num text-muted"
+        result_rows.append("\n".join([
+            "<tr>",
+            f'    <td{ev_cls} data-en="{attr_escape(r["event_en"])}" data-zh="{attr_escape(r["event_zh"])}">{html.escape(r["event_en"])}</td>',
+            f'    <td class="{pl_cls}" data-en="{attr_escape(r["place_en"])}" data-zh="{attr_escape(r["place_zh"])}">{html.escape(r["place_en"])}</td>',
+            "</tr>",
+        ]))
+
+    out = tpl
+    out = out.replace("{{RUNNING_PHOTOS}}", indent_block("\n".join(photo_blocks), 16).lstrip())
+    out = out.replace("{{RUNNING_PBS}}", indent_block("\n".join(pb_rows), 28).lstrip())
+    out = out.replace("{{RUNNING_GOALS}}", indent_block("\n".join(goal_items), 24).lstrip())
+    out = out.replace("{{RUNNING_RESULTS}}", indent_block("\n".join(result_rows), 28).lstrip())
+    out = apply_partials(out)
+    dest = REPO / "running.html"
+    dest.write_text(out, encoding="utf-8")
+    print(f"Built {dest.relative_to(REPO)} ({len(out.splitlines())} lines)")
+
+
+def sync_in_place_partials() -> None:
+    """Sync shared nav & footer into root hand-edited HTML pages using comment markers."""
+    for rel in ("index.html", "ml.html", "blog.html"):
+        path = REPO / rel
+        raw = path.read_text(encoding="utf-8")
+
+        def repl_nav(m: re.Match[str]) -> str:
+            indent = m.group(1)
+            active = m.group(2)
+            prefix = m.group(3) or ""
+            rendered = indent_block(render_nav(active, prefix), len(indent))
+            tag = f"<!-- @nav:{active}" + (f":{prefix}" if prefix else "") + " -->"
+            return f"{indent}{tag}\n{rendered}\n{indent}<!-- /@nav -->"
+
+        def repl_footer(m: re.Match[str]) -> str:
+            indent = m.group(1)
+            margin = m.group(2) or "mt-auto"
+            rendered = indent_block(render_footer(margin), len(indent))
+            tag = f"<!-- @footer:{margin} -->"
+            return f"{indent}{tag}\n{rendered}\n{indent}<!-- /@footer -->"
+
+        updated = re.sub(
+            r"(^[ \t]*)<!-- @nav:([a-z]+)(?::([^ ]*))? -->[\s\S]*?<!-- /@nav -->",
+            repl_nav,
+            raw,
+            flags=re.MULTILINE,
+        )
+        updated = re.sub(
+            r"(^[ \t]*)<!-- @footer(?::([^ ]*))? -->[\s\S]*?<!-- /@footer -->",
+            repl_footer,
+            updated,
+            flags=re.MULTILINE,
+        )
+        if updated != raw:
+            path.write_text(updated, encoding="utf-8")
+            print(f"Synced partials in {rel}")
+        else:
+            print(f"Partials already up to date in {rel}")
+
+
 def main() -> int:
     build_cshine()
     build_research_index()
+    build_notes()
+    build_running()
+    sync_in_place_partials()
     return 0
 
 

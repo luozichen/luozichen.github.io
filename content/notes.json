@@ -1,0 +1,103 @@
+{
+  "what_is_series": [
+    {
+      "title_en": "What is Electric Charge?",
+      "title_zh": "什么是电荷？",
+      "date_en": "June 2026",
+      "date_zh": "2026年6月",
+      "desc_en": "An intuitive look at electric charge, Coulomb's law, and gauge invariance. Available in English and Chinese.",
+      "desc_zh": "关于电荷概念、库仑定律与规范不变性的入门梳理。提供中英文双语版本。",
+      "files": [
+        {
+          "file": "en-electric-charge.dat",
+          "label_en": "English PDF · 13 pp",
+          "label_zh": "英文 PDF · 13 页"
+        },
+        {
+          "file": "cn-electric-charge.dat",
+          "label_en": "中文 PDF · 13 pp",
+          "label_zh": "中文 PDF · 13 页"
+        }
+      ]
+    }
+  ],
+  "writeups": [
+    {
+      "file": "正则量子化与路径积分量子化.dat",
+      "title_en": "Canonical vs Path Integral Quantization",
+      "title_zh": "正则量子化与路径积分量子化",
+      "date_en": "Spring 2024",
+      "date_zh": "2024年春季",
+      "desc_en": "Derivations comparing canonical operator quantization with Feynman's path integral formulation in non-relativistic quantum mechanics.",
+      "desc_zh": "非相对论量子力学中算符正则量子化与费曼路径积分形式的推导与对比。",
+      "meta_en": "ZH · PDF · 16 pp",
+      "meta_zh": "中文 · PDF · 16 页"
+    },
+    {
+      "file": "A_Brief_Overview_of_Black_Hole_Thermodynamics (2).dat",
+      "title_en": "Black Hole Thermodynamics (contains errors)",
+      "title_zh": "黑洞热力学简述（含错误）",
+      "date_en": "Autumn 2024",
+      "date_zh": "2024年秋季",
+      "desc_en": "A brief survey of the four laws of black hole mechanics, Bekenstein–Hawking entropy, and Hawking radiation.",
+      "desc_zh": "黑洞力学四定律、贝肯斯坦-霍金熵与霍金辐射简述。",
+      "meta_en": "EN · PDF · 5 pp",
+      "meta_zh": "英文 · PDF · 5 页"
+    },
+    {
+      "file": "Statistical_Mechanics_of_the_Quantum_Harmonic_Ensemble_in_Energy__Position__and_Momentum_Representations (1).dat",
+      "title_en": "Quantum Harmonic Ensemble",
+      "title_zh": "量子谐振子系综的统计力学",
+      "date_en": "Spring 2025",
+      "date_zh": "2025年春季",
+      "desc_en": "Deriving the partition function for a canonical ensemble of quantum harmonic oscillators across energy, coordinate, and momentum representations.",
+      "desc_zh": "量子谐振子正则系综在能量、坐标与动量表象下配分函数的详细推导。",
+      "meta_en": "EN · PDF · 11 pp",
+      "meta_zh": "英文 · PDF · 11 页"
+    },
+    {
+      "file": "中微子质量与振荡.dat",
+      "title_en": "Neutrino Mass & Oscillations",
+      "title_zh": "中微子质量与振荡",
+      "date_en": "Spring 2025",
+      "date_zh": "2025年春季",
+      "desc_en": "Review of experimental evidence for neutrino flavour oscillations (Super-K, SNO), mass mechanisms, and PMNS mixing.",
+      "desc_zh": "中微子风味振荡实验证据（Super-K、SNO等）、质量机制与 PMNS 混合矩阵综述。",
+      "meta_en": "ZH · PDF · 15 pp",
+      "meta_zh": "中文 · PDF · 15 页"
+    },
+    {
+      "file": "The_Action_Principle_in_Sourceless_Classical_Electrodynamics_v2.dat",
+      "title_en": "Action Principle in Electrodynamics",
+      "title_zh": "经典电动力学中的作用量原理",
+      "date_en": "Summer 2025",
+      "date_zh": "2025年夏季",
+      "desc_en": "Deriving Maxwell’s equations in vacuum from the relativistic Lagrangian density, gauge invariance, and Noether currents.",
+      "desc_zh": "从相对论性拉格朗日密度出发推导真空麦克斯韦方程组，探讨规范自由度与诺特守恒流。",
+      "meta_en": "EN · PDF · 7 pp",
+      "meta_zh": "英文 · PDF · 7 页"
+    },
+    {
+      "file": "Polarised_Deuteron_Breakup_as_a_Probe_of_the_Nuclear_Symmetry_Energy (2).dat",
+      "title_en": "Polarised Deuteron Breakup",
+      "title_zh": "极化氘核解体与核对称能探测",
+      "date_en": "Summer 2025",
+      "date_zh": "2025年夏季",
+      "desc_en": "Report on polarised deuteron scattering observables and polarimeter design for probing nuclear symmetry energy (undergraduate research training).",
+      "desc_zh": "极化氘核散射可观测量与探测器设计报告，用于探究核对称能（本科生学术研究训练课程）。",
+      "meta_en": "EN · PDF · 7 pp",
+      "meta_zh": "英文 · PDF · 7 页"
+    },
+    {
+      "file": "复标量克莱因–戈尔登场v2.dat",
+      "title_en": "Complex Scalar Klein-Gordon Field",
+      "title_zh": "复标量克莱因-戈尔登场",
+      "date_en": "Summer 2025",
+      "date_zh": "2025年夏季",
+      "desc_en": "Derivation of canonical momenta, quantization commutation relations, and global U(1) Noether symmetry for a complex Klein–Gordon field.",
+      "desc_zh": "推导复标量克莱因-戈尔登场的正则共轭动量、量子化对易关系以及全局 U(1) 诺特守恒荷。",
+      "meta_en": "ZH · PDF · 16 pp",
+      "meta_zh": "中文 · PDF · 16 页"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+/* ------------------------------------------------------------------ tokens
+   RGB channels (not hex) so Tailwind alpha modifiers work: bg-primary/5      */
+
+:root {
+  --bg: 250 249 245;        /* paper */
+  --fg: 28 25 23;           /* ink */
+  --surface: 245 245 244;
+  --border: 231 229 228;
+  --muted: 120 113 108;
+  --accent: 29 78 216;
+  /* text selection gets its own alpha per theme: a 14 % tint reads on paper
+     and is invisible on ink */
+  --sel: rgb(29 78 216 / 0.18);
+  /* content column width; see .nb-wrap */
+  --wrap: 80rem;
+
+  /* neutral ramp used by the existing markup (bg-stone-100 etc.) */
+  --stone-50: 250 250 249;
+  --stone-100: 245 245 244;
+  --stone-200: 231 229 228;
+  --stone-300: 214 211 209;
+
+  --rule: rgb(var(--border));
+  --danger: 185 28 28;
+  --card-blue-fill: rgb(29 78 216 / 0.045);
+  --card-blue-line: rgb(29 78 216 / 0.22);
+  --card-amber-fill: rgb(180 83 9 / 0.05);
+  --card-amber-line: rgb(180 83 9 / 0.22);
+  --card-amber-hover: rgb(180 83 9 / 0.5);
+  --head-amber: rgb(180 83 9 / 0.85);
+
+  /* semantic category badge tokens */
+  --badge-amber-fg: #92400e;
+  --badge-amber-bg: rgb(180 83 9 / 0.08);
+  --badge-amber-line: rgb(180 83 9 / 0.24);
+  --badge-emerald-fg: #047857;
+  --badge-emerald-bg: rgb(5 150 105 / 0.08);
+  --badge-emerald-line: rgb(5 150 105 / 0.24);
+  --badge-blue-fg: #1d4ed8;
+  --badge-blue-bg: rgb(29 78 216 / 0.07);
+  --badge-blue-line: rgb(29 78 216 / 0.22);
+  --badge-indigo-fg: #3730a3;
+  --badge-indigo-bg: rgb(67 56 202 / 0.08);
+  --badge-indigo-line: rgb(67 56 202 / 0.24);
+
+  /* graph-paper grid, drawn on the page and masked by the content column */
+  --grid-line: rgb(25 22 19 / 0.055);
+  --grid-strong: rgb(25 22 19 / 0.11);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: 20 18 16;
+  --fg: 232 230 227;
+  --surface: 28 25 23;
+  --border: 46 42 38;
+  --muted: 168 162 158;
+  --accent: 129 165 255;
+  --sel: rgb(129 165 255 / 0.40);
+
+  --stone-50: 24 21 19;
+  --stone-100: 31 27 24;
+  --stone-200: 41 37 33;
+  --stone-300: 62 57 52;
+  --grid-line: rgb(233 229 223 / 0.085);
+  --grid-strong: rgb(233 229 223 / 0.19);
+
+  --card-blue-fill: rgb(147 180 255 / 0.07);
+  --card-blue-line: rgb(147 180 255 / 0.26);
+  --card-amber-fill: rgb(251 191 36 / 0.06);
+  --card-amber-line: rgb(251 191 36 / 0.24);
+  --card-amber-hover: rgb(251 191 36 / 0.52);
+  --head-amber: rgb(251 191 36 / 0.85);
+  --danger: 248 113 113;
+
+  --badge-amber-fg: #fcd34d;
+  --badge-amber-bg: rgb(120 53 15 / 0.28);
+  --badge-amber-line: rgb(251 191 36 / 0.28);
+  --badge-emerald-fg: #6ee7b7;
+  --badge-emerald-bg: rgb(6 78 59 / 0.35);
+  --badge-emerald-line: rgb(52 211 153 / 0.28);
+  --badge-blue-fg: #93c5fd;
+  --badge-blue-bg: rgb(30 58 138 / 0.32);
+  --badge-blue-line: rgb(147 197 253 / 0.28);
+  --badge-indigo-fg: #a5b4fc;
+  --badge-indigo-bg: rgb(49 46 129 / 0.32);
+  --badge-indigo-line: rgb(165 180 252 / 0.28);
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: 20 18 16;
+    --fg: 232 230 227;
+    --surface: 28 25 23;
+    --border: 46 42 38;
+    --muted: 168 162 158;
+    --accent: 129 165 255;
+    --sel: rgb(129 165 255 / 0.40);
+
+    --stone-50: 24 21 19;
+    --stone-100: 31 27 24;
+    --stone-200: 41 37 33;
+    --stone-300: 62 57 52;
+    --grid-line: rgb(233 229 223 / 0.085);
+    --grid-strong: rgb(233 229 223 / 0.19);
+
+    --card-blue-fill: rgb(147 180 255 / 0.07);
+    --card-blue-line: rgb(147 180 255 / 0.26);
+    --card-amber-fill: rgb(251 191 36 / 0.06);
+    --card-amber-line: rgb(251 191 36 / 0.24);
+    --card-amber-hover: rgb(251 191 36 / 0.52);
+    --head-amber: rgb(251 191 36 / 0.85);
+    --danger: 248 113 113;
+
+    --badge-amber-fg: #fcd34d;
+    --badge-amber-bg: rgb(120 53 15 / 0.28);
+    --badge-amber-line: rgb(251 191 36 / 0.28);
+    --badge-emerald-fg: #6ee7b7;
+    --badge-emerald-bg: rgb(6 78 59 / 0.35);
+    --badge-emerald-line: rgb(52 211 153 / 0.28);
+    --badge-blue-fg: #93c5fd;
+    --badge-blue-bg: rgb(30 58 138 / 0.32);
+    --badge-blue-line: rgb(147 197 253 / 0.28);
+    --badge-indigo-fg: #a5b4fc;
+    --badge-indigo-bg: rgb(49 46 129 / 0.32);
+    --badge-indigo-line: rgb(165 180 252 / 0.28);
+
+    color-scheme: dark;
+  }
+}
+
+/* -------------------------------------------------------------------- base */
+
+@layer base {
+  html {
+    font-size: 19px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (max-width: 640px) {
+    html {
+      font-size: 15px;
+    }
+  }
+
+
+  body {
+    background-color: rgb(var(--bg));
+    background-image:
+      linear-gradient(to right, var(--grid-strong) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-strong) 1px, transparent 1px),
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px, 48px 48px, 24px 24px, 24px 24px;
+    background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+    background-attachment: fixed;
+    color: rgb(var(--fg));
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Once the canvas grid is mounted, drop the redundant fixed CSS gradients
+     underneath so scrolling avoids compositing a hidden fixed-attachment layer. */
+  html.nb-grid-on body {
+    background-image: none;
+  }
+
+  ::selection {
+    background-color: var(--sel);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--fg) / 0.12);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--fg) / 0.22);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent) / 0.5);
+    outline-offset: 2px;
+  }
+}

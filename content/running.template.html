@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The running portfolio and training log of Zichen Luo.">
+    <meta name="robots" content="noindex">
+    <title>Zichen Luo | Running Portfolio</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+    <meta name="theme-color" content="#faf9f5">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script>
+        // Apply saved theme and hold untranslated text before first paint if Chinese is saved.
+        try {
+            const t = localStorage.getItem('theme');
+            if (t) document.documentElement.setAttribute('data-theme', t);
+            if (localStorage.getItem('preferred-lang') === 'zh') {
+                document.documentElement.setAttribute('data-lang-pending', '');
+                setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
+            }
+        } catch (e) { }
+    </script>
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site.js" defer></script>
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        {{NAV:running}}
+
+        <main class="flex-1 pt-10 pb-12">
+
+            <!-- My Running Journey Section -->
+            <section class="max-w-[54rem]">
+                <div class="nb-eyebrow" data-en="Middle Distance · Tsinghua" data-zh="中长跑 · 清华">Middle Distance · Tsinghua</div>
+                <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
+                    data-en="My running journey" data-zh="我的跑步历程">My running journey</h1>
+                <div class="mt-4 nb-prose">
+                    <p data-en="Like many students at Tsinghua, I started running mainly to meet the campus requirement (24 mandatory 3km runs per semester and the 3km PE exam). In autumn 2023, I began running 3km daily in the mornings, bringing my test time down to 12:33."
+                       data-zh="和大多数清华同学一样，我最初跑步主要是为了完成学校的阳光长跑打卡（每学期24次3公里）和秋季体育课的3公里考试。2023年秋天，我开始坚持几乎每天晨跑3公里，当季体育课测出了 12:33。">
+                        Like many students at Tsinghua, I started running mainly to meet the campus requirement (24 mandatory 3km runs per semester and the 3km PE exam). In autumn 2023, I began running 3km daily in the mornings, bringing my test time down to 12:33.
+                    </p>
+                    <p data-en="In spring 2024, I joined the Tsinghua Running Association and switched to structured training—intervals and tempo runs—bringing my 3km down to 11:50. Later that year, I met the qualifying standards for the university's middle- and long-distance athletics team (Team Two) and officially joined in December 2024 with a 10:40 3km."
+                       data-zh="2024年春季，我加入清华长跑协会，开始接触间歇跑和节奏跑等系统训练，学期末3公里成绩提升到 11:50。同年秋季我开始跟随中长跑二队合练，并在2024年底达到入队标准正式加入二队，当时3公里成绩为 10:40。">
+                        In spring 2024, I joined the Tsinghua Running Association and switched to structured training—intervals and tempo runs—bringing my 3km down to 11:50. Later that year, I met the qualifying standards for the university's middle- and long-distance athletics team (Team Two) and officially joined in December 2024 with a 10:40 3km.
+                    </p>
+                    <p data-en="I currently serve as vice president and pacer for the Running Association. In late 2025, I broke the 10-minute barrier in the 3km (9:58). Most recently at the 2026 Ma John Cup, I ran a 4:25.93 in the 1500m (National Third-Class standard and Team Two A-standard). My main focus remains middle-distance track events, while gradually building up for longer road distances."
+                       data-zh="目前我担任长协副会长和领跑员。2025年底3公里跑进了10分大关（9:58）。在2026年“马约翰杯”田径赛上，我1500米跑出了 4:25.93（达到国家三级运动员标准及二队A标）。目前训练仍以中距离场地赛为主，同时逐步拓展长距离路跑能力。">
+                        I currently serve as vice president and pacer for the Running Association. In late 2025, I broke the 10-minute barrier in the 3km (9:58). Most recently at the 2026 Ma John Cup, I ran a 4:25.93 in the 1500m (National Third-Class standard and Team Two A-standard). My main focus remains middle-distance track events, while gradually building up for longer road distances.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Running Photos -->
+            <section class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+                {{RUNNING_PHOTOS}}
+            </section>
+
+            <!-- Personal Bests -->
+            <section class="mt-14">
+                <h2 class="nb-eyebrow nb-head-blue pb-2" data-en="Personal Bests" data-zh="个人最好成绩">Personal Bests</h2>
+                <div class="mt-3 overflow-x-auto">
+                    <table class="nb-table">
+                        <thead>
+                            <tr>
+                                <th data-en="Distance" data-zh="距离">Distance</th>
+                                <th data-en="Time" data-zh="成绩">Time</th>
+                                <th data-en="Date" data-zh="日期">Date</th>
+                                <th data-en="Notes" data-zh="备注">Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{RUNNING_PBS}}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Pace Chart Section -->
+            <section class="mt-14">
+                <h2 class="nb-eyebrow pb-2" data-en="Pace Analysis" data-zh="配速分析">Pace Analysis</h2>
+                <p class="mt-2 text-[0.92rem] text-muted font-mono" data-en="Pace curve fitted across different race distances." data-zh="不同比赛距离的配速曲线拟合。">Pace curve fitted across different race distances.</p>
+                <div class="mt-3 relative w-full pb-[60%] md:pb-[40%] rounded overflow-hidden border border-border bg-surface">
+                    <iframe src="https://www.desmos.com/calculator/qaomk9sv9s?embed" title="Pace curve fitted across race distances" class="absolute inset-0 w-full h-full" frameborder="0"></iframe>
+                </div>
+            </section>
+
+            <!-- Goals Section -->
+            <section class="mt-14 max-w-[48rem]">
+                <h2 class="nb-eyebrow nb-head-amber pb-2" data-en="Athletic Goals" data-zh="运动目标">Athletic Goals</h2>
+                <div class="mt-3 nb-prose">
+                    <ul>
+                        {{RUNNING_GOALS}}
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Race Results Section -->
+            <section class="mt-14">
+                <h2 class="nb-eyebrow pb-2" data-en="Race Results" data-zh="赛事历史成绩">Race Results</h2>
+                <div class="mt-3 overflow-x-auto">
+                    <table class="nb-table">
+                        <thead>
+                            <tr>
+                                <th data-en="Event" data-zh="比赛项目">Event</th>
+                                <th class="text-right" data-en="Place" data-zh="名次">Place</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{RUNNING_RESULTS}}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-8 nb-callout">
+                    <p class="text-[0.92rem] font-mono text-muted" data-en="Detailed daily training logs are publicly available on Garmin Connect." data-zh="日常长跑训练数据已在佳明主页 (Garmin Connect) 公开。">Detailed daily training logs are publicly available on Garmin Connect.</p>
+                    <a href="https://connect.garmin.cn/modern/profile/df7bb8d6-df09-4701-88b8-39f8c82a5452" target="_blank" rel="noopener" class="nb-btn shrink-0">
+                        <span data-en="View Garmin Profile →" data-zh="查看佳明主页 →">View Garmin Profile →</span>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+
+        {{FOOTER:mt-auto}}
+    </div>
+
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+    <script src="assets/grid-warp.js" defer></script>
+</body>
+
+</html>

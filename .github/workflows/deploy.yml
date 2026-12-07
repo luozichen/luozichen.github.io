@@ -26,8 +26,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build modular research pages
+      - name: Build pages from modular content & partials
         run: python3 scripts/build.py
+
+      - name: Build Tailwind CSS
+        run: |
+          curl -fsSL https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.17/tailwindcss-linux-x64 -o /tmp/tailwindcss
+          chmod +x /tmp/tailwindcss
+          /tmp/tailwindcss -c tailwind.config.js -i assets/input.css -o assets/site.css --minify
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3

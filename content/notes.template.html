@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Physics study notes, 'What is' series, and essays by Zichen Luo.">
+    <meta name="robots" content="noindex">
+    <title>Zichen Luo | Notes</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+    <meta name="theme-color" content="#faf9f5">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script>
+        // Apply saved theme and hold untranslated text before first paint if Chinese is saved.
+        try {
+            const t = localStorage.getItem('theme');
+            if (t) document.documentElement.setAttribute('data-theme', t);
+            if (localStorage.getItem('preferred-lang') === 'zh') {
+                document.documentElement.setAttribute('data-lang-pending', '');
+                setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
+            }
+        } catch (e) { }
+    </script>
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site.js" defer></script>
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        {{NAV:notes}}
+
+        <main class="flex-1 pt-10 pb-12">
+
+            <!-- Page Masthead -->
+            <div class="max-w-[52rem]">
+                <div class="nb-eyebrow" data-en="Study Archive" data-zh="学习归档">Study Archive</div>
+                <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
+                    data-en="Physics study notes &amp; write-ups" data-zh="物理学习笔记与专题文章">Physics study notes &amp; write-ups</h1>
+                <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
+                   data-en="Informal study notes, derivations, and course write-ups from my undergraduate studies at Tsinghua. Shared for personal reference and discussion; they may contain typos or inaccuracies."
+                   data-zh="在清华大学物理系就读期间整理的学习笔记、数学推导与课程结项作业。仅供交流参考，其中可能包含疏漏或错误。">
+                    Informal study notes, derivations, and course write-ups from my undergraduate studies at Tsinghua. Shared for personal reference and discussion; they may contain typos or inaccuracies.
+                </p>
+                <p id="paper-error" role="alert" class="hidden mt-3 text-xs font-mono nb-error"></p>
+            </div>
+
+            <!-- The "What is ...?" Series -->
+            <section class="mt-14">
+                <h2 class="nb-eyebrow nb-head-blue pb-2" data-en="The &quot;What is ...?&quot; Series" data-zh="“什么是……？”系列">The "What is ...?" Series</h2>
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {{WHAT_IS_CARDS}}
+                </div>
+            </section>
+
+            <!-- Course Write-ups & Topic Summaries -->
+            <section class="mt-16">
+                <h2 class="nb-eyebrow nb-head-amber pb-2" data-en="Course Write-ups &amp; Topic Summaries" data-zh="课程作业与专题论文">Course Write-ups &amp; Topic Summaries</h2>
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {{WRITEUP_CARDS}}
+                </div>
+            </section>
+
+            <p class="mt-12 text-[12px] text-muted"
+               data-en="Detector hardware and CSHINE working notes live under <a href='research/index.html' class='nb-link'>Research</a>."
+               data-zh="探测器硬件与 CSHINE 工作笔记在<a href='research/index.html' class='nb-link'>科研</a>页。">
+                Detector hardware and CSHINE working notes live under <a href="research/index.html" class="nb-link">Research</a>.
+            </p>
+        </main>
+
+        {{FOOTER:mt-auto}}
+    </div>
+
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+    <script>
+        // Fetch the PDF as a blob so the file keeps its /articles/ path out of search results
+        async function viewPaper(filename, triggerEl) {
+            if (triggerEl && triggerEl.dataset.loading === '1') return;
+            const errEl = document.getElementById('paper-error');
+            if (errEl) { errEl.textContent = ''; errEl.classList.add('hidden'); }
+
+            const zh = document.documentElement.lang === 'zh';
+            const cueEl = triggerEl ? (triggerEl.querySelector('[data-cue]') || triggerEl) : null;
+            if (triggerEl) {
+                triggerEl.dataset.loading = '1';
+                triggerEl.classList.add('is-loading');
+                triggerEl.setAttribute('aria-busy', 'true');
+            }
+            if (cueEl) {
+                cueEl.textContent = zh ? '正在加载…' : 'Loading…';
+            }
+
+            // Open the tab synchronously, before the await: a window opened after an
+            // await is treated as a popup and silently blocked by most browsers.
+            const win = window.open('', '_blank');
+            try {
+                const response = await fetch('articles/' + encodeURIComponent(filename));
+                if (!response.ok) throw new Error("HTTP error " + response.status);
+                const blob = await response.blob();
+                const url = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+                if (win) {
+                    win.location.href = url;
+                } else {
+                    window.location.href = url;
+                }
+            } catch (error) {
+                if (win) win.close();
+                if (errEl) {
+                    const nowZh = document.documentElement.lang === 'zh';
+                    errEl.textContent = nowZh
+                        ? '文档加载失败，请稍后重试。'
+                        : 'Sorry, there was an error loading the document. Please try again later.';
+                    errEl.classList.remove('hidden');
+                }
+            } finally {
+                if (triggerEl) {
+                    delete triggerEl.dataset.loading;
+                    triggerEl.classList.remove('is-loading');
+                    triggerEl.removeAttribute('aria-busy');
+                }
+                if (cueEl) {
+                    const nowZh = document.documentElement.lang === 'zh';
+                    cueEl.textContent = cueEl.getAttribute(nowZh ? 'data-zh' : 'data-en') || cueEl.textContent;
+                }
+            }
+        }
+    </script>
+    <script src="assets/grid-warp.js" defer></script>
+</body>
+
+</html>

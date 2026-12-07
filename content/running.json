@@ -1,0 +1,151 @@
+{
+  "photos": [
+    {
+      "src": "images/association-team-run.webp",
+      "alt": "Tsinghua Running Association and Team Two members at Beihang University",
+      "caption_en": "Members of the Running Association and Team Two at an event at Beihang University, early spring 2026.",
+      "caption_zh": "2026 年初春，清华长跑协会与中长跑二队成员在北京航空航天大学参加活动。"
+    },
+    {
+      "src": "images/record-poster.webp",
+      "alt": "Physics Department champions breaking the 4x400m mixed relay record at the 2026 Ma John Cup",
+      "caption_en": "Physics Department champions, breaking the historical record in the 4×400m mixed relay (4:00.84) at the 2026 Ma John Cup.",
+      "caption_zh": "2026 年初夏马约翰杯，物理系夺得混合 4×400 米甲组冠军并打破历史纪录（4:00.84）。"
+    },
+    {
+      "src": "images/run-in-rain.webp",
+      "alt": "Running through heavy rain for Team Two at the Gaobai North China regional relay",
+      "caption_en": "Running through the rain for Team Two at the Gaobai North China regional relay, during Beijing's heaviest non-summer rain in decades.",
+      "caption_zh": "代表二队出战高百华北站分站赛，赶上北京几十年来最强的非夏季降雨，在暴雨中奔跑。"
+    }
+  ],
+  "personal_bests": [
+    {
+      "distance_en": "1 km",
+      "time": "2:49",
+      "date_en": "Apr 27, 2026",
+      "date_zh": "2026年4月27日",
+      "notes_en": "Solo track time trial",
+      "notes_zh": "田径场，个人自测"
+    },
+    {
+      "distance_en": "1.5 km",
+      "time": "4:25.93",
+      "date_en": "Apr 26, 2026",
+      "date_zh": "2026年4月26日",
+      "notes_en": "Track, Tsinghua Ma John Cup",
+      "notes_zh": "田径场，清华“马约翰杯”"
+    },
+    {
+      "distance_en": "3 km",
+      "time": "9:58",
+      "date_en": "Nov 2025",
+      "date_zh": "2025年11月",
+      "notes_en": "Track, broke 10-minute barrier",
+      "notes_zh": "田径场，首次突破10分钟大关"
+    },
+    {
+      "distance_en": "5 km",
+      "time": "17:25",
+      "date_en": "Apr 25, 2026",
+      "date_zh": "2026年4月25日",
+      "notes_en": "Track, Tsinghua Ma John Cup",
+      "notes_zh": "田径场，清华“马约翰杯”"
+    },
+    {
+      "distance_en": "10 km",
+      "time": "36:36",
+      "date_en": "May 10, 2026",
+      "date_zh": "2026年5月10日",
+      "notes_en": "Road, Tsinghua Morning Jogging Marathon",
+      "notes_zh": "公路，清华晨跑马拉松"
+    },
+    {
+      "distance_en": "Half Marathon",
+      "distance_zh": "半程马拉松",
+      "time": "1:23:30",
+      "date_en": "Oct 2025",
+      "date_zh": "2025年10月",
+      "notes_en": "Track training run",
+      "notes_zh": "田径场训练自测"
+    },
+    {
+      "distance_en": "Longest Run",
+      "distance_zh": "最长跑距离",
+      "time": "40.0 km",
+      "date_en": "Apr 2025",
+      "date_zh": "2025年4月",
+      "notes_en": "Tsinghua Anniversary campus run",
+      "notes_zh": "清华校庆校内跑"
+    }
+  ],
+  "goals": [
+    {
+      "en": "<strong>Immediate:</strong> Consolidate sub-10:00 3k pace.",
+      "zh": "<strong>近期目标：</strong>稳定 3公里 10分钟以内的配速水平。"
+    },
+    {
+      "en": "<strong>Short-term:</strong> Break 17:30 for 5k consistently.",
+      "zh": "<strong>短期目标：</strong>实现 5公里 稳定在 17分30秒 以内。"
+    },
+    {
+      "en": "<strong>2026 Target:</strong> Complete an official Half Marathon targeting sub-1:23 and achieve more Team Two A-standards.",
+      "zh": "<strong>2026年目标：</strong>完成一次官方半程马拉松并冲击 1小时23分 以内，同时争取更多二队A标。"
+    },
+    {
+      "en": "<strong>Long-term:</strong> Achieve a sub-3:00 full marathon.",
+      "zh": "<strong>长期目标：</strong>全程马拉松打破 3小时 大关。"
+    }
+  ],
+  "race_results": [
+    {
+      "event_en": "2026 Tsinghua Campus Marathon (10k)",
+      "event_zh": "2026年清华校园马拉松 (10公里)",
+      "place_en": "4th",
+      "place_zh": "第4名",
+      "highlight": true
+    },
+    {
+      "event_en": "2025 Tsinghua Winter Minimarathon (5k)",
+      "event_zh": "2025年清华大学冬季迷你马拉松 (5公里)",
+      "place_en": "5th",
+      "place_zh": "第5名",
+      "highlight": true
+    },
+    {
+      "event_en": "2025 Changsha Half Marathon",
+      "event_zh": "2025年长沙半程马拉松",
+      "place_en": "1:27:04 (Debut)",
+      "place_zh": "1:27:04 (半马首秀)",
+      "highlight": true
+    },
+    {
+      "event_en": "2025 Tsinghua Campus Marathon (10k)",
+      "event_zh": "2025年清华校园马拉松 (10公里)",
+      "place_en": "9th",
+      "place_zh": "第9名",
+      "highlight": true
+    },
+    {
+      "event_en": "2024 Tsinghua Winter Minimarathon (5k)",
+      "event_zh": "2024年清华大学冬季迷你马拉松 (5公里)",
+      "place_en": "23rd",
+      "place_zh": "第23名",
+      "highlight": false
+    },
+    {
+      "event_en": "2024 Tsinghua Campus Marathon (10k)",
+      "event_zh": "2024年清华校园马拉松 (10公里)",
+      "place_en": "82nd",
+      "place_zh": "第82名",
+      "highlight": false
+    },
+    {
+      "event_en": "2023 Tsinghua Campus Minimarathon (5k)",
+      "event_zh": "2023年清华校园马拉松 (5公里迷你跑)",
+      "place_en": "966th",
+      "place_zh": "第966名",
+      "highlight": false
+    }
+  ]
+}
