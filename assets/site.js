@@ -198,11 +198,31 @@
     });
 })();
 
-/* Back-to-top chip, shown once the reader is well down the page. */
+/* Back-to-top chip and bottom-left floating bar (shown once top bar leaves viewport). */
 (function () {
     const t = document.getElementById('totop');
-    if (!t) return;
-    addEventListener('scroll', () => t.classList.toggle('on', scrollY > 600), { passive: true });
+    if (t) {
+        addEventListener('scroll', () => t.classList.toggle('on', scrollY > 600), { passive: true });
+    }
+
+    const fb = document.getElementById('float-bar');
+    const bar = document.querySelector('.nb-bar');
+    if (!fb || !bar) return;
+
+    function syncFloatBar() {
+        fb.classList.toggle('on', bar.getBoundingClientRect().bottom <= 0);
+    }
+
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                fb.classList.toggle('on', !entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
+            });
+        }, { threshold: 0 });
+        io.observe(bar);
+    }
+    addEventListener('scroll', syncFloatBar, { passive: true });
+    syncFloatBar();
 })();
 
 /* Sidebar & mobile TOC scroll-spy: highlights the active section heading while reading. */
@@ -406,11 +426,83 @@
     function normaliseButtons(zh) {
         var btnEn = document.getElementById('btn-en');
         var btnZh = document.getElementById('btn-zh');
-        if (!btnEn || !btnZh) return;
-        btnEn.className = zh ? '' : 'on';
-        btnZh.className = zh ? 'on' : '';
-        btnEn.setAttribute('aria-pressed', String(!zh));
-        btnZh.setAttribute('aria-pressed', String(zh));
+        if (btnEn && btnZh) {
+            btnEn.className = zh ? '' : 'on';
+            btnZh.className = zh ? 'on' : '';
+            btnEn.setAttribute('aria-pressed', String(!zh));
+            btnZh.setAttribute('aria-pressed', String(zh));
+        }
+        var label = zh ? 'Switch to English' : '切换到中文';
+        document.querySelectorAll('[data-lang-toggle]').forEach(function (b) {
+            b.setAttribute('aria-label', label);
+            b.setAttribute('title', label);
+        });
+    }
+
+    /* Capture the content block currently under the reader's gaze (~28% down the viewport)
+       so switching between EN and 中文 preserves reading position despite text length changes. */
+    function captureReadingAnchor() {
+        if (window.scrollY < 40) return null;
+        var focalY = Math.round(window.innerHeight * 0.28);
+        var scope = document.querySelector('main') || document.querySelector('.nb-wrap') || document.body;
+        if (!scope) return null;
+        var selector = 'p, li, h1, h2, h3, h4, .nb-fig, .nb-diagram-box, .nb-aside, .nb-card, .nb-slot, .nb-post, .nb-row, tr, figure';
+        var nodes = scope.querySelectorAll(selector);
+        var best = null;
+        var bestScore = Infinity;
+
+        for (var i = 0; i < nodes.length; i++) {
+            var el = nodes[i];
+            if (el.closest('.nb-bar, .nb-toc, .nb-toc-mobile, .nb-float-bar, footer')) continue;
+            // If inside an unmatched bilingual fallback block that hides on switch, anchor to its persistent card
+            var langBlock = el.closest('[data-lang-block]');
+            var target = langBlock ? (langBlock.closest('.nb-sect, .nb-module, section') || langBlock.parentElement) : el;
+            if (!target) continue;
+            var r = target.getBoundingClientRect();
+            if (r.height < 8 || r.bottom <= 0 || r.top >= window.innerHeight) continue;
+
+            var score;
+            if (r.top <= focalY && r.bottom >= focalY) {
+                // Prefer the most specific (smallest) visible block containing focalY
+                score = r.height * 0.001;
+            } else {
+                score = 1000 + Math.min(Math.abs(r.top - focalY), Math.abs(r.bottom - focalY));
+            }
+            if (score < bestScore) {
+                bestScore = score;
+                best = target;
+            }
+        }
+        if (!best) return null;
+        var rect = best.getBoundingClientRect();
+        var frac = rect.height > 0 ? Math.max(0, Math.min(1, (focalY - rect.top) / rect.height)) : 0;
+        var idHost = best.id ? best : best.closest('[id]');
+        return {
+            el: best,
+            fallbackId: idHost ? idHost.id : null,
+            frac: frac,
+            beforeY: rect.top + frac * rect.height
+        };
+    }
+
+    function restoreReadingAnchor(anchor) {
+        if (!anchor) return;
+        var el = anchor.el;
+        if (!el || !el.isConnected) {
+            el = anchor.fallbackId ? document.getElementById(anchor.fallbackId) : null;
+        }
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        if (r.height < 1) return;
+        var afterY = r.top + anchor.frac * r.height;
+        var delta = afterY - anchor.beforeY;
+        if (Math.abs(delta) > 1) {
+            try {
+                window.scrollBy({ top: delta, left: 0, behavior: 'instant' });
+            } catch (e) {
+                window.scrollBy(0, delta);
+            }
+        }
     }
 
     function applyLang(lang) {
@@ -433,10 +525,17 @@
     }
 
     window.changeLang = function (lang) {
-        var swap = function () { applyLang(lang); };
+        var normalized = lang === 'zh' ? 'zh' : 'en';
+        if (document.readyState === 'complete' && document.documentElement.lang === normalized) return;
+
+        var swap = function () {
+            var anchor = captureReadingAnchor();
+            applyLang(normalized);
+            restoreReadingAnchor(anchor);
+        };
 
         // Do not animate initial load.
-        if (document.readyState !== 'complete') { swap(); return; }
+        if (document.readyState !== 'complete') { applyLang(normalized); return; }
         if (document.startViewTransition) { document.startViewTransition(swap); return; }
 
         var wraps = document.querySelectorAll('.nb-wrap');
@@ -451,6 +550,11 @@
                 wraps.forEach(function (w) { w.style.opacity = '1'; });
             });
         }, 140);
+    };
+
+    window.toggleLang = function () {
+        var next = document.documentElement.lang === 'zh' ? 'en' : 'zh';
+        window.changeLang(next);
     };
 
     var preferred = 'en';

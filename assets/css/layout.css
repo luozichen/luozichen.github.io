@@ -575,6 +575,54 @@
   .nb-totop.on { opacity: 1; pointer-events: auto; }
   .nb-totop:hover { color: rgb(var(--accent)); border-color: rgb(var(--accent)); }
 
+  /* Floating bottom-left utility dock shown once the top bar scrolls out of view */
+  .nb-float-bar {
+    position: fixed;
+    left: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .nb-float-bar.on {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .nb-float-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.15rem;
+    padding: 0 0.72rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 999px;
+    background: rgb(var(--bg) / 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgb(var(--muted));
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 12px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 6px 18px -12px rgb(var(--fg) / 0.3);
+    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .nb-float-btn:hover {
+    color: rgb(var(--accent));
+    border-color: rgb(var(--accent) / 0.65);
+    background: rgb(var(--bg));
+  }
+
   @media (max-width: 640px) {
     .nb-bar { font-size: 0.8rem; }
     .nb-hero { padding-top: 2.6rem; }
@@ -588,6 +636,7 @@
     .nb-row-icon { width: 1.65rem; height: 1.65rem; order: -1; }
     .nb-row .nb-eyebrow { font-size: 14px; }
     .nb-sect, .nb-module { margin: 1.6rem 0; padding: 1.15rem 1.05rem 0.8rem; }
+    .nb-float-bar { left: 1rem; bottom: 1rem; }
   }
 
   /* content column: opaque so the grid only shows in the gutters */

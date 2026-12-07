@@ -47,11 +47,11 @@
         </nav>
 
         <div class="max-w-[54rem]">
-            <h1 class="text-[1.55rem] md:text-[1.7rem] font-bold leading-[1.25] text-foreground font-serif"
+            <h1 class="text-[2.1rem] md:text-[2.55rem] font-bold leading-[1.18] text-foreground font-serif"
                 style="text-wrap: balance;"
                 data-en="Characterisation of Plastic Scintillator Detector Units"
                 data-zh="塑料闪烁体探测器模块性能表征">Characterisation of Plastic Scintillator Detector Units</h1>
-            <p class="mt-1.5 text-[1.12rem] text-muted font-serif italic"
+            <p class="mt-2 text-[1.18rem] md:text-[1.26rem] text-muted font-serif italic"
                data-en="for the CSHINE neutron detector array"
                data-zh="——用于 CSHINE 中子探测器阵列">for the CSHINE neutron detector array</p>
             <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-mono text-muted border-t border-border pt-3">
@@ -97,7 +97,10 @@
         {{FOOTER:mt-auto}}
     </div>
 
-    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+    <div class="nb-float-bar no-print" id="float-bar" aria-label="Page controls">
+        <a class="nb-float-btn" href="#top" aria-label="Back to top" data-en="↑ Top" data-zh="↑ 顶部">↑ Top</a>
+        <button type="button" class="nb-float-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">中文</button>
+    </div>
 
     <script src="../assets/grid-warp.js" defer></script>
 </body>
