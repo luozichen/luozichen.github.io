@@ -1015,6 +1015,7 @@
   }
   :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-cf-vdrop-clip { animation: nb-cf-vdrop 2.6s ease-out infinite; }
   :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-cf-vdrop-g { animation: nb-cf-vdrop-vis 2.6s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-cf-dt-g { animation: nb-cf-dt-vis 2.6s linear infinite; }
 
   :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n914-in-clip { animation: nb-n914-in 2.8s linear infinite; }
   :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n914-in-g { animation: nb-el-fade-in 2.8s linear infinite; }
@@ -1535,6 +1536,11 @@
 @keyframes nb-cf-vdrop-vis {
   0%, 16% { opacity: 0; }
   18%, 90%{ opacity: 0.92; }
+  97%,100%{ opacity: 0; }
+}
+@keyframes nb-cf-dt-vis {
+  0%, 44% { opacity: 0; }
+  50%, 90%{ opacity: 0.9; }
   97%,100%{ opacity: 0; }
 }
 
