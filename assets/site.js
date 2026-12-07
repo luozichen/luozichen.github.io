@@ -172,9 +172,24 @@
     });
 })();
 
-/* Click/tap toggle for framed animated diagrams inside detailed article pages. */
+/* Click/tap toggle for framed animated diagrams and tabbed inline figures. */
 (function () {
     document.addEventListener('click', function (e) {
+        var tab = e.target && e.target.closest ? e.target.closest('.nb-dyn-tab[data-tab]') : null;
+        if (tab) {
+            var fig = tab.closest('.nb-fig');
+            if (!fig) return;
+            var key = tab.getAttribute('data-tab');
+            fig.querySelectorAll('.nb-dyn-tab').forEach(function (b) {
+                var on = b.getAttribute('data-tab') === key;
+                b.classList.toggle('is-on', on);
+                b.setAttribute('aria-selected', String(on));
+            });
+            fig.querySelectorAll('.nb-dyn-pane').forEach(function (p) {
+                p.classList.toggle('is-on', p.getAttribute('data-pane') === key);
+            });
+            return;
+        }
         var box = e.target && e.target.closest ? e.target.closest('.nb-diagram-box') : null;
         if (box) box.classList.toggle('is-playing');
     });

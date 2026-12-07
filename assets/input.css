@@ -958,6 +958,128 @@
     color: rgb(var(--fg) / 0.9);
   }
 
+  /* Inline interactive/animated physics figures inside detailed article prose */
+  .nb-fig {
+    margin: 1.15rem 0 1.35rem;
+    padding: 0.95rem 1.1rem;
+    border: 1px solid var(--card-blue-line);
+    border-radius: 6px;
+    background-color: var(--card-blue-fill);
+    --fig-accent: rgb(var(--accent));
+    --fig-warn: var(--head-amber);
+    --fig-danger: rgb(var(--danger));
+    --fig-ok: var(--badge-emerald-fg);
+  }
+
+  .nb-fig-title {
+    display: block;
+    margin-bottom: 0.55rem;
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+
+  .nb-fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: rgb(var(--fg) / 0.78);
+  }
+
+  .nb-fig svg text {
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 9.5px;
+    fill: currentColor;
+    stroke: none;
+  }
+
+  /* 1. Scintillator microscopic n-p collisions & optical photons (3.8s loop) */
+  .nb-scm-p1, .nb-scm-p2, .nb-scm-p3,
+  .nb-scm-g1, .nb-scm-g2, .nb-scm-g3 {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .nb-scm-v1, .nb-scm-v2, .nb-scm-v3,
+  .nb-scm-ex1, .nb-scm-ex2, .nb-scm-ex3 {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+  }
+  .nb-scm-n-clip { animation: nb-scm-n-sweep 3.8s linear infinite; }
+  .nb-scm-n-g    { animation: nb-scm-n-vis 3.8s linear infinite; }
+  .nb-scm-v1 { animation: nb-scm-flash-1 3.8s ease-out infinite; }
+  .nb-scm-v2 { animation: nb-scm-flash-2 3.8s ease-out infinite; }
+  .nb-scm-v3 { animation: nb-scm-flash-3 3.8s ease-out infinite; }
+  .nb-scm-p1 { animation: nb-scm-p-1 3.8s ease-out infinite; }
+  .nb-scm-p2 { animation: nb-scm-p-2 3.8s ease-out infinite; }
+  .nb-scm-p3 { animation: nb-scm-p-3 3.8s ease-out infinite; }
+  .nb-scm-ex1 { animation: nb-scm-ex-1 3.8s ease-out infinite; }
+  .nb-scm-ex2 { animation: nb-scm-ex-2 3.8s ease-out infinite; }
+  .nb-scm-ex3 { animation: nb-scm-ex-3 3.8s ease-out infinite; }
+  .nb-scm-g1 { animation: nb-scm-g-1 3.8s ease-out infinite; }
+  .nb-scm-g2 { animation: nb-scm-g-2 3.8s ease-out infinite; }
+  .nb-scm-g3 { animation: nb-scm-g-3 3.8s ease-out infinite; }
+
+  /* 2. PMT 3-tab dynode voltage dip & capacitor stabilization */
+  .nb-dyn-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .nb-dyn-tab {
+    padding: 0.3rem 0.68rem;
+    border-radius: 4px;
+    border: 1px solid var(--card-blue-line);
+    background-color: transparent;
+    color: rgb(var(--muted));
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .nb-dyn-tab:hover {
+    color: rgb(var(--fg));
+    border-color: rgb(var(--accent) / 0.55);
+  }
+
+  .nb-dyn-tab.is-on {
+    background-color: rgb(var(--accent) / 0.14);
+    border-color: rgb(var(--accent) / 0.65);
+    color: rgb(var(--accent));
+    font-weight: 600;
+  }
+
+  .nb-dyn-pane { display: none; }
+  .nb-dyn-pane.is-on { display: block; }
+
+  .nb-dyn-note {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--card-blue-line);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: rgb(var(--muted));
+  }
+
+  .nb-pm-in, .nb-pm-out, .nb-pm-cap-q {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .nb-dyn-pane.is-on .nb-pm-in        { animation: nb-pm-in 2.8s linear infinite; }
+  .nb-dyn-pane.is-on .nb-pm-out       { animation: nb-pm-out 2.8s linear infinite; }
+  .nb-dyn-pane.is-on .nb-pm-cap-q     { animation: nb-pm-cap 2.8s ease-out infinite; }
+  .nb-dyn-pane.is-on .nb-pm-sweep     { animation: nb-pm-sweep 2.8s linear infinite; }
+  .nb-dyn-pane.is-on .nb-pm-dip-lbl   { animation: nb-pm-lbl 2.8s linear infinite; }
+  .nb-dyn-pane.is-on .nb-pm-dyn-flash { animation: nb-pm-dyn-flash 2.8s ease-out infinite; }
+  .nb-dyn-pane.is-on .nb-pm-acc-sag   { animation: nb-pm-acc-sag 2.8s ease-out infinite; }
+
   /* Pure-CSS hover animations for Research hub & detailed article schematic diagrams */
   .nb-scint-dot { opacity: 0; }
   .nb-scint-flash { opacity: 0; transform-box: fill-box; transform-origin: center; }
@@ -1675,6 +1797,29 @@
   22%       { opacity: 0; transform: scale(2.8); }
   100%      { opacity: 0; transform: scale(0.5); }
 }
+
+@keyframes nb-scm-n-sweep { 0% { transform: translateX(-430px); } 78%, 100% { transform: translateX(0px); } }
+@keyframes nb-scm-n-vis   { 0% { opacity: 0; } 2%, 90% { opacity: 0.92; } 97%, 100% { opacity: 0; } }
+@keyframes nb-scm-flash-1 { 0%, 19% { opacity: 0; transform: scale(0.5); } 23% { opacity: 0.95; transform: scale(2.2); } 34%, 100% { opacity: 0; transform: scale(2.9); } }
+@keyframes nb-scm-flash-2 { 0%, 40% { opacity: 0; transform: scale(0.5); } 44% { opacity: 0.95; transform: scale(2.2); } 55%, 100% { opacity: 0; transform: scale(2.9); } }
+@keyframes nb-scm-flash-3 { 0%, 60% { opacity: 0; transform: scale(0.5); } 64% { opacity: 0.95; transform: scale(2.2); } 75%, 100% { opacity: 0; transform: scale(2.9); } }
+@keyframes nb-scm-p-1 { 0%, 20% { stroke-dashoffset: 1; opacity: 0; } 21% { opacity: 1; } 36%, 90% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-scm-p-2 { 0%, 41% { stroke-dashoffset: 1; opacity: 0; } 42% { opacity: 1; } 56%, 90% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-scm-p-3 { 0%, 61% { stroke-dashoffset: 1; opacity: 0; } 62% { opacity: 1; } 75%, 90% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-scm-ex-1 { 0%, 26% { opacity: 0; transform: scale(0.5); } 34% { opacity: 0.9; transform: scale(1.25); } 46%, 90% { opacity: 0.35; transform: scale(1); } 97%, 100% { opacity: 0; transform: scale(0.5); } }
+@keyframes nb-scm-ex-2 { 0%, 47% { opacity: 0; transform: scale(0.5); } 55% { opacity: 0.9; transform: scale(1.25); } 66%, 90% { opacity: 0.35; transform: scale(1); } 97%, 100% { opacity: 0; transform: scale(0.5); } }
+@keyframes nb-scm-ex-3 { 0%, 67% { opacity: 0; transform: scale(0.5); } 75% { opacity: 0.9; transform: scale(1.25); } 84%, 90% { opacity: 0.35; transform: scale(1); } 97%, 100% { opacity: 0; transform: scale(0.5); } }
+@keyframes nb-scm-g-1 { 0%, 31% { stroke-dashoffset: 1; opacity: 0; } 33% { opacity: 0.95; } 48%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-scm-g-2 { 0%, 52% { stroke-dashoffset: 1; opacity: 0; } 54% { opacity: 0.95; } 68%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-scm-g-3 { 0%, 72% { stroke-dashoffset: 1; opacity: 0; } 74% { opacity: 0.95; } 86%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+@keyframes nb-pm-in        { 0%, 6% { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 0.95; } 24%, 86% { stroke-dashoffset: 0; opacity: 0.95; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-pm-out       { 0%, 24% { stroke-dashoffset: 1; opacity: 0; } 26% { opacity: 0.95; } 46%, 86% { stroke-dashoffset: 0; opacity: 0.95; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-pm-cap       { 0%, 23% { stroke-dashoffset: 1; opacity: 0; } 25% { opacity: 1; } 44%, 86% { stroke-dashoffset: 0; opacity: 0.9; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-pm-sweep     { 0%, 5% { transform: translateX(-188px); } 82%, 100% { transform: translateX(0px); } }
+@keyframes nb-pm-lbl       { 0%, 30% { opacity: 0; } 38%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes nb-pm-dyn-flash { 0%, 22% { opacity: 0; } 28%, 55% { opacity: 0.9; } 86%, 100% { opacity: 0; } }
+@keyframes nb-pm-acc-sag   { 0%, 24% { opacity: 0.85; } 34%, 64% { opacity: 0.28; } 88%, 100% { opacity: 0.85; } }
 
 /* fallback used by site.js when the browser has no view transitions.
    Only the content column fades, so the background grid never dims. */
