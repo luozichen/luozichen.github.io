@@ -1055,6 +1055,27 @@
   :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-v785-hit { animation: nb-v785-hit 6.4s linear var(--nb-d, 0s) infinite backwards; }
   :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-v785-ring { animation: nb-v785-ring 6.4s ease-out var(--nb-d, 0s) infinite backwards; }
 
+  .nb-gg-s1 { --nb-d: 0s; }
+  .nb-gg-s2 { --nb-d: 2s; }
+  .nb-gg-s3 { --nb-d: 4s; }
+  .nb-gg-delay-line,
+  .nb-gg-out-wave {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .nb-gg-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+  }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-gg-in-wave { animation: nb-gg-in 6s linear var(--nb-d, 0s) infinite backwards; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-gg-delay-line { animation: nb-gg-delay 6s ease-out var(--nb-d, 0s) infinite backwards; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-gg-delay-lbl { animation: nb-gg-delay-lbl 6s linear var(--nb-d, 0s) infinite backwards; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-gg-out-wave { animation: nb-gg-out 6s linear var(--nb-d, 0s) infinite backwards; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-gg-width-g { animation: nb-gg-width 6s linear var(--nb-d, 0s) infinite backwards; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-gg-ring { animation: nb-gg-ring 6s ease-out var(--nb-d, 0s) infinite backwards; }
+
   @media (prefers-reduced-motion: reduce) {
     a.nb-card:hover { transform: none; }
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-scint-"],
@@ -1064,7 +1085,8 @@
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-cf-"],
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-n914-"],
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-n405-"],
-    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-v785-"] { animation: none; }
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-v785-"],
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-gg-"] { animation: none; }
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-pmt-base,
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-el-base { opacity: 1; }
   }
@@ -1618,6 +1640,40 @@
   15%      { opacity: 0.95; transform: scale(2.1); }
   22%      { opacity: 0; transform: scale(2.8); }
   100%     { opacity: 0; transform: scale(0.5); }
+}
+
+@keyframes nb-gg-in {
+  0%        { opacity: 0; }
+  3%, 29%   { opacity: 1; }
+  32%, 100% { opacity: 0; }
+}
+@keyframes nb-gg-delay {
+  0%, 3%    { stroke-dashoffset: 1; opacity: 0; }
+  4%        { stroke-dashoffset: 1; opacity: 1; }
+  12%, 29%  { stroke-dashoffset: 0; opacity: 1; }
+  32%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes nb-gg-delay-lbl {
+  0%, 5%    { opacity: 0; }
+  9%, 29%   { opacity: 0.92; }
+  32%, 100% { opacity: 0; }
+}
+@keyframes nb-gg-out {
+  0%, 11%   { stroke-dashoffset: 1; opacity: 0; }
+  12%       { stroke-dashoffset: 1; opacity: 1; }
+  22%, 29%  { stroke-dashoffset: 0; opacity: 1; }
+  32%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes nb-gg-width {
+  0%, 19%   { opacity: 0; }
+  22%, 29%  { opacity: 0.92; }
+  32%, 100% { opacity: 0; }
+}
+@keyframes nb-gg-ring {
+  0%, 11%   { opacity: 0; transform: scale(0.5); }
+  14%       { opacity: 0.95; transform: scale(2.1); }
+  22%       { opacity: 0; transform: scale(2.8); }
+  100%      { opacity: 0; transform: scale(0.5); }
 }
 
 /* fallback used by site.js when the browser has no view transitions.
