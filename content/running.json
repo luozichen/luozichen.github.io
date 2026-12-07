@@ -30,11 +30,11 @@
     },
     {
       "distance_en": "1.5 km",
-      "time": "4:25.93",
-      "date_en": "Apr 26, 2026",
-      "date_zh": "2026年4月26日",
-      "notes_en": "Track, Tsinghua Ma John Cup",
-      "notes_zh": "田径场，清华“马约翰杯”"
+      "time": "4:25.71",
+      "date_en": "Sep 5, 2026",
+      "date_zh": "2026年9月5日",
+      "notes_en": "Track, Peking University team trial (National 3rd-Class)",
+      "notes_zh": "田径场，北大校队测试赛（国家三级）"
     },
     {
       "distance_en": "3 km",
@@ -46,11 +46,11 @@
     },
     {
       "distance_en": "5 km",
-      "time": "17:25",
-      "date_en": "Apr 25, 2026",
-      "date_zh": "2026年4月25日",
-      "notes_en": "Track, Tsinghua Ma John Cup",
-      "notes_zh": "田径场，清华“马约翰杯”"
+      "time": "17:18.47",
+      "date_en": "Sep 12, 2026",
+      "date_zh": "2026年9月12日",
+      "notes_en": "Track, Tsinghua team trial",
+      "notes_zh": "田径场，清华校队测试赛"
     },
     {
       "distance_en": "10 km",
@@ -99,15 +99,22 @@
   ],
   "race_results": [
     {
-      "event_en": "2026 Tsinghua Campus Marathon (10k)",
-      "event_zh": "2026年清华校园马拉松 (10公里)",
+      "event_en": "2026 Tsinghua Winter Minimarathon (~4.75k)",
+      "event_zh": "2026年清华大学冬季迷你马拉松 (约4.75公里)",
+      "place_en": "6th (16:19)",
+      "place_zh": "第6名 (16:19)",
+      "highlight": true
+    },
+    {
+      "event_en": "2026 Tsinghua Campus Marathon (10.4k)",
+      "event_zh": "2026年清华校园马拉松 (10.4公里)",
       "place_en": "4th",
       "place_zh": "第4名",
       "highlight": true
     },
     {
-      "event_en": "2025 Tsinghua Winter Minimarathon (5k)",
-      "event_zh": "2025年清华大学冬季迷你马拉松 (5公里)",
+      "event_en": "2025 Tsinghua Winter Minimarathon (~4.75k)",
+      "event_zh": "2025年清华大学冬季迷你马拉松 (约4.75公里)",
       "place_en": "5th",
       "place_zh": "第5名",
       "highlight": true
@@ -120,29 +127,29 @@
       "highlight": true
     },
     {
-      "event_en": "2025 Tsinghua Campus Marathon (10k)",
-      "event_zh": "2025年清华校园马拉松 (10公里)",
+      "event_en": "2025 Tsinghua Campus Marathon (10.4k)",
+      "event_zh": "2025年清华校园马拉松 (10.4公里)",
       "place_en": "9th",
       "place_zh": "第9名",
       "highlight": true
     },
     {
-      "event_en": "2024 Tsinghua Winter Minimarathon (5k)",
-      "event_zh": "2024年清华大学冬季迷你马拉松 (5公里)",
+      "event_en": "2024 Tsinghua Winter Minimarathon (~4.75k)",
+      "event_zh": "2024年清华大学冬季迷你马拉松 (约4.75公里)",
       "place_en": "23rd",
       "place_zh": "第23名",
       "highlight": false
     },
     {
-      "event_en": "2024 Tsinghua Campus Marathon (10k)",
-      "event_zh": "2024年清华校园马拉松 (10公里)",
+      "event_en": "2024 Tsinghua Campus Marathon (10.4k)",
+      "event_zh": "2024年清华校园马拉松 (10.4公里)",
       "place_en": "82nd",
       "place_zh": "第82名",
       "highlight": false
     },
     {
-      "event_en": "2023 Tsinghua Campus Minimarathon (5k)",
-      "event_zh": "2023年清华校园马拉松 (5公里迷你跑)",
+      "event_en": "2023 Tsinghua Campus Minimarathon (~4.75k)",
+      "event_zh": "2023年清华校园马拉松 (约4.75公里迷你跑)",
       "place_en": "966th",
       "place_zh": "第966名",
       "highlight": false
