@@ -992,6 +992,25 @@
   }
   :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-n405-dt-g { animation: nb-n405-dt-vis 2.8s linear infinite; }
 
+  .nb-v785-meas {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .nb-v785-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+  }
+  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-pulse { animation: nb-v785-pulse 6.4s linear infinite; }
+  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-meas { animation: nb-v785-meas 6.4s ease-out infinite; }
+  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-hit { animation: nb-v785-hit 6.4s linear infinite; }
+  :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-v785-ring { animation: nb-v785-ring 6.4s ease-out infinite; }
+  .nb-v785-p1 .nb-v785-pulse, .nb-v785-p1 .nb-v785-meas, .nb-v785-p1 .nb-v785-hit, .nb-v785-p1 .nb-v785-ring { animation-delay: 0s; }
+  .nb-v785-p2 .nb-v785-pulse, .nb-v785-p2 .nb-v785-meas, .nb-v785-p2 .nb-v785-hit, .nb-v785-p2 .nb-v785-ring { animation-delay: 1.6s; }
+  .nb-v785-p3 .nb-v785-pulse, .nb-v785-p3 .nb-v785-meas, .nb-v785-p3 .nb-v785-hit, .nb-v785-p3 .nb-v785-ring { animation-delay: 3.2s; }
+  .nb-v785-p4 .nb-v785-pulse, .nb-v785-p4 .nb-v785-meas, .nb-v785-p4 .nb-v785-hit, .nb-v785-p4 .nb-v785-ring { animation-delay: 4.8s; }
+
   @media (prefers-reduced-motion: reduce) {
     a.nb-card:hover { transform: none; }
     .nb-card:is(:hover, :focus-visible) [class*="nb-scint-"],
@@ -1000,7 +1019,8 @@
     .nb-card:is(:hover, :focus-visible) [class*="nb-n625-"],
     .nb-card:is(:hover, :focus-visible) [class*="nb-cf-"],
     .nb-card:is(:hover, :focus-visible) [class*="nb-n914-"],
-    :is(.nb-card, .nb-slot):is(:hover, :focus-visible) [class*="nb-n405-"] { animation: none; }
+    :is(.nb-card, .nb-slot):is(:hover, :focus-visible) [class*="nb-n405-"],
+    :is(.nb-card, .nb-slot):is(:hover, :focus-visible) [class*="nb-v785-"] { animation: none; }
     .nb-card:is(:hover, :focus-visible) .nb-pmt-base,
     :is(.nb-card, .nb-slot):is(:hover, :focus-visible) .nb-el-base { opacity: 1; }
   }
@@ -1526,6 +1546,29 @@
   0%, 58% { opacity: 0; }
   64%, 90%{ opacity: 0.9; }
   97%,100%{ opacity: 0; }
+}
+
+@keyframes nb-v785-pulse {
+  0%       { opacity: 0; }
+  3%, 21%  { opacity: 1; }
+  24%, 100%{ opacity: 0; }
+}
+@keyframes nb-v785-meas {
+  0%, 3%   { stroke-dashoffset: 1; opacity: 0; }
+  4%       { stroke-dashoffset: 1; opacity: 1; }
+  13%, 21% { stroke-dashoffset: 0; opacity: 1; }
+  24%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes nb-v785-hit {
+  0%, 12%  { opacity: 0; }
+  14%, 21% { opacity: 1; }
+  24%, 100%{ opacity: 0; }
+}
+@keyframes nb-v785-ring {
+  0%, 12%  { opacity: 0; transform: scale(0.5); }
+  15%      { opacity: 0.95; transform: scale(2.1); }
+  22%      { opacity: 0; transform: scale(2.8); }
+  100%     { opacity: 0; transform: scale(0.5); }
 }
 
 /* fallback used by site.js when the browser has no view transitions.
