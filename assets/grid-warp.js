@@ -709,12 +709,17 @@
     });
 
     /* Colours come from CSS custom properties, so a theme switch needs a re-read. */
-    new MutationObserver(function () { renderer.theme(); if (hasVisible && !raf) renderer.draw(); })
+    function refreshTheme() {
+        renderer.theme();
+        if (hasVisible) {
+            renderer.draw();
+            lastDraw = performance.now();
+        }
+    }
+    new MutationObserver(refreshTheme)
         .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     var scheme = matchMedia('(prefers-color-scheme: dark)');
-    if (scheme.addEventListener) scheme.addEventListener('change', function () {
-        renderer.theme(); if (hasVisible && !raf) renderer.draw();
-    });
+    if (scheme.addEventListener) scheme.addEventListener('change', refreshTheme);
 
     kick();
 })();

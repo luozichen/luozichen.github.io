@@ -34,11 +34,35 @@
         btn.setAttribute('title', text);
     }
 
-    window.toggleTheme = function () {
-        const next = current() === 'dark' ? 'light' : 'dark';
+    let fadeTimer = null;
+
+    function applyTheme(next) {
         root.setAttribute('data-theme', next);
         try { localStorage.setItem('theme', next); } catch (e) { /* private mode */ }
         label();
+    }
+
+    window.toggleTheme = function () {
+        const next = current() === 'dark' ? 'light' : 'dark';
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) {
+            applyTheme(next);
+            return;
+        }
+        if (typeof document.startViewTransition === 'function') {
+            document.startViewTransition(function () {
+                applyTheme(next);
+                // Flush MutationObserver microtasks (e.g. grid-warp.js canvas redraw) before snapshot.
+                return Promise.resolve();
+            });
+            return;
+        }
+        clearTimeout(fadeTimer);
+        root.classList.add('nb-theme-fading');
+        applyTheme(next);
+        fadeTimer = setTimeout(function () {
+            root.classList.remove('nb-theme-fading');
+        }, 300);
     };
 
     label();
