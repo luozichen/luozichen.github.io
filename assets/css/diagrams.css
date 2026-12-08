@@ -308,27 +308,51 @@
   /* 5. PMT secondary-electron pulse-shape formation (hover-only animation) */
   .nb-ps-base { transition: opacity 0.2s ease; }
   .nb-ps-anim { opacity: 0; }
-  .nb-ps-s0, .nb-ps-s1, .nb-ps-s1-slow, .nb-ps-s2, .nb-ps-s2-slow, .nb-ps-s3, .nb-ps-s3-slow {
+  .nb-ps-s0,
+  .nb-ps-s1a, .nb-ps-s1b, .nb-ps-s1c,
+  .nb-ps-s2a, .nb-ps-s2b, .nb-ps-s2c, .nb-ps-s2d, .nb-ps-s2e,
+  .nb-ps-s3a, .nb-ps-s3b, .nb-ps-s3c, .nb-ps-s3d, .nb-ps-s3e, .nb-ps-s3f, .nb-ps-s3g {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     opacity: 0;
   }
+  .nb-ps-h1, .nb-ps-h2, .nb-ps-h3, .nb-ps-h4, .nb-ps-h5, .nb-ps-h6, .nb-ps-h7 {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+  }
   .nb-fig:hover .nb-ps-base       { opacity: 0.16; }
-  .nb-fig:hover .nb-ps-s0         { animation: nb-ps-s0 3.2s linear infinite; }
-  .nb-fig:hover .nb-ps-s1         { animation: nb-ps-s1 3.2s linear infinite; }
-  .nb-fig:hover .nb-ps-s1-slow    { animation: nb-ps-s1-slow 3.2s linear infinite; }
-  .nb-fig:hover .nb-ps-s2         { animation: nb-ps-s2 3.2s linear infinite; }
-  .nb-fig:hover .nb-ps-s2-slow    { animation: nb-ps-s2-slow 3.2s linear infinite; }
-  .nb-fig:hover .nb-ps-s3         { animation: nb-ps-s3 3.2s linear infinite; }
-  .nb-fig:hover .nb-ps-s3-slow    { animation: nb-ps-s3-slow 3.2s linear infinite; }
-  .nb-fig:hover .nb-ps-scope-clip { animation: nb-ps-scope 3.2s linear infinite; }
-  .nb-fig:hover .nb-ps-scope-g    { animation: nb-ps-scope-vis 3.2s linear infinite; }
+  .nb-fig:hover .nb-ps-s0         { animation: nb-ps-s0 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s1a        { animation: nb-ps-s1a 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s1b        { animation: nb-ps-s1b 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s1c        { animation: nb-ps-s1c 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s2a        { animation: nb-ps-s2a 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s2b        { animation: nb-ps-s2b 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s2c        { animation: nb-ps-s2c 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s2d        { animation: nb-ps-s2d 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s2e        { animation: nb-ps-s2e 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s3a        { animation: nb-ps-s3a 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s3b        { animation: nb-ps-s3b 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s3c        { animation: nb-ps-s3c 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s3d        { animation: nb-ps-s3d 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s3e        { animation: nb-ps-s3e 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s3f        { animation: nb-ps-s3f 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-s3g        { animation: nb-ps-s3g 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-h1         { animation: nb-ps-h1 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-ps-h2         { animation: nb-ps-h2 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-ps-h3         { animation: nb-ps-h3 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-ps-h4         { animation: nb-ps-h4 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-ps-h5         { animation: nb-ps-h5 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-ps-h6         { animation: nb-ps-h6 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-ps-h7         { animation: nb-ps-h7 3.8s ease-out infinite; }
+  .nb-fig:hover .nb-ps-scope-clip { animation: nb-ps-scope 3.8s linear infinite; }
+  .nb-fig:hover .nb-ps-scope-g    { animation: nb-ps-scope-vis 3.8s linear infinite; }
 
   /* 6. PMT Transit-Time Spread (TTS) & multi-photon averaging (2-tab, hover-only) */
   .nb-tts-base { transition: opacity 0.2s ease; }
   .nb-tts-anim { opacity: 0; }
   .nb-tts-ph, .nb-tts-tr,
-  .nb-tts-sh-ph, .nb-tts-sh-trg, .nb-tts-sh-trb, .nb-tts-sh-tra {
+  .nb-tts-sh-ph, .nb-tts-sh-tr1, .nb-tts-sh-tr2, .nb-tts-sh-tr3 {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     opacity: 0;
@@ -336,24 +360,24 @@
   .nb-tts-e1 { --nb-d: 0s; }
   .nb-tts-e2 { --nb-d: 1.8s; }
   .nb-tts-e3 { --nb-d: 3.6s; }
-  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-base    { opacity: 0.16; }
+  .nb-tts-sh-e1 { --nb-d: 0s; }
+  .nb-tts-sh-e2 { --nb-d: 2.2s; }
+  .nb-tts-sh-e3 { --nb-d: 4.4s; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-base    { opacity: 0.18; }
   .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-ev      { animation: nb-tts-ev 5.4s linear var(--nb-d, 0s) infinite backwards; }
   .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-ph      { animation: nb-tts-ph 5.4s linear var(--nb-d, 0s) infinite backwards; }
   .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-tr      { animation: nb-tts-tr 5.4s ease-out var(--nb-d, 0s) infinite backwards; }
   .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-clip    { animation: nb-tts-clip 5.4s linear var(--nb-d, 0s) infinite backwards; }
   .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-pg      { animation: nb-tts-pg 5.4s linear var(--nb-d, 0s) infinite backwards; }
-  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-ph   { animation: nb-tts-sh-ph 4s linear infinite; }
-  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-trg  { animation: nb-tts-sh-trg 4s linear infinite; }
-  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-trb  { animation: nb-tts-sh-trb 4s linear infinite; }
-  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-tra  { animation: nb-tts-sh-tra 4s linear infinite; }
-  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-cg   { animation: nb-tts-sh-cg 4s linear infinite; }
-  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-pg   { animation: nb-tts-sh-pg 4s linear infinite; }
-  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-cb   { animation: nb-tts-sh-cb 4s linear infinite; }
-  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-pb   { animation: nb-tts-sh-pb 4s linear infinite; }
-  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-ca   { animation: nb-tts-sh-ca 4s linear infinite; }
-  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-pa   { animation: nb-tts-sh-pa 4s linear infinite; }
-  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-csum { animation: nb-tts-sh-csum 4s linear infinite; }
-  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-psum { animation: nb-tts-sh-psum 4s linear infinite; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-ev   { animation: nb-tts-sh-ev 6.6s linear var(--nb-d, 0s) infinite backwards; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-ph   { animation: nb-tts-sh-ph 6.6s linear var(--nb-d, 0s) infinite backwards; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-tr1  { animation: nb-tts-sh-tr1 6.6s linear var(--nb-d, 0s) infinite backwards; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-tr2  { animation: nb-tts-sh-tr2 6.6s linear var(--nb-d, 0s) infinite backwards; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-tr3  { animation: nb-tts-sh-tr3 6.6s linear var(--nb-d, 0s) infinite backwards; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-csub { animation: nb-tts-sh-csub 6.6s linear var(--nb-d, 0s) infinite backwards; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-psub { animation: nb-tts-sh-psub 6.6s linear var(--nb-d, 0s) infinite backwards; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-csum { animation: nb-tts-sh-csum 6.6s linear var(--nb-d, 0s) infinite backwards; }
+  .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-sh-psum { animation: nb-tts-sh-psum 6.6s linear var(--nb-d, 0s) infinite backwards; }
 
   /* Pure-CSS hover animations for Research hub & detailed article schematic diagrams */
   .nb-scint-dot { opacity: 0; }
@@ -827,30 +851,43 @@
 @keyframes nb-sum-out-vis  { 0%, 45% { opacity: 0; } 47%, 91% { opacity: 1; } 97%, 100% { opacity: 0; } }
 @keyframes nb-sum-lbl      { 0%, 64% { opacity: 0; } 72%, 91% { opacity: 0.88; } 97%, 100% { opacity: 0; } }
 
-@keyframes nb-ps-s0        { 0% { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } 12%, 88% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes nb-ps-s1        { 0%, 11% { stroke-dashoffset: 1; opacity: 0; } 12% { opacity: 1; } 24%, 88% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes nb-ps-s1-slow   { 0%, 13% { stroke-dashoffset: 1; opacity: 0; } 14% { opacity: 0.9; } 29%, 88% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes nb-ps-s2        { 0%, 23% { stroke-dashoffset: 1; opacity: 0; } 24% { opacity: 1; } 36%, 88% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes nb-ps-s2-slow   { 0%, 26% { stroke-dashoffset: 1; opacity: 0; } 27% { opacity: 0.9; } 44%, 88% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes nb-ps-s3        { 0%, 35% { stroke-dashoffset: 1; opacity: 0; } 36% { opacity: 1; } 48%, 88% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes nb-ps-s3-slow   { 0%, 40% { stroke-dashoffset: 1; opacity: 0; } 41% { opacity: 0.9; } 64%, 88% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes nb-ps-scope     { 0%, 42% { transform: translateX(-192px); } 84%, 100% { transform: translateX(0px); } }
-@keyframes nb-ps-scope-vis { 0%, 41% { opacity: 0; } 43%, 89% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes nb-ps-s0        { 0% { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } 9%, 89% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s1a       { 0%, 8% { stroke-dashoffset: 1; opacity: 0; } 9% { opacity: 1; } 17%, 89% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s1b       { 0%, 8% { stroke-dashoffset: 1; opacity: 0; } 9% { opacity: 0.92; } 20%, 89% { stroke-dashoffset: 0; opacity: 0.92; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s1c       { 0%, 8% { stroke-dashoffset: 1; opacity: 0; } 9% { opacity: 0.88; } 24%, 89% { stroke-dashoffset: 0; opacity: 0.88; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s2a       { 0%, 16% { stroke-dashoffset: 1; opacity: 0; } 17% { opacity: 1; } 25%, 89% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s2b       { 0%, 17% { stroke-dashoffset: 1; opacity: 0; } 18% { opacity: 0.95; } 27.5%, 89% { stroke-dashoffset: 0; opacity: 0.95; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s2c       { 0%, 19% { stroke-dashoffset: 1; opacity: 0; } 20% { opacity: 0.92; } 31%, 89% { stroke-dashoffset: 0; opacity: 0.92; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s2d       { 0%, 21% { stroke-dashoffset: 1; opacity: 0; } 22% { opacity: 0.88; } 36%, 89% { stroke-dashoffset: 0; opacity: 0.88; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s2e       { 0%, 23% { stroke-dashoffset: 1; opacity: 0; } 24% { opacity: 0.84; } 43%, 89% { stroke-dashoffset: 0; opacity: 0.84; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s3a       { 0%, 24% { stroke-dashoffset: 1; opacity: 0; } 25% { opacity: 1; } 37%, 89% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s3b       { 0%, 25% { stroke-dashoffset: 1; opacity: 0; } 26% { opacity: 0.96; } 39%, 89% { stroke-dashoffset: 0; opacity: 0.96; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s3c       { 0%, 26.5% { stroke-dashoffset: 1; opacity: 0; } 27.5% { opacity: 0.94; } 42%, 89% { stroke-dashoffset: 0; opacity: 0.94; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s3d       { 0%, 28.5% { stroke-dashoffset: 1; opacity: 0; } 29.5% { opacity: 0.9; } 46%, 89% { stroke-dashoffset: 0; opacity: 0.9; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s3e       { 0%, 31% { stroke-dashoffset: 1; opacity: 0; } 32% { opacity: 0.88; } 52%, 89% { stroke-dashoffset: 0; opacity: 0.88; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s3f       { 0%, 35% { stroke-dashoffset: 1; opacity: 0; } 36% { opacity: 0.84; } 62%, 89% { stroke-dashoffset: 0; opacity: 0.84; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-s3g       { 0%, 42% { stroke-dashoffset: 1; opacity: 0; } 43% { opacity: 0.8; } 78%, 89% { stroke-dashoffset: 0; opacity: 0.8; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-ps-h1        { 0%, 36% { opacity: 0; transform: scale(0.4); } 38% { opacity: 1; transform: scale(1.35); } 44%, 89% { opacity: 0.45; transform: scale(0.85); } 96%, 100% { opacity: 0; transform: scale(0.4); } }
+@keyframes nb-ps-h2        { 0%, 38% { opacity: 0; transform: scale(0.4); } 40% { opacity: 1; transform: scale(1.35); } 46%, 89% { opacity: 0.45; transform: scale(0.85); } 96%, 100% { opacity: 0; transform: scale(0.4); } }
+@keyframes nb-ps-h3        { 0%, 41% { opacity: 0; transform: scale(0.4); } 43% { opacity: 1; transform: scale(1.35); } 49%, 89% { opacity: 0.45; transform: scale(0.85); } 96%, 100% { opacity: 0; transform: scale(0.4); } }
+@keyframes nb-ps-h4        { 0%, 45% { opacity: 0; transform: scale(0.4); } 47% { opacity: 1; transform: scale(1.35); } 53%, 89% { opacity: 0.45; transform: scale(0.85); } 96%, 100% { opacity: 0; transform: scale(0.4); } }
+@keyframes nb-ps-h5        { 0%, 51% { opacity: 0; transform: scale(0.4); } 53% { opacity: 1; transform: scale(1.35); } 59%, 89% { opacity: 0.45; transform: scale(0.85); } 96%, 100% { opacity: 0; transform: scale(0.4); } }
+@keyframes nb-ps-h6        { 0%, 61% { opacity: 0; transform: scale(0.4); } 63% { opacity: 1; transform: scale(1.35); } 69%, 89% { opacity: 0.45; transform: scale(0.85); } 96%, 100% { opacity: 0; transform: scale(0.4); } }
+@keyframes nb-ps-h7        { 0%, 77% { opacity: 0; transform: scale(0.4); } 79% { opacity: 1; transform: scale(1.35); } 85%, 89% { opacity: 0.45; transform: scale(0.85); } 96%, 100% { opacity: 0; transform: scale(0.4); } }
+@keyframes nb-ps-scope     { 0%, 30% { transform: translateX(-190px); } 82%, 100% { transform: translateX(0px); } }
+@keyframes nb-ps-scope-vis { 0%, 29% { opacity: 0; } 31%, 89% { opacity: 1; } 96%, 100% { opacity: 0; } }
 
 @keyframes nb-tts-ev       { 0% { opacity: 0; } 2%, 29% { opacity: 0.9; } 33%, 100% { opacity: 0; } }
 @keyframes nb-tts-ph       { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } 6%, 29% { stroke-dashoffset: 0; opacity: 0.95; } 33%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes nb-tts-tr       { 0%, 5% { stroke-dashoffset: 1; opacity: 0; } 6% { opacity: 1; } 14%, 29% { stroke-dashoffset: 0; opacity: 1; } 33%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes nb-tts-clip     { 0%, 11% { transform: translateX(-192px); } 27%, 100% { transform: translateX(0px); } }
 @keyframes nb-tts-pg       { 0%, 10% { opacity: 0; } 12%, 29% { opacity: 1; } 33%, 100% { opacity: 0; } }
-@keyframes nb-tts-sh-ph    { 0% { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } 12%, 90% { stroke-dashoffset: 0; opacity: 0.92; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes nb-tts-sh-trg   { 0%, 11% { stroke-dashoffset: 1; opacity: 0; } 12% { opacity: 1; } 24%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes nb-tts-sh-trb   { 0%, 11% { stroke-dashoffset: 1; opacity: 0; } 12% { opacity: 1; } 32%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes nb-tts-sh-tra   { 0%, 11% { stroke-dashoffset: 1; opacity: 0; } 12% { opacity: 1; } 40%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes nb-tts-sh-cg    { 0%, 23% { transform: translateX(-192px); } 45%, 100% { transform: translateX(0px); } }
-@keyframes nb-tts-sh-pg    { 0%, 22% { opacity: 0; } 24%, 90% { opacity: 0.9; } 96%, 100% { opacity: 0; } }
-@keyframes nb-tts-sh-cb    { 0%, 31% { transform: translateX(-192px); } 53%, 100% { transform: translateX(0px); } }
-@keyframes nb-tts-sh-pb    { 0%, 30% { opacity: 0; } 32%, 90% { opacity: 0.9; } 96%, 100% { opacity: 0; } }
-@keyframes nb-tts-sh-ca    { 0%, 39% { transform: translateX(-192px); } 61%, 100% { transform: translateX(0px); } }
-@keyframes nb-tts-sh-pa    { 0%, 38% { opacity: 0; } 40%, 90% { opacity: 0.9; } 96%, 100% { opacity: 0; } }
-@keyframes nb-tts-sh-csum  { 0%, 54% { transform: translateX(-192px); } 84%, 100% { transform: translateX(0px); } }
-@keyframes nb-tts-sh-psum  { 0%, 53% { opacity: 0; } 55%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes nb-tts-sh-ev    { 0% { opacity: 0; } 2%, 30% { opacity: 0.92; } 33%, 100% { opacity: 0; } }
+@keyframes nb-tts-sh-ph    { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } 4.5%, 30% { stroke-dashoffset: 0; opacity: 0.95; } 33%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-tts-sh-tr1   { 0%, 4% { stroke-dashoffset: 1; opacity: 0; } 4.5% { opacity: 1; } 9.5%, 30% { stroke-dashoffset: 0; opacity: 1; } 33%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-tts-sh-tr2   { 0%, 4% { stroke-dashoffset: 1; opacity: 0; } 4.5% { opacity: 1; } 12.5%, 30% { stroke-dashoffset: 0; opacity: 1; } 33%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-tts-sh-tr3   { 0%, 4% { stroke-dashoffset: 1; opacity: 0; } 4.5% { opacity: 1; } 15.5%, 30% { stroke-dashoffset: 0; opacity: 1; } 33%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-tts-sh-csub  { 0%, 9% { transform: translateX(-192px); } 21%, 100% { transform: translateX(0px); } }
+@keyframes nb-tts-sh-psub  { 0%, 8.5% { opacity: 0; } 9.5%, 30% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@keyframes nb-tts-sh-csum  { 0%, 17% { transform: translateX(-192px); } 28%, 100% { transform: translateX(0px); } }
+@keyframes nb-tts-sh-psum  { 0%, 16.5% { opacity: 0; } 17.5%, 30% { opacity: 1; } 33%, 100% { opacity: 0; } }

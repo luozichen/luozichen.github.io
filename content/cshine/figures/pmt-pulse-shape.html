@@ -19,7 +19,7 @@
         <line x1="208" y1="36" x2="208" y2="104" stroke-width="2.4"/>
         <text x="193" y="118" opacity="0.72" style="font-size:8.2px">Anode</text>
         <text x="10" y="54" style="fill:var(--fig-accent);font-size:8.2px">1 e⁻</text>
-        <text x="16" y="132" opacity="0.62" style="font-size:7.6px">different ejection angles &amp; speeds → stretched cloud</text>
+        <text x="10" y="132" opacity="0.62" style="font-size:7.6px">ejection angles &amp; speeds → stretched cloud</text>
 
         <!-- Static resting state (dims cleanly on hover) -->
         <g class="nb-ps-base">
@@ -47,28 +47,37 @@
             <path d="M258.0 34.0 L260.9 34.0 L263.8 34.0 L266.7 34.0 L269.6 34.0 L272.5 34.0 L275.4 34.0 L278.3 34.0 L281.2 34.0 L284.2 34.0 L287.1 34.0 L290.0 59.9 L292.9 81.5 L295.8 93.7 L298.7 99.7 L301.6 101.9 L304.5 101.6 L307.4 99.9 L310.3 97.3 L313.2 94.2 L316.1 90.9 L319.0 87.5 L321.9 84.2 L324.8 81.0 L327.8 77.9 L330.7 75.0 L333.6 72.3 L336.5 69.7 L339.4 67.3 L342.3 65.0 L345.2 62.9 L348.1 60.9 L351.0 59.1 L353.9 57.4 L356.8 55.8 L359.7 54.3 L362.6 52.9 L365.5 51.6 L368.4 50.4 L371.3 49.3 L374.2 48.2 L377.2 47.2 L380.1 46.3 L383.0 45.5 L385.9 44.7 L388.8 44.0 L391.7 43.3 L394.6 42.6 L397.5 42.1 L400.4 41.5 L403.3 41.0 L406.2 40.5 L409.1 40.1 L412.0 39.6 L414.9 39.3 L417.8 38.9 L420.8 38.6 L423.7 38.3 L426.6 38.0 L429.5 37.7 L432.4 37.4 L435.3 37.2 L438.2 37.0 L441.1 36.8 L444.0 36.6" stroke="var(--fig-accent)" stroke-width="1.95"/>
         </g>
 
-        <!-- Hover-animated stage-by-stage spread & pulse formation -->
+        <!-- Hover-animated stage-by-stage spread & pulse formation (each ray arrives at a distinct, increasingly spaced time) -->
         <line class="nb-ps-s0" pathLength="1" x1="14" y1="62" x2="49" y2="87" stroke="var(--fig-accent)" stroke-width="1.75"/>
         <g>
-            <path class="nb-ps-s1" pathLength="1" d="M50 87 L102 45" stroke="var(--fig-accent)" stroke-width="1.5"/>
-            <path class="nb-ps-s1" pathLength="1" d="M50 87 Q70 58 98 46" stroke="var(--fig-accent)" stroke-width="1.25"/>
-            <path class="nb-ps-s1-slow" pathLength="1" d="M50 87 Q84 78 106 46" stroke="var(--fig-warn)" stroke-width="1.25"/>
+            <path class="nb-ps-s1a" pathLength="1" d="M50 87 L102 45" stroke="var(--fig-accent)" stroke-width="1.5"/>
+            <path class="nb-ps-s1b" pathLength="1" d="M50 87 Q70 58 98 46" stroke="var(--fig-accent)" stroke-width="1.25"/>
+            <path class="nb-ps-s1c" pathLength="1" d="M50 87 Q84 78 106 46" stroke="var(--fig-warn)" stroke-width="1.25"/>
         </g>
         <g>
-            <path class="nb-ps-s2" pathLength="1" d="M100 45 L152 87" stroke="var(--fig-accent)" stroke-width="1.45"/>
-            <path class="nb-ps-s2" pathLength="1" d="M98 46 Q120 72 149 87" stroke="var(--fig-accent)" stroke-width="1.2"/>
-            <path class="nb-ps-s2" pathLength="1" d="M102 45 Q134 56 155 87" stroke="var(--fig-accent)" stroke-width="1.2"/>
-            <path class="nb-ps-s2-slow" pathLength="1" d="M105 46 Q142 52 159 85" stroke="var(--fig-warn)" stroke-width="1.15"/>
-            <path class="nb-ps-s2-slow" pathLength="1" d="M96 47 Q114 82 146 86" stroke="var(--fig-warn)" stroke-width="1.1"/>
+            <path class="nb-ps-s2a" pathLength="1" d="M100 45 L152 87" stroke="var(--fig-accent)" stroke-width="1.45"/>
+            <path class="nb-ps-s2b" pathLength="1" d="M98 46 Q120 72 149 87" stroke="var(--fig-accent)" stroke-width="1.2"/>
+            <path class="nb-ps-s2c" pathLength="1" d="M102 45 Q134 56 155 87" stroke="var(--fig-accent)" stroke-width="1.2"/>
+            <path class="nb-ps-s2d" pathLength="1" d="M105 46 Q142 52 159 85" stroke="var(--fig-warn)" stroke-width="1.15"/>
+            <path class="nb-ps-s2e" pathLength="1" d="M96 47 Q114 82 146 86" stroke="var(--fig-warn)" stroke-width="1.1"/>
         </g>
         <g>
-            <path class="nb-ps-s3" pathLength="1" d="M153 87 L207 52" stroke="var(--fig-accent)" stroke-width="1.4"/>
-            <path class="nb-ps-s3" pathLength="1" d="M151 87 Q178 66 207 60" stroke="var(--fig-accent)" stroke-width="1.25"/>
-            <path class="nb-ps-s3" pathLength="1" d="M155 87 L207 69" stroke="var(--fig-accent)" stroke-width="1.25"/>
-            <path class="nb-ps-s3" pathLength="1" d="M150 87 Q174 52 207 44" stroke="var(--fig-accent)" stroke-width="1.1"/>
-            <path class="nb-ps-s3-slow" pathLength="1" d="M157 86 Q184 82 207 78" stroke="var(--fig-warn)" stroke-width="1.15"/>
-            <path class="nb-ps-s3-slow" pathLength="1" d="M159 85 Q186 95 207 88" stroke="var(--fig-warn)" stroke-width="1.1"/>
-            <path class="nb-ps-s3-slow" pathLength="1" d="M161 85 Q192 98 207 96" stroke="var(--fig-warn)" stroke-width="1.05"/>
+            <!-- 7 rays hitting the Anode at 37%, 39% (+2), 42% (+3), 46% (+4), 52% (+6), 62% (+10), 78% (+16) -->
+            <path class="nb-ps-s3a" pathLength="1" d="M153 87 L207 52" stroke="var(--fig-accent)" stroke-width="1.4"/>
+            <path class="nb-ps-s3b" pathLength="1" d="M151 87 Q178 66 207 60" stroke="var(--fig-accent)" stroke-width="1.25"/>
+            <path class="nb-ps-s3c" pathLength="1" d="M155 87 L207 69" stroke="var(--fig-accent)" stroke-width="1.25"/>
+            <path class="nb-ps-s3d" pathLength="1" d="M150 87 Q174 52 207 44" stroke="var(--fig-accent)" stroke-width="1.15"/>
+            <path class="nb-ps-s3e" pathLength="1" d="M157 86 Q184 82 207 78" stroke="var(--fig-warn)" stroke-width="1.15"/>
+            <path class="nb-ps-s3f" pathLength="1" d="M159 85 Q186 95 207 88" stroke="var(--fig-warn)" stroke-width="1.1"/>
+            <path class="nb-ps-s3g" pathLength="1" d="M161 85 Q192 98 207 96" stroke="var(--fig-warn)" stroke-width="1.05"/>
+            <!-- Arrival sparks on the Anode bar locked to each ray's hit time -->
+            <circle class="nb-ps-h1" cx="208" cy="52" r="2.5" fill="var(--fig-accent)" stroke="none"/>
+            <circle class="nb-ps-h2" cx="208" cy="60" r="2.4" fill="var(--fig-accent)" stroke="none"/>
+            <circle class="nb-ps-h3" cx="208" cy="69" r="2.4" fill="var(--fig-accent)" stroke="none"/>
+            <circle class="nb-ps-h4" cx="208" cy="44" r="2.2" fill="var(--fig-accent)" stroke="none"/>
+            <circle class="nb-ps-h5" cx="208" cy="78" r="2.2" fill="var(--fig-warn)" stroke="none"/>
+            <circle class="nb-ps-h6" cx="208" cy="88" r="2.2" fill="var(--fig-warn)" stroke="none"/>
+            <circle class="nb-ps-h7" cx="208" cy="96" r="2.1" fill="var(--fig-warn)" stroke="none"/>
         </g>
 
         <!-- Divider -->
