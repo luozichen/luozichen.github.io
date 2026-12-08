@@ -42,6 +42,10 @@
 
   .nb-prose em { font-style: italic; }
   .nb-prose strong { font-weight: 600; }
+  .nb-prose .nb-spec {
+    color: var(--badge-emerald-fg);
+    font-weight: 500;
+  }
 
   .nb-prose h3 {
     margin-top: 2rem;
@@ -187,6 +191,17 @@
   .nb-toc a.is-sub {
     padding-left: 1rem;
     font-size: 12px;
+  }
+
+  .nb-toc-desc {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.72;
+  }
+
+  .nb-toc a:hover .nb-toc-desc,
+  .nb-toc a.is-active .nb-toc-desc {
+    opacity: 0.88;
   }
 
   .nb-toc a.is-part {

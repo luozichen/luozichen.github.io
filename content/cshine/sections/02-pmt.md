@@ -12,7 +12,7 @@ overview_diagram: pmt
 
 The PMT is what converts the incoming photons into a measurable electric signal.
 
-A PMT is biased using a voltage divider with multiple stages; this tube (N4021) uses 12. A high negative voltage is applied and the divider sets a different potential on every dynode. Successive dynodes are separated by a resistor *R*, except the first stage, which uses 2*R*. The later stages also have a capacitor in parallel with each resistor.
+A PMT is biased using a voltage divider with multiple stages; ==this tube (N4021) uses 12==. A high negative voltage is applied and the divider sets a different potential on every dynode. Successive dynodes are separated by a resistor *R*, ==except the first stage, which uses 2*R*==. The later stages also have a capacitor in parallel with each resistor.
 
 Photons are converted to photoelectrons at the photocathode, the dark glass-like side of the PMT. Due to the relatively large area, the photoelectrons here have the highest variations in angles. To reduce this variation in flight time (and ultimately reduce transit-time spread, *more below*), doubling the potential difference in this stage results in a stronger electric field. The accelerated electrons collide with the first dynode where they knock out further electrons. The multiplied electrons proceed to the next stage, are accelerated again and strike the next dynode, and so on, creating an avalanche.
 
@@ -42,7 +42,7 @@ So does this mean that jitter > TTS? Commonly in experiments, it's actually the 
 
 PMT 的作用是将入射光子转换为可测量的电信号。
 
-PMT 通过多级分压器加偏压；该管（N4021）共 12 级。施加高的负电压后，分压器在每一级打拿极上给出不同的电位。相邻打拿极之间由一个电阻 *R* 分隔，第一级例外，使用 2*R*。后级还在每个电阻上并联一只电容。
+PMT 通过多级分压器加偏压；==该管（N4021）共 12 级==。施加高的负电压后，分压器在每一级打拿极上给出不同的电位。相邻打拿极之间由一个电阻 *R* 分隔，==第一级例外，使用 2*R*==。后级还在每个电阻上并联一只电容。
 
 光子在光阴极（PMT 偏暗、类似玻璃的那一端）处转换为光电子。由于光阴极面积相对较大，这里逸出的光电子发射角度差异也最大。为了缩小飞行时间的差异（并最终减小渡越时间涨落，*见下文*），第一级将电位差加倍以产生更强的电场。被加速的电子轰击第一块打拿极并打出更多电子；倍增后的电子进入下一级，再次被加速并轰击下一块打拿极，如此级联形成雪崩倍增。
 

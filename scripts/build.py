@@ -168,6 +168,12 @@ def format_inline(text: str) -> str:
         lambda m: f'<a href="{attr_escape(m.group(2))}" class="nb-link">{m.group(1)}</a>',
         masked,
     )
+    # Spec highlight: ==text== -> <span class="nb-spec">text</span>
+    masked = re.sub(
+        r"==([^\s=](?:(?!==).)*?[^\s=]|[^\s=])==",
+        r'<span class="nb-spec">\1</span>',
+        masked,
+    )
     # Bold: **text**
     masked = re.sub(r"\*\*([^\s*](?:[^*]*[^\s*])?)\*\*", r"<strong>\1</strong>", masked)
     # Italic: *text* (non-greedy, avoids stray spaces)
@@ -456,11 +462,22 @@ def build_cshine() -> None:
             sec_id = meta["id"]
             title_en = meta["title_en"]
             title_zh = meta.get("title_zh", title_en)
-            toc_links.append(
-                f'<a href="#{attr_escape(sec_id)}" class="is-sub" '
-                f'data-en="{attr_escape(title_en)}" data-zh="{attr_escape(title_zh)}">'
-                f"{html.escape(title_en)}</a>"
-            )
+            toc_desc_en = meta.get("toc_desc_en", "")
+            toc_desc_zh = meta.get("toc_desc_zh", toc_desc_en)
+            if toc_desc_en:
+                toc_en_html = f'{html.escape(title_en)} <span class="nb-toc-desc">· {html.escape(toc_desc_en)}</span>'
+                toc_zh_html = f'{html.escape(title_zh)} <span class="nb-toc-desc">· {html.escape(toc_desc_zh)}</span>'
+                toc_links.append(
+                    f'<a href="#{attr_escape(sec_id)}" class="is-sub" '
+                    f'data-en="{html_attr_raw(toc_en_html)}" data-zh="{html_attr_raw(toc_zh_html)}">'
+                    f"{toc_en_html}</a>"
+                )
+            else:
+                toc_links.append(
+                    f'<a href="#{attr_escape(sec_id)}" class="is-sub" '
+                    f'data-en="{attr_escape(title_en)}" data-zh="{attr_escape(title_zh)}">'
+                    f"{html.escape(title_en)}</a>"
+                )
             part_buf.append("")
             part_buf.append(indent_block(render_section(meta, body, accent), 4))
 

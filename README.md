@@ -16,7 +16,8 @@
 2. Delete `coming_soon: true` from the frontmatter at the top.
 3. Write your notes in plain Markdown:
    - Inline math `$Q = CV$` and display math `$$V(t) = V_0 e^{-t/\tau}$$` are rendered automatically with KaTeX.
-   - Subheadings (`###` / `####`), `**bold**`, `*italic*`, `` `code` ``, numbered or bullet lists, and `> callout quotes` all work.
+   - Subheadings (`###` / `####`), `**bold**`, `*italic*`, `` `code` ``, `==green specifications==`, numbered or bullet lists, and `> callout quotes` all work.
+   - Optional frontmatter fields `toc_desc_en` and `toc_desc_zh` add a short label after the module name in the left-hand menu.
    - For bilingual notes, put `<!-- en -->` above the English text and `<!-- zh -->` above the Chinese text. English-only or partially translated files still build cleanly.
    - To insert an animated deep-dive figure from `content/cshine/figures/`, put `{{figure:name}}` on its own line (e.g. `{{figure:cf8000-cfd}}`).
 
