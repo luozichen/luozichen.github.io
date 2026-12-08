@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Machine Learning and Language Models research by Zichen Luo.">
-    <meta name="robots" content="noindex">
-    <title>Zichen Luo | Machine Learning</title>
+    <meta name="description" content="Everything you need to know about LLM architectures: notes on pretraining and Transformer evolution from vanilla Transformers to frontier designs, plus NeonBench.">
+    <link rel="canonical" href="https://luozichen.github.io/ml.html">
+    <title>Zichen Luo | Machine Learning | LLM Architectures</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
@@ -68,70 +68,294 @@
         <!-- /@nav -->
 
         <main class="flex-1 pt-10 pb-12">
+
             <div class="max-w-[54rem]">
                 <div class="nb-eyebrow" data-en="Machine Learning" data-zh="机器学习">Machine Learning</div>
                 <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
-                    data-en="NeonBench: LLM architecture research" data-zh="NeonBench：大语言模型架构研究">NeonBench: LLM architecture research</h1>
+                    data-en="Everything You Need to Know About LLM Architectures"
+                    data-zh="关于大语言模型架构，你需要知道的一切">Everything You Need to Know About LLM Architectures</h1>
                 <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
-                   data-en="&lt;strong class='text-foreground'&gt;NeonBench&lt;/strong&gt; is an experimental setup I built to test architectural variants on small language models (~5.0M non-embedding parameters) under fixed compute and parameter budgets. Key concepts under investigation:"
-                   data-zh="&lt;strong class='text-foreground'&gt;NeonBench&lt;/strong&gt; 是我搭建的一个实验性测试框架，用于在固定算力与参数预算下，探索小规模语言模型（约 500 万非嵌入层参数）的架构设计。主要研究方向包括：">
-                    <strong class="text-foreground">NeonBench</strong> is an experimental setup I built to test architectural variants on small language models (~5.0M non-embedding parameters) under fixed compute and parameter budgets. Key concepts under investigation:
+                   data-en="I am really into pretraining and how modern language models are actually put together under the hood. I am writing these notes to map out LLM architectures from the ground up, starting from the vanilla Transformer, working through the core upgrades that became standard, and moving all the way up to the linear, sparse, and residual ideas showing up in frontier models."
+                   data-zh="我对大模型预训练以及现代语言模型底层的架构设计非常感兴趣。写这组笔记是为了从零梳理大语言模型架构的演进脉络：从最经典的原始 Transformer 出发，经过后来成为标配的基础改进，一路讲到如今前沿模型里不断涌现的线性注意力、稀疏路由与残差流新设计。">
+                    I am really into pretraining and how modern language models are actually put together under the hood. I am writing these notes to map out LLM architectures from the ground up, starting from the vanilla Transformer, working through the core upgrades that became standard, and moving all the way up to the linear, sparse, and residual ideas showing up in frontier models.
                 </p>
+                <div class="mt-3 nb-eyebrow" data-en="Ongoing · updated Dec 2026" data-zh="进行中 · 更新于 2026.12">Ongoing · updated Dec 2026</div>
             </div>
 
-            <section class="mt-12 nb-prose">
-                <h2 class="nb-eyebrow nb-head-blue pb-2" data-en="Architecture Directions" data-zh="核心架构方向">Architecture Directions</h2>
+            <!-- Section 1: Vanilla Transformer -->
+            <section class="mt-14">
+                <h2 class="nb-eyebrow nb-head-blue pb-2"
+                    data-en="Vanilla Transformer" data-zh="原始 Transformer">Vanilla Transformer</h2>
 
-                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-                    <!-- Concept 1 -->
-                    <div class="nb-sect !my-0">
-                        <h3><span class="num">01</span><span data-en="Quasi-Encoder &amp; Lookahead Attention" data-zh="拟编码器与前瞻注意力 (Lookahead Attention)">Quasi-Encoder &amp; Lookahead Attention</span></h3>
-                        <p data-en="Splits standard causal attention into a primary causal stream and a bounded lookahead stream that can access local future tokens up to a specified window depth. This provides bidirectional contextual representations during training while preserving autoregressive generation."
-                           data-zh="将标准因果注意力拆分为因果主流与有界前瞻流（允许在特定窗口深度内查看后续 Token），在保留自回归生成特性的同时，于训练阶段引入双向上下文表征。">
-                            Splits standard causal attention into a primary causal stream and a bounded lookahead stream that can access local future tokens up to a specified window depth. This provides bidirectional contextual representations during training while preserving autoregressive generation.
-                        </p>
-                        <p data-en="Experiments evaluating different lookahead ratios (25%, 50%, 100%) show clear trade-offs between training throughput and downstream perplexity."
-                           data-zh="针对不同前瞻比例（25%、50%、100%）的对比测试展示了训练吞吐效率与验证集困惑度之间的明确权衡。">
-                            Experiments evaluating different lookahead ratios (25%, 50%, 100%) show clear trade-offs between training throughput and downstream perplexity.
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="nb-slot is-blue">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Embedding" data-zh="词嵌入">Embedding</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Turning discrete token IDs into dense vectors, weight tying with the output head, and what lives in embedding space."
+                           data-zh="把离散 Token ID 映射为稠密向量、输入输出权重共享，以及嵌入空间里到底学到了什么。">
+                            Turning discrete token IDs into dense vectors, weight tying with the output head, and what lives in embedding space.
                         </p>
                     </div>
 
-                    <!-- Concept 2 -->
-                    <div class="nb-sect !my-0">
-                        <h3><span class="num">02</span><span data-en="Learned Intent Streams" data-zh="学习意图流 (Learned Intent Streams)">Learned Intent Streams</span></h3>
-                        <p data-en="Maintains a parallel stream of residual vectors ('intent stream') alongside token representations across layers. Instead of recomputing full sequence context from scratch at each block, the intent stream aggregates multi-layer representations and modulates query projections in deeper attention layers."
-                           data-zh="在各网络层中维护一条与 Token 表征并行的残差向量流（意图流）。该机制不断汇聚深层上下文特征，并作为反馈输入调节后续注意力层的 Query 投影。">
-                            Maintains a parallel stream of residual vectors ('intent stream') alongside token representations across layers. Instead of recomputing full sequence context from scratch at each block, the intent stream aggregates multi-layer representations and modulates query projections in deeper attention layers.
-                        </p>
-                        <p data-en="This helps retain global context in deeper networks and improves multi-token associative recall without increasing the input sequence length."
-                           data-zh="这有助于在深层网络中保留全局语境，并在不增加输入序列长度的前提下改善多步关联推理能力。">
-                            This helps retain global context in deeper networks and improves multi-token associative recall without increasing the input sequence length.
+                    <div class="nb-slot is-blue">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Attention" data-zh="注意力机制">Attention</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Scaled dot-product self-attention, causal masking, and how multi-head projections let tokens mix information."
+                           data-zh="缩放点积自注意力、因果掩码，以及多头投影如何让不同位置的 Token 交换信息。">
+                            Scaled dot-product self-attention, causal masking, and how multi-head projections let tokens mix information.
                         </p>
                     </div>
 
-                    <!-- Concept 3 -->
-                    <div class="nb-sect !my-0 md:col-span-2">
-                        <h3><span class="num">03</span><span data-en="Controlled Ablations &amp; Parameter Parity" data-zh="参数均等与消融实验">Controlled Ablations &amp; Parameter Parity</span></h3>
-                        <p data-en="All model variants are evaluated under strict parameter-parity bounds (~5.0M params) by adjusting the feed-forward dimension (&lt;code&gt;d_ff&lt;/code&gt;) when adding lookahead, intent, or convolutional mixing modules."
-                           data-zh="所有对比模型均在严格的参数对齐约束（约 500 万参数）下进行评估。当引入前瞻注意力、意图流或卷积混合模块时，通过动态微调前馈层维度（&lt;code&gt;d_ff&lt;/code&gt;）来确保参数量一致。">
-                            All model variants are evaluated under strict parameter-parity bounds (~5.0M params) by adjusting the feed-forward dimension (<code>d_ff</code>) when adding lookahead, intent, or convolutional mixing modules.
+                    <div class="nb-slot is-blue">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Feed-Forward Network" data-zh="前馈网络">Feed-Forward Network</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Position-wise MLPs, up- and down-projections, and why most of a Transformer's parameters actually live here."
+                           data-zh="逐位置多层感知机、升维与降维投影，以及为什么 Transformer 里大多数参数其实都住在这里。">
+                            Position-wise MLPs, up- and down-projections, and why most of a Transformer's parameters actually live here.
                         </p>
-                        <ul>
-                            <li data-en="&lt;strong&gt;Phase 6&lt;/strong&gt;: Lookahead mask depth and visibility windows (50% vs 100%)." data-zh="&lt;strong&gt;阶段 6&lt;/strong&gt;：评估前瞻掩码深度与可见窗口大小（50% 对比 100%）。"><strong>Phase 6</strong>: Lookahead mask depth and visibility windows (50% vs 100%).</li>
-                            <li data-en="&lt;strong&gt;Phase 7&lt;/strong&gt;: Combining lookahead attention with learned intent streams." data-zh="&lt;strong&gt;阶段 7&lt;/strong&gt;：结合前瞻注意力与学习意图流。"><strong>Phase 7</strong>: Combining lookahead attention with learned intent streams.</li>
-                            <li data-en="&lt;strong&gt;Phase 8 &amp; 9 (Current)&lt;/strong&gt;: Isolated ablations (intent-only vs conv-mixing) to compare validation loss and throughput." data-zh="&lt;strong&gt;阶段 8 &amp; 9（当前）&lt;/strong&gt;：纯意图流与纯卷积混合的消融对比，测试验证集 Loss 与吞吐量。"><strong>Phase 8 &amp; 9 (Current)</strong>: Isolated ablations (intent-only vs conv-mixing) to compare validation loss and throughput.</li>
-                        </ul>
                     </div>
                 </div>
+            </section>
 
-                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <a href="https://github.com/luozichen/neonbench" target="_blank" rel="noopener"
-                       class="nb-btn" data-en="View Scripts on GitHub →" data-zh="在 GitHub 查看脚本 →">
-                        View Scripts on GitHub →
-                    </a>
-                    <a href="https://luozichen.pythonanywhere.com" target="_blank" rel="noopener"
-                       class="nb-btn-primary" data-en="Launch NeonCore UI →" data-zh="启动 NeonCore 界面 →">
-                        Launch NeonCore UI →
+            <!-- Section 2: More Basics -->
+            <section class="mt-16">
+                <h2 class="nb-eyebrow nb-head-emerald pb-2"
+                    data-en="More Basics" data-zh="更多基础组件">More Basics</h2>
+
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="nb-slot is-emerald">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Activation Functions" data-zh="激活函数">Activation Functions</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="From ReLU to GELU and SiLU: smooth gradients, dead neurons, and why nonlinearity choices matter at scale."
+                           data-zh="从 ReLU 到 GELU 与 SiLU：平滑梯度、死神经元问题，以及规模扩大后非线性选择带来的差异。">
+                            From ReLU to GELU and SiLU: smooth gradients, dead neurons, and why nonlinearity choices matter at scale.
+                        </p>
+                    </div>
+
+                    <div class="nb-slot is-emerald">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="SwiGLU" data-zh="SwiGLU">SwiGLU</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Gated linear units with Swish gating, the 8/3 hidden-width scaling rule, and why they replaced vanilla MLPs."
+                           data-zh="基于 Swish 门控的线性单元、8/3 隐藏层宽度配比，以及它为何取代了标准两层 MLP。">
+                            Gated linear units with Swish gating, the 8/3 hidden-width scaling rule, and why they replaced vanilla MLPs.
+                        </p>
+                    </div>
+
+                    <div class="nb-slot is-emerald">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="MoE" data-zh="混合专家 (MoE)">MoE</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Sparse Mixture-of-Experts, top-k routing, load balancing, and decoupling total parameters from active FLOPs per token."
+                           data-zh="稀疏混合专家、Top-k 路由、负载均衡，以及把总参数量与单 Token 激活计算量解耦的思路。">
+                            Sparse Mixture-of-Experts, top-k routing, load balancing, and decoupling total parameters from active FLOPs per token.
+                        </p>
+                    </div>
+
+                    <div class="nb-slot is-emerald">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="RoPE" data-zh="旋转位置编码 (RoPE)">RoPE</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Rotary Position Embeddings: encoding relative distance via 2D rotations and scaling out to longer contexts."
+                           data-zh="通过二维旋转直接编码相对位置，以及它如何支撑后续的长上下文外推。">
+                            Rotary Position Embeddings: encoding relative distance via 2D rotations and scaling out to longer contexts.
+                        </p>
+                    </div>
+
+                    <div class="nb-slot is-emerald">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="MQA vs MHA vs GQA" data-zh="MQA、MHA 与 GQA">MQA vs MHA vs GQA</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Sharing key and value heads across query groups to shrink the KV cache and ease memory-bandwidth bottlenecks."
+                           data-zh="在不同查询头分组之间共享键值头，压低 KV Cache 占用并缓解推理时的显存带宽瓶颈。">
+                            Sharing key and value heads across query groups to shrink the KV cache and ease memory-bandwidth bottlenecks.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Early Modern Techniques -->
+            <section class="mt-16">
+                <h2 class="nb-eyebrow nb-head-amber pb-2"
+                    data-en="Early Modern Techniques" data-zh="近代演进技术">Early Modern Techniques</h2>
+
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="nb-slot is-amber">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="MLA" data-zh="多头潜在注意力 (MLA)">MLA</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Multi-Head Latent Attention: low-rank KV compression with decoupled RoPE to cut KV-cache memory sharply."
+                           data-zh="通过低秩潜在向量压缩键值缓存并配合解耦 RoPE，在不掉点的前提下大幅压缩 KV Cache。">
+                            Multi-Head Latent Attention: low-rank KV compression with decoupled RoPE to cut KV-cache memory sharply.
+                        </p>
+                    </div>
+
+                    <div class="nb-slot is-amber">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Gated Attention" data-zh="门控注意力">Gated Attention</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Multiplicative gating on attention outputs and heads to filter noise, tame attention sinks, and steady training."
+                           data-zh="在注意力输出或注意力头上引入乘法门控，用来过滤噪声、抑制注意力汇聚并稳定训练。">
+                            Multiplicative gating on attention outputs and heads to filter noise, tame attention sinks, and steady training.
+                        </p>
+                    </div>
+
+                    <div class="nb-slot is-amber">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="GDN" data-zh="门控 DeltaNet (GDN)">GDN</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Gated DeltaNet: linear-time recurrent state updates mixing exponential decay gating with the delta rule."
+                           data-zh="线性时间循环状态更新，将指数衰减门控与 Delta 规则结合起来，实现更精准的联想记忆更新。">
+                            Gated DeltaNet: linear-time recurrent state updates mixing exponential decay gating with the delta rule.
+                        </p>
+                    </div>
+
+                    <div class="nb-slot is-amber">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Mamba" data-zh="Mamba">Mamba</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Selective state-space models with input-dependent transitions and hardware-aware parallel scans."
+                           data-zh="带有输入依赖状态转移的选择性状态空间模型，配合硬件友好的并行扫描实现线性复杂度建模。">
+                            Selective state-space models with input-dependent transitions and hardware-aware parallel scans.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Frontier Techniques -->
+            <section class="mt-16">
+                <h2 class="nb-eyebrow nb-head-indigo pb-2"
+                    data-en="Frontier Techniques" data-zh="前沿技术">Frontier Techniques</h2>
+
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="nb-slot is-indigo">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="mHC" data-zh="流形约束超连接 (mHC)">mHC</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Manifold-Constrained Hyper-Connections: widening the residual stream across parallel tracks while keeping routing doubly stochastic."
+                           data-zh="把多通道残差超连接的路由矩阵投影到双随机流形上，在拓宽残差流的同时保住深层训练稳定性。">
+                            Manifold-Constrained Hyper-Connections: widening the residual stream across parallel tracks while keeping routing doubly stochastic.
+                        </p>
+                    </div>
+
+                    <div class="nb-slot is-indigo">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Attention Residual" data-zh="注意力残差">Attention Residual</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Replacing fixed additive residual sums with learned softmax attention over earlier layers to avoid depth dilution."
+                           data-zh="用可学习的跨层 Softmax 注意力替代固定权重的残差相加，缓解深层 PreNorm 网络中的信号稀释。">
+                            Replacing fixed additive residual sums with learned softmax attention over earlier layers to avoid depth dilution.
+                        </p>
+                    </div>
+
+                    <div class="nb-slot is-indigo">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="En-grams" data-zh="条件记忆 (En-grams)">En-grams</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="O(1) conditional N-gram memory lookups alongside the backbone so active layers do not waste depth on static recall."
+                           data-zh="与主干网络并行的 O(1) 条件 N-gram 查表记忆，把静态事实检索从活跃计算层里卸载出去。">
+                            O(1) conditional N-gram memory lookups alongside the backbone so active layers do not waste depth on static recall.
+                        </p>
+                    </div>
+
+                    <div class="nb-slot is-indigo">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="KDA" data-zh="Kimi Delta Attention (KDA)">KDA</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Kimi Delta Attention: linear-time delta-rule attention with channel-wise forgetting gates for compact recurrent state."
+                           data-zh="带有细粒度逐通道遗忘门的线性时间 Delta 注意力，用更紧凑的循环状态支撑超长上下文。">
+                            Kimi Delta Attention: linear-time delta-rule attention with channel-wise forgetting gates for compact recurrent state.
+                        </p>
+                    </div>
+
+                    <div class="nb-slot is-indigo">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="DSA" data-zh="DeepSeek 稀疏注意力 (DSA)">DSA</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="DeepSeek Sparse Attention: token-level sparse routing via a lightweight lightning indexer over past context."
+                           data-zh="借助轻量级闪电索引器做 Token 级稀疏路由，只对最相关的历史 Token 计算精细注意力。">
+                            DeepSeek Sparse Attention: token-level sparse routing via a lightweight lightning indexer over past context.
+                        </p>
+                    </div>
+
+                    <div class="nb-slot is-indigo">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="QSA" data-zh="Qwen 稀疏注意力 (QSA)">QSA</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">not yet</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Qwen Sparse Attention: block-level sparse routing that scores pooled micro-blocks of tokens for hardware-friendly long contexts."
+                           data-zh="对池化后的微 Token 块打分并按块稀疏选择，让超长上下文稀疏注意力更贴合硬件访存。">
+                            Qwen Sparse Attention: block-level sparse routing that scores pooled micro-blocks of tokens for hardware-friendly long contexts.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NeonBench story at the bottom -->
+            <section class="mt-20 pt-10 border-t border-border nb-prose max-w-[54rem]">
+                <div class="nb-eyebrow" data-en="Side Project" data-zh="课余项目">Side Project</div>
+                <h2 class="mt-2 text-[1.45rem] font-bold leading-[1.3]"
+                    data-en="NeonBench: how a broken detector got me into LLM architectures"
+                    data-zh="NeonBench：一次探测器故障带来的业余项目">NeonBench: how a broken detector got me into LLM architectures</h2>
+
+                <p data-en="I actually fell down the LLM architecture rabbit hole by accident during the 2026 winter break. I had decided to stay in Beijing to focus on my undergraduate thesis, and things started off great: I had just finished designing and assembling four physics detectors in the lab and was ready to start running experiments."
+                   data-zh="其实我一头扎进 LLM 架构坑里，完全是 2026 年寒假的一次意外。那年寒假我决定留在北京专心赶本科毕业论文，一开始进展很顺：我刚在实验室设计并组装好四台物理探测器，正准备开始做实验。">
+                    I actually fell down the LLM architecture rabbit hole by accident during the 2026 winter break. I had decided to stay in Beijing to focus on my undergraduate thesis, and things started off great: I had just finished designing and assembling four physics detectors in the lab and was ready to start running experiments.
+                </p>
+
+                <p data-en="Then one of the key detectors broke down, and it was not something I could fix myself. To make matters worse, the PCB manufacturer had already closed for Chinese New Year, so replacements had to wait. Suddenly stuck with free time on my hands, I pivoted to something that had fascinated me for a long time: AI and machine learning."
+                   data-zh="结果其中一台核心探测器突然坏了，而且不是我自己能修好的问题。更不巧的是，PCB 厂家刚好放春节假了，替换件只能等着。硬件这边突然卡住，多出一大段空闲时间，我就干脆转向了一直很着迷的方向：AI 和机器学习。">
+                    Then one of the key detectors broke down, and it was not something I could fix myself. To make matters worse, the PCB manufacturer had already closed for Chinese New Year, so replacements had to wait. Suddenly stuck with free time on my hands, I pivoted to something that had fascinated me for a long time: AI and machine learning.
+                </p>
+
+                <p data-en="What started as a temporary pivot turned into &lt;strong class='text-foreground'&gt;NeonBench&lt;/strong&gt;, my playground for testing LLM architecture ideas and intent-state representations under tight parameter budgets. If you want to poke around the experiments or try your own small-scale ablations, the code is up on GitHub."
+                   data-zh="原本只是临时起意的转向，慢慢就演变成了 &lt;strong class='text-foreground'&gt;NeonBench&lt;/strong&gt;：一个用来在紧凑参数预算下测试大语言模型架构想法和意图状态表征的小实验场。如果你也想翻翻代码或者跑些小规模消融实验，仓库就在 GitHub 上。">
+                    What started as a temporary pivot turned into <strong class="text-foreground">NeonBench</strong>, my playground for testing LLM architecture ideas and intent-state representations under tight parameter budgets. If you want to poke around the experiments or try your own small-scale ablations, the code is up on GitHub.
+                </p>
+
+                <div class="mt-6">
+                    <a href="https://github.com/luozichen/NeonBench" target="_blank" rel="noopener"
+                       class="nb-btn" data-en="View NeonBench on GitHub →" data-zh="在 GitHub 查看 NeonBench →">
+                        View NeonBench on GitHub →
                     </a>
                 </div>
             </section>
@@ -151,6 +375,15 @@
             </div>
         </footer>
         <!-- /@footer -->
+    </div>
+
+    <div class="nb-float-bar no-print" id="float-bar" aria-label="Page controls">
+        <a class="nb-float-btn" href="#top" aria-label="Back to top" data-en="↑ Top" data-zh="↑ 顶部">↑ Top</a>
+        <button type="button" class="nb-float-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">中文</button>
+        <button type="button" class="nb-float-btn nb-float-icon" data-fs-toggle onclick="toggleFullscreen()" aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false">
+            <svg class="nb-fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+            <svg class="nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+        </button>
     </div>
 
     <script src="assets/grid-warp.js" defer></script>

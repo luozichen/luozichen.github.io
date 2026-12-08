@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /articles/
+
+Sitemap: https://luozichen.github.io/sitemap.xml

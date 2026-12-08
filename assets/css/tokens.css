@@ -24,10 +24,18 @@
   --danger: 185 28 28;
   --card-blue-fill: rgb(29 78 216 / 0.045);
   --card-blue-line: rgb(29 78 216 / 0.22);
+  --card-emerald-fill: rgb(5 150 105 / 0.045);
+  --card-emerald-line: rgb(5 150 105 / 0.22);
+  --card-emerald-hover: rgb(5 150 105 / 0.5);
+  --head-emerald: rgb(4 120 87 / 0.85);
   --card-amber-fill: rgb(180 83 9 / 0.05);
   --card-amber-line: rgb(180 83 9 / 0.22);
   --card-amber-hover: rgb(180 83 9 / 0.5);
   --head-amber: rgb(180 83 9 / 0.85);
+  --card-indigo-fill: rgb(67 56 202 / 0.045);
+  --card-indigo-line: rgb(67 56 202 / 0.22);
+  --card-indigo-hover: rgb(67 56 202 / 0.5);
+  --head-indigo: rgb(55 48 163 / 0.85);
 
   /* semantic category badge tokens */
   --badge-amber-fg: #92400e;
@@ -67,10 +75,18 @@
 
   --card-blue-fill: rgb(147 180 255 / 0.07);
   --card-blue-line: rgb(147 180 255 / 0.26);
+  --card-emerald-fill: rgb(52 211 153 / 0.06);
+  --card-emerald-line: rgb(52 211 153 / 0.24);
+  --card-emerald-hover: rgb(52 211 153 / 0.5);
+  --head-emerald: rgb(52 211 153 / 0.85);
   --card-amber-fill: rgb(251 191 36 / 0.06);
   --card-amber-line: rgb(251 191 36 / 0.24);
   --card-amber-hover: rgb(251 191 36 / 0.52);
   --head-amber: rgb(251 191 36 / 0.85);
+  --card-indigo-fill: rgb(165 180 252 / 0.07);
+  --card-indigo-line: rgb(165 180 252 / 0.26);
+  --card-indigo-hover: rgb(165 180 252 / 0.52);
+  --head-indigo: rgb(165 180 252 / 0.85);
   --danger: 248 113 113;
 
   --badge-amber-fg: #fcd34d;
@@ -108,10 +124,18 @@
 
     --card-blue-fill: rgb(147 180 255 / 0.07);
     --card-blue-line: rgb(147 180 255 / 0.26);
+    --card-emerald-fill: rgb(52 211 153 / 0.06);
+    --card-emerald-line: rgb(52 211 153 / 0.24);
+    --card-emerald-hover: rgb(52 211 153 / 0.5);
+    --head-emerald: rgb(52 211 153 / 0.85);
     --card-amber-fill: rgb(251 191 36 / 0.06);
     --card-amber-line: rgb(251 191 36 / 0.24);
     --card-amber-hover: rgb(251 191 36 / 0.52);
     --head-amber: rgb(251 191 36 / 0.85);
+    --card-indigo-fill: rgb(165 180 252 / 0.07);
+    --card-indigo-line: rgb(165 180 252 / 0.26);
+    --card-indigo-hover: rgb(165 180 252 / 0.52);
+    --head-indigo: rgb(165 180 252 / 0.85);
     --danger: 248 113 113;
 
     --badge-amber-fg: #fcd34d;

@@ -766,8 +766,17 @@
     color: var(--head-amber);
   }
 
-  /* tinted cards: Basics reads blue, Nuclear Electronics reads amber */
-  .nb-card.is-blue {
+  a.nb-card.is-emerald:hover .nb-card-arrow {
+    color: var(--head-emerald);
+  }
+
+  a.nb-card.is-indigo:hover .nb-card-arrow {
+    color: var(--head-indigo);
+  }
+
+  /* tinted cards & slots by section accent */
+  .nb-card.is-blue,
+  .nb-slot.is-blue {
     background-color: var(--card-blue-fill);
     border-color: var(--card-blue-line);
   }
@@ -776,6 +785,17 @@
     border-color: rgb(var(--accent) / 0.58);
     background-color: var(--card-blue-fill);
     box-shadow: 0 14px 28px -18px rgb(var(--accent) / 0.42);
+  }
+
+  .nb-card.is-emerald,
+  .nb-slot.is-emerald {
+    background-color: var(--card-emerald-fill);
+    border-color: var(--card-emerald-line);
+  }
+
+  .nb-card.is-emerald:hover {
+    border-color: var(--card-emerald-hover);
+    box-shadow: 0 14px 28px -18px rgb(5 150 105 / 0.42);
   }
 
   .nb-card.is-amber,
@@ -789,10 +809,23 @@
     box-shadow: 0 14px 28px -18px rgb(180 83 9 / 0.42);
   }
 
+  .nb-card.is-indigo,
+  .nb-slot.is-indigo {
+    background-color: var(--card-indigo-fill);
+    border-color: var(--card-indigo-line);
+  }
+
+  .nb-card.is-indigo:hover {
+    border-color: var(--card-indigo-hover);
+    box-shadow: 0 14px 28px -18px rgb(67 56 202 / 0.42);
+  }
+
 
   /* section marker: a coloured tick before the heading, so no rule is needed */
   .nb-head-blue::before,
-  .nb-head-amber::before {
+  .nb-head-emerald::before,
+  .nb-head-amber::before,
+  .nb-head-indigo::before {
     content: "";
     display: inline-block;
     width: 9px;
@@ -803,7 +836,9 @@
   }
 
   .nb-head-blue::before { background: rgb(var(--accent) / 0.85); }
+  .nb-head-emerald::before { background: var(--head-emerald); }
   .nb-head-amber::before { background: var(--head-amber); }
+  .nb-head-indigo::before { background: var(--head-indigo); }
 
   /* empty slot on the research hub: a place for the next note */
   .nb-slot {
