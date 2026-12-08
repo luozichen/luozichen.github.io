@@ -97,7 +97,7 @@
                 <a href="#scintillator" class="is-sub" data-en="The scintillator" data-zh="闪烁体">The scintillator</a>
                 <a href="#pmt" class="is-sub" data-en="The photomultiplier tube" data-zh="光电倍增管">The photomultiplier tube</a>
                 <a href="#cabling" class="is-sub" data-en="Cabling and connectors" data-zh="线缆与接头">Cabling and connectors</a>
-                <a href="#signal" class="is-sub" data-en="The signal" data-zh="信号">The signal</a>
+                <a href="#signal" class="is-sub" data-en="Signal types" data-zh="信号类型">Signal types</a>
                 <a href="#part-2" class="is-part" data-en="Part 2 · Signal processing" data-zh="第二部分 · 信号处理">Part 2 · Signal processing</a>
                 <a href="#n625" class="is-sub" data-en="N625 <span class=&quot;nb-toc-desc&quot;>· Fan-in/out</span>" data-zh="N625 <span class=&quot;nb-toc-desc&quot;>· 扇入扇出</span>">N625 <span class="nb-toc-desc">· Fan-in/out</span></a>
                 <a href="#cf8000" class="is-sub" data-en="CF8000 <span class=&quot;nb-toc-desc&quot;>· CF discriminator</span>" data-zh="CF8000 <span class=&quot;nb-toc-desc&quot;>· 恒比甄别</span>">CF8000 <span class="nb-toc-desc">· CF discriminator</span></a>
@@ -118,7 +118,7 @@
                 <a href="#scintillator" class="is-sub" data-en="The scintillator" data-zh="闪烁体">The scintillator</a>
                 <a href="#pmt" class="is-sub" data-en="The photomultiplier tube" data-zh="光电倍增管">The photomultiplier tube</a>
                 <a href="#cabling" class="is-sub" data-en="Cabling and connectors" data-zh="线缆与接头">Cabling and connectors</a>
-                <a href="#signal" class="is-sub" data-en="The signal" data-zh="信号">The signal</a>
+                <a href="#signal" class="is-sub" data-en="Signal types" data-zh="信号类型">Signal types</a>
                 <a href="#part-2" class="is-part" data-en="Part 2 · Signal processing" data-zh="第二部分 · 信号处理">Part 2 · Signal processing</a>
                 <a href="#n625" class="is-sub" data-en="N625 <span class=&quot;nb-toc-desc&quot;>· Fan-in/out</span>" data-zh="N625 <span class=&quot;nb-toc-desc&quot;>· 扇入扇出</span>">N625 <span class="nb-toc-desc">· Fan-in/out</span></a>
                 <a href="#cf8000" class="is-sub" data-en="CF8000 <span class=&quot;nb-toc-desc&quot;>· CF discriminator</span>" data-zh="CF8000 <span class=&quot;nb-toc-desc&quot;>· 恒比甄别</span>">CF8000 <span class="nb-toc-desc">· CF discriminator</span></a>
@@ -1035,14 +1035,71 @@
                     </div>
 
                     <div class="nb-sect" id="signal-card">
-                        <h3 class="nb-anchor" id="signal"><span class="num">04</span><span data-en="The signal" data-zh="信号">The signal</span></h3>
+                        <h3 class="nb-anchor" id="signal"><span class="num">04</span><span data-en="Signal types" data-zh="信号类型">Signal types</span></h3>
+                        <div class="nb-diagram-box" aria-hidden="true">
+                            <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                        <defs>
+                                                            <clipPath id="nb-cp-sig-pmt"><rect class="nb-sig-pmt-clip" x="11" y="20" width="122" height="62"/></clipPath>
+                                                            <clipPath id="nb-cp-sig-nim"><rect class="nb-sig-nim-clip" x="149" y="20" width="120" height="56"/></clipPath>
+                                                        </defs>
+                                                        <!-- Panel titles & baselines -->
+                                                        <text x="12" y="14" opacity="0.84">PMT</text>
+                                                        <text x="132" y="14" text-anchor="end" opacity="0.52" style="font-size:7px">analogue</text>
+                                                        <text x="150" y="14" style="fill:var(--diag-accent)">NIM</text>
+                                                        <text x="268" y="14" text-anchor="end" opacity="0.52" style="font-size:7px">logic</text>
+
+                                                        <text x="12" y="23.5" opacity="0.48" style="font-size:6.5px">0 V</text>
+                                                        <text x="150" y="23.5" opacity="0.48" style="font-size:6.5px">0 V</text>
+                                                        <line x1="12" y1="26" x2="132" y2="26" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
+                                                        <line x1="150" y1="26" x2="268" y2="26" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
+                                                        <line x1="150" y1="68" x2="268" y2="68" stroke="var(--diag-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
+                                                        <text x="150" y="78.5" style="fill:var(--diag-accent);font-size:6.8px" opacity="0.82">−0.8 V</text>
+
+                                                        <!-- Vertical split divider -->
+                                                        <line x1="140" y1="12" x2="140" y2="94" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.28"/>
+
+                                                        <!-- Static resting base (dims cleanly on hover) -->
+                                                        <g class="nb-el-base">
+                                                            <!-- PMT: two smooth negative analogue pulses with same rise time, different heights -->
+                                                            <path d="M12.0 26.0 L14.0 26.0 L16.0 26.0 L18.0 26.0 L20.0 26.0 L22.0 37.7 L24.0 56.0 L26.0 69.3 L28.0 75.3 L30.0 75.4 L32.0 71.6 L34.0 65.8 L36.0 59.4 L38.0 53.1 L40.0 47.4 L42.0 42.6 L44.0 38.7 L46.0 35.5 L48.0 33.1 L50.0 31.2 L52.0 29.8 L54.0 28.8 L56.0 28.0 L58.0 27.4 L60.0 27.0 L62.0 26.7 L64.0 26.5 L66.0 26.4 L68.0 26.2 L70.0 26.2 L72.0 26.1 L74.0 26.1 L76.0 26.1 L78.0 32.1 L80.0 41.6 L82.0 48.5 L84.0 51.7 L86.0 51.7 L88.0 49.7 L90.0 46.7 L92.0 43.3 L94.0 40.1 L96.0 37.1 L98.0 34.6 L100.0 32.6 L102.0 31.0 L104.0 29.7 L106.0 28.7 L108.0 28.0 L110.0 27.4 L112.0 27.0 L114.0 26.7 L116.0 26.5 L118.0 26.4 L120.0 26.3 L122.0 26.2 L124.0 26.1 L126.0 26.1 L128.0 26.1 L130.0 26.0 L132.0 26.0" stroke="currentColor" stroke-width="1.55"/>
+                                                            <circle cx="29" cy="75.6" r="2.1" fill="currentColor" stroke="none" opacity="0.65"/>
+                                                            <circle cx="85" cy="51.8" r="2.1" fill="currentColor" stroke="none" opacity="0.65"/>
+                                                            <!-- NIM: two crisp negative boolean logic pulses hitting exact -0.8 V rail -->
+                                                            <path d="M150 26 H166 V68 H194 V26 H216 V68 H248 V26 H268" stroke="var(--diag-accent)" stroke-width="1.75"/>
+                                                        </g>
+
+                                                        <!-- Hover-animated real-time oscilloscope sweep -->
+                                                        <g class="nb-el-anim nb-sig-pmt-g" clip-path="url(#nb-cp-sig-pmt)">
+                                                            <path d="M12.0 26.0 L14.0 26.0 L16.0 26.0 L18.0 26.0 L20.0 26.0 L22.0 37.7 L24.0 56.0 L26.0 69.3 L28.0 75.3 L30.0 75.4 L32.0 71.6 L34.0 65.8 L36.0 59.4 L38.0 53.1 L40.0 47.4 L42.0 42.6 L44.0 38.7 L46.0 35.5 L48.0 33.1 L50.0 31.2 L52.0 29.8 L54.0 28.8 L56.0 28.0 L58.0 27.4 L60.0 27.0 L62.0 26.7 L64.0 26.5 L66.0 26.4 L68.0 26.2 L70.0 26.2 L72.0 26.1 L74.0 26.1 L76.0 26.1 L78.0 32.1 L80.0 41.6 L82.0 48.5 L84.0 51.7 L86.0 51.7 L88.0 49.7 L90.0 46.7 L92.0 43.3 L94.0 40.1 L96.0 37.1 L98.0 34.6 L100.0 32.6 L102.0 31.0 L104.0 29.7 L106.0 28.7 L108.0 28.0 L110.0 27.4 L112.0 27.0 L114.0 26.7 L116.0 26.5 L118.0 26.4 L120.0 26.3 L122.0 26.2 L124.0 26.1 L126.0 26.1 L128.0 26.1 L130.0 26.0 L132.0 26.0" stroke="currentColor" stroke-width="1.75"/>
+                                                        </g>
+                                                        <circle class="nb-sig-ring1" cx="29" cy="75.6" r="2.6" stroke="currentColor" stroke-width="1.15" fill="none" opacity="0"/>
+                                                        <circle class="nb-sig-ring2" cx="85" cy="51.8" r="2.6" stroke="currentColor" stroke-width="1.15" fill="none" opacity="0"/>
+
+                                                        <g class="nb-el-anim nb-sig-nim-g" clip-path="url(#nb-cp-sig-nim)">
+                                                            <path d="M150 26 H166 V68 H194 V26 H216 V68 H248 V26 H268" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                                        </g>
+                                                        <circle class="nb-sig-nring1" cx="166" cy="26" r="2.6" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+                                                        <circle class="nb-sig-nring2" cx="216" cy="26" r="2.6" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+
+                                                        <!-- Bottom summary labels -->
+                                                        <text x="72" y="94" text-anchor="middle" opacity="0.62" style="font-size:7.2px">variable height</text>
+                                                        <text x="209" y="94" text-anchor="middle" style="fill:var(--diag-accent);font-size:7.2px" opacity="0.88">−16 mA · 50 Ω</text>
+                                                    </svg>
+                        </div>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="PMT pulses" data-zh="PMT 脉冲">PMT pulses</h4>
                         <p data-en="Detector pulses arrive in different shapes, and a general detector suffers from two kinds of timing jitter:" data-zh="探测器脉冲的形状各不相同，一般而言一个探测器存在两类时间抖动：">Detector pulses arrive in different shapes, and a general detector suffers from two kinds of timing jitter:</p>
                         <ol>
                             <li data-en="Pulses rise to different heights. A naive fixed voltage threshold therefore fires early for large pulses, which cross it sooner, and late for small ones." data-zh="脉冲上升的高度不同。若天真地设一个固定电压阈值，大脉冲会更早越过阈值而提早触发，小脉冲则偏晚。">Pulses rise to different heights. A naive fixed voltage threshold therefore fires early for large pulses, which cross it sooner, and late for small ones.</li>
                             <li data-en="Pulses can take different amounts of time to reach their peak." data-zh="脉冲到达峰值所需的时间也可能不同。">Pulses can take different amounts of time to reach their peak.</li>
                         </ol>
                         <p data-en="Both problems can be solved. To define precisely when a signal arrives we use a Constant Fraction Discriminator (CFD): take the pulse height, multiply it by a fraction (0.4 is standard), and record the time at which the waveform crosses that fraction." data-zh="两个问题都能解决。为了精确定义信号到达的时刻，我们使用恒比定时甄别器（CFD）：取脉冲峰值高度乘以一个比例（常用 0.4），记录波形越过该比例高度的准确时刻。">Both problems can be solved. To define precisely when a signal arrives we use a Constant Fraction Discriminator (CFD): take the pulse height, multiply it by a fraction (0.4 is standard), and record the time at which the waveform crosses that fraction.</p>
-                        <p data-en="The second problem, fortunately, does not arise here. Like most scintillators, plastic scintillators have a <em>nearly</em> constant rise time: every pulse takes roughly the same time to reach its peak. This makes the CFD much easier to implement. There is no need to store the whole waveform, find the peak, scale it and analyse it — all of which costs time. If all pulses are assumed to share the same rise time, there is a mathematically equivalent and much faster way to perform CFD." data-zh="幸运的是第二个问题在这里并不存在。与多数闪烁体一样，塑料闪烁体的上升时间是<em>近乎</em>恒定的：每个脉冲到达峰值所需的时间大体相同。这使得 CFD 的实现容易得多——不必保存整条波形再去求峰、按比例缩放并分析，那些都会引入延迟。若假定所有脉冲上升时间相同，就存在数学上等价而快得多的 CFD 实现方式。">The second problem, fortunately, does not arise here. Like most scintillators, plastic scintillators have a <em>nearly</em> constant rise time: every pulse takes roughly the same time to reach its peak. This makes the CFD much easier to implement. There is no need to store the whole waveform, find the peak, scale it and analyse it — all of which costs time. If all pulses are assumed to share the same rise time, there is a mathematically equivalent and much faster way to perform CFD.</p>
+                        <p data-en="The second problem, fortunately, does not arise here. Like most scintillators, plastic scintillators have a <em>nearly</em> constant rise time: every pulse takes roughly the same time to reach its peak. This makes the CFD much easier to implement. There is no need to store the whole waveform, find the peak, scale it and analyse it, all of which costs time. If all pulses are assumed to share the same rise time, there is a mathematically equivalent and much faster way to perform CFD." data-zh="幸运的是第二个问题在这里并不存在。与多数闪烁体一样，塑料闪烁体的上升时间是<em>近乎</em>恒定的：每个脉冲到达峰值所需的时间大体相同。这使得 CFD 的实现容易得多，不必保存整条波形再去求峰、按比例缩放并分析，那些都会引入延迟。若假定所有脉冲上升时间相同，就存在数学上等价而快得多的 CFD 实现方式。">The second problem, fortunately, does not arise here. Like most scintillators, plastic scintillators have a <em>nearly</em> constant rise time: every pulse takes roughly the same time to reach its peak. This makes the CFD much easier to implement. There is no need to store the whole waveform, find the peak, scale it and analyse it, all of which costs time. If all pulses are assumed to share the same rise time, there is a mathematically equivalent and much faster way to perform CFD.</p>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="NIM signals" data-zh="NIM 信号">NIM signals</h4>
+                        <p data-en="NIM (Nuclear Instrumentation Module) pulses are fast current-mode logic signals used for triggers, timing, and coincidence logic, representing a strict boolean state." data-zh="NIM（Nuclear Instrumentation Module，核仪器插件标准）脉冲是一种高速电流型逻辑信号，用于触发、定时和符合逻辑，表示严格的布尔状态。">NIM (Nuclear Instrumentation Module) pulses are fast current-mode logic signals used for triggers, timing, and coincidence logic, representing a strict boolean state.</p>
+                        <p data-en="An active (true) state is defined as a current of −16 mA, while an inactive (false) state is 0 mA. Across the standard $50\,\Omega$ termination, that gives voltage levels of −800 mV (true) and 0 V (false)." data-zh="有效（true）状态定义为 −16 mA 的电流，无效（false）状态为 0 mA。在标准的 $50\,\Omega$ 端接负载下，对应的电压电平为 −800 mV（true）和 0 V（false）。">An active (true) state is defined as a current of −16 mA, while an inactive (false) state is 0 mA. Across the standard $50\,\Omega$ termination, that gives voltage levels of −800 mV (true) and 0 V (false).</p>
+                        <p data-en="In practice, NIM signals are almost always carried over $50\,\Omega$ coaxial cables with LEMO connectors." data-zh="实际实验中，NIM 信号几乎都通过 $50\,\Omega$ 同轴线缆与 LEMO 接头传输。">In practice, NIM signals are almost always carried over $50\,\Omega$ coaxial cables with LEMO connectors.</p>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="ECL signals" data-zh="ECL 信号">ECL signals</h4>
+                        <p data-en="<em>Not yet written.</em>" data-zh="<em>待补充。</em>"><em>Not yet written.</em></p>
                     </div>
                 </section>
 
@@ -1429,10 +1486,10 @@
                         <p data-en="On the rear panel, there is a differential <code>ECL</code> copy of the eight <code>B</code> outputs and a buffered analogue copy (<code>E</code>, LEMO connector) of each channel's input." data-zh="后面板则提供 8 路 <code>B</code> 输出的差分 <code>ECL</code> 版本，以及每一路输入模拟信号的缓冲副本（<code>E</code>，LEMO 接口）。">On the rear panel, there is a differential <code>ECL</code> copy of the eight <code>B</code> outputs and a buffered analogue copy (<code>E</code>, LEMO connector) of each channel's input.</p>
                         <p data-en="Controllable:" data-zh="可调参数：">Controllable:</p>
                         <ol>
+                            <li data-en="<span class=&quot;nb-spec&quot;>Attenuation factor, soldered at 0.4× on this unit.</span>" data-zh="<span class=&quot;nb-spec&quot;>衰减系数，本机上以 0.4× 焊定。</span>"><span class="nb-spec">Attenuation factor, soldered at 0.4× on this unit.</span></li>
+                            <li data-en="<span class=&quot;nb-spec&quot;>Delay of the second copy</span>, chosen from the attenuation factor and pulse rise time (via internal PCB jumpers)." data-zh="<span class=&quot;nb-spec&quot;>第二路的延时</span>，按衰减系数与脉冲上升时间选取（通过内部 PCB 跳线调节）。"><span class="nb-spec">Delay of the second copy</span>, chosen from the attenuation factor and pulse rise time (via internal PCB jumpers).</li>
                             <li data-en="<span class=&quot;nb-spec&quot;>Threshold voltage (<code>TH</code>)</span>, per channel, screwdriver-adjustable on the front panel." data-zh="<span class=&quot;nb-spec&quot;>甄别阈电压（<code>TH</code>）</span>，每通道独立，通过前面板螺丝刀调节。"><span class="nb-spec">Threshold voltage (<code>TH</code>)</span>, per channel, screwdriver-adjustable on the front panel.</li>
                             <li data-en="<span class=&quot;nb-spec&quot;>Pulse width of outputs <code>A</code> and <code>B</code> (<code>TA</code>, <code>TB</code>)</span>, globally screwdriver-adjustable (20–200 ns)." data-zh="<span class=&quot;nb-spec&quot;><code>A</code> 与 <code>B</code> 逻辑输出脉宽（<code>TA</code>、<code>TB</code>）</span>，全局螺丝刀调节（20–200 ns）。"><span class="nb-spec">Pulse width of outputs <code>A</code> and <code>B</code> (<code>TA</code>, <code>TB</code>)</span>, globally screwdriver-adjustable (20–200 ns).</li>
-                            <li data-en="<span class=&quot;nb-spec&quot;>Delay of the second copy</span>, chosen from the attenuation factor and pulse rise time (via internal PCB jumpers)." data-zh="<span class=&quot;nb-spec&quot;>第二路的延时</span>，按衰减系数与脉冲上升时间选取（通过内部 PCB 跳线调节）。"><span class="nb-spec">Delay of the second copy</span>, chosen from the attenuation factor and pulse rise time (via internal PCB jumpers).</li>
-                            <li data-en="<span class=&quot;nb-spec&quot;>Attenuation factor, soldered at 0.4× on this unit.</span>" data-zh="<span class=&quot;nb-spec&quot;>衰减系数，本机上以 0.4× 焊定。</span>"><span class="nb-spec">Attenuation factor, soldered at 0.4× on this unit.</span></li>
                         </ol>
                     </div>
 

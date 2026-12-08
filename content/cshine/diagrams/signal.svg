@@ -1,0 +1,48 @@
+<svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <defs>
+                                <clipPath id="nb-cp-sig-pmt"><rect class="nb-sig-pmt-clip" x="11" y="20" width="122" height="62"/></clipPath>
+                                <clipPath id="nb-cp-sig-nim"><rect class="nb-sig-nim-clip" x="149" y="20" width="120" height="56"/></clipPath>
+                            </defs>
+                            <!-- Panel titles & baselines -->
+                            <text x="12" y="14" opacity="0.84">PMT</text>
+                            <text x="132" y="14" text-anchor="end" opacity="0.52" style="font-size:7px">analogue</text>
+                            <text x="150" y="14" style="fill:var(--diag-accent)">NIM</text>
+                            <text x="268" y="14" text-anchor="end" opacity="0.52" style="font-size:7px">logic</text>
+
+                            <text x="12" y="23.5" opacity="0.48" style="font-size:6.5px">0 V</text>
+                            <text x="150" y="23.5" opacity="0.48" style="font-size:6.5px">0 V</text>
+                            <line x1="12" y1="26" x2="132" y2="26" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
+                            <line x1="150" y1="26" x2="268" y2="26" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
+                            <line x1="150" y1="68" x2="268" y2="68" stroke="var(--diag-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
+                            <text x="150" y="78.5" style="fill:var(--diag-accent);font-size:6.8px" opacity="0.82">−0.8 V</text>
+
+                            <!-- Vertical split divider -->
+                            <line x1="140" y1="12" x2="140" y2="94" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.28"/>
+
+                            <!-- Static resting base (dims cleanly on hover) -->
+                            <g class="nb-el-base">
+                                <!-- PMT: two smooth negative analogue pulses with same rise time, different heights -->
+                                <path d="M12.0 26.0 L14.0 26.0 L16.0 26.0 L18.0 26.0 L20.0 26.0 L22.0 37.7 L24.0 56.0 L26.0 69.3 L28.0 75.3 L30.0 75.4 L32.0 71.6 L34.0 65.8 L36.0 59.4 L38.0 53.1 L40.0 47.4 L42.0 42.6 L44.0 38.7 L46.0 35.5 L48.0 33.1 L50.0 31.2 L52.0 29.8 L54.0 28.8 L56.0 28.0 L58.0 27.4 L60.0 27.0 L62.0 26.7 L64.0 26.5 L66.0 26.4 L68.0 26.2 L70.0 26.2 L72.0 26.1 L74.0 26.1 L76.0 26.1 L78.0 32.1 L80.0 41.6 L82.0 48.5 L84.0 51.7 L86.0 51.7 L88.0 49.7 L90.0 46.7 L92.0 43.3 L94.0 40.1 L96.0 37.1 L98.0 34.6 L100.0 32.6 L102.0 31.0 L104.0 29.7 L106.0 28.7 L108.0 28.0 L110.0 27.4 L112.0 27.0 L114.0 26.7 L116.0 26.5 L118.0 26.4 L120.0 26.3 L122.0 26.2 L124.0 26.1 L126.0 26.1 L128.0 26.1 L130.0 26.0 L132.0 26.0" stroke="currentColor" stroke-width="1.55"/>
+                                <circle cx="29" cy="75.6" r="2.1" fill="currentColor" stroke="none" opacity="0.65"/>
+                                <circle cx="85" cy="51.8" r="2.1" fill="currentColor" stroke="none" opacity="0.65"/>
+                                <!-- NIM: two crisp negative boolean logic pulses hitting exact -0.8 V rail -->
+                                <path d="M150 26 H166 V68 H194 V26 H216 V68 H248 V26 H268" stroke="var(--diag-accent)" stroke-width="1.75"/>
+                            </g>
+
+                            <!-- Hover-animated real-time oscilloscope sweep -->
+                            <g class="nb-el-anim nb-sig-pmt-g" clip-path="url(#nb-cp-sig-pmt)">
+                                <path d="M12.0 26.0 L14.0 26.0 L16.0 26.0 L18.0 26.0 L20.0 26.0 L22.0 37.7 L24.0 56.0 L26.0 69.3 L28.0 75.3 L30.0 75.4 L32.0 71.6 L34.0 65.8 L36.0 59.4 L38.0 53.1 L40.0 47.4 L42.0 42.6 L44.0 38.7 L46.0 35.5 L48.0 33.1 L50.0 31.2 L52.0 29.8 L54.0 28.8 L56.0 28.0 L58.0 27.4 L60.0 27.0 L62.0 26.7 L64.0 26.5 L66.0 26.4 L68.0 26.2 L70.0 26.2 L72.0 26.1 L74.0 26.1 L76.0 26.1 L78.0 32.1 L80.0 41.6 L82.0 48.5 L84.0 51.7 L86.0 51.7 L88.0 49.7 L90.0 46.7 L92.0 43.3 L94.0 40.1 L96.0 37.1 L98.0 34.6 L100.0 32.6 L102.0 31.0 L104.0 29.7 L106.0 28.7 L108.0 28.0 L110.0 27.4 L112.0 27.0 L114.0 26.7 L116.0 26.5 L118.0 26.4 L120.0 26.3 L122.0 26.2 L124.0 26.1 L126.0 26.1 L128.0 26.1 L130.0 26.0 L132.0 26.0" stroke="currentColor" stroke-width="1.75"/>
+                            </g>
+                            <circle class="nb-sig-ring1" cx="29" cy="75.6" r="2.6" stroke="currentColor" stroke-width="1.15" fill="none" opacity="0"/>
+                            <circle class="nb-sig-ring2" cx="85" cy="51.8" r="2.6" stroke="currentColor" stroke-width="1.15" fill="none" opacity="0"/>
+
+                            <g class="nb-el-anim nb-sig-nim-g" clip-path="url(#nb-cp-sig-nim)">
+                                <path d="M150 26 H166 V68 H194 V26 H216 V68 H248 V26 H268" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                            </g>
+                            <circle class="nb-sig-nring1" cx="166" cy="26" r="2.6" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+                            <circle class="nb-sig-nring2" cx="216" cy="26" r="2.6" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+
+                            <!-- Bottom summary labels -->
+                            <text x="72" y="94" text-anchor="middle" opacity="0.62" style="font-size:7.2px">variable height</text>
+                            <text x="209" y="94" text-anchor="middle" style="fill:var(--diag-accent);font-size:7.2px" opacity="0.88">−16 mA · 50 Ω</text>
+                        </svg>
