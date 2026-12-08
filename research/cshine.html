@@ -1699,88 +1699,185 @@
                             <p class="nb-dyn-note" data-en="While an OUT pulse of width WDT is still active, a second valid coincidence (2) is completely ignored and does not extend the pulse. Only after OUT returns to 0 can a new coincidence (3) fire again." data-zh="在脉宽为 WDT 的 OUT 脉冲尚未结束时，第二次满足条件的符合（2）会被完全忽略且不会延长脉宽；只有等 OUT 回到 0 之后，新的符合（3）才能再次触发。">While an OUT pulse of width WDT is still active, a second valid coincidence (2) is completely ignored and does not extend the pulse. Only after OUT returns to 0 can a new coincidence (3) fire again.</p>
                         </div>
                         <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="LIN output and resolution" data-zh="LIN 输出与时间分辨率">LIN output and resolution</h4>
-                        <p data-en="<span class=&quot;nb-spec&quot;>For the <code>LIN</code> output, the pulse width is fixed to either 3 ns or the full duration over which the logic condition is met (selected by jumper J6).</span>" data-zh="<span class=&quot;nb-spec&quot;>对于 <code>LIN</code> 输出，脉宽固定为 3 ns，或等于逻辑条件持续满足的整个时长（由 J6 跳线选择）。</span>"><span class="nb-spec">For the <code>LIN</code> output, the pulse width is fixed to either 3 ns or the full duration over which the logic condition is met (selected by jumper J6).</span></p>
-                        <p data-en="Finally, <span class=&quot;nb-spec&quot;>the coincidence resolution of the N405 is 4.5 ns</span>. For an overlap shorter than 6 ns (the minimum <code>OUT</code> width) but longer than 4.5 ns, <code>LIN</code> can still register the event while <code>OUT</code> cannot." data-zh="最后，<span class=&quot;nb-spec&quot;>N405 的符合分辨率为 4.5 ns</span>。对于短于 6 ns（<code>OUT</code> 最小脉宽）但长于 4.5 ns 的重叠脉冲，<code>LIN</code> 依然能够响应，而 <code>OUT</code> 则无法输出。">Finally, <span class="nb-spec">the coincidence resolution of the N405 is 4.5 ns</span>. For an overlap shorter than 6 ns (the minimum <code>OUT</code> width) but longer than 4.5 ns, <code>LIN</code> can still register the event while <code>OUT</code> cannot.</p>
+                        <p data-en="<span class=&quot;nb-spec&quot;>For the <code>LIN</code> output, jumper J6 chooses between a fixed 3 ns width (J6 removed) and the full duration over which the logic condition is met (J6 inserted).</span>" data-zh="<span class=&quot;nb-spec&quot;>对于 <code>LIN</code> 输出，跳线 J6 可在固定 3 ns 脉宽（拔掉 J6）与逻辑条件持续满足的整个时长（插上 J6）之间切换。</span>"><span class="nb-spec">For the <code>LIN</code> output, jumper J6 chooses between a fixed 3 ns width (J6 removed) and the full duration over which the logic condition is met (J6 inserted).</span></p>
+                        <p data-en="<span class=&quot;nb-spec&quot;>In AND mode, the minimum coincidence overlap is 3 ns</span> (with input pulses at least 3.5 ns FWHM). Even when an overlap is shorter than 6 ns, <code>OUT</code> still triggers and stretches it to <code>WDT</code>, while <code>LIN</code> either tracks the actual overlap (J6 inserted) or outputs a 3 ns pulse (J6 removed)." data-zh="<span class=&quot;nb-spec&quot;>在 AND 模式下，最小符合重叠时间为 3 ns</span>（要求输入脉宽至少 3.5 ns FWHM）。即使重叠时间短于 6 ns，<code>OUT</code> 依然会触发并将其展宽为 <code>WDT</code>，而 <code>LIN</code> 则按实际重叠时长输出（插上 J6）或输出 3 ns 窄脉冲（拔掉 J6）。"><span class="nb-spec">In AND mode, the minimum coincidence overlap is 3 ns</span> (with input pulses at least 3.5 ns FWHM). Even when an overlap is shorter than 6 ns, <code>OUT</code> still triggers and stretches it to <code>WDT</code>, while <code>LIN</code> either tracks the actual overlap (J6 inserted) or outputs a 3 ns pulse (J6 removed).</p>
+                        <p data-en="<span class=&quot;nb-spec&quot;>In OR mode, the double-pulse resolution is 4.5 ns.</span> Because <code>OUT</code> is non-retriggerable with a minimum width of 6 ns, a second pulse arriving ~5 ns after the first lands inside <code>OUT</code>'s <code>WDT</code> and is ignored, whereas <code>LIN</code> can still resolve both." data-zh="<span class=&quot;nb-spec&quot;>在 OR 模式下，双脉冲分辨率为 4.5 ns。</span>由于 <code>OUT</code> 不可重触发且最小脉宽为 6 ns，若第二个脉冲在第一个之后约 5 ns 到达，它会落在 <code>OUT</code> 的 <code>WDT</code> 死时间内而被忽略，而 <code>LIN</code> 依然能将两个脉冲分辨开。"><span class="nb-spec">In OR mode, the double-pulse resolution is 4.5 ns.</span> Because <code>OUT</code> is non-retriggerable with a minimum width of 6 ns, a second pulse arriving ~5 ns after the first lands inside <code>OUT</code>'s <code>WDT</code> and is ignored, whereas <code>LIN</code> can still resolve both.</p>
                         <div class="nb-fig is-amber">
                             <div class="nb-fig-head">
-                                <span class="nb-fig-title" data-en="Figure · LIN (full-overlap J6 mode) vs OUT and the 4.5 ns resolution" data-zh="图示 · LIN（J6 全重叠模式）与 OUT 对比及 4.5 ns 分辨率">Figure · LIN (full-overlap J6 mode) vs OUT and the 4.5 ns resolution</span>
+                                <span class="nb-fig-title" data-en="Figure · LIN vs OUT: AND overlap width and OR double-pulse resolution" data-zh="图示 · LIN 与 OUT 对比：AND 重叠脉宽与 OR 双脉冲分辨">Figure · LIN vs OUT: AND overlap width and OR double-pulse resolution</span>
                                 <span class="nb-fig-cue" data-en="hover to animate" data-zh="悬停播放">hover to animate</span>
                             </div>
-                            <svg viewBox="0 0 460 192" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <defs>
-                                    <clipPath id="nb-cp-n405-lin-scope"><rect class="nb-n405lin-clip" x="69" y="10" width="374" height="168"/></clipPath>
-                                </defs>
-                                <!-- Track labels & NIM 0-V baselines -->
-                                <text x="8" y="36" opacity="0.82" style="font-size:8.2px">IN 1</text>
-                                <text x="8" y="68" opacity="0.82" style="font-size:8.2px">IN 2</text>
-                                <text x="8" y="108" style="fill:var(--fig-accent);font-size:8.2px;font-weight:600">OUT</text>
-                                <text x="8" y="118" opacity="0.55" style="font-size:6.8px">WDT ≥ 6 ns</text>
-                                <text x="8" y="150" style="fill:var(--fig-ok);font-size:8.2px;font-weight:600">LIN</text>
-                                <text x="8" y="160" opacity="0.58" style="font-size:6.8px">J6: overlap</text>
-                                <g stroke-width="0.75" stroke-dasharray="2.5 2.5" opacity="0.25">
-                                    <line x1="70" y1="28" x2="442" y2="28"/>
-                                    <line x1="70" y1="60" x2="442" y2="60"/>
-                                    <line x1="70" y1="100" x2="442" y2="100"/>
-                                    <line x1="70" y1="142" x2="442" y2="142"/>
-                                </g>
-                                <line x1="70" y1="86" x2="442" y2="86" stroke-width="0.7" opacity="0.16"/>
-                                <text x="171" y="18" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.4px">long overlap (&gt; 6 ns)</text>
-                                <text x="329" y="18" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">narrow overlap (~5 ns)</text>
+                            <div class="nb-dyn-tabs" role="tablist" aria-label="N405 LIN vs OUT mode">
+                                <button type="button" class="nb-dyn-tab is-on" data-tab="and" role="tab" aria-selected="true" data-en="AND: overlap ≥ 3 ns" data-zh="AND：重叠 ≥ 3 ns">AND: overlap ≥ 3 ns</button>
+                                <button type="button" class="nb-dyn-tab" data-tab="or" role="tab" aria-selected="false" data-en="OR: 4.5 ns double-pulse" data-zh="OR：4.5 ns 双脉冲">OR: 4.5 ns double-pulse</button>
+                            </div>
 
-                                <!-- Static resting base (dims cleanly on hover) -->
-                                <g class="nb-n405lin-base">
-                                    <!-- Long overlap: 128..214 ; Narrow ~5 ns overlap: 322..336 -->
-                                    <rect x="128" y="24" width="86" height="58" fill="var(--fig-accent)" fill-opacity="0.1" stroke="none"/>
-                                    <rect x="322" y="24" width="14" height="58" fill="var(--fig-ok)" fill-opacity="0.16" stroke="none"/>
-                                    <path d="M70 28 H94 V44 H214 V28 H286 V44 H336 V28 H442" stroke="currentColor" stroke-width="1.45"/>
-                                    <path d="M70 60 H128 V76 H244 V60 H322 V76 H374 V60 H442" stroke="currentColor" stroke-width="1.45"/>
-                                    <!-- Guide lines -->
-                                    <line x1="128" y1="24" x2="128" y2="164" stroke="var(--fig-ok)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.55"/>
-                                    <line x1="214" y1="24" x2="214" y2="164" stroke="var(--fig-ok)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.55"/>
-                                    <line x1="322" y1="24" x2="322" y2="164" stroke="var(--fig-ok)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.62"/>
-                                    <line x1="336" y1="24" x2="336" y2="164" stroke="var(--fig-ok)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.62"/>
-                                    <!-- OUT: fixed WDT on left (128..174), misses narrow ~5 ns overlap on right -->
-                                    <path d="M70 100 H128 V118 H174 V100 H442" stroke="var(--fig-accent)" stroke-width="1.95"/>
-                                    <path d="M325.5 96.5 L332.5 103.5 M332.5 96.5 L325.5 103.5" stroke="var(--fig-danger)" stroke-width="1.5"/>
-                                    <!-- LIN (J6 full overlap): matches entire 128..214 AND catches narrow 322..336 -->
-                                    <path d="M70 142 H128 V160 H214 V142 H322 V160 H336 V142 H442" stroke="var(--fig-ok)" stroke-width="2"/>
-                                    <text x="151" y="130" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.2px">fixed WDT</text>
-                                    <text x="329" y="122" text-anchor="middle" style="fill:var(--fig-danger);font-size:7.3px">missed (&lt; 6 ns)</text>
-                                    <text x="171" y="174" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">tracks full AND overlap</text>
-                                    <text x="329" y="174" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">caught (&gt; 4.5 ns)</text>
-                                </g>
+                            <!-- Tab 1: AND mode (both OUT and LIN fire on overlaps ≥ 3 ns; OUT shapes to WDT, LIN tracks overlap) -->
+                            <div class="nb-dyn-pane is-on" data-pane="and">
+                                <svg viewBox="0 0 460 192" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <defs>
+                                        <clipPath id="nb-cp-n405-lin-and"><rect class="nb-n405lin-clip" x="69" y="10" width="374" height="168"/></clipPath>
+                                    </defs>
+                                    <!-- Track labels & NIM 0-V baselines -->
+                                    <text x="8" y="36" opacity="0.82" style="font-size:8.2px">IN 1</text>
+                                    <text x="8" y="68" opacity="0.82" style="font-size:8.2px">IN 2</text>
+                                    <text x="8" y="108" style="fill:var(--fig-accent);font-size:8.2px;font-weight:600">OUT</text>
+                                    <text x="8" y="118" opacity="0.55" style="font-size:6.8px">WDT ≥ 6 ns</text>
+                                    <text x="8" y="150" style="fill:var(--fig-ok);font-size:8.2px;font-weight:600">LIN</text>
+                                    <text x="8" y="160" opacity="0.58" style="font-size:6.8px">J6 inserted</text>
+                                    <g stroke-width="0.75" stroke-dasharray="2.5 2.5" opacity="0.25">
+                                        <line x1="70" y1="28" x2="442" y2="28"/>
+                                        <line x1="70" y1="60" x2="442" y2="60"/>
+                                        <line x1="70" y1="100" x2="442" y2="100"/>
+                                        <line x1="70" y1="142" x2="442" y2="142"/>
+                                    </g>
+                                    <line x1="70" y1="86" x2="442" y2="86" stroke-width="0.7" opacity="0.16"/>
+                                    <text x="171" y="18" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.4px">wide overlap (&gt; 6 ns)</text>
+                                    <text x="329" y="18" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">narrow overlap (~4 ns ≥ 3 ns)</text>
 
-                                <!-- Hover-animated real-time sweep -->
-                                <g class="nb-n405lin-anim nb-n405lin-scope-g" clip-path="url(#nb-cp-n405-lin-scope)">
-                                    <rect x="128" y="24" width="86" height="58" fill="var(--fig-accent)" fill-opacity="0.15" stroke="none"/>
-                                    <rect x="322" y="24" width="14" height="58" fill="var(--fig-ok)" fill-opacity="0.22" stroke="none"/>
-                                    <path d="M70 28 H94 V44 H214 V28 H286 V44 H336 V28 H442" stroke="currentColor" stroke-width="1.55"/>
-                                    <path d="M70 60 H128 V76 H244 V60 H322 V76 H374 V60 H442" stroke="currentColor" stroke-width="1.55"/>
-                                    <path d="M70 100 H128 V118 H174 V100 H442" stroke="var(--fig-accent)" stroke-width="2.1"/>
-                                    <path d="M70 142 H128 V160 H214 V142 H322 V160 H336 V142 H442" stroke="var(--fig-ok)" stroke-width="2.2"/>
-                                </g>
+                                    <!-- Static resting base (dims cleanly on hover) -->
+                                    <g class="nb-n405lin-base">
+                                        <!-- Wide overlap: 128..214 ; Narrow ~4 ns overlap: 322..336 -->
+                                        <rect x="128" y="24" width="86" height="58" fill="var(--fig-accent)" fill-opacity="0.1" stroke="none"/>
+                                        <rect x="322" y="24" width="14" height="58" fill="var(--fig-ok)" fill-opacity="0.16" stroke="none"/>
+                                        <path d="M70 28 H94 V44 H214 V28 H286 V44 H336 V28 H442" stroke="currentColor" stroke-width="1.45"/>
+                                        <path d="M70 60 H128 V76 H244 V60 H322 V76 H374 V60 H442" stroke="currentColor" stroke-width="1.45"/>
+                                        <!-- Guide lines -->
+                                        <line x1="128" y1="24" x2="128" y2="164" stroke="var(--fig-ok)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.55"/>
+                                        <line x1="214" y1="24" x2="214" y2="164" stroke="var(--fig-ok)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.55"/>
+                                        <line x1="322" y1="24" x2="322" y2="164" stroke="var(--fig-ok)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.62"/>
+                                        <line x1="336" y1="24" x2="336" y2="164" stroke="var(--fig-ok)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.62"/>
+                                        <!-- OUT: fires on BOTH overlaps and shapes each to identical WDT = 46 px (128..174 and 322..368) -->
+                                        <path d="M70 100 H128 V118 H174 V100 H322 V118 H368 V100 H442" stroke="var(--fig-accent)" stroke-width="1.95"/>
+                                        <circle cx="128" cy="100" r="2.4" fill="var(--fig-accent)" stroke="none"/>
+                                        <circle cx="322" cy="100" r="2.4" fill="var(--fig-accent)" stroke="none"/>
+                                        <!-- LIN (J6 inserted): tracks full 128..214 AND narrow 322..336 -->
+                                        <path d="M70 142 H128 V160 H214 V142 H322 V160 H336 V142 H442" stroke="var(--fig-ok)" stroke-width="2"/>
+                                        <text x="151" y="130" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.2px">fixed WDT</text>
+                                        <text x="345" y="130" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.2px">still fires (stretched to WDT)</text>
+                                        <text x="171" y="174" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">tracks full AND overlap</text>
+                                        <text x="329" y="174" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">tracks ~4 ns overlap</text>
+                                    </g>
 
-                                <!-- Animated callouts synced to left and right overlaps -->
-                                <g class="nb-n405lin-anim nb-n405lin-left">
-                                    <line x1="128" y1="24" x2="128" y2="164" stroke="var(--fig-ok)" stroke-width="1" stroke-dasharray="2 2" opacity="0.72"/>
-                                    <line x1="214" y1="24" x2="214" y2="164" stroke="var(--fig-ok)" stroke-width="1" stroke-dasharray="2 2" opacity="0.72"/>
-                                    <text x="151" y="130" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.2px">fixed WDT</text>
-                                    <text x="171" y="174" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">tracks full AND overlap</text>
-                                </g>
+                                    <!-- Hover-animated real-time sweep -->
+                                    <g class="nb-n405lin-anim nb-n405lin-scope-g" clip-path="url(#nb-cp-n405-lin-and)">
+                                        <rect x="128" y="24" width="86" height="58" fill="var(--fig-accent)" fill-opacity="0.15" stroke="none"/>
+                                        <rect x="322" y="24" width="14" height="58" fill="var(--fig-ok)" fill-opacity="0.22" stroke="none"/>
+                                        <path d="M70 28 H94 V44 H214 V28 H286 V44 H336 V28 H442" stroke="currentColor" stroke-width="1.55"/>
+                                        <path d="M70 60 H128 V76 H244 V60 H322 V76 H374 V60 H442" stroke="currentColor" stroke-width="1.55"/>
+                                        <path d="M70 100 H128 V118 H174 V100 H322 V118 H368 V100 H442" stroke="var(--fig-accent)" stroke-width="2.1"/>
+                                        <path d="M70 142 H128 V160 H214 V142 H322 V160 H336 V142 H442" stroke="var(--fig-ok)" stroke-width="2.2"/>
+                                    </g>
 
-                                <g class="nb-n405lin-anim nb-n405lin-right">
-                                    <line x1="322" y1="24" x2="322" y2="164" stroke="var(--fig-ok)" stroke-width="1.1" stroke-dasharray="2 2" opacity="0.82"/>
-                                    <line x1="336" y1="24" x2="336" y2="164" stroke="var(--fig-ok)" stroke-width="1.1" stroke-dasharray="2 2" opacity="0.82"/>
-                                    <path d="M325 96 L333 104 M333 96 L325 104" stroke="var(--fig-danger)" stroke-width="1.75"/>
-                                    <text x="329" y="122" text-anchor="middle" style="fill:var(--fig-danger);font-size:7.3px">missed (&lt; 6 ns)</text>
-                                    <text x="329" y="174" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">caught (&gt; 4.5 ns)</text>
-                                </g>
-                                <circle class="nb-n405lin-ring" cx="322" cy="142" r="3" stroke="var(--fig-ok)" stroke-width="1.3" fill="none"/>
+                                    <!-- Animated callouts synced to left and right overlaps -->
+                                    <g class="nb-n405lin-anim nb-n405lin-left">
+                                        <line x1="128" y1="24" x2="128" y2="164" stroke="var(--fig-ok)" stroke-width="1" stroke-dasharray="2 2" opacity="0.72"/>
+                                        <line x1="214" y1="24" x2="214" y2="164" stroke="var(--fig-ok)" stroke-width="1" stroke-dasharray="2 2" opacity="0.72"/>
+                                        <circle cx="128" cy="100" r="2.6" fill="var(--fig-accent)" stroke="none"/>
+                                        <text x="151" y="130" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.2px">fixed WDT</text>
+                                        <text x="171" y="174" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">tracks full AND overlap</text>
+                                    </g>
 
-                                <path d="M416 183 H440 M436 180.5 L440 183 L436 185.5" stroke-width="0.95" opacity="0.55"/>
-                                <text x="406" y="185.5" opacity="0.6" style="font-size:8px">t</text>
-                            </svg>
-                            <p class="nb-dyn-note" data-en="With jumper J6 set to full-overlap mode, LIN stays active for the exact duration the AND condition holds rather than outputting a fixed WDT. For a narrow overlap between 4.5 ns and 6 ns, LIN still fires while OUT misses it." data-zh="将 J6 跳线设为全重叠模式时，LIN 会在 AND 条件满足的整个期间保持有效，而非输出固定脉宽 WDT。对于 4.5 ns 到 6 ns 之间的窄重叠，LIN 仍能触发，而 OUT 则会漏掉。">With jumper J6 set to full-overlap mode, LIN stays active for the exact duration the AND condition holds rather than outputting a fixed WDT. For a narrow overlap between 4.5 ns and 6 ns, LIN still fires while OUT misses it.</p>
+                                    <g class="nb-n405lin-anim nb-n405lin-right">
+                                        <line x1="322" y1="24" x2="322" y2="164" stroke="var(--fig-ok)" stroke-width="1.1" stroke-dasharray="2 2" opacity="0.82"/>
+                                        <line x1="336" y1="24" x2="336" y2="164" stroke="var(--fig-ok)" stroke-width="1.1" stroke-dasharray="2 2" opacity="0.82"/>
+                                        <circle cx="322" cy="100" r="2.6" fill="var(--fig-accent)" stroke="none"/>
+                                        <text x="345" y="130" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.2px">still fires (stretched to WDT)</text>
+                                        <text x="329" y="174" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">tracks ~4 ns overlap</text>
+                                    </g>
+                                    <circle class="nb-n405lin-ring-out" cx="322" cy="100" r="3" stroke="var(--fig-accent)" stroke-width="1.3" fill="none"/>
+                                    <circle class="nb-n405lin-ring" cx="322" cy="142" r="3" stroke="var(--fig-ok)" stroke-width="1.3" fill="none"/>
+
+                                    <path d="M416 183 H440 M436 180.5 L440 183 L436 185.5" stroke-width="0.95" opacity="0.55"/>
+                                    <text x="406" y="185.5" opacity="0.6" style="font-size:8px">t</text>
+                                </svg>
+                                <p class="nb-dyn-note" data-en="In AND mode (min overlap 3 ns), both OUT and LIN trigger even on a ~4 ns overlap. OUT shapes every coincidence to WDT (≥ 6 ns), while LIN follows the true overlap duration with J6 inserted (or outputs a fixed 3 ns pulse with J6 removed)." data-zh="在 AND 模式（最小重叠 3 ns）下，即使重叠只有约 4 ns，OUT 和 LIN 都会触发。OUT 会把每次符合整形为 WDT（≥ 6 ns），而 LIN 在插上 J6 时跟随真实重叠时长（拔掉 J6 则输出固定 3 ns 脉宽）。">In AND mode (min overlap 3 ns), both OUT and LIN trigger even on a ~4 ns overlap. OUT shapes every coincidence to WDT (≥ 6 ns), while LIN follows the true overlap duration with J6 inserted (or outputs a fixed 3 ns pulse with J6 removed).</p>
+                            </div>
+
+                            <!-- Tab 2: OR mode (4.5 ns double-pulse resolution: LIN resolves pulses ~5 ns apart while OUT ignores the 2nd inside WDT = 6 ns) -->
+                            <div class="nb-dyn-pane" data-pane="or">
+                                <svg viewBox="0 0 460 192" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <defs>
+                                        <clipPath id="nb-cp-n405-lin-or"><rect class="nb-n405lin-clip" x="69" y="10" width="374" height="168"/></clipPath>
+                                    </defs>
+                                    <!-- Track labels & NIM 0-V baselines -->
+                                    <text x="8" y="36" opacity="0.82" style="font-size:8.2px">IN 1</text>
+                                    <text x="8" y="68" opacity="0.82" style="font-size:8.2px">IN 2</text>
+                                    <text x="8" y="108" style="fill:var(--fig-accent);font-size:8.2px;font-weight:600">OUT</text>
+                                    <text x="8" y="118" opacity="0.55" style="font-size:6.8px">WDT = 6 ns</text>
+                                    <text x="8" y="150" style="fill:var(--fig-ok);font-size:8.2px;font-weight:600">LIN</text>
+                                    <text x="8" y="160" opacity="0.58" style="font-size:6.8px">J6 open: 3 ns</text>
+                                    <g stroke-width="0.75" stroke-dasharray="2.5 2.5" opacity="0.25">
+                                        <line x1="70" y1="28" x2="442" y2="28"/>
+                                        <line x1="70" y1="60" x2="442" y2="60"/>
+                                        <line x1="70" y1="100" x2="442" y2="100"/>
+                                        <line x1="70" y1="142" x2="442" y2="142"/>
+                                    </g>
+                                    <line x1="70" y1="86" x2="442" y2="86" stroke-width="0.7" opacity="0.16"/>
+                                    <text x="145" y="17" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">Δt ≈ 5 ns (&gt; 4.5 ns)</text>
+                                    <text x="328" y="17" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.4px">later pulse</text>
+
+                                    <!-- Static resting base (dims cleanly on hover) -->
+                                    <!-- Scale: 1 ns = 14 px. Pulse 1 on IN1: 110..159 (3.5 ns); Pulse 2 on IN2: 180..229 (5 ns later); Pulse 3 on IN1: 304..353 -->
+                                    <g class="nb-n405lin-base">
+                                        <path d="M70 28 H110 V44 H159 V28 H304 V44 H353 V28 H442" stroke="currentColor" stroke-width="1.45"/>
+                                        <path d="M70 60 H180 V76 H229 V60 H442" stroke="currentColor" stroke-width="1.45"/>
+                                        <!-- Guide lines -->
+                                        <line x1="110" y1="24" x2="110" y2="164" stroke="var(--fig-accent)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.58"/>
+                                        <line x1="180" y1="24" x2="180" y2="116" stroke="var(--fig-danger)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.65"/>
+                                        <line x1="180" y1="124" x2="180" y2="164" stroke="var(--fig-ok)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.65"/>
+                                        <line x1="304" y1="24" x2="304" y2="164" stroke="var(--fig-accent)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.58"/>
+                                        <!-- OUT (WDT = 6 ns = 84 px): 110..194 (ignores pulse 2 at 180), then 304..388 -->
+                                        <path d="M70 100 H110 V118 H194 V100 H304 V118 H388 V100 H442" stroke="var(--fig-accent)" stroke-width="1.95"/>
+                                        <circle cx="110" cy="100" r="2.4" fill="var(--fig-accent)" stroke="none"/>
+                                        <path d="M176.5 96.5 L183.5 103.5 M183.5 96.5 L176.5 103.5" stroke="var(--fig-danger)" stroke-width="1.5"/>
+                                        <circle cx="304" cy="100" r="2.4" fill="var(--fig-accent)" stroke="none"/>
+                                        <!-- LIN (J6 removed = 3 ns = 42 px): 110..152, 180..222, 304..346 -->
+                                        <path d="M70 142 H110 V160 H152 V142 H180 V160 H222 V142 H304 V160 H346 V142 H442" stroke="var(--fig-ok)" stroke-width="2"/>
+                                        <text x="148" y="130" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.2px">WDT = 6 ns</text>
+                                        <text x="232" y="130" text-anchor="middle" style="fill:var(--fig-danger);font-size:7.2px">2nd ignored</text>
+                                        <text x="346" y="130" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.2px">fires again</text>
+                                        <text x="166" y="174" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">both resolved (3 ns pulses)</text>
+                                        <text x="325" y="174" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">3 ns</text>
+                                    </g>
+
+                                    <!-- Hover-animated real-time sweep -->
+                                    <g class="nb-n405lin-anim nb-n405lin-scope-g" clip-path="url(#nb-cp-n405-lin-or)">
+                                        <path d="M70 28 H110 V44 H159 V28 H304 V44 H353 V28 H442" stroke="currentColor" stroke-width="1.55"/>
+                                        <path d="M70 60 H180 V76 H229 V60 H442" stroke="currentColor" stroke-width="1.55"/>
+                                        <path d="M70 100 H110 V118 H194 V100 H304 V118 H388 V100 H442" stroke="var(--fig-accent)" stroke-width="2.1"/>
+                                        <path d="M70 142 H110 V160 H152 V142 H180 V160 H222 V142 H304 V160 H346 V142 H442" stroke="var(--fig-ok)" stroke-width="2.2"/>
+                                    </g>
+
+                                    <!-- Animated callouts synced to pulse 1, pulse 2, and pulse 3 -->
+                                    <g class="nb-n405lin-anim nb-n405or-p1">
+                                        <line x1="110" y1="24" x2="110" y2="164" stroke="var(--fig-accent)" stroke-width="1" stroke-dasharray="2 2" opacity="0.72"/>
+                                        <circle cx="110" cy="100" r="2.6" fill="var(--fig-accent)" stroke="none"/>
+                                        <text x="148" y="130" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.2px">WDT = 6 ns</text>
+                                    </g>
+
+                                    <g class="nb-n405lin-anim nb-n405or-p2">
+                                        <line x1="180" y1="24" x2="180" y2="116" stroke="var(--fig-danger)" stroke-width="1.1" stroke-dasharray="2 2" opacity="0.82"/>
+                                        <line x1="180" y1="124" x2="180" y2="164" stroke="var(--fig-ok)" stroke-width="1.1" stroke-dasharray="2 2" opacity="0.82"/>
+                                        <path d="M176 96 L184 104 M184 96 L176 104" stroke="var(--fig-danger)" stroke-width="1.75"/>
+                                        <text x="232" y="130" text-anchor="middle" style="fill:var(--fig-danger);font-size:7.2px">2nd ignored</text>
+                                        <text x="166" y="174" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">both resolved (3 ns pulses)</text>
+                                    </g>
+                                    <circle class="nb-n405or-ring2" cx="180" cy="142" r="3" stroke="var(--fig-ok)" stroke-width="1.3" fill="none"/>
+
+                                    <g class="nb-n405lin-anim nb-n405or-p3">
+                                        <line x1="304" y1="24" x2="304" y2="164" stroke="var(--fig-accent)" stroke-width="1" stroke-dasharray="2 2" opacity="0.72"/>
+                                        <circle cx="304" cy="100" r="2.6" fill="var(--fig-accent)" stroke="none"/>
+                                        <text x="346" y="130" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.2px">fires again</text>
+                                        <text x="325" y="174" text-anchor="middle" style="fill:var(--fig-ok);font-size:7.4px">3 ns</text>
+                                    </g>
+                                    <circle class="nb-n405or-ring3" cx="304" cy="100" r="3" stroke="var(--fig-accent)" stroke-width="1.3" fill="none"/>
+
+                                    <path d="M416 183 H440 M436 180.5 L440 183 L436 185.5" stroke-width="0.95" opacity="0.55"/>
+                                    <text x="406" y="185.5" opacity="0.6" style="font-size:8px">t</text>
+                                </svg>
+                                <p class="nb-dyn-note" data-en="In OR mode (double-pulse resolution 4.5 ns), two pulses arriving ~5 ns apart are both resolved on LIN (shown here with J6 removed for 3 ns output width). On OUT, the second pulse lands inside the non-retriggerable WDT (≥ 6 ns) and is ignored." data-zh="在 OR 模式（双脉冲分辨率 4.5 ns）下，间隔约 5 ns 的两个脉冲在 LIN 上都能被分辨（此处为拔掉 J6 时的 3 ns 脉宽）；而在 OUT 上，第二个脉冲落在不可重触发的 WDT（≥ 6 ns）死时间内而被忽略。">In OR mode (double-pulse resolution 4.5 ns), two pulses arriving ~5 ns apart are both resolved on LIN (shown here with J6 removed for 3 ns output width). On OUT, the second pulse lands inside the non-retriggerable WDT (≥ 6 ns) and is ignored.</p>
+                            </div>
                         </div>
                     </div>
 
