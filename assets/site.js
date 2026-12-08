@@ -52,6 +52,61 @@
     });
 })();
 
+/* Browser fullscreen toggle (shared by top bar & bottom-left floating dock). */
+(function () {
+    var root = document.documentElement;
+    var supported = Boolean(
+        (document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+        (root.requestFullscreen || root.webkitRequestFullscreen)
+    );
+    if (!supported) {
+        root.classList.add('nb-no-fs');
+        window.toggleFullscreen = function () {};
+        return;
+    }
+
+    function isFs() {
+        return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function syncFs() {
+        var on = isFs();
+        root.classList.toggle('is-fullscreen', on);
+        var zh = root.lang === 'zh';
+        var label = zh
+            ? (on ? '\u9000\u51fa\u5168\u5c4f' : '\u8fdb\u5165\u5168\u5c4f')
+            : (on ? 'Exit fullscreen' : 'Enter fullscreen');
+        document.querySelectorAll('[data-fs-toggle]').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(on));
+            b.setAttribute('aria-label', label);
+            b.setAttribute('title', label);
+        });
+    }
+
+    window.toggleFullscreen = function () {
+        try {
+            if (isFs()) {
+                var exit = document.exitFullscreen || document.webkitExitFullscreen;
+                if (exit) {
+                    var res = exit.call(document);
+                    if (res && res.catch) res.catch(function () {});
+                }
+            } else {
+                var req = root.requestFullscreen || root.webkitRequestFullscreen;
+                if (req) {
+                    var res2 = req.call(root);
+                    if (res2 && res2.catch) res2.catch(function () {});
+                }
+            }
+        } catch (e) { /* fullscreen blocked */ }
+    };
+
+    document.addEventListener('fullscreenchange', syncFs);
+    document.addEventListener('webkitfullscreenchange', syncFs);
+    window.addEventListener('nb:langchange', syncFs);
+    syncFs();
+})();
+
 /* Scroll reveal for [.nb-reveal] blocks.
    Reveal on entry, and immediately if an element is already above the viewport:
    a fast scroll or an in-page jump would otherwise leave it invisible for good. */

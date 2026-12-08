@@ -56,6 +56,11 @@
                 </div>
                 <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme"
                         aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+                <button type="button" onclick="toggleFullscreen()" class="nb-fs" data-fs-toggle
+                        aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false">
+                    <svg class="nb-fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+                    <svg class="nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+                </button>
             </div>
         </div>
 
@@ -2011,6 +2016,10 @@
     <div class="nb-float-bar no-print" id="float-bar" aria-label="Page controls">
         <a class="nb-float-btn" href="#top" aria-label="Back to top" data-en="↑ Top" data-zh="↑ 顶部">↑ Top</a>
         <button type="button" class="nb-float-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">中文</button>
+        <button type="button" class="nb-float-btn nb-float-icon" data-fs-toggle onclick="toggleFullscreen()" aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false">
+            <svg class="nb-fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+            <svg class="nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+        </button>
     </div>
 
     <script src="../assets/grid-warp.js" defer></script>

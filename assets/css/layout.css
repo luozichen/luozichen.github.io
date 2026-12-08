@@ -345,6 +345,34 @@
     padding: 0;
   }
 
+  .nb-fs {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    transition: color 0.18s ease;
+  }
+  .nb-fs:hover { color: rgb(var(--fg)); }
+  .nb-fs svg,
+  .nb-float-icon svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+  }
+  .nb-float-btn.nb-float-icon {
+    width: 2.15rem;
+    padding: 0;
+  }
+  [data-fs-toggle] .nb-fs-exit { display: none; }
+  html.is-fullscreen [data-fs-toggle] .nb-fs-enter { display: none; }
+  html.is-fullscreen [data-fs-toggle] .nb-fs-exit { display: block; }
+  html.nb-no-fs [data-fs-toggle] { display: none; }
+
   /* On a phone the six nav items alone are wider than the viewport, which used
      to push the language switch and theme toggle off-screen entirely. Let the bar
      and the nav wrap, and drop the social row. */
