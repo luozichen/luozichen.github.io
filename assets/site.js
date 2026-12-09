@@ -346,6 +346,16 @@
         var PROXIMITY_OPEN_X = 74;   // 54px rail + 20px magnetic approach zone
         var RAIL_EDGE_X = 54;        // instant open once cursor is directly over rail
         var HYSTERESIS_CLOSE_X = 228; // 212px expanded rail + 16px buffer
+        var keepingAcrossNav = false;
+
+        try { sessionStorage.removeItem('nb-rail-keep'); } catch (e) { /* private mode */ }
+        if (root.classList.contains('nb-rail-instant')) {
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    root.classList.remove('nb-rail-instant');
+                });
+            });
+        }
 
         function scheduleOpen(delay) {
             if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
@@ -369,6 +379,15 @@
                 return false;
             }
         }
+
+        // Keep rail expanded across same-site navigation when clicking a nav tab
+        rail.addEventListener('click', function (e) {
+            if (!desktopRailMq.matches || !root.classList.contains('nb-rail-open')) return;
+            var link = e.target && e.target.closest ? e.target.closest('nav a[href]') : null;
+            if (!link || link.target === '_blank') return;
+            keepingAcrossNav = true;
+            try { sessionStorage.setItem('nb-rail-keep', String(Date.now())); } catch (err) { /* private mode */ }
+        });
 
         // Desktop proximity hover: expand when cursor approaches left edge, auto-collapse when away
         addEventListener('pointermove', function (e) {
@@ -402,11 +421,11 @@
         });
 
         document.addEventListener('pointerleave', function () {
-            if (desktopRailMq.matches) scheduleClose(180);
+            if (desktopRailMq.matches && !keepingAcrossNav) scheduleClose(180);
         });
 
         addEventListener('blur', function () {
-            if (desktopRailMq.matches) window.closeRail();
+            if (desktopRailMq.matches && !keepingAcrossNav) window.closeRail();
         });
 
         // Keyboard accessibility: expand on tabbing into rail, collapse when focus leaves

@@ -1,4 +1,4 @@
-<svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<svg viewBox="0 0 280 112" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                             <!-- PMT glass tube envelope -->
                             <rect x="34" y="8" width="212" height="48" rx="6" fill="currentColor" fill-opacity="0.03" stroke-width="1.2"/>
                             <!-- Photocathode -->
@@ -139,4 +139,5 @@
                             <text x="125" y="70" opacity="0.72">R</text>
                             <text x="243" y="94" opacity="0.72">C</text>
                             <text x="8" y="80" opacity="0.78">-HV</text>
+                            <text x="8" y="108" opacity="0.6" style="font-size:6.5px" data-en="* only 5 stages drawn here" data-zh="* 此处仅画出 5 级">* only 5 stages drawn here</text>
                         </svg>

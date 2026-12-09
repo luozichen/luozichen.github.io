@@ -25,6 +25,10 @@
                 document.documentElement.setAttribute('data-lang-pending', '');
                 setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
             }
+            var rk = Number(sessionStorage.getItem('nb-rail-keep') || 0);
+            if (rk && Date.now() - rk < 5000 && matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)').matches) {
+                document.documentElement.classList.add('nb-rail-open', 'nb-rail-instant');
+            }
         } catch (e) { }
     </script>
     <link rel="stylesheet" href="../assets/site.css">
@@ -352,7 +356,7 @@
                     <div class="nb-sect" id="pmt-card">
                         <h3 class="nb-anchor" id="pmt"><span class="num">02</span><span data-en="The photomultiplier tube" data-zh="光电倍增管">The photomultiplier tube</span></h3>
                         <div class="nb-diagram-box" aria-hidden="true">
-                            <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <svg viewBox="0 0 280 112" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <!-- PMT glass tube envelope -->
                                                         <rect x="34" y="8" width="212" height="48" rx="6" fill="currentColor" fill-opacity="0.03" stroke-width="1.2"/>
                                                         <!-- Photocathode -->
@@ -493,6 +497,7 @@
                                                         <text x="125" y="70" opacity="0.72">R</text>
                                                         <text x="243" y="94" opacity="0.72">C</text>
                                                         <text x="8" y="80" opacity="0.78">-HV</text>
+                                                        <text x="8" y="108" opacity="0.6" style="font-size:6.5px" data-en="* only 5 stages drawn here" data-zh="* 此处仅画出 5 级">* only 5 stages drawn here</text>
                                                     </svg>
                         </div>
                         <p data-en="The PMT is what converts the incoming photons into a measurable electric signal." data-zh="PMT 的作用是将入射光子转换为可测量的电信号。">The PMT is what converts the incoming photons into a measurable electric signal.</p>

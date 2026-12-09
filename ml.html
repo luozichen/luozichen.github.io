@@ -26,6 +26,10 @@
                 document.documentElement.setAttribute('data-lang-pending', '');
                 setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
             }
+            var rk = Number(sessionStorage.getItem('nb-rail-keep') || 0);
+            if (rk && Date.now() - rk < 5000 && matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)').matches) {
+                document.documentElement.classList.add('nb-rail-open', 'nb-rail-instant');
+            }
         } catch (e) { }
     </script>
     <link rel="stylesheet" href="assets/site.css">

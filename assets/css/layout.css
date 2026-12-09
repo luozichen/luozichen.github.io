@@ -693,6 +693,11 @@
       pointer-events: none;
       box-shadow: none;
     }
+
+    html.nb-rail-instant .nb-bar,
+    html.nb-rail-instant .nb-bar .nb-rail-lbl {
+      transition: none !important;
+    }
   }
 
   .nb-hero {
