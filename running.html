@@ -35,34 +35,82 @@
 <body class="bg-background text-foreground font-sans min-h-screen">
 
     <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
-        <div class="nb-bar">
+        <div class="nb-mob-bar no-print">
+            <button type="button" class="nb-mob-menu" onclick="toggleRail()" data-rail-toggle aria-label="Open navigation" aria-expanded="false">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
+                <span data-en="Menu" data-zh="导航">Menu</span>
+            </button>
+            <div class="nb-mob-util">
+                <button type="button" class="nb-mob-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">中文</button>
+                <button type="button" onclick="toggleTheme()" class="nb-theme" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+            </div>
+        </div>
+        <div class="nb-rail-scrim no-print" onclick="closeRail()" aria-hidden="true"></div>
+        <aside class="nb-bar no-print" id="nb-rail" aria-label="Site navigation">
+            <div class="nb-rail-top">
+                <button type="button" class="nb-rail-toggle" onclick="toggleRail()" data-rail-toggle aria-label="Expand sidebar" title="Expand sidebar" aria-expanded="false">
+                    <svg class="nb-rail-ico nb-rail-ico-expand" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.25" y="3" width="13.5" height="12" rx="2"/><path d="M6.75 3v12"/><path d="M10 7.25L12 9l-2 1.75"/></svg>
+                    <svg class="nb-rail-ico nb-rail-ico-collapse" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.25" y="3" width="13.5" height="12" rx="2"/><path d="M6.75 3v12"/><path d="M12 7.25L10 9l2 1.75"/></svg>
+                    <span class="nb-rail-lbl" data-en="Collapse" data-zh="收起">Collapse</span>
+                </button>
+            </div>
             <nav>
-                <a href="index.html" data-en="Home" data-zh="主页">Home</a>
-                <a href="research/index.html" data-en="Research" data-zh="科研">Research</a>
-                <a href="notes.html" data-en="Notes" data-zh="笔记">Notes</a>
-                <a href="running.html" data-en="Running" data-zh="跑步" style="color:rgb(var(--fg));font-weight:700">Running</a>
-                <a href="ml.html" data-en="ML" data-zh="机器学习">ML</a>
-                <a href="blog.html" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="index.html">
+                    <svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6.5h-5V21h-5a1 1 0 0 1-1-1v-9.5z"/></svg>
+                    <span class="nb-rail-lbl" data-en="Home" data-zh="主页">Home</span>
+                </a>
+                <a href="research/index.html">
+                    <svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="24" rx="19" ry="7.8"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(-60 24 24)"/><circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none"/></svg>
+                    <span class="nb-rail-lbl" data-en="Research" data-zh="科研">Research</span>
+                </a>
+                <a href="notes.html">
+                    <svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12 C20 10 12 10 7 12 V37 C12 35 20 35 24 37"/><path d="M24 12 C28 10 36 10 41 12 V37 C36 35 28 35 24 37"/><line x1="24" y1="12" x2="24" y2="37"/></svg>
+                    <span class="nb-rail-lbl" data-en="Notes" data-zh="笔记">Notes</span>
+                </a>
+                <a href="running.html" class="is-active" aria-current="page">
+                    <svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="9.5" r="4.2" fill="currentColor" stroke="none"/><path d="M23.9 15.1 Q27.2 14.3 29.1 17.9 L23.2 27.7 Q20.4 28.8 18.8 25.3 Z" fill="currentColor" stroke="none"/><path d="M24.8 16.2 L18.2 17.5 L13.5 22.5" stroke-width="4.2"/><path d="M27.6 17.8 L32.5 21.8 L38 19.8" stroke-width="4.2"/><path d="M22.4 26.8 L30.2 29.2 L33.6 39.2" stroke-width="4.6"/><path d="M19.8 26 L16 33.2 L8.8 35.4" stroke-width="4.6"/></svg>
+                    <span class="nb-rail-lbl" data-en="Running" data-zh="跑步">Running</span>
+                </a>
+                <a href="ml.html">
+                    <svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-opacity="0.65" stroke-width="1.2"><line x1="5" y1="7" x2="12" y2="5"/><line x1="5" y1="7" x2="12" y2="12"/><line x1="5" y1="7" x2="12" y2="19"/><line x1="5" y1="17" x2="12" y2="5"/><line x1="5" y1="17" x2="12" y2="12"/><line x1="5" y1="17" x2="12" y2="19"/><line x1="12" y1="5" x2="19" y2="8"/><line x1="12" y1="5" x2="19" y2="16"/><line x1="12" y1="12" x2="19" y2="8"/><line x1="12" y1="12" x2="19" y2="16"/><line x1="12" y1="19" x2="19" y2="8"/><line x1="12" y1="19" x2="19" y2="16"/></g><circle cx="5" cy="7" r="1.8" fill="rgb(var(--bg))"/><circle cx="5" cy="17" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="5" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="12" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="19" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="8" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="16" r="1.8" fill="rgb(var(--bg))"/></svg>
+                    <span class="nb-rail-lbl" data-en="ML" data-zh="机器学习">ML</span>
+                </a>
+                <a href="blog.html">
+                    <svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 11 L37 21 L32 26 L22 16 Z"/><path d="M22 16 L14 22 L11 37 L26 34 L32 26"/><line x1="11" y1="37" x2="20.6" y2="27.4"/><circle cx="22" cy="26" r="2.2"/><line x1="10" y1="41" x2="38" y2="41"/></svg>
+                    <span class="nb-rail-lbl" data-en="Blog" data-zh="博客">Blog</span>
+                </a>
             </nav>
             <div class="util">
                 <div class="nb-social">
                     <a href="https://github.com/luozichen" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
                     <a href="https://x.com/luozhangzichen" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-                    <a href="https://www.xiaohongshu.com/user/profile/68308c8e000000000a03c72a" target="_blank" rel="noopener" aria-label="小红书" title="小红书"><span class="rn">小红书</span></a>
+                    <a href="https://www.xiaohongshu.com/user/profile/68308c8e000000000a03c72a" target="_blank" rel="noopener" aria-label="小红书" title="小红书"><span class="rn rn-short">红</span><span class="rn rn-full">小红书</span></a>
                 </div>
                 <span class="nb-hr" aria-hidden="true"></span>
-                <div class="nb-lang">
-                    <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
-                    <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+                <div class="nb-rail-controls">
+                    <div class="nb-lang">
+                        <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+                        <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+                    </div>
+                    <div class="nb-rail-actions">
+                        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" data-theme-toggle
+                                aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+                        <button type="button" onclick="toggleFullscreen()" class="nb-fs" data-fs-toggle
+                                aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false">
+                            <svg class="nb-fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+                            <svg class="nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+                        </button>
+                    </div>
                 </div>
-                <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme"
-                        aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
-                <button type="button" onclick="toggleFullscreen()" class="nb-fs" data-fs-toggle
-                        aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false">
-                    <svg class="nb-fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
-                    <svg class="nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
-                </button>
             </div>
+        </aside>
+        <div class="nb-fs-pill no-print" aria-label="Presentation controls">
+            <button type="button" class="nb-fs-pill-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">中文</button>
+            <button type="button" class="nb-fs-pill-btn" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+            <button type="button" class="nb-fs-pill-btn" onclick="toggleFullscreen()" data-fs-toggle aria-label="Exit fullscreen" title="Exit fullscreen" aria-pressed="true">
+                <svg class="nb-fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+                <svg class="nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+            </button>
         </div>
 
         <main class="flex-1 pt-10 pb-12">

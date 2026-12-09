@@ -22,7 +22,6 @@
     function label() {
         const mode = current();
         syncThemeMeta(mode);
-        if (!btn) return;
         const next = mode === 'dark' ? 'light' : 'dark';
         const zh = root.lang === 'zh';
         // NB: do not write data-zh/data-en here - changeLang() would then replace
@@ -30,8 +29,10 @@
         const text = zh
             ? (next === 'dark' ? '切换到深色模式' : '切换到浅色模式')
             : ('Switch to ' + next + ' mode');
-        btn.setAttribute('aria-label', text);
-        btn.setAttribute('title', text);
+        document.querySelectorAll('[data-theme-toggle], #theme-toggle').forEach(function (el) {
+            el.setAttribute('aria-label', text);
+            el.setAttribute('title', text);
+        });
     }
 
     let fadeTimer = null;
@@ -96,6 +97,7 @@
     function syncFs() {
         var on = isFs();
         root.classList.toggle('is-fullscreen', on);
+        if (on && window.closeRail) window.closeRail();
         var zh = root.lang === 'zh';
         var label = zh
             ? (on ? '\u9000\u51fa\u5168\u5c4f' : '\u8fdb\u5165\u5168\u5c4f')
@@ -277,16 +279,58 @@
     });
 })();
 
-/* Back-to-top chip and sticky top-bar scroll behaviour.
-   On desktop the bar stays pinned and gains a subtle shadow once scrolled;
-   on narrow mobile screens (<= 40rem) it auto-hides on scroll-down and
-   slides back in on scroll-up so it does not crowd reading space. */
+/* Collapsible left icon rail (desktop) and slide-over drawer (mobile),
+   plus back-to-top chip and mobile top-bar auto-hide on scroll. */
 (function () {
+    const root = document.documentElement;
+    const rail = document.getElementById('nb-rail');
+    const mobBar = document.querySelector('.nb-mob-bar');
     const t = document.getElementById('totop');
-    const bar = document.querySelector('.nb-bar');
-    if (!t && !bar) return;
 
-    const mobileMq = window.matchMedia('(max-width: 40rem)');
+    function syncRailLabels() {
+        var open = root.classList.contains('nb-rail-open');
+        var zh = root.lang === 'zh';
+        var text = zh
+            ? (open ? '\u6536\u8d77\u4fa7\u8fb9\u680f' : '\u5c55\u5f00\u4fa7\u8fb9\u680f')
+            : (open ? 'Collapse sidebar' : 'Expand sidebar');
+        document.querySelectorAll('[data-rail-toggle]').forEach(function (b) {
+            b.setAttribute('aria-expanded', String(open));
+            b.setAttribute('aria-label', text);
+            b.setAttribute('title', text);
+        });
+    }
+
+    window.closeRail = function () {
+        if (!root.classList.contains('nb-rail-open')) return;
+        root.classList.remove('nb-rail-open');
+        syncRailLabels();
+    };
+
+    window.toggleRail = function () {
+        root.classList.toggle('nb-rail-open');
+        syncRailLabels();
+    };
+
+    if (rail) {
+        document.addEventListener('click', function (e) {
+            if (!root.classList.contains('nb-rail-open')) return;
+            if (e.target && e.target.closest && e.target.closest('#nb-rail, [data-rail-toggle]')) return;
+            window.closeRail();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && root.classList.contains('nb-rail-open')) {
+                window.closeRail();
+            }
+        });
+
+        window.addEventListener('nb:langchange', syncRailLabels);
+        syncRailLabels();
+    }
+
+    if (!t && !mobBar) return;
+
+    const mobileMq = window.matchMedia('(max-width: 47.9375rem)');
     var lastY = window.scrollY;
     var ticking = false;
 
@@ -294,19 +338,19 @@
         ticking = false;
         var y = window.scrollY;
         if (t) t.classList.toggle('on', y > 600);
-        if (bar) {
-            bar.classList.toggle('is-stuck', y > 12);
-            if (mobileMq.matches) {
+        if (mobBar) {
+            mobBar.classList.toggle('is-stuck', y > 12);
+            if (mobileMq.matches && !root.classList.contains('nb-rail-open')) {
                 var dy = y - lastY;
                 if (y <= 60) {
-                    bar.classList.remove('is-hidden');
+                    mobBar.classList.remove('is-hidden');
                 } else if (dy > 6 && y > 96) {
-                    bar.classList.add('is-hidden');
+                    mobBar.classList.add('is-hidden');
                 } else if (dy < -4) {
-                    bar.classList.remove('is-hidden');
+                    mobBar.classList.remove('is-hidden');
                 }
             } else {
-                bar.classList.remove('is-hidden');
+                mobBar.classList.remove('is-hidden');
             }
         }
         lastY = y;
@@ -321,7 +365,7 @@
     addEventListener('scroll', schedule, { passive: true });
     if (mobileMq.addEventListener) {
         mobileMq.addEventListener('change', function () {
-            if (!mobileMq.matches && bar) bar.classList.remove('is-hidden');
+            if (!mobileMq.matches && mobBar) mobBar.classList.remove('is-hidden');
         });
     }
     onScrollFrame();
@@ -555,7 +599,7 @@
 
         for (var i = 0; i < nodes.length; i++) {
             var el = nodes[i];
-            if (el.closest('.nb-bar, .nb-toc, .nb-toc-mobile, footer')) continue;
+            if (el.closest('.nb-bar, .nb-mob-bar, .nb-fs-pill, .nb-toc, .nb-toc-mobile, footer')) continue;
             // If inside an unmatched bilingual fallback block that hides on switch, anchor to its persistent card
             var langBlock = el.closest('[data-lang-block]');
             var target = langBlock ? (langBlock.closest('.nb-sect, .nb-module, section') || langBlock.parentElement) : el;

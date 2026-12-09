@@ -29,7 +29,7 @@ FIGURES_DIR = CSHINE_DIR / "figures"
 SECTIONS_DIR = CSHINE_DIR / "sections"
 
 NAV_KEYS = ("home", "research", "notes", "running", "ml", "blog")
-ACTIVE_ATTR = ' style="color:rgb(var(--fg));font-weight:700"'
+ACTIVE_ATTR = ' class="is-active" aria-current="page"'
 
 
 def render_nav(active: str, prefix: str = "") -> str:
