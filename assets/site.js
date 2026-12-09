@@ -29,9 +29,15 @@
         const text = zh
             ? (next === 'dark' ? '切换到深色模式' : '切换到浅色模式')
             : ('Switch to ' + next + ' mode');
+        const shortLabel = zh
+            ? (next === 'dark' ? '深色模式' : '浅色模式')
+            : (next === 'dark' ? 'Dark mode' : 'Light mode');
         document.querySelectorAll('[data-theme-toggle], #theme-toggle').forEach(function (el) {
             el.setAttribute('aria-label', text);
             el.setAttribute('title', text);
+        });
+        document.querySelectorAll('[data-theme-label]').forEach(function (el) {
+            el.textContent = shortLabel;
         });
     }
 
@@ -102,10 +108,16 @@
         var label = zh
             ? (on ? '\u9000\u51fa\u5168\u5c4f' : '\u8fdb\u5165\u5168\u5c4f')
             : (on ? 'Exit fullscreen' : 'Enter fullscreen');
+        var shortLabel = zh
+            ? (on ? '\u9000\u51fa\u5168\u5c4f' : '\u5168\u5c4f\u663e\u793a')
+            : (on ? 'Exit fullscreen' : 'Fullscreen');
         document.querySelectorAll('[data-fs-toggle]').forEach(function (b) {
             b.setAttribute('aria-pressed', String(on));
             b.setAttribute('aria-label', label);
             b.setAttribute('title', label);
+        });
+        document.querySelectorAll('[data-fs-label]').forEach(function (el) {
+            el.textContent = shortLabel;
         });
     }
 
@@ -279,20 +291,29 @@
     });
 })();
 
-/* Collapsible left icon rail (desktop) and slide-over drawer (mobile),
-   plus back-to-top chip and mobile top-bar auto-hide on scroll. */
+/* Auto-collapsing left icon rail (desktop fine-pointer proximity hover) and
+   tap-triggered slide-over drawer (mobile/touch), plus back-to-top chip. */
 (function () {
     const root = document.documentElement;
     const rail = document.getElementById('nb-rail');
     const mobBar = document.querySelector('.nb-mob-bar');
     const t = document.getElementById('totop');
 
+    const desktopRailMq = window.matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)');
+    var openTimer = 0;
+    var closeTimer = 0;
+
+    function clearTimers() {
+        if (openTimer) { clearTimeout(openTimer); openTimer = 0; }
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
+    }
+
     function syncRailLabels() {
         var open = root.classList.contains('nb-rail-open');
         var zh = root.lang === 'zh';
         var text = zh
-            ? (open ? '\u6536\u8d77\u4fa7\u8fb9\u680f' : '\u5c55\u5f00\u4fa7\u8fb9\u680f')
-            : (open ? 'Collapse sidebar' : 'Expand sidebar');
+            ? (open ? '\u5173\u95ed\u5bfc\u822a' : '\u6253\u5f00\u5bfc\u822a')
+            : (open ? 'Close navigation' : 'Open navigation');
         document.querySelectorAll('[data-rail-toggle]').forEach(function (b) {
             b.setAttribute('aria-expanded', String(open));
             b.setAttribute('aria-label', text);
@@ -300,22 +321,103 @@
         });
     }
 
+    function openRail() {
+        clearTimers();
+        if (root.classList.contains('is-fullscreen') && desktopRailMq.matches) return;
+        if (!root.classList.contains('nb-rail-open')) {
+            root.classList.add('nb-rail-open');
+            syncRailLabels();
+        }
+    }
+
     window.closeRail = function () {
+        clearTimers();
         if (!root.classList.contains('nb-rail-open')) return;
         root.classList.remove('nb-rail-open');
         syncRailLabels();
     };
 
     window.toggleRail = function () {
-        root.classList.toggle('nb-rail-open');
-        syncRailLabels();
+        if (root.classList.contains('nb-rail-open')) window.closeRail();
+        else openRail();
     };
 
     if (rail) {
-        document.addEventListener('click', function (e) {
+        var PROXIMITY_OPEN_X = 74;   // 54px rail + 20px magnetic approach zone
+        var RAIL_EDGE_X = 54;        // instant open once cursor is directly over rail
+        var HYSTERESIS_CLOSE_X = 228; // 212px expanded rail + 16px buffer
+
+        function scheduleOpen(delay) {
+            if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
+            if (root.classList.contains('nb-rail-open')) return;
+            if (delay <= 0) { openRail(); return; }
+            if (openTimer) return;
+            openTimer = setTimeout(openRail, delay);
+        }
+
+        function scheduleClose(delay) {
+            if (openTimer) { clearTimeout(openTimer); openTimer = 0; }
             if (!root.classList.contains('nb-rail-open')) return;
-            if (e.target && e.target.closest && e.target.closest('#nb-rail, [data-rail-toggle]')) return;
-            window.closeRail();
+            if (closeTimer) return;
+            closeTimer = setTimeout(window.closeRail, delay);
+        }
+
+        function hasKeyboardFocus() {
+            try {
+                return Boolean(rail.querySelector(':focus-visible'));
+            } catch (err) {
+                return false;
+            }
+        }
+
+        // Desktop proximity hover: expand when cursor approaches left edge, auto-collapse when away
+        addEventListener('pointermove', function (e) {
+            if (e.pointerType === 'touch' || !desktopRailMq.matches) return;
+            if (root.classList.contains('is-fullscreen')) {
+                window.closeRail();
+                return;
+            }
+            var x = e.clientX;
+            if (x <= RAIL_EDGE_X) {
+                scheduleOpen(0);
+            } else if (x <= PROXIMITY_OPEN_X) {
+                scheduleOpen(55);
+            } else if (x > HYSTERESIS_CLOSE_X) {
+                if (!hasKeyboardFocus()) {
+                    scheduleClose(160);
+                }
+            } else if (root.classList.contains('nb-rail-open')) {
+                // Inside expanded rail + hysteresis zone: keep open
+                if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
+            } else if (openTimer) {
+                // Moved out of approach zone before open delay elapsed
+                clearTimeout(openTimer);
+                openTimer = 0;
+            }
+        }, { passive: true });
+
+        rail.addEventListener('pointerenter', function (e) {
+            if (e.pointerType === 'touch' || !desktopRailMq.matches) return;
+            if (!root.classList.contains('is-fullscreen')) scheduleOpen(0);
+        });
+
+        document.addEventListener('pointerleave', function () {
+            if (desktopRailMq.matches) scheduleClose(180);
+        });
+
+        addEventListener('blur', function () {
+            if (desktopRailMq.matches) window.closeRail();
+        });
+
+        // Keyboard accessibility: expand on tabbing into rail, collapse when focus leaves
+        rail.addEventListener('focusin', function () {
+            if (desktopRailMq.matches && !root.classList.contains('is-fullscreen')) openRail();
+        });
+
+        rail.addEventListener('focusout', function (e) {
+            if (!desktopRailMq.matches) return;
+            if (e.relatedTarget && rail.contains(e.relatedTarget)) return;
+            scheduleClose(120);
         });
 
         document.addEventListener('keydown', function (e) {
@@ -324,13 +426,16 @@
             }
         });
 
+        if (desktopRailMq.addEventListener) {
+            desktopRailMq.addEventListener('change', window.closeRail);
+        }
+
         window.addEventListener('nb:langchange', syncRailLabels);
         syncRailLabels();
     }
 
     if (!t && !mobBar) return;
 
-    const mobileMq = window.matchMedia('(max-width: 47.9375rem)');
     var lastY = window.scrollY;
     var ticking = false;
 
@@ -340,7 +445,7 @@
         if (t) t.classList.toggle('on', y > 600);
         if (mobBar) {
             mobBar.classList.toggle('is-stuck', y > 12);
-            if (mobileMq.matches && !root.classList.contains('nb-rail-open')) {
+            if (!desktopRailMq.matches && !root.classList.contains('nb-rail-open')) {
                 var dy = y - lastY;
                 if (y <= 60) {
                     mobBar.classList.remove('is-hidden');
@@ -363,11 +468,6 @@
     }
 
     addEventListener('scroll', schedule, { passive: true });
-    if (mobileMq.addEventListener) {
-        mobileMq.addEventListener('change', function () {
-            if (!mobileMq.matches && mobBar) mobBar.classList.remove('is-hidden');
-        });
-    }
     onScrollFrame();
 })();
 
