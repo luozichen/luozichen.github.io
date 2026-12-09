@@ -1132,15 +1132,13 @@
     }
 
     function closeModal() {
-        if (!backdrop) return;
-        backdrop.classList.remove('is-open');
-    }
-
-    function lockPanel() {
         sessionToken = null;
         currentPayload = null;
         activeTabId = null;
-        renderPrompt('');
+        if (bodyEl) bodyEl.replaceChildren();
+        if (dialog) dialog.classList.remove('is-wide');
+        if (!backdrop) return;
+        backdrop.classList.remove('is-open');
     }
 
     function renderHeaderActions(unlocked, title) {
@@ -1159,11 +1157,6 @@
                 });
             });
             actionsEl.appendChild(refreshBtn);
-
-            var outBtn = el('button', 'nb-priv-btn', t('Lock', '锁定'));
-            outBtn.type = 'button';
-            outBtn.addEventListener('click', lockPanel);
-            actionsEl.appendChild(outBtn);
         }
 
         var closeBtn = el('button', 'nb-priv-btn', '×');
