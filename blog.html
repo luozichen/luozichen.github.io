@@ -83,6 +83,10 @@
                     <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 11 L37 21 L32 26 L22 16 Z"/><path d="M22 16 L14 22 L11 37 L26 34 L32 26"/><line x1="11" y1="37" x2="20.6" y2="27.4"/><circle cx="22" cy="26" r="2.2"/><line x1="10" y1="41" x2="38" y2="41"/></svg></span>
                     <span class="nb-rail-lbl" data-en="Blog" data-zh="博客">Blog</span>
                 </a>
+                <button type="button" class="nb-rail-item nb-rail-lock" onclick="openPrivatePanel()" aria-label="Zichen only" title="Zichen only">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Zichen only" data-zh="仅子辰">Zichen only</span>
+                </button>
             </nav>
             <div class="util">
                 <div class="nb-rail-group">
@@ -159,11 +163,23 @@
         </main>
 
         <!-- @footer:mt-auto -->
-        <footer class="mt-auto pt-5 pb-10 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[12px] font-mono text-muted">
-            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <footer class="mt-auto pt-5 pb-10 border-t border-border flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[12px] font-mono text-muted">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <button id="revealEmail" class="nb-link bg-transparent border-0 p-0 cursor-pointer"
                         data-en="Email" data-zh="邮箱">Email</button>
                 <span id="emailBox" class="text-primary select-all"></span>
+                <span class="nb-engage" aria-label="Page statistics and like button">
+                    <span class="nb-stat" title="Total site views">
+                        <svg class="nb-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <span data-en="Views" data-zh="浏览">Views</span>
+                        <strong id="siteViewsCount" class="nb-stat-num">—</strong>
+                    </span>
+                    <button id="siteLikeBtn" type="button" class="nb-like" aria-pressed="false">
+                        <svg id="siteLikeIcon" class="nb-stat-icon nb-like-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        <span id="siteLikeLabel" data-en="Like" data-zh="点赞">Like</span>
+                        <strong id="siteLikesCount" class="nb-stat-num">—</strong>
+                    </button>
+                </span>
             </div>
             <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <span class="nb-motto" data-en="Never stop learning. Never stop growing." data-zh="好好学习，天天向上！">Never stop learning. Never stop growing.</span>
