@@ -277,31 +277,54 @@
     });
 })();
 
-/* Back-to-top chip and bottom-left floating bar (shown once top bar leaves viewport). */
+/* Back-to-top chip and sticky top-bar scroll behaviour.
+   On desktop the bar stays pinned and gains a subtle shadow once scrolled;
+   on narrow mobile screens (<= 40rem) it auto-hides on scroll-down and
+   slides back in on scroll-up so it does not crowd reading space. */
 (function () {
     const t = document.getElementById('totop');
-    if (t) {
-        addEventListener('scroll', () => t.classList.toggle('on', scrollY > 600), { passive: true });
-    }
-
-    const fb = document.getElementById('float-bar');
     const bar = document.querySelector('.nb-bar');
-    if (!fb || !bar) return;
+    if (!t && !bar) return;
 
-    function syncFloatBar() {
-        fb.classList.toggle('on', bar.getBoundingClientRect().bottom <= 0);
+    const mobileMq = window.matchMedia('(max-width: 40rem)');
+    var lastY = window.scrollY;
+    var ticking = false;
+
+    function onScrollFrame() {
+        ticking = false;
+        var y = window.scrollY;
+        if (t) t.classList.toggle('on', y > 600);
+        if (bar) {
+            bar.classList.toggle('is-stuck', y > 12);
+            if (mobileMq.matches) {
+                var dy = y - lastY;
+                if (y <= 60) {
+                    bar.classList.remove('is-hidden');
+                } else if (dy > 6 && y > 96) {
+                    bar.classList.add('is-hidden');
+                } else if (dy < -4) {
+                    bar.classList.remove('is-hidden');
+                }
+            } else {
+                bar.classList.remove('is-hidden');
+            }
+        }
+        lastY = y;
     }
 
-    if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                fb.classList.toggle('on', !entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
-            });
-        }, { threshold: 0 });
-        io.observe(bar);
+    function schedule() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(onScrollFrame);
     }
-    addEventListener('scroll', syncFloatBar, { passive: true });
-    syncFloatBar();
+
+    addEventListener('scroll', schedule, { passive: true });
+    if (mobileMq.addEventListener) {
+        mobileMq.addEventListener('change', function () {
+            if (!mobileMq.matches && bar) bar.classList.remove('is-hidden');
+        });
+    }
+    onScrollFrame();
 })();
 
 /* Sidebar & mobile TOC scroll-spy: highlights the active section heading while reading. */
@@ -532,7 +555,7 @@
 
         for (var i = 0; i < nodes.length; i++) {
             var el = nodes[i];
-            if (el.closest('.nb-bar, .nb-toc, .nb-toc-mobile, .nb-float-bar, footer')) continue;
+            if (el.closest('.nb-bar, .nb-toc, .nb-toc-mobile, footer')) continue;
             // If inside an unmatched bilingual fallback block that hides on switch, anchor to its persistent card
             var langBlock = el.closest('[data-lang-block]');
             var target = langBlock ? (langBlock.closest('.nb-sect, .nb-module, section') || langBlock.parentElement) : el;

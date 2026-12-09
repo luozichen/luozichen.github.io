@@ -262,18 +262,31 @@
     text-decoration-color: rgb(var(--accent));
   }
 
-  /* --- home page (atelier) -------------------------------------------------- */
+  /* --- top bar (sticky across all pages) ------------------------------------ */
   .nb-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 2rem;
-    padding: 1.2rem 0;
+    margin-inline: -2rem;
+    padding: 0.95rem 2rem;
+    background-color: rgb(var(--bg) / 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid rgb(var(--border));
     font-size: 0.74rem;
     letter-spacing: 0.09em;
     text-transform: uppercase;
     color: rgb(var(--muted));
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nb-bar.is-stuck {
+    border-bottom-color: rgb(var(--fg) / 0.12);
+    box-shadow: 0 10px 24px -22px rgb(var(--fg) / 0.45);
   }
 
   .nb-bar nav { display: flex; gap: 1.5rem; }
@@ -358,15 +371,10 @@
     transition: color 0.18s ease;
   }
   .nb-fs:hover { color: rgb(var(--fg)); }
-  .nb-fs svg,
-  .nb-float-icon svg {
+  .nb-fs svg {
     display: block;
     width: 14px;
     height: 14px;
-  }
-  .nb-float-btn.nb-float-icon {
-    width: 2.15rem;
-    padding: 0;
   }
   [data-fs-toggle] .nb-fs-exit { display: none; }
   html.is-fullscreen [data-fs-toggle] .nb-fs-enter { display: none; }
@@ -381,6 +389,7 @@
        then put the controls on their own line at the right; before this the nav
        pushed the language switch and theme toggle off the screen entirely. */
     .nb-bar { flex-wrap: wrap; gap: 0.45rem 0; }
+    .nb-bar.is-hidden { transform: translateY(calc(-100% - 1px)); }
     .nb-bar nav { flex: 1 0 100%; flex-wrap: wrap; gap: 0.35rem 1.1rem; }
     .nb-bar .util { margin-left: auto; }
     .nb-social, .nb-hr { display: none; }
@@ -599,6 +608,7 @@
     position: fixed;
     right: 1.5rem;
     bottom: 1.5rem;
+    z-index: 30;
     width: 2.3rem;
     height: 2.3rem;
     border: 1px solid rgb(var(--border));
@@ -618,54 +628,6 @@
   .nb-totop.on { opacity: 1; pointer-events: auto; }
   .nb-totop:hover { color: rgb(var(--accent)); border-color: rgb(var(--accent)); }
 
-  /* Floating bottom-left utility dock shown once the top bar scrolls out of view */
-  .nb-float-bar {
-    position: fixed;
-    left: 1.5rem;
-    bottom: 1.5rem;
-    z-index: 30;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    opacity: 0;
-    transform: translateY(8px);
-    pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-  }
-
-  .nb-float-bar.on {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-
-  .nb-float-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 2.15rem;
-    padding: 0 0.72rem;
-    border: 1px solid rgb(var(--border));
-    border-radius: 999px;
-    background: rgb(var(--bg) / 0.94);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: rgb(var(--muted));
-    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 12px;
-    line-height: 1;
-    text-decoration: none;
-    cursor: pointer;
-    box-shadow: 0 6px 18px -12px rgb(var(--fg) / 0.3);
-    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
-  }
-
-  .nb-float-btn:hover {
-    color: rgb(var(--accent));
-    border-color: rgb(var(--accent) / 0.65);
-    background: rgb(var(--bg));
-  }
-
   @media (max-width: 640px) {
     .nb-bar { font-size: 0.8rem; }
     .nb-hero { padding-top: 2.6rem; }
@@ -679,7 +641,6 @@
     .nb-row-icon { width: 1.65rem; height: 1.65rem; order: -1; }
     .nb-row .nb-eyebrow { font-size: 14px; }
     .nb-sect, .nb-module { margin: 1.6rem 0; padding: 1.15rem 1.05rem 0.8rem; }
-    .nb-float-bar { left: 1rem; bottom: 1rem; }
   }
 
   /* content column: opaque so the grid only shows in the gutters */
@@ -997,7 +958,7 @@
     border: 1px solid rgb(var(--border));
     border-radius: 4px;
     background-color: rgb(var(--bg));
-    scroll-margin-top: 1.8rem;
+    scroll-margin-top: 4.5rem;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
@@ -1163,6 +1124,11 @@ html.nb-leaving .nb-wrap {
   transition: opacity 0.16s ease;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .nb-bar { transition: none; }
+}
+
 @media print {
-  .no-print { display: none !important; }
+  .no-print, .nb-totop { display: none !important; }
+  .nb-bar { position: static; box-shadow: none; }
 }
