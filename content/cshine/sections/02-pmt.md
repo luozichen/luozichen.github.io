@@ -5,6 +5,10 @@ kind: sect
 num: 02
 title_en: The photomultiplier tube
 title_zh: 光电倍增管
+hub_title_en: PMT
+hub_title_zh: 光电倍增管
+hub_desc_en: "How the light becomes electrons, and why the divider chain matters."
+hub_desc_zh: "光如何变成电子，以及分压链为何重要。"
 overview_diagram: pmt
 ---
 

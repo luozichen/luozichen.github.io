@@ -1,5 +1,9 @@
 @import "./css/tokens.css";
-@import "./css/layout.css";
+@import "./css/prose.css";
+@import "./css/rail.css";
+@import "./css/footer.css";
+@import "./css/panel.css";
+@import "./css/components.css";
 @import "./css/diagrams.css";
 
 @tailwind base;

@@ -6,6 +6,8 @@
       "eyebrow_zh": "第一部分",
       "title_en": "The detector unit",
       "title_zh": "探测器模块",
+      "hub_title_en": "The Basics",
+      "hub_title_zh": "基础部分",
       "toc_en": "Part 1 · The detector unit",
       "toc_zh": "第一部分 · 探测器模块",
       "accent": "blue",
@@ -22,6 +24,8 @@
       "eyebrow_zh": "第二部分",
       "title_en": "Signal processing and physical modules",
       "title_zh": "信号处理与电子学模块",
+      "hub_title_en": "Nuclear Electronics",
+      "hub_title_zh": "核电子学",
       "toc_en": "Part 2 · Signal processing",
       "toc_zh": "第二部分 · 信号处理",
       "intro_en": "Module-by-module notes taken while learning the electronics chain, in signal order. Sections without content yet are listed at the end.",
@@ -39,17 +43,25 @@
         {
           "name": "N568E",
           "desc_en": "16-channel preamplifier",
-          "desc_zh": "16 路前置放大器"
+          "desc_zh": "16 路前置放大器",
+          "hub_desc_en": "16-channel preamplifier.",
+          "hub_desc_zh": "16 路前置放大器。",
+          "hub_before": "v785"
         },
         {
           "name": "V775",
           "desc_en": "multievent TDC",
-          "desc_zh": "多事件 TDC"
+          "desc_zh": "多事件 TDC",
+          "hub_desc_en": "CAEN multievent TDC. 35 ps LSB at full scale.",
+          "hub_desc_zh": "CAEN 多事件 TDC。最细量程 35 ps LSB。",
+          "hub_before": "v785"
         },
         {
           "name": "VME8002",
           "desc_en": "VME readout",
-          "desc_zh": "VME 读出"
+          "desc_zh": "VME 读出",
+          "hub_desc_en": "VME readout.",
+          "hub_desc_zh": "VME 读出。"
         }
       ]
     }

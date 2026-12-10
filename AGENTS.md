@@ -8,29 +8,45 @@ Edit the **source files** below, then run `python3 scripts/build.py` (or push to
 
 | What you want to change | Edit here (source of truth) | Built output (do not hand-edit) |
 |---|---|---|
-| CSHINE detector/module notes | `content/cshine/sections/*.md` | `research/cshine.html` |
-| CSHINE section order / TOC / placeholders | `content/cshine/order.json` | `research/cshine.html` |
+| CSHINE detector/module notes | `content/cshine/sections/*.md` | `research/cshine.html`, `research/index.html` |
+| CSHINE section order / TOC / placeholders | `content/cshine/order.json` | `research/cshine.html`, `research/index.html` |
 | Research overview SVGs (shared by hub + notes) | `content/cshine/diagrams/*.svg` | `research/index.html`, `research/cshine.html` |
 | CSHINE mid-prose animated/tabbed figures | `content/cshine/figures/*.html` | `research/cshine.html` |
-| Research hub cards layout | `content/research-index.template.html` | `research/index.html` |
+| Research hub layout | `content/research-index.template.html` | `research/index.html` |
+| ML / LLM architectures hub cards | `content/ml.json` (+ `content/ml.template.html`) | `ml.html` |
 | Notes page PDF list | `content/notes.json` (+ `content/notes.template.html`) | `notes.html` |
 | Running PBs, race results, photos, goals | `content/running.json` (+ `content/running.template.html`) | `running.html` |
-| Shared top navbar & footer (all 7 pages) | `content/partials/nav.html`, `content/partials/footer.html` | Synced across all 7 pages by `scripts/build.py` |
+| Shared `<head>`, nav rail & footer (all 7 pages) | `content/partials/{head-common,nav,footer}.html` | Synced across all 7 pages by `scripts/build.py` |
 | Blog posts | `blog/posts.json` (rendered by `assets/blog.js`) | `blog.html` |
-| Home / ML pages | `index.html`, `ml.html` (nav/footer synced via comment markers) | — |
-| Styles | `assets/css/tokens.css`, `assets/css/layout.css`, `assets/css/diagrams.css` (imported by `assets/input.css`) | `assets/site.css` |
+| Home / Blog pages | `index.html`, `blog.html` (head/nav/footer synced via comment markers) | — |
+| Shared site JavaScript | `assets/js/*.js` | `assets/site.js` (concatenated by `scripts/build.py`) |
+| Styles | `assets/css/{tokens,prose,rail,footer,panel,components,diagrams}.css` (imported by `assets/input.css`) | `assets/site.css` |
+| Sitemap | `SITEMAP_URLS` / `NOTEBOOKS` in `scripts/build.py` | `sitemap.xml` |
 
 ## Build Commands
 
 ```bash
-# 1. Rebuild generated HTML pages & sync shared nav/footer (zero-dependency Python 3)
+# 1. Rebuild JS bundle, generated HTML pages, sitemap & run validation (zero-dependency Python 3)
 python3 scripts/build.py
 
-# 2. Rebuild Tailwind CSS (uses standalone Tailwind v3.4.17 CLI)
+# 2. Validate existing built pages without rewriting
+python3 scripts/build.py --check
+
+# 3. Rebuild Tailwind CSS (uses standalone Tailwind v3.4.17 CLI)
 ~/tools/tw -c tailwind.config.js -i assets/input.css -o assets/site.css --minify
+
+# 4. Local dev server with auto-rebuild on save (HTML, JS, and Tailwind CSS)
+python3 scripts/build.py --watch
 ```
 
-GitHub Actions (`.github/workflows/deploy.yml`) runs both steps automatically on every push to `main`.
+GitHub Actions (`.github/workflows/deploy.yml`) runs steps 1 and 3 automatically on every push to `main`.
+
+## Adding a New Long-Form Notebook
+
+`scripts/build.py` uses a reusable `build_notebook(notebook_dir, output_rel)` engine driven by `NOTEBOOKS`:
+1. Create a folder `content/<slug>/` with `template.html`, `order.json`, `sections/*.md` (and optional `diagrams/*.svg`, `figures/*.html`).
+2. Add `(CONTENT / "<slug>", "<output/path.html>")` to `NOTEBOOKS` in `scripts/build.py`.
+3. Run `python3 scripts/build.py` — the page and `sitemap.xml` update automatically, and `validate_site()` verifies all anchors, links, assets, and SVG IDs.
 
 ## Site Conventions
 

@@ -8,7 +8,6 @@
     <link rel="canonical" href="https://luozichen.github.io/ml.html">
     <title>Zichen Luo | Machine Learning | LLM Architectures</title>
 
-    <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
     <meta name="theme-color" content="#faf9f5">
@@ -32,14 +31,13 @@
             }
         } catch (e) { }
     </script>
-    <link rel="stylesheet" href="assets/site.css">
-    <script src="assets/site.js" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=57ef65a4">
+    <script src="assets/site.js?v=40ffdba2" defer></script>
 </head>
 
 <body class="bg-background text-foreground font-sans min-h-screen">
 
     <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
-        <!-- @nav:ml -->
         <div class="nb-mob-bar no-print">
             <button type="button" class="nb-mob-menu" onclick="toggleRail()" data-rail-toggle aria-label="Open navigation" aria-expanded="false">
                 <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
@@ -131,7 +129,6 @@
                 <svg class="nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
             </button>
         </div>
-        <!-- /@nav -->
 
         <main class="flex-1 pt-10 pb-12">
 
@@ -148,7 +145,6 @@
                 <div class="mt-3 nb-eyebrow" data-en="Ongoing · updated Dec 2026" data-zh="进行中 · 更新于 2026.12">Ongoing · updated Dec 2026</div>
             </div>
 
-            <!-- Section 1: Vanilla Transformer -->
             <section class="mt-14">
                 <h2 class="nb-eyebrow nb-head-blue pb-2"
                     data-en="Vanilla Transformer" data-zh="原始 Transformer">Vanilla Transformer</h2>
@@ -186,13 +182,12 @@
                         <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
                            data-en="Position-wise MLPs, up- and down-projections, and why most of a Transformer's parameters actually live here."
                            data-zh="逐位置多层感知机、升维与降维投影，以及为什么 Transformer 里大多数参数其实都住在这里。">
-                            Position-wise MLPs, up- and down-projections, and why most of a Transformer's parameters actually live here.
+                            Position-wise MLPs, up- and down-projections, and why most of a Transformer&#x27;s parameters actually live here.
                         </p>
                     </div>
                 </div>
             </section>
 
-            <!-- Section 2: More Basics -->
             <section class="mt-16">
                 <h2 class="nb-eyebrow nb-head-emerald pb-2"
                     data-en="More Basics" data-zh="更多基础组件">More Basics</h2>
@@ -260,7 +255,6 @@
                 </div>
             </section>
 
-            <!-- Section 3: Early Modern Techniques -->
             <section class="mt-16">
                 <h2 class="nb-eyebrow nb-head-amber pb-2"
                     data-en="Early Modern Techniques" data-zh="近代演进技术">Early Modern Techniques</h2>
@@ -316,7 +310,6 @@
                 </div>
             </section>
 
-            <!-- Section 4: Frontier Techniques -->
             <section class="mt-16">
                 <h2 class="nb-eyebrow nb-head-indigo pb-2"
                     data-en="Frontier Techniques" data-zh="前沿技术">Frontier Techniques</h2>
@@ -427,7 +420,6 @@
             </section>
         </main>
 
-        <!-- @footer:mt-auto -->
         <footer class="mt-auto pt-5 pb-10 border-t border-border flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[12px] font-mono text-muted">
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <button id="revealEmail" class="nb-link bg-transparent border-0 p-0 cursor-pointer"
@@ -452,7 +444,6 @@
                 <span id="last-updated"></span>
             </div>
         </footer>
-        <!-- /@footer -->
     </div>
 
     <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>

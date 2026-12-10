@@ -1,0 +1,264 @@
+/* Prose, marginal notes, section/module frames, TOC, and links */
+
+@layer components {
+  /* Long-form note body. Matches the front-page bio size (1.12rem). */
+  .nb-prose p {
+    margin: 0.9rem 0;
+    font-size: 1.12rem;
+    line-height: 1.78;
+    color: rgb(var(--fg) / 0.9);
+  }
+
+  .nb-prose p code,
+  .nb-prose li code {
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 0.82em;
+    background-color: rgb(var(--stone-100));
+    border: 1px solid rgb(var(--border));
+    border-radius: 3px;
+    padding: 0.05em 0.3em;
+  }
+
+  .nb-prose ul,
+  .nb-prose ol {
+    margin: 0.85rem 0;
+    padding-left: 1.25rem;
+  }
+
+  .nb-prose ul { list-style: disc; }
+  .nb-prose ol { list-style: decimal; }
+
+  .nb-prose li {
+    margin: 0.45rem 0;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: rgb(var(--fg) / 0.9);
+  }
+
+  .nb-prose li::marker {
+    color: rgb(var(--muted) / 0.8);
+    font-size: 0.85em;
+  }
+
+  .nb-prose em { font-style: italic; }
+  .nb-prose strong { font-weight: 600; }
+  .nb-prose .nb-spec {
+    color: var(--badge-emerald-fg);
+    font-weight: 500;
+  }
+
+  .nb-prose h3 {
+    margin-top: 2rem;
+    margin-bottom: 0.65rem;
+    font-size: 1.42rem;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+  }
+
+  .nb-prose h3 .num {
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 0.84rem;
+    font-weight: 500;
+    margin-right: 0.6rem;
+    vertical-align: 0.14em;
+    color: rgb(var(--accent) / 0.55);
+  }
+
+  /* marginal note */
+  .nb-aside {
+    margin: 1.35rem 0;
+    padding: 0.8rem 1.1rem;
+    border-left: 2px solid rgb(var(--accent) / 0.35);
+    background-color: rgb(var(--stone-100) / 0.7);
+  }
+
+  .nb-aside p {
+    margin: 0;
+    font-size: 1.04rem;
+    color: rgb(var(--muted));
+  }
+
+  /* a section of a note, boxed so the eye can find the boundaries */
+  .nb-sect {
+    margin: 2.4rem 0;
+    padding: 1.5rem 1.55rem 1rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 6px;
+    background-color: rgb(var(--bg));
+  }
+
+  .nb-sect > h3 {
+    margin-top: 0;
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid rgb(var(--stone-200));
+  }
+
+  .nb-sect p:last-child,
+  .nb-sect ol:last-child,
+  .nb-sect ul:last-child { margin-bottom: 0.5rem; }
+
+  /* instrument card: model number + function label */
+  .nb-module {
+    margin: 2.4rem 0;
+    padding: 1.45rem 1.55rem 0.9rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 6px;
+    background-color: rgb(var(--bg));
+  }
+
+  .nb-module .mh {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.65rem;
+    border-bottom: 1px solid rgb(var(--stone-200));
+  }
+
+  .nb-module .mn {
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: rgb(var(--fg));
+  }
+
+  .nb-module .mf {
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-align: right;
+    color: rgb(var(--muted));
+  }
+
+  .nb-module p { font-size: 1.12rem; }
+
+  /* subtle arrival glow on a section/module box after an anchor scroll lands */
+  .nb-arrived {
+    animation: nb-arrive-glow 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* back button at the head of the sidebar */
+  .nb-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.72rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 3px;
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: rgb(var(--muted));
+    text-decoration: none;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .nb-back:hover {
+    border-color: rgb(var(--accent) / 0.5);
+    color: rgb(var(--accent));
+  }
+
+  /* sidebar table of contents */
+  .nb-toc {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .nb-toc a {
+    display: block;
+    padding: 0.18rem 0 0.18rem 0.6rem;
+    border-left: 1px solid transparent;
+    color: rgb(var(--muted));
+    text-decoration: none;
+  }
+
+  .nb-toc a:hover {
+    color: rgb(var(--accent));
+    border-left-color: rgb(var(--accent) / 0.3);
+  }
+
+  .nb-toc a.is-active {
+    color: rgb(var(--accent));
+    border-left-color: rgb(var(--accent));
+    font-weight: 500;
+  }
+
+  .nb-toc a.is-sub {
+    padding-left: 1rem;
+    font-size: 12px;
+  }
+
+  .nb-toc-desc {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.72;
+  }
+
+  .nb-toc a:hover .nb-toc-desc,
+  .nb-toc a.is-active .nb-toc-desc {
+    opacity: 0.88;
+  }
+
+  .nb-toc a.is-part {
+    margin-top: 0.7rem;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: rgb(var(--fg));
+  }
+
+  /* collapsible table of contents on smaller screens */
+  .nb-toc-mobile {
+    border: 1px solid rgb(var(--border));
+    border-radius: 4px;
+    background-color: rgb(var(--surface));
+    padding: 0.65rem 0.9rem;
+  }
+
+  .nb-toc-mobile summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+
+  .nb-toc-mobile summary::-webkit-details-marker { display: none; }
+
+  .nb-toc-mobile summary::after {
+    content: "+";
+    font-size: 13px;
+    line-height: 1;
+    color: rgb(var(--muted));
+  }
+
+  .nb-toc-mobile[open] summary::after { content: "−"; }
+
+  .nb-toc-mobile .nb-toc {
+    margin-top: 0.6rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgb(var(--border));
+  }
+
+  /* one link style across the site */
+  .nb-link {
+    color: rgb(var(--accent));
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--accent) / 0.35);
+    text-underline-offset: 4px;
+  }
+
+  .nb-link:hover {
+    text-decoration-color: rgb(var(--accent));
+  }
+}

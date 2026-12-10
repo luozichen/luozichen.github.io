@@ -1,0 +1,140 @@
+{
+  "sections": [
+    {
+      "title_en": "Vanilla Transformer",
+      "title_zh": "原始 Transformer",
+      "accent": "blue",
+      "items": [
+        {
+          "title_en": "Embedding",
+          "title_zh": "词嵌入",
+          "desc_en": "Turning discrete token IDs into dense vectors, weight tying with the output head, and what lives in embedding space.",
+          "desc_zh": "把离散 Token ID 映射为稠密向量、输入输出权重共享，以及嵌入空间里到底学到了什么。"
+        },
+        {
+          "title_en": "Attention",
+          "title_zh": "注意力机制",
+          "desc_en": "Scaled dot-product self-attention, causal masking, and how multi-head projections let tokens mix information.",
+          "desc_zh": "缩放点积自注意力、因果掩码，以及多头投影如何让不同位置的 Token 交换信息。"
+        },
+        {
+          "title_en": "Feed-Forward Network",
+          "title_zh": "前馈网络",
+          "desc_en": "Position-wise MLPs, up- and down-projections, and why most of a Transformer's parameters actually live here.",
+          "desc_zh": "逐位置多层感知机、升维与降维投影，以及为什么 Transformer 里大多数参数其实都住在这里。"
+        }
+      ]
+    },
+    {
+      "title_en": "More Basics",
+      "title_zh": "更多基础组件",
+      "accent": "emerald",
+      "items": [
+        {
+          "title_en": "Activation Functions",
+          "title_zh": "激活函数",
+          "desc_en": "From ReLU to GELU and SiLU: smooth gradients, dead neurons, and why nonlinearity choices matter at scale.",
+          "desc_zh": "从 ReLU 到 GELU 与 SiLU：平滑梯度、死神经元问题，以及规模扩大后非线性选择带来的差异。"
+        },
+        {
+          "title_en": "SwiGLU",
+          "title_zh": "SwiGLU",
+          "desc_en": "Gated linear units with Swish gating, the 8/3 hidden-width scaling rule, and why they replaced vanilla MLPs.",
+          "desc_zh": "基于 Swish 门控的线性单元、8/3 隐藏层宽度配比，以及它为何取代了标准两层 MLP。"
+        },
+        {
+          "title_en": "MoE",
+          "title_zh": "混合专家 (MoE)",
+          "desc_en": "Sparse Mixture-of-Experts, top-k routing, load balancing, and decoupling total parameters from active FLOPs per token.",
+          "desc_zh": "稀疏混合专家、Top-k 路由、负载均衡，以及把总参数量与单 Token 激活计算量解耦的思路。"
+        },
+        {
+          "title_en": "RoPE",
+          "title_zh": "旋转位置编码 (RoPE)",
+          "desc_en": "Rotary Position Embeddings: encoding relative distance via 2D rotations and scaling out to longer contexts.",
+          "desc_zh": "通过二维旋转直接编码相对位置，以及它如何支撑后续的长上下文外推。"
+        },
+        {
+          "title_en": "MQA vs MHA vs GQA",
+          "title_zh": "MQA、MHA 与 GQA",
+          "desc_en": "Sharing key and value heads across query groups to shrink the KV cache and ease memory-bandwidth bottlenecks.",
+          "desc_zh": "在不同查询头分组之间共享键值头，压低 KV Cache 占用并缓解推理时的显存带宽瓶颈。"
+        }
+      ]
+    },
+    {
+      "title_en": "Early Modern Techniques",
+      "title_zh": "近代演进技术",
+      "accent": "amber",
+      "items": [
+        {
+          "title_en": "MLA",
+          "title_zh": "多头潜在注意力 (MLA)",
+          "desc_en": "Multi-Head Latent Attention: low-rank KV compression with decoupled RoPE to cut KV-cache memory sharply.",
+          "desc_zh": "通过低秩潜在向量压缩键值缓存并配合解耦 RoPE，在不掉点的前提下大幅压缩 KV Cache。"
+        },
+        {
+          "title_en": "Gated Attention",
+          "title_zh": "门控注意力",
+          "desc_en": "Multiplicative gating on attention outputs and heads to filter noise, tame attention sinks, and steady training.",
+          "desc_zh": "在注意力输出或注意力头上引入乘法门控，用来过滤噪声、抑制注意力汇聚并稳定训练。"
+        },
+        {
+          "title_en": "GDN",
+          "title_zh": "门控 DeltaNet (GDN)",
+          "desc_en": "Gated DeltaNet: linear-time recurrent state updates mixing exponential decay gating with the delta rule.",
+          "desc_zh": "线性时间循环状态更新，将指数衰减门控与 Delta 规则结合起来，实现更精准的联想记忆更新。"
+        },
+        {
+          "title_en": "Mamba",
+          "title_zh": "Mamba",
+          "desc_en": "Selective state-space models with input-dependent transitions and hardware-aware parallel scans.",
+          "desc_zh": "带有输入依赖状态转移的选择性状态空间模型，配合硬件友好的并行扫描实现线性复杂度建模。"
+        }
+      ]
+    },
+    {
+      "title_en": "Frontier Techniques",
+      "title_zh": "前沿技术",
+      "accent": "indigo",
+      "items": [
+        {
+          "title_en": "mHC",
+          "title_zh": "流形约束超连接 (mHC)",
+          "desc_en": "Manifold-Constrained Hyper-Connections: widening the residual stream across parallel tracks while keeping routing doubly stochastic.",
+          "desc_zh": "把多通道残差超连接的路由矩阵投影到双随机流形上，在拓宽残差流的同时保住深层训练稳定性。"
+        },
+        {
+          "title_en": "Attention Residual",
+          "title_zh": "注意力残差",
+          "desc_en": "Replacing fixed additive residual sums with learned softmax attention over earlier layers to avoid depth dilution.",
+          "desc_zh": "用可学习的跨层 Softmax 注意力替代固定权重的残差相加，缓解深层 PreNorm 网络中的信号稀释。"
+        },
+        {
+          "title_en": "En-grams",
+          "title_zh": "条件记忆 (En-grams)",
+          "desc_en": "O(1) conditional N-gram memory lookups alongside the backbone so active layers do not waste depth on static recall.",
+          "desc_zh": "与主干网络并行的 O(1) 条件 N-gram 查表记忆，把静态事实检索从活跃计算层里卸载出去。"
+        },
+        {
+          "title_en": "KDA",
+          "title_zh": "Kimi Delta Attention (KDA)",
+          "desc_en": "Kimi Delta Attention: linear-time delta-rule attention with channel-wise forgetting gates for compact recurrent state.",
+          "desc_zh": "带有细粒度逐通道遗忘门的线性时间 Delta 注意力，用更紧凑的循环状态支撑超长上下文。"
+        },
+        {
+          "title_en": "DSA",
+          "title_zh": "DeepSeek 稀疏注意力 (DSA)",
+          "desc_en": "DeepSeek Sparse Attention: token-level sparse routing via a lightweight lightning indexer over past context.",
+          "desc_zh": "借助轻量级闪电索引器做 Token 级稀疏路由，只对最相关的历史 Token 计算精细注意力。"
+        },
+        {
+          "title_en": "QSA",
+          "title_zh": "Qwen 稀疏注意力 (QSA)",
+          "desc_en": "Qwen Sparse Attention: block-level sparse routing that scores pooled micro-blocks of tokens for hardware-friendly long contexts.",
+          "desc_zh": "对池化后的微 Token 块打分并按块稀疏选择，让超长上下文稀疏注意力更贴合硬件访存。"
+        }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,10 @@ kind: sect
 num: 01
 title_en: The scintillator
 title_zh: 闪烁体
+hub_title_en: Scintillator
+hub_title_zh: 闪烁体
+hub_desc_en: "Light from a recoil proton: the plastic, the wrapping, and what comes out."
+hub_desc_zh: "反冲质子产生的光：塑料、包装，以及最终出来什么。"
 overview_diagram: scintillator
 ---
 

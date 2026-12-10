@@ -11,9 +11,12 @@ module.exports = {
     "./*.html",
     "./notes/**/*.html",
     "./research/**/*.html",
+    "./ml/**/*.html",
     "./content/**/*.html",
+    "./content/**/*.json",
     "./scripts/*.py",
     "./assets/*.js",
+    "./assets/js/*.js",
     "./blog/*.json",
   ],
   theme: {

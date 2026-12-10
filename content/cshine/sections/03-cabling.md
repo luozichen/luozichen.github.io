@@ -5,6 +5,10 @@ kind: sect
 num: 03
 title_en: Cabling and connectors
 title_zh: 线缆与接头
+hub_title_en: Wire
+hub_title_zh: 线缆
+hub_desc_en: "HV and signal cabling: SHV, LEMO, first-break-last-make."
+hub_desc_zh: "高压与信号线缆：SHV、LEMO、先断后通。"
 overview_diagram: cabling
 ---
 

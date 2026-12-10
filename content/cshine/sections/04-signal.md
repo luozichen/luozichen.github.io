@@ -5,6 +5,8 @@ kind: sect
 num: 04
 title_en: Signal types
 title_zh: 信号类型
+hub_desc_en: "Analogue PMT pulses, fast NIM logic (−16 mA / −0.8 V), and ECL."
+hub_desc_zh: "模拟 PMT 脉冲、快 NIM 逻辑信号（−16 mA / −0.8 V）与 ECL。"
 overview_diagram: signal
 ---
 
