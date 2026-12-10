@@ -1,8 +1,151 @@
-/* Blog feed, filtering, and lightbox logic for blog.html */
+/* Blog feed, filtering, likes, and lightbox logic for blog.html */
+const BLOG_API_BASE = 'https://luozichen.pythonanywhere.com';
+const BLOG_API_TIMEOUT_MS = 12000;
 let allPosts = [];
 let activeCategory = 'All';
 let activeTag = null;
 let highlightedPostId = null;
+
+let postLikeCounts = {};
+let postLikedSet = new Set();
+let serverConfirmedPostLikes = new Set();
+let pendingPostLikes = new Set();
+
+try {
+    const cachedCounts = JSON.parse(localStorage.getItem('nb_post_likes_cache') || '{}');
+    if (cachedCounts && typeof cachedCounts === 'object') postLikeCounts = cachedCounts;
+    const cachedLiked = JSON.parse(localStorage.getItem('nb_post_liked_ids') || '[]');
+    if (Array.isArray(cachedLiked)) postLikedSet = new Set(cachedLiked);
+} catch (e) { /* private mode */ }
+
+function savePostLikesCache() {
+    try {
+        localStorage.setItem('nb_post_likes_cache', JSON.stringify(postLikeCounts));
+        localStorage.setItem('nb_post_liked_ids', JSON.stringify(Array.from(postLikedSet)));
+    } catch (e) { /* private mode */ }
+}
+
+function fetchBlogJson(url, options) {
+    if (typeof AbortController === 'undefined') return fetch(url, options);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), BLOG_API_TIMEOUT_MS);
+    const opts = Object.assign({}, options, { signal: ctrl.signal });
+    return fetch(url, opts).finally(() => clearTimeout(timer));
+}
+
+function createHeartSvg() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'nb-stat-icon nb-like-icon');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.9');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z');
+    svg.appendChild(path);
+    return svg;
+}
+
+function paintPostLikeButton(btn, postId, lang) {
+    const liked = postLikedSet.has(postId);
+    const pending = pendingPostLikes.has(postId);
+    const baseCount = typeof postLikeCounts[postId] === 'number' && isFinite(postLikeCounts[postId])
+        ? postLikeCounts[postId]
+        : 0;
+    const displayCount = pending ? baseCount + 1 : baseCount;
+
+    btn.classList.toggle('is-liked', liked);
+    btn.setAttribute('aria-pressed', String(liked));
+    const lblText = lang === 'zh' ? (liked ? '已赞' : '点赞') : (liked ? 'Liked' : 'Like');
+    btn.setAttribute('aria-label', lblText);
+
+    const lblEl = btn.querySelector('.nb-post-like-lbl');
+    if (lblEl) lblEl.textContent = lblText;
+
+    const numEl = btn.querySelector('.nb-stat-num');
+    if (numEl) {
+        if (displayCount > 0) {
+            numEl.textContent = displayCount.toLocaleString();
+            numEl.hidden = false;
+        } else {
+            numEl.textContent = '';
+            numEl.hidden = true;
+        }
+    }
+}
+
+function syncAllPostLikeButtons() {
+    const lang = currentLang();
+    document.querySelectorAll('button.nb-post-like[data-post-id]').forEach(btn => {
+        const pid = btn.getAttribute('data-post-id');
+        if (pid) paintPostLikeButton(btn, pid, lang);
+    });
+}
+
+function loadPostLikes() {
+    fetchBlogJson(BLOG_API_BASE + '/api/posts/likes', { method: 'GET' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => {
+            if (!d || typeof d !== 'object') return;
+            if (d.counts && typeof d.counts === 'object') {
+                postLikeCounts = Object.assign({}, d.counts);
+            }
+            if (Array.isArray(d.liked)) {
+                d.liked.forEach(pid => {
+                    if (isSafePostId(pid)) {
+                        serverConfirmedPostLikes.add(pid);
+                        postLikedSet.add(pid);
+                    }
+                });
+            }
+            savePostLikesCache();
+            syncAllPostLikeButtons();
+        })
+        .catch(() => { /* backend offline */ });
+}
+
+function handlePostLikeClick(postId, btn) {
+    btn.classList.remove('is-pop');
+    void btn.offsetWidth;
+    btn.classList.add('is-pop');
+    setTimeout(() => btn.classList.remove('is-pop'), 220);
+
+    if (postLikedSet.has(postId) || pendingPostLikes.has(postId)) return;
+
+    pendingPostLikes.add(postId);
+    postLikedSet.add(postId);
+    paintPostLikeButton(btn, postId, currentLang());
+
+    fetchBlogJson(BLOG_API_BASE + '/api/posts/like', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ post_id: postId })
+    })
+        .then(r => {
+            if (!r.ok) throw new Error('post like failed');
+            return r.json().catch(() => ({}));
+        })
+        .then(d => {
+            pendingPostLikes.delete(postId);
+            serverConfirmedPostLikes.add(postId);
+            if (d && typeof d.likes === 'number' && isFinite(d.likes)) {
+                postLikeCounts[postId] = d.likes;
+            }
+            savePostLikesCache();
+            syncAllPostLikeButtons();
+        })
+        .catch(() => {
+            pendingPostLikes.delete(postId);
+            if (!serverConfirmedPostLikes.has(postId)) {
+                postLikedSet.delete(postId);
+            }
+            syncAllPostLikeButtons();
+        });
+}
 
 function currentLang() {
     if (document.documentElement.lang === 'zh') return 'zh';
@@ -232,21 +375,46 @@ function renderTimeline() {
             postEl.appendChild(imgWrap);
         }
 
-        // Clickable tags
-        if (Array.isArray(post.tags) && post.tags.length > 0) {
-            const tagsWrap = document.createElement('div');
-            tagsWrap.className = 'flex flex-wrap gap-1.5 pt-1';
-            post.tags.forEach(tag => {
-                const tagBtn = document.createElement('button');
-                tagBtn.type = 'button';
-                const isSelected = activeTag === tag;
-                tagBtn.className = isSelected ? 'nb-tag is-on' : 'nb-tag';
-                tagBtn.setAttribute('aria-pressed', String(isSelected));
-                tagBtn.textContent = '#' + tag;
-                tagBtn.addEventListener('click', () => filterByTag(isSelected ? null : tag));
-                tagsWrap.appendChild(tagBtn);
-            });
-            postEl.appendChild(tagsWrap);
+        // Post footer row: clickable tags + per-post like button
+        const hasTags = Array.isArray(post.tags) && post.tags.length > 0;
+        if (hasTags || validId) {
+            const footRow = document.createElement('div');
+            footRow.className = 'nb-post-foot';
+
+            if (hasTags) {
+                const tagsWrap = document.createElement('div');
+                tagsWrap.className = 'flex flex-wrap gap-1.5';
+                post.tags.forEach(tag => {
+                    const tagBtn = document.createElement('button');
+                    tagBtn.type = 'button';
+                    const isSelected = activeTag === tag;
+                    tagBtn.className = isSelected ? 'nb-tag is-on' : 'nb-tag';
+                    tagBtn.setAttribute('aria-pressed', String(isSelected));
+                    tagBtn.textContent = '#' + tag;
+                    tagBtn.addEventListener('click', () => filterByTag(isSelected ? null : tag));
+                    tagsWrap.appendChild(tagBtn);
+                });
+                footRow.appendChild(tagsWrap);
+            }
+
+            if (validId) {
+                const likeBtn = document.createElement('button');
+                likeBtn.type = 'button';
+                likeBtn.className = 'nb-like nb-post-like';
+                likeBtn.setAttribute('data-post-id', validId);
+                likeBtn.appendChild(createHeartSvg());
+                const lblSpan = document.createElement('span');
+                lblSpan.className = 'nb-post-like-lbl';
+                likeBtn.appendChild(lblSpan);
+                const numStrong = document.createElement('strong');
+                numStrong.className = 'nb-stat-num';
+                likeBtn.appendChild(numStrong);
+                paintPostLikeButton(likeBtn, validId, lang);
+                likeBtn.addEventListener('click', () => handlePostLikeClick(validId, likeBtn));
+                footRow.appendChild(likeBtn);
+            }
+
+            postEl.appendChild(footRow);
         }
 
         frag.appendChild(postEl);
@@ -369,3 +537,4 @@ window.addEventListener('nb:langchange', () => {
 });
 
 loadFeed();
+loadPostLikes();

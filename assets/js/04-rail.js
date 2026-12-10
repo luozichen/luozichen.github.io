@@ -55,13 +55,22 @@
         var HYSTERESIS_CLOSE_X = 228; // 212px expanded rail + 16px buffer
         var keepingAcrossNav = false;
 
-        try { sessionStorage.removeItem('nb-rail-keep'); } catch (e) { /* private mode */ }
-        if (root.classList.contains('nb-rail-instant')) {
-            requestAnimationFrame(function () {
+        function consumeRailKeep() {
+            try { sessionStorage.removeItem('nb-rail-keep'); } catch (e) { /* private mode */ }
+            if (root.classList.contains('nb-rail-instant')) {
                 requestAnimationFrame(function () {
-                    root.classList.remove('nb-rail-instant');
+                    requestAnimationFrame(function () {
+                        root.classList.remove('nb-rail-instant');
+                    });
                 });
-            });
+            }
+            syncRailLabels();
+        }
+
+        if (document.prerendering) {
+            document.addEventListener('prerenderingchange', consumeRailKeep, { once: true });
+        } else {
+            consumeRailKeep();
         }
 
         function scheduleOpen(delay) {

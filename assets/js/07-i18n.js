@@ -182,7 +182,13 @@
         window.changeLang(next);
     };
 
-    var preferred = 'en';
-    try { preferred = localStorage.getItem('preferred-lang') || 'en'; } catch (e) { /* private mode */ }
-    applyLang(preferred);
+    function syncSavedLang() {
+        var preferred = 'en';
+        try { preferred = localStorage.getItem('preferred-lang') || 'en'; } catch (e) { /* private mode */ }
+        applyLang(preferred);
+    }
+    syncSavedLang();
+    if (document.prerendering) {
+        document.addEventListener('prerenderingchange', syncSavedLang, { once: true });
+    }
 })();

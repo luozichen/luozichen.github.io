@@ -97,3 +97,32 @@
         setTimeout(() => { location.href = href; }, 150);
     });
 })();
+
+/* Hover prefetch fallback for browsers without Speculation Rules prerendering (Safari/Firefox). */
+(function () {
+    if (typeof HTMLScriptElement !== 'undefined' && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+        return;
+    }
+    var prefetched = Object.create(null);
+
+    function prefetchUrl(href) {
+        if (!href || prefetched[href]) return;
+        prefetched[href] = true;
+        var link = document.createElement('link');
+        link.rel = 'prefetch';
+        link.href = href;
+        link.as = 'document';
+        document.head.appendChild(link);
+    }
+
+    document.addEventListener('pointerenter', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+        if (a.origin !== location.origin) return;
+        var raw = a.getAttribute('href') || '';
+        if (!raw || raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('tel:')) return;
+        var clean = a.origin + a.pathname;
+        if (clean === location.origin + location.pathname || a.pathname.indexOf('/articles/') === 0) return;
+        prefetchUrl(clean);
+    }, true);
+})();

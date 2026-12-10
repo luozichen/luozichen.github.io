@@ -350,13 +350,22 @@
         var HYSTERESIS_CLOSE_X = 228; // 212px expanded rail + 16px buffer
         var keepingAcrossNav = false;
 
-        try { sessionStorage.removeItem('nb-rail-keep'); } catch (e) { /* private mode */ }
-        if (root.classList.contains('nb-rail-instant')) {
-            requestAnimationFrame(function () {
+        function consumeRailKeep() {
+            try { sessionStorage.removeItem('nb-rail-keep'); } catch (e) { /* private mode */ }
+            if (root.classList.contains('nb-rail-instant')) {
                 requestAnimationFrame(function () {
-                    root.classList.remove('nb-rail-instant');
+                    requestAnimationFrame(function () {
+                        root.classList.remove('nb-rail-instant');
+                    });
                 });
-            });
+            }
+            syncRailLabels();
+        }
+
+        if (document.prerendering) {
+            document.addEventListener('prerenderingchange', consumeRailKeep, { once: true });
+        } else {
+            consumeRailKeep();
         }
 
         function scheduleOpen(delay) {
@@ -592,6 +601,35 @@
     });
 })();
 
+/* Hover prefetch fallback for browsers without Speculation Rules prerendering (Safari/Firefox). */
+(function () {
+    if (typeof HTMLScriptElement !== 'undefined' && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+        return;
+    }
+    var prefetched = Object.create(null);
+
+    function prefetchUrl(href) {
+        if (!href || prefetched[href]) return;
+        prefetched[href] = true;
+        var link = document.createElement('link');
+        link.rel = 'prefetch';
+        link.href = href;
+        link.as = 'document';
+        document.head.appendChild(link);
+    }
+
+    document.addEventListener('pointerenter', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+        if (a.origin !== location.origin) return;
+        var raw = a.getAttribute('href') || '';
+        if (!raw || raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('tel:')) return;
+        var clean = a.origin + a.pathname;
+        if (clean === location.origin + location.pathname || a.pathname.indexOf('/articles/') === 0) return;
+        prefetchUrl(clean);
+    }, true);
+})();
+
 /* Footer, on every page: the email reveal and the "last updated" stamp.
    The stamp is UTC so the date means the same thing to a reader in any timezone,
    and it is rebuilt here rather than in each page's inline script. */
@@ -617,25 +655,45 @@
     }
     window.nbRefreshLastUpdated = refreshLastUpdated;
 
-    var btn = document.getElementById('revealEmail');
+    var address = 'zc-luo26' + '@' + 'mails.tsinghua.edu.cn';
     var box = document.getElementById('emailBox');
-    if (btn && box) {
-        var address = 'zc-luo26' + '@' + 'mails.tsinghua.edu.cn';
-        var resetTimer = 0;
-        btn.addEventListener('click', function () {
-            var zh = document.documentElement.lang === 'zh';
-            box.textContent = address;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(address).catch(function () { /* clipboard denied */ });
-            }
-            btn.textContent = zh ? '\u5df2\u590d\u5236' : 'Copied';
-            clearTimeout(resetTimer);
-            resetTimer = setTimeout(function () {
-                var nowZh = document.documentElement.lang === 'zh';
-                btn.textContent = btn.getAttribute(nowZh ? 'data-zh' : 'data-en') || (nowZh ? '\u90ae\u7bb1' : 'Email');
-            }, 1600);
+
+    function copyEmail(labelEl) {
+        var zh = document.documentElement.lang === 'zh';
+        if (box) box.textContent = address;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(address).catch(function () { /* clipboard denied */ });
+        }
+        if (!labelEl) return;
+        labelEl.textContent = zh ? '\u5df2\u590d\u5236' : 'Copied';
+        clearTimeout(labelEl._nbResetTimer);
+        labelEl._nbResetTimer = setTimeout(function () {
+            var nowZh = document.documentElement.lang === 'zh';
+            labelEl.textContent = labelEl.getAttribute(nowZh ? 'data-zh' : 'data-en') || (nowZh ? '\u90ae\u7bb1' : 'Email');
+        }, 1600);
+    }
+
+    var btn = document.getElementById('revealEmail');
+    if (btn) {
+        btn.addEventListener('click', function () { copyEmail(btn); });
+    }
+
+    document.querySelectorAll('[data-email-copy]').forEach(function (el) {
+        el.addEventListener('click', function () {
+            copyEmail(el.querySelector('[data-email-label]') || el);
+        });
+    });
+
+    function syncEmailLabels() {
+        var zh = document.documentElement.lang === 'zh';
+        var tip = zh ? '\u590d\u5236\u90ae\u7bb1' : 'Copy email';
+        document.querySelectorAll('[data-email-copy]').forEach(function (el) {
+            el.setAttribute('aria-label', tip);
+            el.setAttribute('title', tip);
         });
     }
+    syncEmailLabels();
+    window.addEventListener('nb:langchange', syncEmailLabels);
 
     refreshLastUpdated();
 })();
@@ -824,9 +882,15 @@
         window.changeLang(next);
     };
 
-    var preferred = 'en';
-    try { preferred = localStorage.getItem('preferred-lang') || 'en'; } catch (e) { /* private mode */ }
-    applyLang(preferred);
+    function syncSavedLang() {
+        var preferred = 'en';
+        try { preferred = localStorage.getItem('preferred-lang') || 'en'; } catch (e) { /* private mode */ }
+        applyLang(preferred);
+    }
+    syncSavedLang();
+    if (document.prerendering) {
+        document.addEventListener('prerenderingchange', syncSavedLang, { once: true });
+    }
 })();
 
 /* Site-wide LaTeX math rendering via KaTeX (loaded on demand when math is present).
@@ -1017,27 +1081,35 @@
         language: navigator.language || 'unknown'
     };
 
-    fetchWithTimeout(API_BASE + '/api/hello', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-    }, API_TIMEOUT_MS)
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) {
-            if (!d || typeof d !== 'object') return;
-            var views = typeof d.views === 'number' ? d.views : d.count;
-            var likes = typeof d.likes === 'number' ? d.likes : null;
-            setCounts(views, likes);
-            if (d.liked === true) {
-                serverConfirmedLiked = true;
-                if (!liked) {
-                    liked = true;
-                    paintLiked();
+    function sendHello() {
+        fetchWithTimeout(API_BASE + '/api/hello', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        }, API_TIMEOUT_MS)
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+                if (!d || typeof d !== 'object') return;
+                var views = typeof d.views === 'number' ? d.views : d.count;
+                var likes = typeof d.likes === 'number' ? d.likes : null;
+                setCounts(views, likes);
+                if (d.liked === true) {
+                    serverConfirmedLiked = true;
+                    if (!liked) {
+                        liked = true;
+                        paintLiked();
+                    }
+                    try { localStorage.setItem('nb_site_liked', '1'); } catch (e) {}
                 }
-                try { localStorage.setItem('nb_site_liked', '1'); } catch (e) {}
-            }
-        })
-        .catch(function () { /* analytics offline */ });
+            })
+            .catch(function () { /* analytics offline */ });
+    }
+
+    if (document.prerendering) {
+        document.addEventListener('prerenderingchange', sendHello, { once: true });
+    } else {
+        sendHello();
+    }
 
     if (btnLike) {
         btnLike.addEventListener('click', function () {

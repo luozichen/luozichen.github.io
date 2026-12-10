@@ -8,18 +8,40 @@
 
 <script>
     // Apply saved theme and hold untranslated text before first paint if Chinese is saved.
-    try {
-        const t = localStorage.getItem('theme');
-        if (t) document.documentElement.setAttribute('data-theme', t);
-        if (localStorage.getItem('preferred-lang') === 'zh') {
-            document.documentElement.setAttribute('data-lang-pending', '');
-            setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
+    (function () {
+        function syncPrePaint() {
+            try {
+                const t = localStorage.getItem('theme');
+                if (t) document.documentElement.setAttribute('data-theme', t);
+                if (localStorage.getItem('preferred-lang') === 'zh') {
+                    document.documentElement.setAttribute('data-lang-pending', '');
+                    setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
+                }
+                var rk = Number(sessionStorage.getItem('nb-rail-keep') || 0);
+                if (rk && Date.now() - rk < 5000 && matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)').matches) {
+                    document.documentElement.classList.add('nb-rail-open', 'nb-rail-instant');
+                }
+            } catch (e) { }
         }
-        var rk = Number(sessionStorage.getItem('nb-rail-keep') || 0);
-        if (rk && Date.now() - rk < 5000 && matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)').matches) {
-            document.documentElement.classList.add('nb-rail-open', 'nb-rail-instant');
+        syncPrePaint();
+        if (document.prerendering) {
+            document.addEventListener('prerenderingchange', syncPrePaint, { once: true });
         }
-    } catch (e) { }
+    })();
+</script>
+<script type="speculationrules">
+{
+  "prerender": [{
+    "where": {
+      "and": [
+        { "href_matches": "/*" },
+        { "not": { "href_matches": "/articles/*" } },
+        { "not": { "selector_matches": "[download], [target='_blank']" } }
+      ]
+    },
+    "eagerness": "moderate"
+  }]
+}
 </script>
 <link rel="stylesheet" href="{{PREFIX}}assets/site.css?v={{CSS_VER}}">
 <script src="{{PREFIX}}assets/site.js?v={{JS_VER}}" defer></script>

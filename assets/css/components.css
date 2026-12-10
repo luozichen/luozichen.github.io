@@ -629,6 +629,22 @@
     font-weight: 500;
   }
 
+  .nb-post-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.35rem;
+  }
+
+  .nb-post-like {
+    margin-left: auto;
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    padding: 0.16rem 0.54rem;
+  }
+
   .is-loading {
     opacity: 0.65;
     cursor: progress;
@@ -677,7 +693,7 @@
 }
 
 ::view-transition-new(root) {
-  animation: nb-fade-in 0.24s ease both;
+  animation: nb-fade-in 0.16s ease both;
 }
 
 @keyframes nb-fade-in {

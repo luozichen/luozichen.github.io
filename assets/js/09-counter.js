@@ -84,27 +84,35 @@
         language: navigator.language || 'unknown'
     };
 
-    fetchWithTimeout(API_BASE + '/api/hello', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-    }, API_TIMEOUT_MS)
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) {
-            if (!d || typeof d !== 'object') return;
-            var views = typeof d.views === 'number' ? d.views : d.count;
-            var likes = typeof d.likes === 'number' ? d.likes : null;
-            setCounts(views, likes);
-            if (d.liked === true) {
-                serverConfirmedLiked = true;
-                if (!liked) {
-                    liked = true;
-                    paintLiked();
+    function sendHello() {
+        fetchWithTimeout(API_BASE + '/api/hello', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        }, API_TIMEOUT_MS)
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+                if (!d || typeof d !== 'object') return;
+                var views = typeof d.views === 'number' ? d.views : d.count;
+                var likes = typeof d.likes === 'number' ? d.likes : null;
+                setCounts(views, likes);
+                if (d.liked === true) {
+                    serverConfirmedLiked = true;
+                    if (!liked) {
+                        liked = true;
+                        paintLiked();
+                    }
+                    try { localStorage.setItem('nb_site_liked', '1'); } catch (e) {}
                 }
-                try { localStorage.setItem('nb_site_liked', '1'); } catch (e) {}
-            }
-        })
-        .catch(function () { /* analytics offline */ });
+            })
+            .catch(function () { /* analytics offline */ });
+    }
+
+    if (document.prerendering) {
+        document.addEventListener('prerenderingchange', sendHello, { once: true });
+    } else {
+        sendHello();
+    }
 
     if (btnLike) {
         btnLike.addEventListener('click', function () {
