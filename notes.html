@@ -10,11 +10,17 @@
 
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+    <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#faf9f5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Zichen Luo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
+    <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <script>
         // Apply saved theme and hold untranslated text before first paint if Chinese is saved.
@@ -53,8 +59,8 @@
       }]
     }
     </script>
-    <link rel="stylesheet" href="assets/site.css?v=ca3897ff">
-    <script src="assets/site.js?v=b3ac7a18" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=ea386c42">
+    <script src="assets/site.js?v=d7b7fd9e" defer></script>
 </head>
 
 <body class="bg-background text-foreground font-sans min-h-screen">
@@ -303,27 +309,25 @@
             </p>
         </main>
 
-        <footer class="mt-auto pt-5 pb-10 border-t border-border flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[12px] font-mono text-muted">
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span class="nb-engage" aria-label="Page statistics and like button">
-                    <span class="nb-stat" title="Total site views">
-                        <svg class="nb-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                        <span data-en="Views" data-zh="浏览">Views</span>
-                        <strong id="siteViewsCount" class="nb-stat-num">—</strong>
-                    </span>
-                    <button id="siteLikeBtn" type="button" class="nb-like" aria-pressed="false">
-                        <svg id="siteLikeIcon" class="nb-stat-icon nb-like-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-                        <span id="siteLikeLabel" data-en="Like" data-zh="点赞">Like</span>
-                        <strong id="siteLikesCount" class="nb-stat-num">—</strong>
-                    </button>
-                </span>
-            </div>
+        <footer class="mt-auto pt-5 pb-16 sm:pb-12 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[12px] font-mono text-muted">
+            <span class="nb-motto" data-en="Never stop learning. Never stop growing." data-zh="好好学习，天天向上！">Never stop learning. Never stop growing.</span>
             <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span class="nb-motto" data-en="Never stop learning. Never stop growing." data-zh="好好学习，天天向上！">Never stop learning. Never stop growing.</span>
                 <span data-en="&copy; 2026 Zichen Luo" data-zh="&copy; 2026 罗子辰">&copy; 2026 Zichen Luo</span>
                 <span id="last-updated"></span>
             </div>
         </footer>
+        <div class="nb-engage font-mono no-print" aria-label="Page statistics and like button">
+            <span class="nb-stat" title="Total site views">
+                <svg class="nb-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="nb-stat-lbl" data-en="Views" data-zh="浏览">Views</span>
+                <strong id="siteViewsCount" class="nb-stat-num">—</strong>
+            </span>
+            <button id="siteLikeBtn" type="button" class="nb-like" aria-pressed="false">
+                <svg id="siteLikeIcon" class="nb-stat-icon nb-like-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span id="siteLikeLabel" class="nb-stat-lbl" data-en="Like" data-zh="点赞">Like</span>
+                <strong id="siteLikesCount" class="nb-stat-num">—</strong>
+            </button>
+        </div>
     </div>
 
     <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
