@@ -598,6 +598,22 @@ def build_notebook(notebook_dir: pathlib.Path, output_rel: str) -> None:
                 )
             )
 
+        if part.get("coming_soon") and not part["sections"]:
+            part_buf.append("")
+            part_buf.append('    <div class="nb-sect">')
+            part_buf.append(
+                '        <p class="text-muted italic" data-en="Coming soon." data-zh="敬请期待。">Coming soon.</p>'
+            )
+            repo_url = part.get("repo_url")
+            if repo_url:
+                repo_label = repo_url.replace("https://github.com/", "")
+                part_buf.append(
+                    f'        <p class="mt-2 text-[13px] font-mono text-muted">'
+                    f'<a href="{attr_escape(repo_url)}" target="_blank" rel="noopener" class="nb-link">'
+                    f'{html.escape(repo_label)} ↗</a></p>'
+                )
+            part_buf.append("    </div>")
+
         if part.get("not_yet_written"):
             part_buf.append("")
             part_buf.append('    <div class="mt-8 pt-5 border-t border-dashed border-border">')
@@ -737,6 +753,25 @@ def build_research_index() -> None:
                 cards.append(_render_cshine_hub_slot(slot, accent))
         for slot in trailing_slots:
             cards.append(_render_cshine_hub_slot(slot, accent))
+
+        if part.get("coming_soon") and not cards:
+            card_title = part.get("hub_card_title") or hub_title_en
+            card_desc_en = part.get("hub_desc_en") or part.get("intro_en", "Coming soon.")
+            card_desc_zh = part.get("hub_desc_zh") or part.get("intro_zh", "敬请期待。")
+            pid = part["id"]
+            cards.append("\n".join([
+                f'<a href="cshine.html#{attr_escape(pid)}" class="nb-slot is-{accent} flex flex-col justify-between">',
+                "    <div>",
+                '        <div class="flex items-baseline justify-between gap-3">',
+                f'            <h3 class="text-[1.16rem] font-bold font-mono">{html.escape(card_title)}</h3>',
+                '            <span class="nb-eyebrow shrink-0" data-en="coming soon" data-zh="敬请期待">coming soon</span>',
+                "        </div>",
+                f'        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"',
+                f'           data-en="{attr_escape(card_desc_en)}"',
+                f'           data-zh="{attr_escape(card_desc_zh)}">{html.escape(card_desc_en)}</p>',
+                "    </div>",
+                "</a>",
+            ]))
 
         sec_html = "\n".join([
             f'<section class="{mt_cls}">',
