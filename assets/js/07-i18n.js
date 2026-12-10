@@ -130,7 +130,7 @@
         }
     }
 
-    function applyLang(lang) {
+    function applyLang(lang, persist) {
         var normalized = lang === 'zh' ? 'zh' : 'en';
         var zh = normalized === 'zh';
 
@@ -144,7 +144,9 @@
         document.documentElement.lang = normalized;
         document.documentElement.removeAttribute('data-lang-pending');
         normaliseButtons(zh);
-        try { localStorage.setItem('preferred-lang', normalized); } catch (e) { /* private mode */ }
+        if (persist) {
+            try { localStorage.setItem('preferred-lang', normalized); } catch (e) { /* private mode */ }
+        }
         if (window.nbRefreshLastUpdated) window.nbRefreshLastUpdated();
         window.dispatchEvent(new CustomEvent('nb:langchange', { detail: { lang: normalized } }));
     }
@@ -155,12 +157,12 @@
 
         var swap = function () {
             var anchor = captureReadingAnchor();
-            applyLang(normalized);
+            applyLang(normalized, true);
             restoreReadingAnchor(anchor);
         };
 
         // Do not animate initial load.
-        if (document.readyState !== 'complete') { applyLang(normalized); return; }
+        if (document.readyState !== 'complete') { applyLang(normalized, true); return; }
         if (document.startViewTransition) { document.startViewTransition(swap); return; }
 
         var wraps = document.querySelectorAll('.nb-wrap');
@@ -182,13 +184,26 @@
         window.changeLang(next);
     };
 
+    function isSystemZh() {
+        var sys = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        return /^zh(?:-|$)/i.test(sys);
+    }
+
     function syncSavedLang() {
-        var preferred = 'en';
-        try { preferred = localStorage.getItem('preferred-lang') || 'en'; } catch (e) { /* private mode */ }
-        applyLang(preferred);
+        var saved = null;
+        try { saved = localStorage.getItem('preferred-lang'); } catch (e) { /* private mode */ }
+        var preferred = (saved === 'zh' || saved === 'en') ? saved : (isSystemZh() ? 'zh' : 'en');
+        applyLang(preferred, false);
     }
     syncSavedLang();
     if (document.prerendering) {
         document.addEventListener('prerenderingchange', syncSavedLang, { once: true });
     }
+
+    // follow the system only until the visitor makes a choice
+    window.addEventListener('languagechange', function () {
+        var saved = null;
+        try { saved = localStorage.getItem('preferred-lang'); } catch (e) { /* private mode */ }
+        if (saved !== 'zh' && saved !== 'en') syncSavedLang();
+    });
 })();

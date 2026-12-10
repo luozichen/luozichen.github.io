@@ -149,7 +149,12 @@ function handlePostLikeClick(postId, btn) {
 
 function currentLang() {
     if (document.documentElement.lang === 'zh') return 'zh';
-    try { return localStorage.getItem('preferred-lang') === 'zh' ? 'zh' : 'en'; } catch (e) { return 'en'; }
+    try {
+        const saved = localStorage.getItem('preferred-lang');
+        if (saved === 'zh' || saved === 'en') return saved;
+    } catch (e) { /* private mode */ }
+    const sys = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    return /^zh(?:-|$)/i.test(sys) ? 'zh' : 'en';
 }
 
 function isSafeImagePath(src) {

@@ -23,13 +23,16 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <script>
-        // Apply saved theme and hold untranslated text before first paint if Chinese is saved.
+        // Apply saved theme and hold untranslated text before first paint if Chinese is active (saved or OS default).
         (function () {
             function syncPrePaint() {
                 try {
                     const t = localStorage.getItem('theme');
                     if (t) document.documentElement.setAttribute('data-theme', t);
-                    if (localStorage.getItem('preferred-lang') === 'zh') {
+                    const savedLang = localStorage.getItem('preferred-lang');
+                    const sysLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+                    const wantZh = savedLang === 'zh' || (savedLang !== 'en' && /^zh(?:-|$)/i.test(sysLang));
+                    if (wantZh) {
                         document.documentElement.setAttribute('data-lang-pending', '');
                         setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
                     }
@@ -60,7 +63,7 @@
     }
     </script>
     <link rel="stylesheet" href="../assets/site.css?v=30bd9487">
-    <script src="../assets/site.js?v=26f55b86" defer></script>
+    <script src="../assets/site.js?v=3d8d54c3" defer></script>
 </head>
 
 <body class="bg-background text-foreground font-sans min-h-screen">
