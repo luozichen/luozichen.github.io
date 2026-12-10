@@ -604,14 +604,6 @@ def build_notebook(notebook_dir: pathlib.Path, output_rel: str) -> None:
             part_buf.append(
                 '        <p class="text-muted italic" data-en="Coming soon." data-zh="敬请期待。">Coming soon.</p>'
             )
-            repo_url = part.get("repo_url")
-            if repo_url:
-                repo_label = repo_url.replace("https://github.com/", "")
-                part_buf.append(
-                    f'        <p class="mt-2 text-[13px] font-mono text-muted">'
-                    f'<a href="{attr_escape(repo_url)}" target="_blank" rel="noopener" class="nb-link">'
-                    f'{html.escape(repo_label)} ↗</a></p>'
-                )
             part_buf.append("    </div>")
 
         if part.get("not_yet_written"):
@@ -663,7 +655,7 @@ def _render_cshine_hub_card(
 
     card_cls = f"nb-slot is-{accent}" if coming_soon else f"nb-card is-{accent}"
     if is_module:
-        title_html = f'<h3 class="text-[1.16rem] font-bold font-mono">{html.escape(title_en)}</h3>'
+        title_html = f'<h3 class="text-[1.16rem] font-bold">{html.escape(title_en)}</h3>'
     else:
         title_html = (
             f'<h3 class="text-[1.16rem] font-bold" '
@@ -704,7 +696,7 @@ def _render_cshine_hub_slot(item: dict[str, Any], accent: str) -> str:
     return "\n".join([
         f'<div class="nb-slot is-{accent}">',
         '    <div class="flex items-baseline justify-between gap-3">',
-        f'        <h3 class="text-[1.16rem] font-bold font-mono">{html.escape(name)}</h3>',
+        f'        <h3 class="text-[1.16rem] font-bold">{html.escape(name)}</h3>',
         '        <span class="nb-eyebrow" data-en="not yet" data-zh="待写">not yet</span>',
         "    </div>",
         f'    <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"',
@@ -763,7 +755,7 @@ def build_research_index() -> None:
                 f'<a href="cshine.html#{attr_escape(pid)}" class="nb-slot is-{accent} flex flex-col justify-between">',
                 "    <div>",
                 '        <div class="flex items-baseline justify-between gap-3">',
-                f'            <h3 class="text-[1.16rem] font-bold font-mono">{html.escape(card_title)}</h3>',
+                f'            <h3 class="text-[1.16rem] font-bold">{html.escape(card_title)}</h3>',
                 '            <span class="nb-eyebrow shrink-0" data-en="coming soon" data-zh="敬请期待">coming soon</span>',
                 "        </div>",
                 f'        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"',

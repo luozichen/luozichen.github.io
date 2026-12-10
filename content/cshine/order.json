@@ -80,7 +80,6 @@
       "hub_card_title": "CSHINEROOT",
       "hub_desc_en": "FairRoot-based Geant4 simulation, digitization, ImQMD+GEMINI generator, and VME DAQ unpacking for CSHINE/CSHINE+. Notes coming soon.",
       "hub_desc_zh": "基于 FairRoot 的 CSHINE/CSHINE+ 统一 Geant4 模拟、数字化、ImQMD+GEMINI 产生器与 VME 数据解包框架。笔记敬请期待。",
-      "repo_url": "https://github.com/Haojie-thu/CSHINEROOT",
       "accent": "emerald",
       "coming_soon": true,
       "sections": []

@@ -24,11 +24,9 @@
     window.nbRefreshLastUpdated = refreshLastUpdated;
 
     var address = 'zc-luo26' + '@' + 'mails.tsinghua.edu.cn';
-    var box = document.getElementById('emailBox');
 
     function copyEmail(labelEl) {
         var zh = document.documentElement.lang === 'zh';
-        if (box) box.textContent = address;
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(address).catch(function () { /* clipboard denied */ });
         }
@@ -39,11 +37,6 @@
             var nowZh = document.documentElement.lang === 'zh';
             labelEl.textContent = labelEl.getAttribute(nowZh ? 'data-zh' : 'data-en') || (nowZh ? '\u90ae\u7bb1' : 'Email');
         }, 1600);
-    }
-
-    var btn = document.getElementById('revealEmail');
-    if (btn) {
-        btn.addEventListener('click', function () { copyEmail(btn); });
     }
 
     document.querySelectorAll('[data-email-copy]').forEach(function (el) {
