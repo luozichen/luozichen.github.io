@@ -29,8 +29,12 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
         return document.documentElement.lang === 'zh';
     }
 
+    let lastReadoutText = '';
     function setReadout(label, detail) {
         if (!readoutEl) return;
+        const key = label + '\0' + detail;
+        if (key === lastReadoutText) return;
+        lastReadoutText = key;
         const strong = document.createElement('strong');
         strong.textContent = label;
         readoutEl.replaceChildren(strong, document.createTextNode(' ' + detail));
@@ -547,15 +551,20 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     let visible = true;
     let interacting = false;
     let dirty = true;
+    let inLoop = false;
     let rafId = null;
     let lastFrameMs = 0;
 
-    function wake() {
-        dirty = true;
-        if (visible && !rafId) {
+    function scheduleFrame() {
+        if (!inLoop && visible && !rafId) {
             lastFrameMs = performance.now();
             rafId = requestAnimationFrame(loop);
         }
+    }
+
+    function wake() {
+        dirty = true;
+        scheduleFrame();
     }
 
     function paintReadout() {
@@ -956,6 +965,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     function loop(now) {
         rafId = null;
         if (!visible) return;
+        inLoop = true;
 
         const dt = Math.min(Math.max((now - lastFrameMs) / 1000, 0), 0.05);
         lastFrameMs = now;
@@ -976,7 +986,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
             dirty = false;
         }
 
-        if (animRunning || interacting || camMoved) {
+        inLoop = false;
+        if ((dirty || animRunning || interacting || camMoved) && visible && !rafId) {
             rafId = requestAnimationFrame(loop);
         }
     }

@@ -773,9 +773,7 @@
     padding: 0.45rem 0.7rem;
     border-radius: 5px;
     border: 1px solid rgb(var(--border));
-    background-color: rgb(var(--bg) / 0.84);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background-color: rgb(var(--bg) / 0.92);
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
     font-size: 11px;
     line-height: 1.5;
@@ -796,9 +794,7 @@
     padding: 0.22rem 0.55rem;
     border-radius: 4px;
     border: 1px solid rgb(var(--border));
-    background-color: rgb(var(--bg) / 0.8);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background-color: rgb(var(--bg) / 0.9);
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
     font-size: 10.5px;
     color: rgb(var(--muted));
