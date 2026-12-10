@@ -151,6 +151,10 @@
         window.dispatchEvent(new CustomEvent('nb:langchange', { detail: { lang: normalized } }));
     }
 
+    window.nbApplyLangCurrent = function () {
+        applyLang(document.documentElement.lang, false);
+    };
+
     window.changeLang = function (lang) {
         var normalized = lang === 'zh' ? 'zh' : 'en';
         if (document.readyState === 'complete' && document.documentElement.lang === normalized) return;

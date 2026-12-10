@@ -2,27 +2,35 @@
    Reveal on entry, and immediately if an element is already above the viewport:
    a fast scroll or an in-page jump would otherwise leave it invisible for good. */
 (function () {
-    const els = document.querySelectorAll('.nb-reveal');
-    if (!els.length) return;
+    var io = null;
 
-    if (!('IntersectionObserver' in window)) {
-        els.forEach(el => el.classList.add('in'));
-        return;
+    function initReveal() {
+        if (io) { io.disconnect(); io = null; }
+        const els = document.querySelectorAll('.nb-reveal');
+        if (!els.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+            els.forEach(el => el.classList.add('in'));
+            return;
+        }
+
+        io = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+                    entry.target.classList.add('in');
+                    if (io) io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+        els.forEach(el => {
+            if (el.getBoundingClientRect().bottom < 0) el.classList.add('in');
+            else io.observe(el);
+        });
     }
 
-    const io = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
-                entry.target.classList.add('in');
-                io.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-
-    els.forEach(el => {
-        if (el.getBoundingClientRect().bottom < 0) el.classList.add('in');
-        else io.observe(el);
-    });
+    initReveal();
+    window.addEventListener('nb:navigate', initReveal);
 })();
 
 /* Eased smooth scroll for in-page anchor links (TOC, section jumps, back-to-top).

@@ -85,6 +85,7 @@
     };
 
     function sendHello() {
+        payload.page = window.location.pathname.replace(/^\/+/, '') || 'index.html';
         fetchWithTimeout(API_BASE + '/api/hello', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -113,6 +114,10 @@
     } else {
         sendHello();
     }
+    window.addEventListener('nb:navigate', function () {
+        var nextPage = window.location.pathname.replace(/^\/+/, '') || 'index.html';
+        if (nextPage !== payload.page) sendHello();
+    });
 
     if (btnLike) {
         btnLike.addEventListener('click', function () {

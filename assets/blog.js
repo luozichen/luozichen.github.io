@@ -510,7 +510,7 @@ function openImageModal(src, triggerEl) {
 
 function closeImageModal() {
     const modal = document.getElementById('image-modal');
-    if (modal.classList.contains('hidden')) return;
+    if (!modal || modal.classList.contains('hidden')) return;
     modal.classList.add('opacity-0');
     setTimeout(() => {
         modal.classList.remove('flex');
@@ -527,6 +527,7 @@ document.addEventListener('keydown', e => {
 });
 
 window.addEventListener('hashchange', () => {
+    if (!document.getElementById('timeline')) return;
     const raw = (window.location.hash || '').slice(1);
     if (!isSafePostId(raw)) return;
     if (!document.getElementById(raw) && (activeCategory !== 'All' || activeTag)) {
@@ -538,8 +539,16 @@ window.addEventListener('hashchange', () => {
 });
 
 window.addEventListener('nb:langchange', () => {
-    if (allPosts.length > 0) renderTimeline();
+    if (document.getElementById('timeline') && allPosts.length > 0) renderTimeline();
 });
 
-loadFeed();
-loadPostLikes();
+window.nbInitBlog = function () {
+    if (!document.getElementById('timeline')) return;
+    activeCategory = 'All';
+    activeTag = null;
+    highlightedPostId = null;
+    loadFeed();
+    loadPostLikes();
+};
+
+window.nbInitBlog();

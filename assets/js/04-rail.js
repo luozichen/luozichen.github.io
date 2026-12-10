@@ -166,6 +166,14 @@
         }
 
         window.addEventListener('nb:langchange', syncRailLabels);
+        window.addEventListener('nb:navigate', function () {
+            keepingAcrossNav = false;
+            try { sessionStorage.removeItem('nb-rail-keep'); } catch (e) { /* private mode */ }
+            if (!desktopRailMq.matches || root.classList.contains('is-presenting')) {
+                window.closeRail();
+            }
+            syncRailLabels();
+        });
         syncRailLabels();
     }
 

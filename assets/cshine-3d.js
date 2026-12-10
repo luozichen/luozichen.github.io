@@ -7,7 +7,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-(function initCshinePlus3D() {
+function initCshinePlus3D() {
+    if (window.nbDestroyCshine3D) window.nbDestroyCshine3D();
     const mount = document.getElementById('cshine3dMount');
     if (!mount) return;
 
@@ -829,9 +830,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
         wake();
     }
 
+    const colorSchemeMq = window.matchMedia('(prefers-color-scheme: dark)');
     const themeObs = new MutationObserver(syncTheme);
     themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
+    colorSchemeMq.addEventListener('change', syncTheme);
     window.addEventListener('nb:langchange', paintReadout);
     paintReadout();
 
@@ -994,4 +996,23 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
     // Render initial static frame, then sleep until user interacts or fires an event
     wake();
-})();
+
+    window.nbDestroyCshine3D = function () {
+        visible = false;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        themeObs.disconnect();
+        resizeObs.disconnect();
+        io.disconnect();
+        colorSchemeMq.removeEventListener('change', syncTheme);
+        window.removeEventListener('nb:langchange', paintReadout);
+        controls.dispose();
+        renderer.dispose();
+        if (renderer.domElement && renderer.domElement.parentNode) {
+            renderer.domElement.parentNode.removeChild(renderer.domElement);
+        }
+        window.nbDestroyCshine3D = null;
+    };
+}
+
+window.nbInitCshine3D = initCshinePlus3D;
+initCshinePlus3D();

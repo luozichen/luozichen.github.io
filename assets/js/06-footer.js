@@ -7,10 +7,13 @@
 
     function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
-    function refreshLastUpdated() {
+    var currentLastModified = document.lastModified;
+
+    function refreshLastUpdated(overrideDate) {
+        if (overrideDate) currentLastModified = overrideDate;
         var el = document.getElementById('last-updated');
-        if (!el || !document.lastModified) return;
-        var d = new Date(document.lastModified);
+        if (!el || !currentLastModified) return;
+        var d = new Date(currentLastModified);
         if (isNaN(d.getTime())) return;
         var time = pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ' UTC';
         if (document.documentElement.lang === 'zh') {
