@@ -32,7 +32,7 @@
     box-shadow: 0 8px 22px -14px rgb(var(--fg) / 0.34);
   }
 
-  html.is-fullscreen .nb-engage {
+  html.is-presenting .nb-engage {
     display: none;
   }
 

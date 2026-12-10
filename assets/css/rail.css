@@ -32,7 +32,7 @@
     transform: translateY(calc(-100% - 1px));
   }
 
-  html.is-fullscreen .nb-mob-bar { display: none; }
+  html.is-presenting .nb-mob-bar { display: none; }
 
   .nb-mob-menu {
     display: inline-flex;
@@ -336,7 +336,7 @@
     border-color: rgb(var(--fg) / 0.2);
   }
 
-  html.is-fullscreen .nb-fs-pill {
+  html.is-presenting .nb-fs-pill {
     display: inline-flex;
   }
 
@@ -375,7 +375,7 @@
       transition: padding-left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    html.is-fullscreen body {
+    html.is-presenting body {
       padding-left: 0;
     }
 
@@ -412,7 +412,7 @@
       pointer-events: auto;
     }
 
-    html.is-fullscreen .nb-bar {
+    html.is-presenting .nb-bar {
       transform: translateX(-100%);
       pointer-events: none;
       box-shadow: none;

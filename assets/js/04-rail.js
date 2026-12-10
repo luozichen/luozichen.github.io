@@ -30,7 +30,7 @@
 
     function openRail() {
         clearTimers();
-        if (root.classList.contains('is-fullscreen') && desktopRailMq.matches) return;
+        if (root.classList.contains('is-presenting') && desktopRailMq.matches) return;
         if (!root.classList.contains('nb-rail-open')) {
             root.classList.add('nb-rail-open');
             syncRailLabels();
@@ -108,7 +108,7 @@
         // Desktop proximity hover: expand when cursor approaches left edge, auto-collapse when away
         addEventListener('pointermove', function (e) {
             if (e.pointerType === 'touch' || !desktopRailMq.matches) return;
-            if (root.classList.contains('is-fullscreen')) {
+            if (root.classList.contains('is-presenting')) {
                 window.closeRail();
                 return;
             }
@@ -133,7 +133,7 @@
 
         rail.addEventListener('pointerenter', function (e) {
             if (e.pointerType === 'touch' || !desktopRailMq.matches) return;
-            if (!root.classList.contains('is-fullscreen')) scheduleOpen(0);
+            if (!root.classList.contains('is-presenting')) scheduleOpen(0);
         });
 
         document.addEventListener('pointerleave', function () {
@@ -146,7 +146,7 @@
 
         // Keyboard accessibility: expand on tabbing into rail, collapse when focus leaves
         rail.addEventListener('focusin', function () {
-            if (desktopRailMq.matches && !root.classList.contains('is-fullscreen')) openRail();
+            if (desktopRailMq.matches && !root.classList.contains('is-presenting')) openRail();
         });
 
         rail.addEventListener('focusout', function (e) {
