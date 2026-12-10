@@ -1,7 +1,9 @@
 /* Interactive 3D CSHINE+ spectrometer viewer for research/index.html.
    3D detector layout & TOF collision animation adapted from Haojie Zhang (with permission),
    restyled for luozichen.github.io warm light/dark tokens and bilingual UI.
-   Depends on Three.js 0.169.0 pinned in the page's importmap. */
+   Optimized with render-on-demand (0 GPU when idle), InstancedMesh for static repeated
+   hardware, cached EdgesGeometry merged into two static LineSegments, and zero-alloc loop.
+   Depends on Three.js 0.169.0 minified pinned in the page's importmap. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
@@ -106,14 +108,75 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     }
     rebuildGrid();
 
-    const edgeMatDark = new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.65 });
-    const edgeMatLight = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.55 });
+    // Cached EdgesGeometry + batched static wireframe buffers (collapses ~250 edge draw calls into 2)
+    const edgesCache = new WeakMap();
+    function getEdgesPositions(geo) {
+        let arr = edgesCache.get(geo);
+        if (!arr) {
+            const eg = new THREE.EdgesGeometry(geo);
+            arr = eg.attributes.position.array.slice();
+            eg.dispose();
+            edgesCache.set(geo, arr);
+        }
+        return arr;
+    }
 
-    function addWithEdges(parent, geo, mat, eMat = edgeMatDark) {
+    const darkEdgeVerts = [];
+    const lightEdgeVerts = [];
+    const _v = new THREE.Vector3();
+
+    function pushTransformedEdges(geo, matrixWorld, isLight = false) {
+        const src = getEdgesPositions(geo);
+        const dst = isLight ? lightEdgeVerts : darkEdgeVerts;
+        for (let i = 0; i < src.length; i += 3) {
+            _v.set(src[i], src[i + 1], src[i + 2]).applyMatrix4(matrixWorld);
+            dst.push(_v.x, _v.y, _v.z);
+        }
+    }
+
+    function buildBatchedEdges(verts, colorHex, opacity) {
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+        const mat = new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity });
+        return new THREE.LineSegments(geo, mat);
+    }
+
+    function buildInstanced(geo, mat, matrices, edgeKind = null) {
+        const inst = new THREE.InstancedMesh(geo, mat, matrices.length);
+        for (let i = 0; i < matrices.length; i++) {
+            inst.setMatrixAt(i, matrices[i]);
+            if (edgeKind !== null) {
+                pushTransformedEdges(geo, matrices[i], edgeKind === 'light');
+            }
+        }
+        inst.instanceMatrix.needsUpdate = true;
+        root.add(inst);
+        return inst;
+    }
+
+    // Track single meshes whose edges should be baked once world matrices are computed
+    const pendingMeshEdges = [];
+    function addMesh(parent, geo, mat, edgeKind = 'dark') {
         const mesh = new THREE.Mesh(geo, mat);
-        mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), eMat));
         parent.add(mesh);
+        if (edgeKind !== null) pendingMeshEdges.push({ mesh, geo, isLight: edgeKind === 'light' });
         return mesh;
+    }
+
+    // Helper for composing world transforms of instanced static parts
+    const _mParent = new THREE.Matrix4();
+    const _mLocal = new THREE.Matrix4();
+    const _q = new THREE.Quaternion();
+    const _pos = new THREE.Vector3();
+    const _scale = new THREE.Vector3(1, 1, 1);
+    const _euler = new THREE.Euler();
+
+    function composeChildMatrix(parentMatrix, lx, ly, lz, rx = 0, ry = 0, rz = 0) {
+        _euler.set(rx, ry, rz);
+        _q.setFromEuler(_euler);
+        _pos.set(lx, ly, lz);
+        _mLocal.compose(_pos, _q, _scale);
+        return new THREE.Matrix4().multiplyMatrices(parentMatrix, _mLocal);
     }
 
     // 1. Beamline axis (+Z forward) & Target point at origin
@@ -151,7 +214,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     const basePlateGeo = new THREE.ExtrudeGeometry(plateShape, { depth: 0.16, bevelEnabled: false, curveSegments: 48 });
     basePlateGeo.rotateX(Math.PI / 2);
     const basePlateMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.55, metalness: 0.35 });
-    const basePlate = addWithEdges(root, basePlateGeo, basePlateMat, edgeMatDark);
+    const basePlate = addMesh(root, basePlateGeo, basePlateMat, 'dark');
     basePlate.position.y = -2.25;
 
     // Optional translucent cylindrical vacuum target chamber
@@ -180,7 +243,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     chamberGroup.position.y = 0.25;
     root.add(chamberGroup);
 
-    // 3. Forward 3-Ring RCC (Deep Blue annular crystal array at +Z)
+    // 3. Forward 3-Ring RCC (48 individually highlightable segments, shared ring geometry per ring)
     const rccGroup = new THREE.Group();
     rccGroup.position.set(0, 0, 3.65);
     const rccMats = [];
@@ -191,14 +254,16 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     ];
     for (const ring of rccRings) {
         const dPhi = (Math.PI * 2) / ring.segs;
+        // One ExtrudeGeometry per ring rotated around Z (avoids 48 redundant extrusions + edge calcs)
+        const segShape = new THREE.Shape();
+        segShape.absarc(0, 0, ring.rOut, 0.025, dPhi - 0.025, false);
+        segShape.absarc(0, 0, ring.rIn, dPhi - 0.025, 0.025, true);
+        segShape.closePath();
+        const segGeo = new THREE.ExtrudeGeometry(segShape, { depth: 0.28, bevelEnabled: false, curveSegments: 6 });
+
+        const midR = (ring.rIn + ring.rOut) / 2;
         for (let i = 0; i < ring.segs; i++) {
-            const a0 = i * dPhi + 0.025;
-            const a1 = (i + 1) * dPhi - 0.025;
-            const segShape = new THREE.Shape();
-            segShape.absarc(0, 0, ring.rOut, a0, a1, false);
-            segShape.absarc(0, 0, ring.rIn, a1, a0, true);
-            segShape.closePath();
-            const segGeo = new THREE.ExtrudeGeometry(segShape, { depth: 0.28, bevelEnabled: false, curveSegments: 6 });
+            const rotZ = i * dPhi;
             const segMat = new THREE.MeshStandardMaterial({
                 color: ring.col,
                 emissive: 0x3b82f6,
@@ -206,9 +271,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
                 roughness: 0.35,
                 metalness: 0.3
             });
-            addWithEdges(rccGroup, segGeo, segMat, edgeMatDark);
-            const midA = (a0 + a1) / 2;
-            const midR = (ring.rIn + ring.rOut) / 2;
+            const segMesh = addMesh(rccGroup, segGeo, segMat, 'dark');
+            segMesh.rotation.z = rotZ;
+            const midA = rotZ + dPhi / 2;
             rccMats.push({
                 mat: segMat,
                 baseColor: ring.col,
@@ -218,11 +283,12 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     }
     root.add(rccGroup);
 
-    // 4. 12 SSDT Silicon-Strip Telescopes
+    // 4. 12 SSDT Silicon-Strip Telescopes (windows instanced)
     const ssdtUnits = [];
     const ssdtBoxGeo = new THREE.BoxGeometry(1.18, 1.18, 1.48);
     const ssdtWinGeo = new THREE.BoxGeometry(0.92, 0.92, 0.08);
     const ssdtWinMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.25, metalness: 0.6 });
+    const ssdtWinMatrices = [];
     const ssdtAzimuthsDeg = [34, 58, 82, -34, -58, -82];
     const ssdtElevsDeg = [-13, 18];
     const R_SSDT = 3.55;
@@ -239,6 +305,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
             const g = new THREE.Group();
             g.position.copy(pos);
             g.lookAt(0, 0, 0);
+            g.updateMatrix();
 
             const bodyMat = new THREE.MeshStandardMaterial({
                 color: 0xf472b6,
@@ -247,21 +314,21 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
                 roughness: 0.38,
                 metalness: 0.18
             });
-            addWithEdges(g, ssdtBoxGeo, bodyMat, edgeMatDark);
-            const win = new THREE.Mesh(ssdtWinGeo, ssdtWinMat);
-            win.position.z = 0.75;
-            g.add(win);
+            addMesh(g, ssdtBoxGeo, bodyMat, 'dark');
+            ssdtWinMatrices.push(composeChildMatrix(g.matrix, 0, 0, 0.75));
 
             root.add(g);
             ssdtUnits.push({ group: g, mat: bodyMat, pos: pos.clone() });
         }
     }
+    buildInstanced(ssdtWinGeo, ssdtWinMat, ssdtWinMatrices, null);
 
-    // 5. Near-Beam Multiplicity Array (4 cyan units at upstream angle)
+    // 5. Near-Beam Multiplicity Array (4 units; rear PMTs instanced)
     const multUnits = [];
     const multBoxGeo = new THREE.BoxGeometry(0.92, 0.92, 0.96);
     const multPmtGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.65, 16);
     const multPmtMat = new THREE.MeshStandardMaterial({ color: 0x0891b2, roughness: 0.35, metalness: 0.45 });
+    const multPmtMatrices = [];
     const multPositions = [
         [-0.96, -0.58, -2.55], [-0.96, 0.46, -2.55],
         [0.96, -0.58, -2.55],  [0.96, 0.46, -2.55]
@@ -269,6 +336,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     for (const [mx, my, mz] of multPositions) {
         const g = new THREE.Group();
         g.position.set(mx, my, mz);
+        g.updateMatrix();
         const mMat = new THREE.MeshStandardMaterial({
             color: 0x38bdf8,
             emissive: 0x06b6d4,
@@ -276,15 +344,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
             roughness: 0.32,
             metalness: 0.25
         });
-        addWithEdges(g, multBoxGeo, mMat, edgeMatDark);
-        const pmt = addWithEdges(g, multPmtGeo, multPmtMat, edgeMatLight);
-        pmt.rotation.x = Math.PI / 2;
-        pmt.position.z = -0.78;
+        addMesh(g, multBoxGeo, mMat, 'dark');
+        multPmtMatrices.push(composeChildMatrix(g.matrix, 0, 0, -0.78, Math.PI / 2, 0, 0));
         root.add(g);
         multUnits.push({ mat: mMat, pos: new THREE.Vector3(mx, my, mz) });
     }
+    buildInstanced(multPmtGeo, multPmtMat, multPmtMatrices, 'light');
 
-    // 6. Three 20-Unit Curved Neutron Detector Walls (5 cols x 4 rows = 60 units)
+    // 6. Three 20-Unit Curved Neutron Detector Walls (frames & rear PMTs instanced)
     const neutronUnits = [];
     const nScintGeo = new THREE.BoxGeometry(1.42, 1.42, 1.65);
     const nPmtGeo = new THREE.CylinderGeometry(0.38, 0.38, 1.25, 14);
@@ -294,6 +361,11 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     const nFrameMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.48, metalness: 0.3 });
     const nPmtMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.35, metalness: 0.55 });
     const nBaseMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.55, metalness: 0.25 });
+
+    const sideMatrices = [];
+    const topMatrices = [];
+    const footMatrices = [];
+    const nPmtMatrices = [];
 
     const wallConfigs = [
         { name: 'Left-Fwd Wall', azCenter: 38, azStep: 10.5 },
@@ -312,15 +384,12 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
             const cz = R_NEUTRON * Math.cos(az);
             colGroup.position.set(cx, 0, cz);
             colGroup.lookAt(0, 0, 0);
+            colGroup.updateMatrix();
 
-            const sideL = addWithEdges(colGroup, nFrameSideGeo, nFrameMat, edgeMatLight);
-            sideL.position.set(-0.82, 0.0, -0.2);
-            const sideR = addWithEdges(colGroup, nFrameSideGeo, nFrameMat, edgeMatLight);
-            sideR.position.set(0.82, 0.0, -0.2);
-            const capTop = addWithEdges(colGroup, nFrameTopGeo, nFrameMat, edgeMatLight);
-            capTop.position.set(0, 3.85, -0.2);
-            const baseFoot = addWithEdges(colGroup, nBaseFootGeo, nBaseMat, edgeMatLight);
-            baseFoot.position.set(0, -3.95, -0.2);
+            sideMatrices.push(composeChildMatrix(colGroup.matrix, -0.82, 0.0, -0.2));
+            sideMatrices.push(composeChildMatrix(colGroup.matrix, 0.82, 0.0, -0.2));
+            topMatrices.push(composeChildMatrix(colGroup.matrix, 0, 3.85, -0.2));
+            footMatrices.push(composeChildMatrix(colGroup.matrix, 0, -3.95, -0.2));
 
             for (let row = 0; row < 4; row++) {
                 const uy = nRowYs[row];
@@ -336,26 +405,31 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
                     roughness: 0.4,
                     metalness: 0.15
                 });
-                addWithEdges(uGroup, nScintGeo, scintMat, edgeMatDark);
-
-                const pmt = addWithEdges(uGroup, nPmtGeo, nPmtMat, edgeMatLight);
-                pmt.rotation.x = Math.PI / 2;
-                pmt.position.z = -1.42;
-
+                addMesh(uGroup, nScintGeo, scintMat, 'dark');
                 colGroup.add(uGroup);
+
+                uGroup.updateMatrix();
+                _mParent.multiplyMatrices(colGroup.matrix, uGroup.matrix);
+                nPmtMatrices.push(composeChildMatrix(_mParent, 0, 0, -1.42, Math.PI / 2, 0, 0));
+
                 neutronUnits.push({ mat: scintMat, pos: new THREE.Vector3(cx, uy, cz), wall: wall.name });
             }
             root.add(colGroup);
         }
     }
+    buildInstanced(nFrameSideGeo, nFrameMat, sideMatrices, 'light');
+    buildInstanced(nFrameTopGeo, nFrameMat, topMatrices, 'light');
+    buildInstanced(nBaseFootGeo, nBaseMat, footMatrices, 'light');
+    buildInstanced(nPmtGeo, nPmtMat, nPmtMatrices, 'light');
 
-    // 7. Left-Wing 4x4 Gamma EM Calorimeter (16 crystals + 16 rear PMTs)
+    // 7. Left-Wing 4x4 Gamma EM Calorimeter (16 rear PMTs instanced)
     const emcGroup = new THREE.Group();
     const emcAz = THREE.MathUtils.degToRad(108);
     const R_EMC = 10.6;
     const emcWorldPos = new THREE.Vector3(R_EMC * Math.sin(emcAz), -1.65, R_EMC * Math.cos(emcAz));
     emcGroup.position.copy(emcWorldPos);
     emcGroup.lookAt(0, 0, 0);
+    emcGroup.updateMatrix();
 
     const emcHousingMat = new THREE.MeshStandardMaterial({
         color: 0xcbd5e1,
@@ -364,24 +438,23 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
         roughness: 0.42,
         metalness: 0.38
     });
-    addWithEdges(emcGroup, new THREE.BoxGeometry(3.4, 3.4, 3.6), emcHousingMat, edgeMatDark);
+    addMesh(emcGroup, new THREE.BoxGeometry(3.4, 3.4, 3.6), emcHousingMat, 'dark');
     const barGeo = new THREE.BoxGeometry(0.18, 0.22, 3.85);
-    const barL = addWithEdges(emcGroup, barGeo, nFrameMat, edgeMatDark);
+    const barL = addMesh(emcGroup, barGeo, nFrameMat, 'dark');
     barL.position.set(-1.35, 1.85, 0);
-    const barR = addWithEdges(emcGroup, barGeo, nFrameMat, edgeMatDark);
+    const barR = addMesh(emcGroup, barGeo, nFrameMat, 'dark');
     barR.position.set(1.35, 1.85, 0);
 
     const emcCells = [];
     const emcPmtGeo = new THREE.CylinderGeometry(0.26, 0.26, 0.85, 12);
+    const emcPmtMatrices = [];
     const emcFaceGeo = new THREE.BoxGeometry(0.68, 0.68, 0.12);
     emcGroup.updateMatrixWorld(true);
     for (let r = 0; r < 4; r++) {
         for (let c = 0; c < 4; c++) {
             const px = (c - 1.5) * 0.76;
             const py = (r - 1.5) * 0.76;
-            const pmt = addWithEdges(emcGroup, emcPmtGeo, nPmtMat, edgeMatLight);
-            pmt.rotation.x = Math.PI / 2;
-            pmt.position.set(px, py, -2.2);
+            emcPmtMatrices.push(composeChildMatrix(emcGroup.matrix, px, py, -2.2, Math.PI / 2, 0, 0));
             const cellMat = new THREE.MeshStandardMaterial({
                 color: 0x60a5fa,
                 emissive: 0xf97316,
@@ -397,6 +470,17 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
         }
     }
     root.add(emcGroup);
+    buildInstanced(emcPmtGeo, nPmtMat, emcPmtMatrices, 'light');
+
+    // Bake all single-mesh static wireframes into the 2 batched LineSegments
+    root.updateMatrixWorld(true);
+    for (const item of pendingMeshEdges) {
+        pushTransformedEdges(item.geo, item.mesh.matrixWorld, item.isLight);
+    }
+    pendingMeshEdges.length = 0;
+
+    if (darkEdgeVerts.length) root.add(buildBatchedEdges(darkEdgeVerts, 0x334155, 0.65));
+    if (lightEdgeVerts.length) root.add(buildBatchedEdges(lightEdgeVerts, 0x64748b, 0.55));
 
     // Collision Evolution FX Engine (Beam -> Fireball -> TOF flight -> Latched Hits)
     const fxGroup = new THREE.Group();
@@ -444,12 +528,35 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
     let flyingParticles = [];
     let evtTime = -1;
+    let evtSettled = true;
+    let maxHitTime = 0;
     let paused = false;
     let lastStatus = { kind: 'ready', tNs: '0.0', hitGamma: 0, hitCharged: 0, hitN: 0 };
     const BEAM_DURATION = 0.48;
+    const SETTLE_TAIL = 2.6; // seconds after last particle lands before auto-sleeping
 
     let currentCentrality = { en: 'Mid-Central', zh: '半中心碰撞' };
     const randInt = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+
+    // Scratch vectors to avoid per-frame allocations inside loop()
+    const _curPos = new THREE.Vector3();
+    const _tailPos = new THREE.Vector3();
+    const _prevCamPos = new THREE.Vector3().copy(camera.position);
+    const _prevTarget = new THREE.Vector3().copy(controls.target);
+
+    let visible = true;
+    let interacting = false;
+    let dirty = true;
+    let rafId = null;
+    let lastFrameMs = 0;
+
+    function wake() {
+        dirty = true;
+        if (visible && !rafId) {
+            lastFrameMs = performance.now();
+            rafId = requestAnimationFrame(loop);
+        }
+    }
 
     function paintReadout() {
         const zh = isZhLang();
@@ -474,6 +581,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
         pauseBtn.setAttribute('data-en', paused ? '▶ Resume' : '⏸ Pause');
         pauseBtn.setAttribute('data-zh', paused ? '▶ 继续' : '⏸ 暂停');
         pauseBtn.textContent = isZhLang() ? pauseBtn.getAttribute('data-zh') : pauseBtn.getAttribute('data-en');
+        if (!paused && evtTime >= 0 && !evtSettled) wake();
     }
 
     function clearEvolutionFx() {
@@ -489,6 +597,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
             }
         }
         flyingParticles = [];
+        maxHitTime = 0;
         for (const nu of neutronUnits) {
             nu.mat.color.setHex(0xf8fafc);
             nu.mat.emissiveIntensity = 0;
@@ -514,6 +623,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
     function spawnParticle(targetPos, colorHex, speed, type, hitObj, isSpark = false) {
         const dist = targetPos.length();
+        const hitTime = dist / speed;
+        if (hitTime > maxHitTime) maxHitTime = hitTime;
+
         const mesh = new THREE.Mesh(
             isSpark ? pSparkGeo : pHeadGeo,
             new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 1 })
@@ -554,8 +666,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
         flyingParticles.push({
             mesh, line, lineMat, ring, ringMat,
             targetPos: targetPos.clone(),
-            speed, dist,
-            hitTime: dist / speed,
+            speed, dist, hitTime,
             hitObj, type, isSpark,
             hitTriggered: false,
             hitElapsed: 0
@@ -658,9 +769,21 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
         setPaused(false);
         evtTime = 0;
+        evtSettled = false;
         projMesh.visible = true;
         projTrail.visible = true;
+        wake();
     }
+
+    controls.addEventListener('start', () => {
+        interacting = true;
+        wake();
+    });
+    controls.addEventListener('change', wake);
+    controls.addEventListener('end', () => {
+        interacting = false;
+        wake();
+    });
 
     if (eventBtn) eventBtn.addEventListener('click', simulateCollision);
     if (pauseBtn) pauseBtn.addEventListener('click', () => setPaused(!paused));
@@ -671,6 +794,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
             chamberBtn.setAttribute('data-en', chamberGroup.visible ? 'Vacuum Chamber: On' : 'Vacuum Chamber: Off');
             chamberBtn.setAttribute('data-zh', chamberGroup.visible ? '真空靶室：显示' : '真空靶室：隐藏');
             chamberBtn.textContent = isZhLang() ? chamberBtn.getAttribute('data-zh') : chamberBtn.getAttribute('data-en');
+            wake();
         });
     }
     if (topBtn) {
@@ -678,6 +802,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
             camera.position.set(0, 31, -0.01);
             controls.target.set(0, 0, 1.5);
             controls.update();
+            wake();
         });
     }
     if (resetBtn) {
@@ -685,12 +810,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
             camera.position.copy(defaultCamPos);
             controls.target.copy(defaultTarget);
             controls.update();
+            wake();
         });
     }
 
     function syncTheme() {
         scene.background.setHex(getBgHex());
         rebuildGrid();
+        wake();
     }
 
     const themeObs = new MutationObserver(syncTheme);
@@ -706,125 +833,154 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
             camera.aspect = w / h;
             camera.updateProjectionMatrix();
             renderer.setSize(w, h);
+            wake();
         }
     });
     resizeObs.observe(mount);
 
-    let visible = true;
-    let rafId = null;
     const io = new IntersectionObserver((entries) => {
         visible = entries[0].isIntersecting;
-        if (visible && !rafId) loop();
+        if (visible && (dirty || interacting || (evtTime >= 0 && !evtSettled && !paused))) {
+            wake();
+        }
     }, { threshold: 0.05 });
     io.observe(mount);
 
-    const clock = new THREE.Clock();
+    function stepEvent(dt) {
+        evtTime += dt;
 
-    function loop() {
-        if (!visible) {
-            rafId = null;
+        if (evtTime < BEAM_DURATION) {
+            const u = evtTime / BEAM_DURATION;
+            const zCur = -11.5 * (1 - u);
+            const zTail = Math.max(-11.5, zCur - 3.6);
+            projMesh.visible = true;
+            projMesh.position.set(0, 0, zCur);
+            projTrail.visible = true;
+            const arr = projTrail.geometry.attributes.position.array;
+            arr[2] = zTail;
+            arr[5] = zCur;
+            projTrail.geometry.attributes.position.needsUpdate = true;
+
+            fireballCore.material.opacity = 0;
+            shockShell.material.opacity = 0;
+            impactLight.intensity = 0;
+
+            if (lastStatus.kind !== 'beam') {
+                lastStatus = { kind: 'beam', tNs: '0.0', hitGamma: 0, hitCharged: 0, hitN: 0 };
+                paintReadout();
+            }
             return;
         }
-        rafId = requestAnimationFrame(loop);
-        const dt = Math.min(clock.getDelta(), 0.05);
 
-        if (evtTime >= 0 && !paused) {
-            evtTime += dt;
+        projMesh.visible = false;
+        projTrail.visible = false;
+        const tPost = evtTime - BEAM_DURATION;
 
-            if (evtTime < BEAM_DURATION) {
-                const u = evtTime / BEAM_DURATION;
-                const zCur = -11.5 * (1 - u);
-                const zTail = Math.max(-11.5, zCur - 3.6);
-                projMesh.visible = true;
-                projMesh.position.set(0, 0, zCur);
-                projTrail.visible = true;
-                const arr = projTrail.geometry.attributes.position.array;
-                arr[2] = zTail;
-                arr[5] = zCur;
-                projTrail.geometry.attributes.position.needsUpdate = true;
+        const fbEnv = Math.exp(-tPost * 4.5);
+        fireballCore.scale.setScalar(0.6 + tPost * 3.8);
+        fireballCore.material.opacity = fbEnv > 0.004 ? fbEnv * 0.95 : 0;
 
-                fireballCore.material.opacity = 0;
-                shockShell.material.opacity = 0;
-                impactLight.intensity = 0;
+        const swEnv = Math.exp(-tPost * 2.6);
+        shockShell.scale.setScalar(0.25 + tPost * 4.6);
+        shockShell.material.opacity = swEnv > 0.004 ? swEnv * 0.42 : 0;
+        impactLight.intensity = fbEnv > 0.004 ? fbEnv * 14.0 : 0;
 
-                if (lastStatus.kind !== 'beam') {
-                    lastStatus = { kind: 'beam', tNs: '0.0', hitGamma: 0, hitCharged: 0, hitN: 0 };
-                    paintReadout();
-                }
+        let hitGamma = 0;
+        let hitCharged = 0;
+        let hitN = 0;
+        const settling = tPost >= maxHitTime + SETTLE_TAIL;
+
+        for (const p of flyingParticles) {
+            const frac = Math.min(1, tPost / p.hitTime);
+            _curPos.copy(p.targetPos).multiplyScalar(frac);
+            const tailFrac = Math.max(0, frac - (p.isSpark ? 0.25 : 0.42));
+            _tailPos.copy(p.targetPos).multiplyScalar(tailFrac);
+
+            const arr = p.line.geometry.attributes.position.array;
+            arr[0] = _tailPos.x; arr[1] = _tailPos.y; arr[2] = _tailPos.z;
+            arr[3] = _curPos.x;  arr[4] = _curPos.y;  arr[5] = _curPos.z;
+            p.line.geometry.attributes.position.needsUpdate = true;
+
+            if (frac < 1) {
+                p.line.visible = true;
+                p.mesh.visible = true;
+                p.mesh.position.copy(_curPos);
+                p.lineMat.opacity = p.isSpark ? 0.48 : 0.92;
             } else {
-                projMesh.visible = false;
-                projTrail.visible = false;
-                const tPost = evtTime - BEAM_DURATION;
+                p.mesh.visible = false;
+                p.hitTriggered = true;
+                p.hitElapsed = tPost - p.hitTime;
+                const fade = settling ? 0 : Math.exp(-p.hitElapsed * 2.0);
+                p.line.visible = fade > 0.005;
+                p.lineMat.opacity = (p.isSpark ? 0.35 : 0.72) * fade;
 
-                const fbEnv = Math.exp(-tPost * 4.5);
-                fireballCore.scale.setScalar(0.6 + tPost * 3.8);
-                fireballCore.material.opacity = fbEnv * 0.95;
-
-                const swEnv = Math.exp(-tPost * 2.6);
-                shockShell.scale.setScalar(0.25 + tPost * 4.6);
-                shockShell.material.opacity = swEnv * 0.42;
-                impactLight.intensity = fbEnv * 14.0;
-
-                let hitGamma = 0;
-                let hitCharged = 0;
-                let hitN = 0;
-
-                for (const p of flyingParticles) {
-                    const frac = Math.min(1, tPost / p.hitTime);
-                    const curPos = p.targetPos.clone().multiplyScalar(frac);
-                    const tailFrac = Math.max(0, frac - (p.isSpark ? 0.25 : 0.42));
-                    const tailPos = p.targetPos.clone().multiplyScalar(tailFrac);
-
-                    p.line.visible = true;
-                    const arr = p.line.geometry.attributes.position.array;
-                    arr[0] = tailPos.x; arr[1] = tailPos.y; arr[2] = tailPos.z;
-                    arr[3] = curPos.x;  arr[4] = curPos.y;  arr[5] = curPos.z;
-                    p.line.geometry.attributes.position.needsUpdate = true;
-
-                    if (frac < 1) {
-                        p.mesh.visible = true;
-                        p.mesh.position.copy(curPos);
-                        p.lineMat.opacity = p.isSpark ? 0.48 : 0.92;
-                    } else {
-                        p.mesh.visible = false;
-                        p.hitTriggered = true;
-                        p.hitElapsed = tPost - p.hitTime;
-                        const fade = Math.exp(-p.hitElapsed * 2.0);
-                        p.lineMat.opacity = (p.isSpark ? 0.35 : 0.72) * fade;
-
-                        if (p.hitObj) {
-                            if (p.hitObj.hitColor) p.hitObj.mat.color.setHex(p.hitObj.hitColor);
-                            const burst = (p.hitObj.peak - p.hitObj.hold) * Math.exp(-p.hitElapsed * 2.6);
-                            p.hitObj.mat.emissiveIntensity = p.hitObj.base + p.hitObj.hold + burst;
-                        }
-                        if (p.ring) {
-                            p.ring.visible = p.hitElapsed < 1.2;
-                            p.ring.scale.setScalar(1.0 + p.hitElapsed * 3.4);
-                            p.ringMat.opacity = Math.max(0, 0.9 * Math.exp(-p.hitElapsed * 2.8));
-                        }
-                    }
-
-                    if (p.hitTriggered) {
-                        if (p.type === 'gamma') hitGamma++;
-                        else if (p.type === 'ssdt' || p.type === 'rcc' || p.type === 'mult') hitCharged++;
-                        else if (p.type === 'neutron') hitN++;
+                if (p.hitObj) {
+                    if (p.hitObj.hitColor) p.hitObj.mat.color.setHex(p.hitObj.hitColor);
+                    const burst = settling ? 0 : (p.hitObj.peak - p.hitObj.hold) * Math.exp(-p.hitElapsed * 2.6);
+                    p.hitObj.mat.emissiveIntensity = p.hitObj.base + p.hitObj.hold + burst;
+                }
+                if (p.ring) {
+                    const showRing = !settling && p.hitElapsed < 1.2;
+                    p.ring.visible = showRing;
+                    if (showRing) {
+                        p.ring.scale.setScalar(1.0 + p.hitElapsed * 3.4);
+                        p.ringMat.opacity = Math.max(0, 0.9 * Math.exp(-p.hitElapsed * 2.8));
                     }
                 }
+            }
 
-                lastStatus = {
-                    kind: 'active',
-                    tNs: (tPost * 18.5).toFixed(1),
-                    hitGamma,
-                    hitCharged,
-                    hitN
-                };
-                paintReadout();
+            if (p.hitTriggered) {
+                if (p.type === 'gamma') hitGamma++;
+                else if (p.type === 'ssdt' || p.type === 'rcc' || p.type === 'mult') hitCharged++;
+                else if (p.type === 'neutron') hitN++;
             }
         }
 
-        controls.update();
-        renderer.render(scene, camera);
+        lastStatus = {
+            kind: 'active',
+            tNs: (tPost * 18.5).toFixed(1),
+            hitGamma,
+            hitCharged,
+            hitN
+        };
+        paintReadout();
+
+        if (settling) {
+            fireballCore.material.opacity = 0;
+            shockShell.material.opacity = 0;
+            impactLight.intensity = 0;
+            evtSettled = true;
+        }
     }
 
-    loop();
+    function loop(now) {
+        rafId = null;
+        if (!visible) return;
+
+        const dt = Math.min(Math.max((now - lastFrameMs) / 1000, 0), 0.05);
+        lastFrameMs = now;
+
+        const animRunning = evtTime >= 0 && !evtSettled && !paused;
+        if (animRunning) stepEvent(dt);
+
+        _prevCamPos.copy(camera.position);
+        _prevTarget.copy(controls.target);
+        controls.update();
+
+        const camMoved =
+            camera.position.distanceToSquared(_prevCamPos) > 1e-7 ||
+            controls.target.distanceToSquared(_prevTarget) > 1e-7;
+
+        if (dirty || animRunning || interacting || camMoved) {
+            renderer.render(scene, camera);
+            dirty = false;
+        }
+
+        if (animRunning || interacting || camMoved) {
+            rafId = requestAnimationFrame(loop);
+        }
+    }
+
+    // Render initial static frame, then sleep until user interacts or fires an event
+    wake();
 })();
