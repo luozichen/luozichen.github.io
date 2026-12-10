@@ -932,12 +932,16 @@
 /* Footer view counter and like button. */
 (function () {
     var API_BASE = 'https://luozichen.pythonanywhere.com';
+    var API_TIMEOUT_MS = 12000;
     var elViews = document.getElementById('siteViewsCount');
     var elLikes = document.getElementById('siteLikesCount');
     var btnLike = document.getElementById('siteLikeBtn');
     var lblLike = document.getElementById('siteLikeLabel');
 
     var liked = false;
+    var serverConfirmedLiked = false;
+    var likePending = false;
+    var lastKnownLikes = null;
     try { liked = localStorage.getItem('nb_site_liked') === '1'; } catch (e) { /* private mode */ }
 
     function isZh() {
@@ -953,8 +957,9 @@
             elViews.textContent = formatCount(views);
             try { localStorage.setItem('nb_views_cache', String(views)); } catch (e) {}
         }
-        if (elLikes && typeof likes === 'number' && isFinite(likes)) {
-            elLikes.textContent = formatCount(likes);
+        if (typeof likes === 'number' && isFinite(likes)) {
+            lastKnownLikes = likes;
+            if (elLikes) elLikes.textContent = formatCount(likePending ? likes + 1 : likes);
             try { localStorage.setItem('nb_likes_cache', String(likes)); } catch (e) {}
         }
     }
@@ -985,7 +990,10 @@
         var cachedViews = parseInt(localStorage.getItem('nb_views_cache') || '', 10);
         var cachedLikes = parseInt(localStorage.getItem('nb_likes_cache') || '', 10);
         if (!isNaN(cachedViews) && elViews) elViews.textContent = formatCount(cachedViews);
-        if (!isNaN(cachedLikes) && elLikes) elLikes.textContent = formatCount(cachedLikes);
+        if (!isNaN(cachedLikes)) {
+            lastKnownLikes = cachedLikes;
+            if (elLikes) elLikes.textContent = formatCount(cachedLikes);
+        }
     } catch (e) {}
 
     paintLiked();
@@ -994,7 +1002,7 @@
     function fetchWithTimeout(url, options, ms) {
         if (typeof AbortController === 'undefined') return fetch(url, options);
         var ctrl = new AbortController();
-        var timer = setTimeout(function () { ctrl.abort(); }, ms || 6000);
+        var timer = setTimeout(function () { ctrl.abort(); }, ms || API_TIMEOUT_MS);
         var opts = Object.assign({}, options, { signal: ctrl.signal });
         return fetch(url, opts).finally(function () { clearTimeout(timer); });
     }
@@ -1011,17 +1019,20 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
-    }, 6000)
+    }, API_TIMEOUT_MS)
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
             if (!d || typeof d !== 'object') return;
             var views = typeof d.views === 'number' ? d.views : d.count;
             var likes = typeof d.likes === 'number' ? d.likes : null;
             setCounts(views, likes);
-            if (d.liked === true && !liked) {
-                liked = true;
+            if (d.liked === true) {
+                serverConfirmedLiked = true;
+                if (!liked) {
+                    liked = true;
+                    paintLiked();
+                }
                 try { localStorage.setItem('nb_site_liked', '1'); } catch (e) {}
-                paintLiked();
             }
         })
         .catch(function () { /* analytics offline */ });
@@ -1029,31 +1040,43 @@
     if (btnLike) {
         btnLike.addEventListener('click', function () {
             popHeart();
-            if (liked) return;
+            if (liked || likePending) return;
 
+            likePending = true;
             liked = true;
-            try { localStorage.setItem('nb_site_liked', '1'); } catch (e) {}
             paintLiked();
 
-            if (elLikes) {
-                var cur = parseInt((elLikes.textContent || '').replace(/,/g, ''), 10);
-                if (!isNaN(cur)) {
-                    elLikes.textContent = formatCount(cur + 1);
-                }
+            if (elLikes && lastKnownLikes !== null) {
+                elLikes.textContent = formatCount(lastKnownLikes + 1);
             }
 
             fetchWithTimeout(API_BASE + '/api/like', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: '{}'
-            }, 6000)
-                .then(function (r) { return r.ok ? r.json() : null; })
+            }, API_TIMEOUT_MS)
+                .then(function (r) {
+                    if (!r.ok) throw new Error('like failed');
+                    return r.json().catch(function () { return {}; });
+                })
                 .then(function (d) {
+                    likePending = false;
+                    serverConfirmedLiked = true;
+                    try { localStorage.setItem('nb_site_liked', '1'); } catch (e) {}
                     if (d && typeof d.likes === 'number') {
                         setCounts(null, d.likes);
                     }
                 })
-                .catch(function () { /* keep optimistic state */ });
+                .catch(function () {
+                    likePending = false;
+                    if (!serverConfirmedLiked) {
+                        liked = false;
+                        paintLiked();
+                        if (elLikes) {
+                            elLikes.textContent = lastKnownLikes !== null ? formatCount(lastKnownLikes) : '—';
+                        }
+                    }
+                });
         });
     }
 })();
