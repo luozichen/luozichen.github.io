@@ -84,7 +84,7 @@
         language: navigator.language || 'unknown'
     };
 
-    fetchWithTimeout(API_BASE + '/api/views', {
+    fetchWithTimeout(API_BASE + '/api/hello', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
