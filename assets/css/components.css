@@ -723,8 +723,10 @@
   .nb-3d-stage {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    max-height: 82vh;
+    /* 21:9 keeps the full column width but trades 25% of the height, so the
+       viewer no longer swallows a laptop screen */
+    aspect-ratio: 21 / 9;
+    max-height: 60vh;
     min-height: 320px;
     cursor: grab;
     overflow: hidden;
