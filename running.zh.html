@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh" data-page-lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="罗子辰的跑步成绩、比赛记录与训练日志。">
+    <link rel="canonical" href="https://luozichen.github.io/running.zh.html">
+    <link rel="alternate" hreflang="en" href="https://luozichen.github.io/running.html">
+    <link rel="alternate" hreflang="zh" href="https://luozichen.github.io/running.zh.html">
+    <link rel="alternate" hreflang="x-default" href="https://luozichen.github.io/running.html">
+    <title>罗子辰 | 跑步</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#faf9f5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Zichen Luo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script>
+        // Apply saved theme and hold untranslated text before first paint if Chinese is active (saved or OS default).
+        (function () {
+            function syncPrePaint() {
+                try {
+                    const t = localStorage.getItem('theme');
+                    if (t) document.documentElement.setAttribute('data-theme', t);
+                    const savedLang = localStorage.getItem('preferred-lang');
+                    const sysLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+                    const wantZh = savedLang === 'zh' || (savedLang !== 'en' && /^zh(?:-|$)/i.test(sysLang));
+                    if (wantZh) {
+                        document.documentElement.setAttribute('data-lang-pending', '');
+                        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
+                    }
+                    var rk = Number(sessionStorage.getItem('nb-rail-keep') || 0);
+                    if (rk && Date.now() - rk < 5000 && matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)').matches) {
+                        document.documentElement.classList.add('nb-rail-open', 'nb-rail-instant');
+                    }
+                } catch (e) { }
+            }
+            syncPrePaint();
+            if (document.prerendering) {
+                document.addEventListener('prerenderingchange', syncPrePaint, { once: true });
+            }
+        })();
+    </script>
+    <script type="speculationrules">
+    {
+      "prerender": [{
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/articles/*" } },
+            { "not": { "selector_matches": "[download], [target='_blank']" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }]
+    }
+    </script>
+    <link rel="stylesheet" href="assets/site.css?v=86a4067f">
+    <script src="assets/site.js?v=8ff428f1" defer></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      },
+      "integrity": {
+        "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js": "sha384-eCdgjbMm+jekI8fyaeCZ4Pnyg5k4Jn45w2qs3lfnAd5ES5IO4hKOXNisVBTyUzDO",
+        "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/controls/OrbitControls.js": "sha384-aJoe4qqS/DgF2jh9njAuvA6QIveJYoCuYOfYjdFY8P3eawzmc9bEQ40jq2TvOyuP"
+      }
+    }
+    </script>
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        <div class="nb-mob-bar no-print">
+            <button type="button" class="nb-mob-menu" onclick="toggleRail()" data-rail-toggle aria-label="Open navigation" aria-expanded="false">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
+                <span data-en="Menu" data-zh="导航">导航</span>
+            </button>
+            <div class="nb-mob-util">
+                <button type="button" class="nb-mob-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">EN</button>
+                <button type="button" onclick="toggleTheme()" class="nb-mob-icon" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+            </div>
+        </div>
+        <div class="nb-rail-scrim no-print" onclick="closeRail()" aria-hidden="true"></div>
+        <aside class="nb-bar no-print" id="nb-rail" aria-label="Site navigation">
+            <div class="nb-rail-mob-head">
+                <span class="nb-rail-mob-title" data-en="Navigation" data-zh="导航">导航</span>
+                <button type="button" class="nb-rail-mob-close" onclick="closeRail()" aria-label="Close navigation" title="Close navigation">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                </button>
+            </div>
+            <nav>
+                <a class="nb-rail-item" href="index.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6.5h-5V21h-5a1 1 0 0 1-1-1v-9.5z"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Home" data-zh="主页">主页</span>
+                </a>
+                <a class="nb-rail-item" href="research/index.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="24" rx="19" ry="7.8"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(-60 24 24)"/><circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Research" data-zh="科研">科研</span>
+                </a>
+                <a class="nb-rail-item" href="notes.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12 C20 10 12 10 7 12 V37 C12 35 20 35 24 37"/><path d="M24 12 C28 10 36 10 41 12 V37 C36 35 28 35 24 37"/><line x1="24" y1="12" x2="24" y2="37"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Notes" data-zh="笔记">笔记</span>
+                </a>
+                <a class="nb-rail-item" href="running.zh.html" aria-current="page">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="9.5" r="4.2" fill="currentColor" stroke="none"/><path d="M23.9 15.1 Q27.2 14.3 29.1 17.9 L23.2 27.7 Q20.4 28.8 18.8 25.3 Z" fill="currentColor" stroke="none"/><path d="M24.8 16.2 L18.2 17.5 L13.5 22.5" stroke-width="4.2"/><path d="M27.6 17.8 L32.5 21.8 L38 19.8" stroke-width="4.2"/><path d="M22.4 26.8 L30.2 29.2 L33.6 39.2" stroke-width="4.6"/><path d="M19.8 26 L16 33.2 L8.8 35.4" stroke-width="4.6"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Running" data-zh="跑步">跑步</span>
+                </a>
+                <a class="nb-rail-item" href="ml.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-opacity="0.65" stroke-width="1.2"><line x1="5" y1="7" x2="12" y2="5"/><line x1="5" y1="7" x2="12" y2="12"/><line x1="5" y1="7" x2="12" y2="19"/><line x1="5" y1="17" x2="12" y2="5"/><line x1="5" y1="17" x2="12" y2="12"/><line x1="5" y1="17" x2="12" y2="19"/><line x1="12" y1="5" x2="19" y2="8"/><line x1="12" y1="5" x2="19" y2="16"/><line x1="12" y1="12" x2="19" y2="8"/><line x1="12" y1="12" x2="19" y2="16"/><line x1="12" y1="19" x2="19" y2="8"/><line x1="12" y1="19" x2="19" y2="16"/></g><circle cx="5" cy="7" r="1.8" fill="rgb(var(--bg))"/><circle cx="5" cy="17" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="5" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="12" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="19" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="8" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="16" r="1.8" fill="rgb(var(--bg))"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="ML" data-zh="机器学习">机器学习</span>
+                </a>
+                <a class="nb-rail-item" href="blog.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 11 L37 21 L32 26 L22 16 Z"/><path d="M22 16 L14 22 L11 37 L26 34 L32 26"/><line x1="11" y1="37" x2="20.6" y2="27.4"/><circle cx="22" cy="26" r="2.2"/><line x1="10" y1="41" x2="38" y2="41"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Blog" data-zh="博客">博客</span>
+                </a>
+            </nav>
+            <div class="util">
+                <div class="nb-rail-group">
+                    <button type="button" class="nb-rail-item is-sm" data-email-copy aria-label="Copy email" title="Copy email">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+                        <span class="nb-rail-lbl" data-email-label data-en="Email" data-zh="邮箱">邮箱</span>
+                    </button>
+                    <a class="nb-rail-item is-sm" href="https://github.com/luozichen" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+                        <span class="nb-rail-lbl">GitHub</span>
+                    </a>
+                    <a class="nb-rail-item is-sm" href="https://x.com/luozhangzichen" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+                        <span class="nb-rail-lbl">X</span>
+                    </a>
+                    <a class="nb-rail-item is-sm" href="https://www.xiaohongshu.com/user/profile/68308c8e000000000a03c72a" target="_blank" rel="noopener" aria-label="小红书" title="小红书">
+                        <span class="nb-rail-slot"><span class="nb-rail-badge" aria-hidden="true">红</span></span>
+                        <span class="nb-rail-lbl nb-rail-lbl-cjk">小红书</span>
+                    </a>
+                </div>
+                <span class="nb-hr" aria-hidden="true"></span>
+                <div class="nb-rail-group">
+                    <button type="button" class="nb-rail-item is-sm" onclick="toggleLang()" data-lang-toggle aria-label="Switch to Chinese" title="Switch to Chinese">
+                        <span class="nb-rail-slot"><span class="nb-rail-badge" data-en="中" data-zh="EN">EN</span></span>
+                        <span class="nb-rail-lbl" data-en="中文" data-zh="English">English</span>
+                    </button>
+                    <button id="theme-toggle" type="button" class="nb-rail-item is-sm" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+                        <span class="nb-rail-slot"><span class="nb-theme-glyph" aria-hidden="true">◐</span></span>
+                        <span class="nb-rail-lbl" data-theme-label>Dark mode</span>
+                    </button>
+                    <button type="button" class="nb-rail-item is-sm" onclick="toggleFullscreen()" data-fs-toggle aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false">
+                        <span class="nb-rail-slot">
+                            <svg class="nb-rail-ico-sm nb-fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+                            <svg class="nb-rail-ico-sm nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+                        </span>
+                        <span class="nb-rail-lbl" data-fs-label>Fullscreen</span>
+                    </button>
+                    <button type="button" class="nb-rail-item is-sm" onclick="togglePresenter()" data-present-toggle aria-label="Enter presenter mode" title="Enter presenter mode" aria-pressed="false">
+                        <span class="nb-rail-slot">
+                            <svg class="nb-rail-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="8" rx="1.2"/><path d="M8 10.5V13.5M5.5 13.5L8 11.5L10.5 13.5"/></svg>
+                        </span>
+                        <span class="nb-rail-lbl" data-present-label>Presenter</span>
+                    </button>
+                    <button type="button" class="nb-rail-item is-sm nb-rail-lock" onclick="openPrivatePanel()" aria-label="Zichen only" title="Zichen only">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="nb-rail-lbl" data-en="Zichen only" data-zh="仅子辰">仅子辰</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+        <div class="nb-fs-pill no-print" aria-label="Presentation controls">
+            <button type="button" class="nb-fs-pill-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">EN</button>
+            <button type="button" class="nb-fs-pill-btn" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+            <button type="button" class="nb-fs-pill-btn" onclick="togglePresenter()" data-present-toggle aria-label="Exit presenter mode" title="Exit presenter mode" aria-pressed="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+            </button>
+        </div>
+
+        <main class="flex-1 pt-10 pb-12">
+
+            <!-- My Running Journey Section -->
+            <section class="max-w-[54rem]">
+                <div class="nb-eyebrow" data-en="Middle Distance · Tsinghua" data-zh="中长跑 · 清华">中长跑 · 清华</div>
+                <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
+                    data-en="My running journey" data-zh="我的跑步历程">我的跑步历程</h1>
+                <div class="mt-4 nb-prose">
+                    <p data-en="Like many students at Tsinghua, I started running mainly to meet the campus requirement (24 mandatory 3km runs per semester and the 3km PE exam). In autumn 2023, I began running 3km daily in the mornings, bringing my test time down to 12:33."
+                       data-zh="和大多数清华同学一样，我最初跑步主要是为了完成学校的阳光长跑打卡（每学期24次3公里）和秋季体育课的3公里考试。2023年秋天，我开始坚持几乎每天晨跑3公里，当季体育课测出了 12:33。">和大多数清华同学一样，我最初跑步主要是为了完成学校的阳光长跑打卡（每学期24次3公里）和秋季体育课的3公里考试。2023年秋天，我开始坚持几乎每天晨跑3公里，当季体育课测出了 12:33。</p>
+                    <p data-en="In spring 2024, I joined the Tsinghua Running Association and switched to structured training (intervals and tempo runs), bringing my 3km down to 11:50. Later that year, I met the qualifying standards for the university's middle- and long-distance athletics team (Team Two) and officially joined in December 2024 with a 10:40 3km."
+                       data-zh="2024年春季，我加入清华长跑协会，开始接触间歇跑和节奏跑等系统训练，学期末3公里成绩提升到 11:50。同年秋季我开始跟随中长跑二队合练，并在2024年底达到入队标准正式加入二队，当时3公里成绩为 10:40。">2024年春季，我加入清华长跑协会，开始接触间歇跑和节奏跑等系统训练，学期末3公里成绩提升到 11:50。同年秋季我开始跟随中长跑二队合练，并在2024年底达到入队标准正式加入二队，当时3公里成绩为 10:40。</p>
+                    <p data-en="I currently serve as vice president and pacer for the Running Association. In late 2025, I broke the 10-minute barrier in the 3km (9:58). Most recently at the 2026 Ma John Cup, I ran a 4:25.93 in the 1500m (National Third-Class standard and Team Two A-standard). My main focus remains middle-distance track events, while gradually building up for longer road distances."
+                       data-zh="目前我担任长协副会长和领跑员。2025年底3公里跑进了10分大关（9:58）。在2026年“马约翰杯”田径赛上，我1500米跑出了 4:25.93（达到国家三级运动员标准及二队A标）。目前训练仍以中距离场地赛为主，同时逐步拓展长距离路跑能力。">目前我担任长协副会长和领跑员。2025年底3公里跑进了10分大关（9:58）。在2026年“马约翰杯”田径赛上，我1500米跑出了 4:25.93（达到国家三级运动员标准及二队A标）。目前训练仍以中距离场地赛为主，同时逐步拓展长距离路跑能力。</p>
+                </div>
+            </section>
+
+            <!-- Running Photos -->
+            <section class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+                <figure class="m-0 group">
+                    <div class="aspect-[3/2] overflow-hidden rounded-lg border border-border bg-surface">
+                        <img src="images/association-team-run.webp"
+                             alt="Tsinghua Running Association and Team Two members at Beihang University"
+                             class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                    </div>
+                    <figcaption class="mt-2.5 text-[0.92rem] leading-[1.55] text-muted" data-en="Members of the Running Association and Team Two at an event at Beihang University, early spring 2026." data-zh="2026 年初春，清华长跑协会与中长跑二队成员在北京航空航天大学参加活动。">2026 年初春，清华长跑协会与中长跑二队成员在北京航空航天大学参加活动。</figcaption>
+                </figure>
+                <figure class="m-0 group">
+                    <div class="aspect-[3/2] overflow-hidden rounded-lg border border-border bg-surface">
+                        <img src="images/record-poster.webp"
+                             alt="Physics Department champions breaking the 4x400m mixed relay record at the 2026 Ma John Cup"
+                             class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                    </div>
+                    <figcaption class="mt-2.5 text-[0.92rem] leading-[1.55] text-muted" data-en="Physics Department champions, breaking the historical record in the 4×400m mixed relay (4:00.84) at the 2026 Ma John Cup." data-zh="2026 年初夏马约翰杯，物理系夺得混合 4×400 米甲组冠军并打破历史纪录（4:00.84）。">2026 年初夏马约翰杯，物理系夺得混合 4×400 米甲组冠军并打破历史纪录（4:00.84）。</figcaption>
+                </figure>
+                <figure class="m-0 group">
+                    <div class="aspect-[3/2] overflow-hidden rounded-lg border border-border bg-surface">
+                        <img src="images/run-in-rain.webp"
+                             alt="Running through heavy rain for Team Two at the Gaobai North China regional relay"
+                             class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                    </div>
+                    <figcaption class="mt-2.5 text-[0.92rem] leading-[1.55] text-muted" data-en="Running through the rain for Team Two at the Gaobai North China regional relay, during Beijing's heaviest non-summer rain in decades." data-zh="代表二队出战高百华北站分站赛，赶上北京几十年来最强的非夏季降雨，在暴雨中奔跑。">代表二队出战高百华北站分站赛，赶上北京几十年来最强的非夏季降雨，在暴雨中奔跑。</figcaption>
+                </figure>
+            </section>
+
+            <!-- Personal Bests -->
+            <section class="mt-14">
+                <h2 class="nb-eyebrow nb-head-blue pb-2" data-en="Personal Bests" data-zh="个人最好成绩">个人最好成绩</h2>
+                <div class="mt-3 overflow-x-auto">
+                    <table class="nb-table">
+                        <thead>
+                            <tr>
+                                <th data-en="Distance" data-zh="距离">距离</th>
+                                <th data-en="Time" data-zh="成绩">成绩</th>
+                                <th data-en="Date" data-zh="日期">日期</th>
+                                <th data-en="Notes" data-zh="备注">备注</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">1 km</td>
+                                <td class="num text-primary font-bold">2:49</td>
+                                <td class="num text-[0.94rem] text-muted" data-en="Apr 27, 2026" data-zh="2026年4月27日">2026年4月27日</td>
+                                <td class="text-muted text-[0.94rem]" data-en="Solo track time trial" data-zh="田径场，个人自测">田径场，个人自测</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">1.5 km</td>
+                                <td class="num text-primary font-bold">4:25.71</td>
+                                <td class="num text-[0.94rem] text-muted" data-en="Sep 5, 2026" data-zh="2026年9月5日">2026年9月5日</td>
+                                <td class="text-muted text-[0.94rem]" data-en="Track, Peking University team trial (National 3rd-Class)" data-zh="田径场，北大校队测试赛（国家三级）">田径场，北大校队测试赛（国家三级）</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">3 km</td>
+                                <td class="num text-primary font-bold">9:58</td>
+                                <td class="num text-[0.94rem] text-muted" data-en="Nov 2025" data-zh="2025年11月">2025年11月</td>
+                                <td class="text-muted text-[0.94rem]" data-en="Track, broke 10-minute barrier" data-zh="田径场，首次突破10分钟大关">田径场，首次突破10分钟大关</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">5 km</td>
+                                <td class="num text-primary font-bold">17:18.47</td>
+                                <td class="num text-[0.94rem] text-muted" data-en="Sep 12, 2026" data-zh="2026年9月12日">2026年9月12日</td>
+                                <td class="text-muted text-[0.94rem]" data-en="Track, Tsinghua team trial" data-zh="田径场，清华校队测试赛">田径场，清华校队测试赛</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">10 km</td>
+                                <td class="num text-primary font-bold">36:36</td>
+                                <td class="num text-[0.94rem] text-muted" data-en="May 10, 2026" data-zh="2026年5月10日">2026年5月10日</td>
+                                <td class="text-muted text-[0.94rem]" data-en="Road, Tsinghua Morning Jogging Marathon" data-zh="公路，清华晨跑马拉松">公路，清华晨跑马拉松</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium" data-en="Half Marathon" data-zh="半程马拉松">半程马拉松</td>
+                                <td class="num text-primary font-bold">1:23:30</td>
+                                <td class="num text-[0.94rem] text-muted" data-en="Oct 2025" data-zh="2025年10月">2025年10月</td>
+                                <td class="text-muted text-[0.94rem]" data-en="Track training run" data-zh="田径场训练自测">田径场训练自测</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium" data-en="Longest Run" data-zh="最长跑距离">最长跑距离</td>
+                                <td class="num text-primary font-bold">40.0 km</td>
+                                <td class="num text-[0.94rem] text-muted" data-en="Apr 2025" data-zh="2025年4月">2025年4月</td>
+                                <td class="text-muted text-[0.94rem]" data-en="Tsinghua Anniversary campus run" data-zh="清华校庆校内跑">清华校庆校内跑</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Pace Chart Section -->
+            <section class="mt-14">
+                <h2 class="nb-eyebrow pb-2" data-en="Pace Analysis" data-zh="配速分析">配速分析</h2>
+                <p class="mt-2 text-[0.92rem] text-muted font-mono" data-en="Pace curve fitted across different race distances." data-zh="不同比赛距离的配速曲线拟合。">不同比赛距离的配速曲线拟合。</p>
+                <div class="mt-3 relative w-full pb-[60%] md:pb-[40%] rounded overflow-hidden border border-border bg-surface">
+                    <iframe src="https://www.desmos.com/calculator/qaomk9sv9s?embed" title="Pace curve fitted across race distances" class="absolute inset-0 w-full h-full" frameborder="0"></iframe>
+                </div>
+            </section>
+
+            <!-- Goals Section -->
+            <section class="mt-14 max-w-[48rem]">
+                <h2 class="nb-eyebrow nb-head-amber pb-2" data-en="Athletic Goals" data-zh="运动目标">运动目标</h2>
+                <div class="mt-3 nb-prose">
+                    <ul>
+                        <li data-en="<strong>Immediate:</strong> Consolidate sub-10:00 3k pace." data-zh="<strong>近期目标：</strong>稳定 3公里 10分钟以内的配速水平。"><strong>近期目标：</strong>稳定 3公里 10分钟以内的配速水平。</li>
+                        <li data-en="<strong>Short-term:</strong> Break 17:30 for 5k consistently." data-zh="<strong>短期目标：</strong>实现 5公里 稳定在 17分30秒 以内。"><strong>短期目标：</strong>实现 5公里 稳定在 17分30秒 以内。</li>
+                        <li data-en="<strong>2026 Target:</strong> Complete an official Half Marathon targeting sub-1:23 and achieve more Team Two A-standards." data-zh="<strong>2026年目标：</strong>完成一次官方半程马拉松并冲击 1小时23分 以内，同时争取更多二队A标。"><strong>2026年目标：</strong>完成一次官方半程马拉松并冲击 1小时23分 以内，同时争取更多二队A标。</li>
+                        <li data-en="<strong>Long-term:</strong> Achieve a sub-3:00 full marathon." data-zh="<strong>长期目标：</strong>全程马拉松打破 3小时 大关。"><strong>长期目标：</strong>全程马拉松打破 3小时 大关。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Race Results Section -->
+            <section class="mt-14">
+                <h2 class="nb-eyebrow pb-2" data-en="Race Results" data-zh="赛事历史成绩">赛事历史成绩</h2>
+                <div class="mt-3 overflow-x-auto">
+                    <table class="nb-table">
+                        <thead>
+                            <tr>
+                                <th data-en="Event" data-zh="比赛项目">比赛项目</th>
+                                <th class="text-right" data-en="Place" data-zh="名次">名次</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium" data-en="2026 Tsinghua Winter Minimarathon (~4.75k)" data-zh="2026年清华大学冬季迷你马拉松 (约4.75公里)">2026年清华大学冬季迷你马拉松 (约4.75公里)</td>
+                                <td class="text-right num text-primary font-bold" data-en="6th (16:19)" data-zh="第6名 (16:19)">第6名 (16:19)</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium" data-en="2026 Tsinghua Campus Marathon (10.4k)" data-zh="2026年清华校园马拉松 (10.4公里)">2026年清华校园马拉松 (10.4公里)</td>
+                                <td class="text-right num text-primary font-bold" data-en="4th" data-zh="第4名">第4名</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium" data-en="2025 Tsinghua Winter Minimarathon (~4.75k)" data-zh="2025年清华大学冬季迷你马拉松 (约4.75公里)">2025年清华大学冬季迷你马拉松 (约4.75公里)</td>
+                                <td class="text-right num text-primary font-bold" data-en="5th" data-zh="第5名">第5名</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium" data-en="2025 Changsha Half Marathon" data-zh="2025年长沙半程马拉松">2025年长沙半程马拉松</td>
+                                <td class="text-right num text-primary font-bold" data-en="1:27:04 (Debut)" data-zh="1:27:04 (半马首秀)">1:27:04 (半马首秀)</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium" data-en="2025 Tsinghua Campus Marathon (10.4k)" data-zh="2025年清华校园马拉松 (10.4公里)">2025年清华校园马拉松 (10.4公里)</td>
+                                <td class="text-right num text-primary font-bold" data-en="9th" data-zh="第9名">第9名</td>
+                            </tr>
+                            <tr>
+                                <td data-en="2024 Tsinghua Winter Minimarathon (~4.75k)" data-zh="2024年清华大学冬季迷你马拉松 (约4.75公里)">2024年清华大学冬季迷你马拉松 (约4.75公里)</td>
+                                <td class="text-right num text-muted" data-en="23rd" data-zh="第23名">第23名</td>
+                            </tr>
+                            <tr>
+                                <td data-en="2024 Tsinghua Campus Marathon (10.4k)" data-zh="2024年清华校园马拉松 (10.4公里)">2024年清华校园马拉松 (10.4公里)</td>
+                                <td class="text-right num text-muted" data-en="82nd" data-zh="第82名">第82名</td>
+                            </tr>
+                            <tr>
+                                <td data-en="2023 Tsinghua Campus Minimarathon (~4.75k)" data-zh="2023年清华校园马拉松 (约4.75公里迷你跑)">2023年清华校园马拉松 (约4.75公里迷你跑)</td>
+                                <td class="text-right num text-muted" data-en="966th" data-zh="第966名">第966名</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-8 nb-callout">
+                    <p class="text-[0.92rem] font-mono text-muted" data-en="Detailed daily training logs are publicly available on Garmin Connect." data-zh="日常长跑训练数据已在佳明主页 (Garmin Connect) 公开。">日常长跑训练数据已在佳明主页 (Garmin Connect) 公开。</p>
+                    <a href="https://connect.garmin.cn/modern/profile/df7bb8d6-df09-4701-88b8-39f8c82a5452" target="_blank" rel="noopener" class="nb-btn shrink-0">
+                        <span data-en="View Garmin Profile →" data-zh="查看佳明主页 →">查看佳明主页 →</span>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="mt-auto pt-5 pb-16 sm:pb-12 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[12px] font-mono text-muted">
+            <span class="nb-motto" data-en="Never stop learning. Never stop growing." data-zh="好好学习，天天向上！">好好学习，天天向上！</span>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span data-en="&copy; 2026 Zichen Luo" data-zh="&copy; 2026 罗子辰">© 2026 罗子辰</span>
+                <span id="last-updated"></span>
+            </div>
+        </footer>
+        <div class="nb-engage font-mono no-print" aria-label="Page statistics and like button">
+            <span class="nb-stat" title="Total site views">
+                <svg class="nb-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="nb-stat-lbl" data-en="Views" data-zh="浏览">浏览</span>
+                <strong id="siteViewsCount" class="nb-stat-num">—</strong>
+            </span>
+            <button id="siteLikeBtn" type="button" class="nb-like" aria-pressed="false">
+                <svg id="siteLikeIcon" class="nb-stat-icon nb-like-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span id="siteLikeLabel" class="nb-stat-lbl" data-en="Like" data-zh="点赞">点赞</span>
+                <strong id="siteLikesCount" class="nb-stat-num">—</strong>
+            </button>
+        </div>
+    </div>
+
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+    <script src="assets/grid-warp.js" defer></script>
+</body>
+
+</html>

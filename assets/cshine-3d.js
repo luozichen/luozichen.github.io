@@ -61,9 +61,21 @@ function initCshinePlus3D() {
     const initW = Math.max(mount.clientWidth || 640, 1);
     const initH = Math.max(mount.clientHeight || 420, 1);
     const camera = new THREE.PerspectiveCamera(38, initW / initH, 0.1, 260);
-    const defaultCamPos = new THREE.Vector3(-4.5, 19.5, -24.5);
-    const defaultTarget = new THREE.Vector3(0.4, 0.2, 1.8);
-    camera.position.copy(defaultCamPos);
+    const defaultTarget = new THREE.Vector3(-0.6, 0.2, -0.4);
+    // Viewing direction of the resting shot; the distance is fitted to the stage aspect
+    // so the array fills the frame on wide desktops and narrow phones alike.
+    const defaultCamDir = new THREE.Vector3(-4.9, 19.3, -26.3).normalize();
+    const FIT_WIDTH = 31; // world units of the array that should span the frame width
+    function fitCamDistance(aspect) {
+        const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
+        const d = FIT_WIDTH / (2 * Math.tan(halfFov) * Math.max(aspect, 0.1));
+        return Math.min(Math.max(d, 22), 42);
+    }
+    let userMovedCamera = false;
+    function applyDefaultFraming() {
+        camera.position.copy(defaultTarget).addScaledVector(defaultCamDir, fitCamDistance(camera.aspect));
+    }
+    applyDefaultFraming();
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(initW, initH);
@@ -795,6 +807,7 @@ function initCshinePlus3D() {
 
     controls.addEventListener('start', () => {
         interacting = true;
+        userMovedCamera = true;
         wake();
     });
     controls.addEventListener('change', wake);
@@ -860,6 +873,10 @@ function initCshinePlus3D() {
         if (w > 0 && h > 0) {
             camera.aspect = w / h;
             camera.updateProjectionMatrix();
+            if (!userMovedCamera) {
+                applyDefaultFraming();
+                controls.update();
+            }
             renderer.setSize(w, h);
             wake();
         }

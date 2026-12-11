@@ -27,6 +27,7 @@ import hashlib
 import html
 import http.server
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -35,6 +36,7 @@ import sys
 import threading
 import time
 import urllib.parse
+from html.parser import HTMLParser
 from typing import Any
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
@@ -78,6 +80,31 @@ SITE_HTML_PAGES: tuple[str, ...] = (
     "ml.html",
     "blog.html",
 )
+
+# Static Chinese mirrors: every page above gets a sibling `<name>.zh.html` with the
+# data-zh text pre-rendered, so search engines can index the Chinese version.
+# Mirrors live next to their English page so every relative asset/fetch path keeps working.
+ZH_META: dict[str, tuple[str, str]] = {
+    "index.html": (
+        "罗子辰 | 个人网页 | Zichen Luo",
+        "罗子辰的个人网页。清华大学实验核物理方向研究生，CSHINE 探测器笔记、物理笔记、跑步与小型大模型实验。",
+    ),
+    "research/index.html": (
+        "罗子辰 | 科研 | CSHINE（2027）与 CSHINE+（2030）",
+        "CSHINE（重离子实验紧凑型谱仪）由清华大学实验核物理组（THU ENPG）研制，运行于兰州 RIBLL。内含 CSHINE+ 升级的三维布局与中子探测器阵列子系统的工作笔记。",
+    ),
+    "research/cshine.html": (
+        "罗子辰 | CSHINE 中子探测器笔记",
+        "CSHINE 中子探测器阵列：塑料闪烁体单元测试与信号处理电子学模块笔记。",
+    ),
+    "notes.html": ("罗子辰 | 笔记", "罗子辰的物理学习笔记、“什么是”系列与文章。"),
+    "running.html": ("罗子辰 | 跑步", "罗子辰的跑步成绩、比赛记录与训练日志。"),
+    "ml.html": (
+        "罗子辰 | 机器学习 | 大语言模型架构",
+        "关于大语言模型架构的笔记：预训练、从原始 Transformer 到前沿设计的演变，以及 NeonBench。",
+    ),
+    "blog.html": ("罗子辰 | 微博客", "罗子辰的个人微博客：实验室、比赛与旅行的随手记录。"),
+}
 
 _ASSET_VERSIONS: dict[str, str] = {"css": "", "js": ""}
 
@@ -1033,12 +1060,168 @@ def sync_in_place_partials() -> None:
             print(f"Partials already up to date in {rel}")
 
 
+def zh_rel(rel: str) -> str:
+    """`research/index.html` -> `research/index.zh.html`."""
+    return rel[: -len(".html")] + ".zh.html"
+
+
+def page_url(rel: str) -> str:
+    """Public URL for a page file, using directory URLs for English index pages."""
+    if rel == "index.html":
+        return f"{SITE_ORIGIN}/"
+    if rel.endswith("/index.html"):
+        return f"{SITE_ORIGIN}/{rel[: -len('index.html')]}"
+    return f"{SITE_ORIGIN}/{rel}"
+
+
+_VOID_TAGS = frozenset(
+    "area base br col embed hr img input link meta param source track wbr".split()
+)
+
+
+class _ZhSpanFinder(HTMLParser):
+    """Locate inner-content ranges of elements carrying a non-empty data-zh attribute."""
+
+    def __init__(self, text: str) -> None:
+        super().__init__(convert_charrefs=False)
+        self._line_starts = [0]
+        for m in re.finditer("\n", text):
+            self._line_starts.append(m.end())
+        self._stack: list[tuple[str, int, str | None]] = []
+        self.spans: list[tuple[int, int, str]] = []
+
+    def _offset(self) -> int:
+        line, col = self.getpos()
+        return self._line_starts[line - 1] + col
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in _VOID_TAGS:
+            return
+        start_text = self.get_starttag_text() or ""
+        content_start = self._offset() + len(start_text)
+        zh = dict(attrs).get("data-zh")
+        self._stack.append((tag, content_start, zh or None))
+
+    def handle_endtag(self, tag: str) -> None:
+        if not any(t == tag for t, _, _ in self._stack):
+            return
+        end = self._offset()
+        while self._stack:
+            t, start, zh = self._stack.pop()
+            if t == tag:
+                if zh:
+                    self.spans.append((start, end, zh))
+                break
+
+
+def prerender_zh(text: str) -> str:
+    """Swap the inner HTML of every data-zh element for its Chinese translation."""
+    finder = _ZhSpanFinder(text)
+    finder.feed(text)
+    finder.close()
+    # Keep only outermost spans (a translated parent already carries its children).
+    chosen: list[tuple[int, int, str]] = []
+    for start, end, zh in sorted(finder.spans, key=lambda s: (s[0], -s[1])):
+        if chosen and start < chosen[-1][1]:
+            continue
+        chosen.append((start, end, zh))
+    for start, end, zh in reversed(chosen):
+        text = text[:start] + zh + text[end:]
+    return text
+
+
+_HREFLANG_RE = re.compile(r'[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n')
+
+
+def _hreflang_block(rel: str, indent: str) -> str:
+    en, zh = page_url(rel), page_url(zh_rel(rel))
+    return (
+        f'{indent}<link rel="alternate" hreflang="en" href="{en}">\n'
+        f'{indent}<link rel="alternate" hreflang="zh" href="{zh}">\n'
+        f'{indent}<link rel="alternate" hreflang="x-default" href="{en}">\n'
+    )
+
+
+def _with_hreflang(text: str, rel: str, canonical: str) -> str:
+    text = _HREFLANG_RE.sub("", text)
+    m = re.search(r'^([ \t]*)<link rel="canonical" href="[^"]*">\n', text, flags=re.MULTILINE)
+    if not m:
+        raise SystemExit(f"{rel}: no canonical link to anchor hreflang tags")
+    line = f'{m.group(1)}<link rel="canonical" href="{canonical}">\n'
+    return text[: m.start()] + line + _hreflang_block(rel, m.group(1)) + text[m.end():]
+
+
+def build_zh_mirrors() -> None:
+    """Emit `<page>.zh.html` with Chinese pre-rendered, and cross-link both versions via hreflang."""
+    pages = list(SITE_HTML_PAGES)
+    page_set = set(pages)
+    for rel in pages:
+        src = REPO / rel
+        en_text = src.read_text(encoding="utf-8")
+        updated_en = _with_hreflang(en_text, rel, page_url(rel))
+        if updated_en != en_text:
+            src.write_text(updated_en, encoding="utf-8")
+
+        out = prerender_zh(updated_en)
+        out = _with_hreflang(out, rel, page_url(zh_rel(rel)))
+        out = re.sub(r'<html lang="en"', '<html lang="zh" data-page-lang="zh"', out, count=1)
+        if rel in ZH_META:
+            title, desc = ZH_META[rel]
+            out = re.sub(r"<title>[\s\S]*?</title>", f"<title>{html.escape(title)}</title>", out, count=1)
+            out = re.sub(
+                r'(<meta name="description"\s+content=")[^"]*(")',
+                lambda m: m.group(1) + attr_escape(desc) + m.group(2),
+                out,
+                count=1,
+            )
+
+        # Point links to other site pages at their Chinese mirrors (scripts left untouched).
+        page_dir = src.parent
+
+        def repl_href(m: re.Match[str]) -> str:
+            raw = m.group(3)
+            url = html.unescape(raw)
+            if not url or url.startswith(("#", "http://", "https://", "mailto:", "tel:", "javascript:", "data:")):
+                return m.group(0)
+            parts = urllib.parse.urlsplit(url)
+            path = urllib.parse.unquote(parts.path)
+            target = (REPO / path.lstrip("/")) if path.startswith("/") else (page_dir / path)
+            target = target.resolve()
+            if target.is_dir():
+                target = target / "index.html"
+            try:
+                target_rel = target.relative_to(REPO).as_posix()
+            except ValueError:
+                return m.group(0)
+            if target_rel not in page_set:
+                return m.group(0)
+            zh_target = REPO / zh_rel(target_rel)
+            new_path = pathlib.PurePosixPath(
+                os.path.relpath(zh_target, src.parent)
+            ).as_posix()
+            new = new_path + (f"#{parts.fragment}" if parts.fragment else "")
+            return f'{m.group(1)}{m.group(2)}{attr_escape(new)}{m.group(2)}'
+
+        chunks = re.split(r"(<script\b[^>]*>[\s\S]*?</script>)", out)
+        for i in range(0, len(chunks), 2):
+            chunks[i] = re.sub(r'(<a\b[^>]*?\shref=)(["\'])(.*?)\2', repl_href, chunks[i])
+        out = "".join(chunks)
+
+        dest = REPO / zh_rel(rel)
+        dest.write_text(out, encoding="utf-8")
+        print(f"Built {dest.relative_to(REPO)} (zh mirror)")
+
+
 def build_sitemap() -> None:
     urls = list(SITEMAP_URLS)
     for _, output_rel in NOTEBOOKS:
         url_path = "/" + output_rel.lstrip("/")
         if url_path not in urls:
             urls.append(url_path)
+    for rel in SITE_HTML_PAGES:
+        zh_path = page_url(zh_rel(rel))[len(SITE_ORIGIN):]
+        if zh_path not in urls:
+            urls.append(zh_path)
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
@@ -1107,6 +1290,7 @@ def validate_site() -> list[str]:
     for _, output_rel in NOTEBOOKS:
         if output_rel not in pages_to_check:
             pages_to_check.append(output_rel)
+    pages_to_check += [zh_rel(rel) for rel in list(pages_to_check)]
 
     for rel in pages_to_check:
         path = REPO / rel
@@ -1182,6 +1366,7 @@ def build_all() -> int:
     build_running()
     build_ml()
     sync_in_place_partials()
+    build_zh_mirrors()
     build_sitemap()
 
     errors = validate_site()
@@ -1190,7 +1375,7 @@ def build_all() -> int:
         for err in errors:
             print(f"  - {err}", file=sys.stderr)
         return 1
-    print(f"Validation OK ({len(SITE_HTML_PAGES)} pages checked)")
+    print(f"Validation OK ({len(SITE_HTML_PAGES)} pages + {len(SITE_HTML_PAGES)} Chinese mirrors checked)")
     return 0
 
 
@@ -1287,7 +1472,7 @@ def main(argv: list[str] | None = None) -> int:
             for err in errors:
                 print(f"  - {err}", file=sys.stderr)
             return 1
-        print(f"Validation OK ({len(SITE_HTML_PAGES)} pages checked)")
+        print(f"Validation OK ({len(SITE_HTML_PAGES)} pages + {len(SITE_HTML_PAGES)} Chinese mirrors checked)")
         return 0
 
     if args.watch:

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh" data-page-lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="关于大语言模型架构的笔记：预训练、从原始 Transformer 到前沿设计的演变，以及 NeonBench。">
+    <link rel="canonical" href="https://luozichen.github.io/ml.zh.html">
+    <link rel="alternate" hreflang="en" href="https://luozichen.github.io/ml.html">
+    <link rel="alternate" hreflang="zh" href="https://luozichen.github.io/ml.zh.html">
+    <link rel="alternate" hreflang="x-default" href="https://luozichen.github.io/ml.html">
+    <title>罗子辰 | 机器学习 | 大语言模型架构</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#faf9f5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Zichen Luo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script>
+        // Apply saved theme and hold untranslated text before first paint if Chinese is active (saved or OS default).
+        (function () {
+            function syncPrePaint() {
+                try {
+                    const t = localStorage.getItem('theme');
+                    if (t) document.documentElement.setAttribute('data-theme', t);
+                    const savedLang = localStorage.getItem('preferred-lang');
+                    const sysLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+                    const wantZh = savedLang === 'zh' || (savedLang !== 'en' && /^zh(?:-|$)/i.test(sysLang));
+                    if (wantZh) {
+                        document.documentElement.setAttribute('data-lang-pending', '');
+                        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
+                    }
+                    var rk = Number(sessionStorage.getItem('nb-rail-keep') || 0);
+                    if (rk && Date.now() - rk < 5000 && matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)').matches) {
+                        document.documentElement.classList.add('nb-rail-open', 'nb-rail-instant');
+                    }
+                } catch (e) { }
+            }
+            syncPrePaint();
+            if (document.prerendering) {
+                document.addEventListener('prerenderingchange', syncPrePaint, { once: true });
+            }
+        })();
+    </script>
+    <script type="speculationrules">
+    {
+      "prerender": [{
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/articles/*" } },
+            { "not": { "selector_matches": "[download], [target='_blank']" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }]
+    }
+    </script>
+    <link rel="stylesheet" href="assets/site.css?v=86a4067f">
+    <script src="assets/site.js?v=8ff428f1" defer></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      },
+      "integrity": {
+        "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js": "sha384-eCdgjbMm+jekI8fyaeCZ4Pnyg5k4Jn45w2qs3lfnAd5ES5IO4hKOXNisVBTyUzDO",
+        "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/controls/OrbitControls.js": "sha384-aJoe4qqS/DgF2jh9njAuvA6QIveJYoCuYOfYjdFY8P3eawzmc9bEQ40jq2TvOyuP"
+      }
+    }
+    </script>
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        <div class="nb-mob-bar no-print">
+            <button type="button" class="nb-mob-menu" onclick="toggleRail()" data-rail-toggle aria-label="Open navigation" aria-expanded="false">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
+                <span data-en="Menu" data-zh="导航">导航</span>
+            </button>
+            <div class="nb-mob-util">
+                <button type="button" class="nb-mob-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">EN</button>
+                <button type="button" onclick="toggleTheme()" class="nb-mob-icon" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+            </div>
+        </div>
+        <div class="nb-rail-scrim no-print" onclick="closeRail()" aria-hidden="true"></div>
+        <aside class="nb-bar no-print" id="nb-rail" aria-label="Site navigation">
+            <div class="nb-rail-mob-head">
+                <span class="nb-rail-mob-title" data-en="Navigation" data-zh="导航">导航</span>
+                <button type="button" class="nb-rail-mob-close" onclick="closeRail()" aria-label="Close navigation" title="Close navigation">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                </button>
+            </div>
+            <nav>
+                <a class="nb-rail-item" href="index.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6.5h-5V21h-5a1 1 0 0 1-1-1v-9.5z"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Home" data-zh="主页">主页</span>
+                </a>
+                <a class="nb-rail-item" href="research/index.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="24" rx="19" ry="7.8"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(-60 24 24)"/><circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Research" data-zh="科研">科研</span>
+                </a>
+                <a class="nb-rail-item" href="notes.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12 C20 10 12 10 7 12 V37 C12 35 20 35 24 37"/><path d="M24 12 C28 10 36 10 41 12 V37 C36 35 28 35 24 37"/><line x1="24" y1="12" x2="24" y2="37"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Notes" data-zh="笔记">笔记</span>
+                </a>
+                <a class="nb-rail-item" href="running.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="9.5" r="4.2" fill="currentColor" stroke="none"/><path d="M23.9 15.1 Q27.2 14.3 29.1 17.9 L23.2 27.7 Q20.4 28.8 18.8 25.3 Z" fill="currentColor" stroke="none"/><path d="M24.8 16.2 L18.2 17.5 L13.5 22.5" stroke-width="4.2"/><path d="M27.6 17.8 L32.5 21.8 L38 19.8" stroke-width="4.2"/><path d="M22.4 26.8 L30.2 29.2 L33.6 39.2" stroke-width="4.6"/><path d="M19.8 26 L16 33.2 L8.8 35.4" stroke-width="4.6"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Running" data-zh="跑步">跑步</span>
+                </a>
+                <a class="nb-rail-item" href="ml.zh.html" aria-current="page">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-opacity="0.65" stroke-width="1.2"><line x1="5" y1="7" x2="12" y2="5"/><line x1="5" y1="7" x2="12" y2="12"/><line x1="5" y1="7" x2="12" y2="19"/><line x1="5" y1="17" x2="12" y2="5"/><line x1="5" y1="17" x2="12" y2="12"/><line x1="5" y1="17" x2="12" y2="19"/><line x1="12" y1="5" x2="19" y2="8"/><line x1="12" y1="5" x2="19" y2="16"/><line x1="12" y1="12" x2="19" y2="8"/><line x1="12" y1="12" x2="19" y2="16"/><line x1="12" y1="19" x2="19" y2="8"/><line x1="12" y1="19" x2="19" y2="16"/></g><circle cx="5" cy="7" r="1.8" fill="rgb(var(--bg))"/><circle cx="5" cy="17" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="5" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="12" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="19" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="8" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="16" r="1.8" fill="rgb(var(--bg))"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="ML" data-zh="机器学习">机器学习</span>
+                </a>
+                <a class="nb-rail-item" href="blog.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 11 L37 21 L32 26 L22 16 Z"/><path d="M22 16 L14 22 L11 37 L26 34 L32 26"/><line x1="11" y1="37" x2="20.6" y2="27.4"/><circle cx="22" cy="26" r="2.2"/><line x1="10" y1="41" x2="38" y2="41"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Blog" data-zh="博客">博客</span>
+                </a>
+            </nav>
+            <div class="util">
+                <div class="nb-rail-group">
+                    <button type="button" class="nb-rail-item is-sm" data-email-copy aria-label="Copy email" title="Copy email">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+                        <span class="nb-rail-lbl" data-email-label data-en="Email" data-zh="邮箱">邮箱</span>
+                    </button>
+                    <a class="nb-rail-item is-sm" href="https://github.com/luozichen" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+                        <span class="nb-rail-lbl">GitHub</span>
+                    </a>
+                    <a class="nb-rail-item is-sm" href="https://x.com/luozhangzichen" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+                        <span class="nb-rail-lbl">X</span>
+                    </a>
+                    <a class="nb-rail-item is-sm" href="https://www.xiaohongshu.com/user/profile/68308c8e000000000a03c72a" target="_blank" rel="noopener" aria-label="小红书" title="小红书">
+                        <span class="nb-rail-slot"><span class="nb-rail-badge" aria-hidden="true">红</span></span>
+                        <span class="nb-rail-lbl nb-rail-lbl-cjk">小红书</span>
+                    </a>
+                </div>
+                <span class="nb-hr" aria-hidden="true"></span>
+                <div class="nb-rail-group">
+                    <button type="button" class="nb-rail-item is-sm" onclick="toggleLang()" data-lang-toggle aria-label="Switch to Chinese" title="Switch to Chinese">
+                        <span class="nb-rail-slot"><span class="nb-rail-badge" data-en="中" data-zh="EN">EN</span></span>
+                        <span class="nb-rail-lbl" data-en="中文" data-zh="English">English</span>
+                    </button>
+                    <button id="theme-toggle" type="button" class="nb-rail-item is-sm" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+                        <span class="nb-rail-slot"><span class="nb-theme-glyph" aria-hidden="true">◐</span></span>
+                        <span class="nb-rail-lbl" data-theme-label>Dark mode</span>
+                    </button>
+                    <button type="button" class="nb-rail-item is-sm" onclick="toggleFullscreen()" data-fs-toggle aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false">
+                        <span class="nb-rail-slot">
+                            <svg class="nb-rail-ico-sm nb-fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+                            <svg class="nb-rail-ico-sm nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+                        </span>
+                        <span class="nb-rail-lbl" data-fs-label>Fullscreen</span>
+                    </button>
+                    <button type="button" class="nb-rail-item is-sm" onclick="togglePresenter()" data-present-toggle aria-label="Enter presenter mode" title="Enter presenter mode" aria-pressed="false">
+                        <span class="nb-rail-slot">
+                            <svg class="nb-rail-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="8" rx="1.2"/><path d="M8 10.5V13.5M5.5 13.5L8 11.5L10.5 13.5"/></svg>
+                        </span>
+                        <span class="nb-rail-lbl" data-present-label>Presenter</span>
+                    </button>
+                    <button type="button" class="nb-rail-item is-sm nb-rail-lock" onclick="openPrivatePanel()" aria-label="Zichen only" title="Zichen only">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="nb-rail-lbl" data-en="Zichen only" data-zh="仅子辰">仅子辰</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+        <div class="nb-fs-pill no-print" aria-label="Presentation controls">
+            <button type="button" class="nb-fs-pill-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">EN</button>
+            <button type="button" class="nb-fs-pill-btn" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+            <button type="button" class="nb-fs-pill-btn" onclick="togglePresenter()" data-present-toggle aria-label="Exit presenter mode" title="Exit presenter mode" aria-pressed="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+            </button>
+        </div>
+
+        <main class="flex-1 pt-10 pb-12">
+
+            <div class="max-w-[54rem]">
+                <div class="nb-eyebrow" data-en="Machine Learning" data-zh="机器学习">机器学习</div>
+                <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
+                    data-en="Everything You Need to Know About LLM Architectures"
+                    data-zh="关于大语言模型架构，你需要知道的一切">关于大语言模型架构，你需要知道的一切</h1>
+                <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
+                   data-en="I am really into pretraining and how modern language models are actually put together under the hood. I am writing these notes to map out LLM architectures from the ground up, starting from the vanilla Transformer, working through the core upgrades that became standard, and moving all the way up to the linear, sparse, and residual ideas showing up in frontier models."
+                   data-zh="我对大模型预训练以及现代语言模型底层的架构设计非常感兴趣。写这组笔记是为了从零梳理大语言模型架构的演进脉络：从最经典的原始 Transformer 出发，经过后来成为标配的基础改进，一路讲到如今前沿模型里不断涌现的线性注意力、稀疏路由与残差流新设计。">我对大模型预训练以及现代语言模型底层的架构设计非常感兴趣。写这组笔记是为了从零梳理大语言模型架构的演进脉络：从最经典的原始 Transformer 出发，经过后来成为标配的基础改进，一路讲到如今前沿模型里不断涌现的线性注意力、稀疏路由与残差流新设计。</p>
+                <div class="mt-3 nb-eyebrow" data-en="Ongoing · updated Dec 2026" data-zh="进行中 · 更新于 2026.12">进行中 · 更新于 2026.12</div>
+            </div>
+
+            <section class="mt-14">
+                <h2 class="nb-eyebrow nb-head-blue pb-2"
+                    data-en="Vanilla Transformer" data-zh="原始 Transformer">原始 Transformer</h2>
+
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="nb-slot is-blue">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Embedding" data-zh="词嵌入">词嵌入</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Turning discrete token IDs into dense vectors, weight tying with the output head, and what lives in embedding space."
+                           data-zh="把离散 Token ID 映射为稠密向量、输入输出权重共享，以及嵌入空间里到底学到了什么。">把离散 Token ID 映射为稠密向量、输入输出权重共享，以及嵌入空间里到底学到了什么。</p>
+                    </div>
+
+                    <div class="nb-slot is-blue">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Attention" data-zh="注意力机制">注意力机制</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Scaled dot-product self-attention, causal masking, and how multi-head projections let tokens mix information."
+                           data-zh="缩放点积自注意力、因果掩码，以及多头投影如何让不同位置的 Token 交换信息。">缩放点积自注意力、因果掩码，以及多头投影如何让不同位置的 Token 交换信息。</p>
+                    </div>
+
+                    <div class="nb-slot is-blue">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Feed-Forward Network" data-zh="前馈网络">前馈网络</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Position-wise MLPs, up- and down-projections, and why most of a Transformer's parameters actually live here."
+                           data-zh="逐位置多层感知机、升维与降维投影，以及为什么 Transformer 里大多数参数其实都住在这里。">逐位置多层感知机、升维与降维投影，以及为什么 Transformer 里大多数参数其实都住在这里。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-16">
+                <h2 class="nb-eyebrow nb-head-emerald pb-2"
+                    data-en="More Basics" data-zh="更多基础组件">更多基础组件</h2>
+
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="nb-slot is-emerald">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Activation Functions" data-zh="激活函数">激活函数</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="From ReLU to GELU and SiLU: smooth gradients, dead neurons, and why nonlinearity choices matter at scale."
+                           data-zh="从 ReLU 到 GELU 与 SiLU：平滑梯度、死神经元问题，以及规模扩大后非线性选择带来的差异。">从 ReLU 到 GELU 与 SiLU：平滑梯度、死神经元问题，以及规模扩大后非线性选择带来的差异。</p>
+                    </div>
+
+                    <div class="nb-slot is-emerald">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="SwiGLU" data-zh="SwiGLU">SwiGLU</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Gated linear units with Swish gating, the 8/3 hidden-width scaling rule, and why they replaced vanilla MLPs."
+                           data-zh="基于 Swish 门控的线性单元、8/3 隐藏层宽度配比，以及它为何取代了标准两层 MLP。">基于 Swish 门控的线性单元、8/3 隐藏层宽度配比，以及它为何取代了标准两层 MLP。</p>
+                    </div>
+
+                    <div class="nb-slot is-emerald">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="MoE" data-zh="混合专家 (MoE)">混合专家 (MoE)</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Sparse Mixture-of-Experts, top-k routing, load balancing, and decoupling total parameters from active FLOPs per token."
+                           data-zh="稀疏混合专家、Top-k 路由、负载均衡，以及把总参数量与单 Token 激活计算量解耦的思路。">稀疏混合专家、Top-k 路由、负载均衡，以及把总参数量与单 Token 激活计算量解耦的思路。</p>
+                    </div>
+
+                    <div class="nb-slot is-emerald">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="RoPE" data-zh="旋转位置编码 (RoPE)">旋转位置编码 (RoPE)</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Rotary Position Embeddings: encoding relative distance via 2D rotations and scaling out to longer contexts."
+                           data-zh="通过二维旋转直接编码相对位置，以及它如何支撑后续的长上下文外推。">通过二维旋转直接编码相对位置，以及它如何支撑后续的长上下文外推。</p>
+                    </div>
+
+                    <div class="nb-slot is-emerald">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="MQA vs MHA vs GQA" data-zh="MQA、MHA 与 GQA">MQA、MHA 与 GQA</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Sharing key and value heads across query groups to shrink the KV cache and ease memory-bandwidth bottlenecks."
+                           data-zh="在不同查询头分组之间共享键值头，压低 KV Cache 占用并缓解推理时的显存带宽瓶颈。">在不同查询头分组之间共享键值头，压低 KV Cache 占用并缓解推理时的显存带宽瓶颈。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-16">
+                <h2 class="nb-eyebrow nb-head-amber pb-2"
+                    data-en="Early Modern Techniques" data-zh="近代演进技术">近代演进技术</h2>
+
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="nb-slot is-amber">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="MLA" data-zh="多头潜在注意力 (MLA)">多头潜在注意力 (MLA)</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Multi-Head Latent Attention: low-rank KV compression with decoupled RoPE to cut KV-cache memory sharply."
+                           data-zh="通过低秩潜在向量压缩键值缓存并配合解耦 RoPE，在不掉点的前提下大幅压缩 KV Cache。">通过低秩潜在向量压缩键值缓存并配合解耦 RoPE，在不掉点的前提下大幅压缩 KV Cache。</p>
+                    </div>
+
+                    <div class="nb-slot is-amber">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Gated Attention" data-zh="门控注意力">门控注意力</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Multiplicative gating on attention outputs and heads to filter noise, tame attention sinks, and steady training."
+                           data-zh="在注意力输出或注意力头上引入乘法门控，用来过滤噪声、抑制注意力汇聚并稳定训练。">在注意力输出或注意力头上引入乘法门控，用来过滤噪声、抑制注意力汇聚并稳定训练。</p>
+                    </div>
+
+                    <div class="nb-slot is-amber">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="GDN" data-zh="门控 DeltaNet (GDN)">门控 DeltaNet (GDN)</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Gated DeltaNet: linear-time recurrent state updates mixing exponential decay gating with the delta rule."
+                           data-zh="线性时间循环状态更新，将指数衰减门控与 Delta 规则结合起来，实现更精准的联想记忆更新。">线性时间循环状态更新，将指数衰减门控与 Delta 规则结合起来，实现更精准的联想记忆更新。</p>
+                    </div>
+
+                    <div class="nb-slot is-amber">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Mamba" data-zh="Mamba">Mamba</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Selective state-space models with input-dependent transitions and hardware-aware parallel scans."
+                           data-zh="带有输入依赖状态转移的选择性状态空间模型，配合硬件友好的并行扫描实现线性复杂度建模。">带有输入依赖状态转移的选择性状态空间模型，配合硬件友好的并行扫描实现线性复杂度建模。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-16">
+                <h2 class="nb-eyebrow nb-head-indigo pb-2"
+                    data-en="Frontier Techniques" data-zh="前沿技术">前沿技术</h2>
+
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="nb-slot is-indigo">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="mHC" data-zh="流形约束超连接 (mHC)">流形约束超连接 (mHC)</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Manifold-Constrained Hyper-Connections: widening the residual stream across parallel tracks while keeping routing doubly stochastic."
+                           data-zh="把多通道残差超连接的路由矩阵投影到双随机流形上，在拓宽残差流的同时保住深层训练稳定性。">把多通道残差超连接的路由矩阵投影到双随机流形上，在拓宽残差流的同时保住深层训练稳定性。</p>
+                    </div>
+
+                    <div class="nb-slot is-indigo">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="Attention Residual" data-zh="注意力残差">注意力残差</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Replacing fixed additive residual sums with learned softmax attention over earlier layers to avoid depth dilution."
+                           data-zh="用可学习的跨层 Softmax 注意力替代固定权重的残差相加，缓解深层 PreNorm 网络中的信号稀释。">用可学习的跨层 Softmax 注意力替代固定权重的残差相加，缓解深层 PreNorm 网络中的信号稀释。</p>
+                    </div>
+
+                    <div class="nb-slot is-indigo">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="En-grams" data-zh="条件记忆 (En-grams)">条件记忆 (En-grams)</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="O(1) conditional N-gram memory lookups alongside the backbone so active layers do not waste depth on static recall."
+                           data-zh="与主干网络并行的 O(1) 条件 N-gram 查表记忆，把静态事实检索从活跃计算层里卸载出去。">与主干网络并行的 O(1) 条件 N-gram 查表记忆，把静态事实检索从活跃计算层里卸载出去。</p>
+                    </div>
+
+                    <div class="nb-slot is-indigo">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="KDA" data-zh="Kimi Delta Attention (KDA)">Kimi Delta Attention (KDA)</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Kimi Delta Attention: linear-time delta-rule attention with channel-wise forgetting gates for compact recurrent state."
+                           data-zh="带有细粒度逐通道遗忘门的线性时间 Delta 注意力，用更紧凑的循环状态支撑超长上下文。">带有细粒度逐通道遗忘门的线性时间 Delta 注意力，用更紧凑的循环状态支撑超长上下文。</p>
+                    </div>
+
+                    <div class="nb-slot is-indigo">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="DSA" data-zh="DeepSeek 稀疏注意力 (DSA)">DeepSeek 稀疏注意力 (DSA)</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="DeepSeek Sparse Attention: token-level sparse routing via a lightweight lightning indexer over past context."
+                           data-zh="借助轻量级闪电索引器做 Token 级稀疏路由，只对最相关的历史 Token 计算精细注意力。">借助轻量级闪电索引器做 Token 级稀疏路由，只对最相关的历史 Token 计算精细注意力。</p>
+                    </div>
+
+                    <div class="nb-slot is-indigo">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-[1.16rem] font-bold" data-en="QSA" data-zh="Qwen 稀疏注意力 (QSA)">Qwen 稀疏注意力 (QSA)</h3>
+                            <span class="nb-eyebrow shrink-0" data-en="not yet" data-zh="待写">待写</span>
+                        </div>
+                        <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
+                           data-en="Qwen Sparse Attention: block-level sparse routing that scores pooled micro-blocks of tokens for hardware-friendly long contexts."
+                           data-zh="对池化后的微 Token 块打分并按块稀疏选择，让超长上下文稀疏注意力更贴合硬件访存。">对池化后的微 Token 块打分并按块稀疏选择，让超长上下文稀疏注意力更贴合硬件访存。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NeonBench story at the bottom -->
+            <section class="mt-20 pt-10 border-t border-border nb-prose max-w-[54rem]">
+                <div class="nb-eyebrow" data-en="Side Project" data-zh="课余项目">课余项目</div>
+                <h2 class="mt-2 text-[1.45rem] font-bold leading-[1.3]"
+                    data-en="NeonBench: how a broken detector got me into LLM architectures"
+                    data-zh="NeonBench：一次探测器故障带来的业余项目">NeonBench：一次探测器故障带来的业余项目</h2>
+
+                <p data-en="I actually fell down the LLM architecture rabbit hole by accident during the 2026 winter break. I had decided to stay in Beijing to focus on my undergraduate thesis, and things started off great: I had just finished designing and assembling four physics detectors in the lab and was ready to start running experiments."
+                   data-zh="其实我一头扎进 LLM 架构坑里，完全是 2026 年寒假的一次意外。那年寒假我决定留在北京专心赶本科毕业论文，一开始进展很顺：我刚在实验室设计并组装好四台物理探测器，正准备开始做实验。">其实我一头扎进 LLM 架构坑里，完全是 2026 年寒假的一次意外。那年寒假我决定留在北京专心赶本科毕业论文，一开始进展很顺：我刚在实验室设计并组装好四台物理探测器，正准备开始做实验。</p>
+
+                <p data-en="Then one of the key detectors broke down, and it was not something I could fix myself. To make matters worse, the PCB manufacturer had already closed for Chinese New Year, so replacements had to wait. Suddenly stuck with free time on my hands, I pivoted to something that had fascinated me for a long time: AI and machine learning."
+                   data-zh="结果其中一台核心探测器突然坏了，而且不是我自己能修好的问题。更不巧的是，PCB 厂家刚好放春节假了，替换件只能等着。硬件这边突然卡住，多出一大段空闲时间，我就干脆转向了一直很着迷的方向：AI 和机器学习。">结果其中一台核心探测器突然坏了，而且不是我自己能修好的问题。更不巧的是，PCB 厂家刚好放春节假了，替换件只能等着。硬件这边突然卡住，多出一大段空闲时间，我就干脆转向了一直很着迷的方向：AI 和机器学习。</p>
+
+                <p data-en="What started as a temporary pivot turned into &lt;strong class='text-foreground'&gt;NeonBench&lt;/strong&gt;, my playground for testing LLM architecture ideas and intent-state representations under tight parameter budgets. If you want to poke around the experiments or try your own small-scale ablations, the code is up on GitHub."
+                   data-zh="原本只是临时起意的转向，慢慢就演变成了 &lt;strong class='text-foreground'&gt;NeonBench&lt;/strong&gt;：一个用来在紧凑参数预算下测试大语言模型架构想法和意图状态表征的小实验场。如果你也想翻翻代码或者跑些小规模消融实验，仓库就在 GitHub 上。">原本只是临时起意的转向，慢慢就演变成了 <strong class='text-foreground'>NeonBench</strong>：一个用来在紧凑参数预算下测试大语言模型架构想法和意图状态表征的小实验场。如果你也想翻翻代码或者跑些小规模消融实验，仓库就在 GitHub 上。</p>
+
+                <div class="mt-6">
+                    <a href="https://github.com/luozichen/NeonBench" target="_blank" rel="noopener"
+                       class="nb-btn" data-en="View NeonBench on GitHub →" data-zh="在 GitHub 查看 NeonBench →">在 GitHub 查看 NeonBench →</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="mt-auto pt-5 pb-16 sm:pb-12 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[12px] font-mono text-muted">
+            <span class="nb-motto" data-en="Never stop learning. Never stop growing." data-zh="好好学习，天天向上！">好好学习，天天向上！</span>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span data-en="&copy; 2026 Zichen Luo" data-zh="&copy; 2026 罗子辰">© 2026 罗子辰</span>
+                <span id="last-updated"></span>
+            </div>
+        </footer>
+        <div class="nb-engage font-mono no-print" aria-label="Page statistics and like button">
+            <span class="nb-stat" title="Total site views">
+                <svg class="nb-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="nb-stat-lbl" data-en="Views" data-zh="浏览">浏览</span>
+                <strong id="siteViewsCount" class="nb-stat-num">—</strong>
+            </span>
+            <button id="siteLikeBtn" type="button" class="nb-like" aria-pressed="false">
+                <svg id="siteLikeIcon" class="nb-stat-icon nb-like-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span id="siteLikeLabel" class="nb-stat-lbl" data-en="Like" data-zh="点赞">点赞</span>
+                <strong id="siteLikesCount" class="nb-stat-num">—</strong>
+            </button>
+        </div>
+    </div>
+
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+    <script src="assets/grid-warp.js" defer></script>
+</body>
+
+</html>

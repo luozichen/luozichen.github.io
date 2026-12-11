@@ -678,8 +678,41 @@
   }
 
 
+  /* Research hub hero: big CSHINE title + timeline badges */
+  .nb-hub-title {
+    font-size: clamp(3rem, 9vw, 5.2rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
+  .nb-hub-year {
+    font-weight: 400;
+    color: rgb(var(--muted));
+  }
+
+  .nb-hub-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.7rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 999px;
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: rgb(var(--fg) / 0.85);
+    background-color: rgb(var(--surface));
+  }
+
+  .nb-hub-badge.is-next {
+    border-color: rgb(var(--accent) / 0.55);
+    color: rgb(var(--accent));
+    background-color: rgb(var(--accent) / 0.07);
+  }
+
   /* Interactive 3D spectrometer viewer (Research hub) */
   .nb-3d-frame {
+    max-width: 54rem;
     margin-top: 0.9rem;
     border: 1px solid rgb(var(--border));
     border-left: 3px solid rgb(var(--accent));
@@ -691,7 +724,9 @@
   .nb-3d-stage {
     position: relative;
     width: 100%;
-    height: 410px;
+    aspect-ratio: 4 / 3;
+    max-height: 82vh;
+    min-height: 320px;
     cursor: grab;
     overflow: hidden;
   }
@@ -825,7 +860,7 @@
   }
 
   @media (max-width: 640px) {
-    .nb-3d-stage { height: 320px; }
+    .nb-3d-stage { aspect-ratio: 1 / 1; }
     .nb-3d-hud { font-size: 10px; padding: 0.35rem 0.55rem; }
     .nb-3d-hint { display: none; }
   }

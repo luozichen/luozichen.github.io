@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Working notes on the Neutron Detector Subsystem for CSHINE (Compact Spectrometer for Heavy Ion Experiment) at RIBLL in Lanzhou.">
+    <meta name="description" content="CSHINE (Compact Spectrometer for Heavy IoN Experiment) by THU ENPG at RIBLL in Lanzhou, its CSHINE+ upgrade, and working notes on the neutron detector array subsystem.">
     <link rel="canonical" href="https://luozichen.github.io/research/">
-    <title>Zichen Luo | Research — CSHINE Neutron Detector Subsystem</title>
+    <title>Zichen Luo | Research | CSHINE (2027) and CSHINE+ (2030)</title>
 
     {{HEAD_COMMON:../}}
 </head>
@@ -18,25 +18,26 @@
 
         <main class="flex-1 pt-10 pb-12">
 
-        <div class="max-w-[54rem]">
-            <div class="nb-eyebrow" data-en="Experimental Nuclear Physics Group" data-zh="实验核物理组">Experimental Nuclear Physics Group</div>
-            <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
-                data-en="Neutron Detector Subsystem for CSHINE" data-zh="CSHINE 中子探测器子系统">Neutron Detector Subsystem for CSHINE</h1>
-            <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
-               data-en="Working notes on the neutron detector subsystem of CSHINE (Compact Spectrometer for Heavy Ion Experiment), built to measure short-range nucleon correlations at RIBLL in Lanzhou. These notes walk through the apparatus from the ground up: how the plastic scintillator and PMT turn a neutron hit into a pulse, how the cabling and NIM/VME electronics shape and time it, and eventually how the whole array gets calibrated."
-               data-zh="关于 CSHINE（重离子实验紧凑型谱仪）中子探测器子系统的工作笔记，该实验建于兰州 RIBLL 装置，用于测量核子之间的短程关联。笔记从最基础的原理写起：塑料闪烁体与光电倍增管如何把中子入射转化为电脉冲，线缆和 NIM/VME 电子学如何对信号整形与定时，以及后续的整套阵列标定。">
-                Working notes on the neutron detector subsystem of CSHINE (Compact Spectrometer for Heavy Ion Experiment), built to measure short-range nucleon correlations at RIBLL in Lanzhou. These notes walk through the apparatus from the ground up: how the plastic scintillator and PMT turn a neutron hit into a pulse, how the cabling and NIM/VME electronics shape and time it, and eventually how the whole array gets calibrated.
+        <header class="max-w-[54rem]">
+            <div class="nb-eyebrow" data-en="THU ENPG · Experimental Nuclear Physics Group, Tsinghua University" data-zh="THU ENPG · 清华大学实验核物理组">THU ENPG · Experimental Nuclear Physics Group, Tsinghua University</div>
+            <h1 class="nb-hub-title mt-3">CSHINE <span class="nb-hub-year">(2027)</span></h1>
+            <p class="mt-2 text-[1.2rem] font-semibold leading-snug" style="text-wrap: balance"
+               data-en="Compact Spectrometer for Heavy IoN Experiment" data-zh="重离子实验紧凑型谱仪">Compact Spectrometer for Heavy IoN Experiment</p>
+            <p class="mt-4 text-[1.12rem] text-muted leading-relaxed"
+               data-en="CSHINE is the heavy-ion spectrometer built by the Experimental Nuclear Physics Group (ENPG) at Tsinghua University, running at RIBLL in Lanzhou. The idea is simple: smash heavy ions into a target, then surround the collision with detectors that catch the light particles flying out, so we can study how nucleons pair up at short range inside the nucleus."
+               data-zh="CSHINE 是清华大学实验核物理组（ENPG）研制的重离子谱仪，运行于兰州 RIBLL 装置。思路很简单：用重离子轰击靶，再用一圈探测器把碰撞中飞出的轻粒子接住，借此研究原子核内部核子之间的短程关联。">
+                CSHINE is the heavy-ion spectrometer built by the Experimental Nuclear Physics Group (ENPG) at Tsinghua University, running at RIBLL in Lanzhou. The idea is simple: smash heavy ions into a target, then surround the collision with detectors that catch the light particles flying out, so we can study how nucleons pair up at short range inside the nucleus.
             </p>
-            <div class="mt-5 flex flex-wrap items-center gap-4">
-                <a href="cshine.html" class="nb-btn-primary"
-                   data-en="Open notebook →" data-zh="打开笔记 →">Open notebook →</a>
-                <div class="nb-eyebrow" data-en="Ongoing · updated Dec 2026" data-zh="进行中 · 更新于 2026.12">Ongoing · updated Dec 2026</div>
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+                <span class="nb-hub-badge" data-en="CSHINE · 2027" data-zh="CSHINE · 2027">CSHINE · 2027</span>
+                <span class="text-muted" aria-hidden="true">→</span>
+                <span class="nb-hub-badge is-next" data-en="CSHINE+ upgrade · 2030" data-zh="CSHINE+ 升级 · 2030">CSHINE+ upgrade · 2030</span>
             </div>
-        </div>
+        </header>
 
         <section class="mt-10">
             <h2 class="nb-eyebrow nb-head-blue pb-2"
-                data-en="CSHINE+ 3D Spectrometer Layout" data-zh="CSHINE+ 三维谱仪布局">CSHINE+ 3D Spectrometer Layout</h2>
+                data-en="CSHINE+ (2030) · 3D Spectrometer Layout" data-zh="CSHINE+（2030）· 三维谱仪布局">CSHINE+ (2030) · 3D Spectrometer Layout</h2>
             <figure class="nb-3d-frame">
                 <div id="cshine3dMount" class="nb-3d-stage" tabindex="0" aria-label="Interactive 3D CSHINE+ Spectrometer Layout: click to fire an event, drag to orbit">
                     <div class="nb-3d-hud" id="cshine3dHud">
@@ -61,6 +62,22 @@
                     Interactive 3D geometry of the upgraded CSHINE+ spectrometer (three 20-unit curved neutron walls, 12 dual-layer SSDTs, forward 3-ring RCC, 4×4 γ calorimeter, and near-beam multiplicity array). 3D model adapted from Haojie Zhang.
                 </figcaption>
             </figure>
+        </section>
+
+        <section class="mt-16 max-w-[54rem]" id="neutron-array">
+            <div class="nb-eyebrow" data-en="My part of CSHINE" data-zh="我负责的部分">My part of CSHINE</div>
+            <h2 class="mt-2 text-[1.9rem] font-bold leading-[1.2]" style="text-wrap: balance"
+                data-en="Neutron Detector Array Subsystem" data-zh="中子探测器阵列子系统">Neutron Detector Array Subsystem</h2>
+            <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
+               data-en="Neutrons carry no charge, so the silicon telescopes never see them. That's the job of the neutron array: walls of plastic scintillator bars around the chamber. These are my working notes on it, from the ground up: how the scintillator and PMT turn a neutron hit into a pulse, how the cabling and NIM/VME electronics shape and time it, and eventually how the whole array gets calibrated."
+               data-zh="中子不带电，硅望远镜看不到它们，这正是中子阵列的任务：靶室外围由塑料闪烁体条组成的探测器墙。这里是我关于它的工作笔记，从最基础的原理写起：闪烁体与光电倍增管如何把中子入射转化为电脉冲，线缆和 NIM/VME 电子学如何对信号整形与定时，以及后续的整套阵列标定。">
+                Neutrons carry no charge, so the silicon telescopes never see them. That's the job of the neutron array: walls of plastic scintillator bars around the chamber. These are my working notes on it, from the ground up: how the scintillator and PMT turn a neutron hit into a pulse, how the cabling and NIM/VME electronics shape and time it, and eventually how the whole array gets calibrated.
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-4">
+                <a href="cshine.html" class="nb-btn-primary"
+                   data-en="Open notebook →" data-zh="打开笔记 →">Open notebook →</a>
+                <div class="nb-eyebrow" data-en="Ongoing · updated Dec 2026" data-zh="进行中 · 更新于 2026.12">Ongoing · updated Dec 2026</div>
+            </div>
         </section>
 
         {{CSHINE_HUB_SECTIONS}}

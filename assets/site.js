@@ -956,6 +956,12 @@
     }
 
     function syncSavedLang() {
+        // Static Chinese mirrors (*.zh.html) always open in Chinese, so crawlers and
+        // visitors arriving from a Chinese search result see the language they asked for.
+        if (document.documentElement.getAttribute('data-page-lang') === 'zh') {
+            applyLang('zh', false);
+            return;
+        }
         var saved = null;
         try { saved = localStorage.getItem('preferred-lang'); } catch (e) { /* private mode */ }
         var preferred = (saved === 'zh' || saved === 'en') ? saved : (isSystemZh() ? 'zh' : 'en');
@@ -968,6 +974,7 @@
 
     // follow the system only until the visitor makes a choice
     window.addEventListener('languagechange', function () {
+        if (document.documentElement.getAttribute('data-page-lang') === 'zh') return;
         var saved = null;
         try { saved = localStorage.getItem('preferred-lang'); } catch (e) { /* private mode */ }
         if (saved !== 'zh' && saved !== 'en') syncSavedLang();

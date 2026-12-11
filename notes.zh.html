@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh" data-page-lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="罗子辰的物理学习笔记、“什么是”系列与文章。">
+    <link rel="canonical" href="https://luozichen.github.io/notes.zh.html">
+    <link rel="alternate" hreflang="en" href="https://luozichen.github.io/notes.html">
+    <link rel="alternate" hreflang="zh" href="https://luozichen.github.io/notes.zh.html">
+    <link rel="alternate" hreflang="x-default" href="https://luozichen.github.io/notes.html">
+    <title>罗子辰 | 笔记</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#faf9f5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Zichen Luo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script>
+        // Apply saved theme and hold untranslated text before first paint if Chinese is active (saved or OS default).
+        (function () {
+            function syncPrePaint() {
+                try {
+                    const t = localStorage.getItem('theme');
+                    if (t) document.documentElement.setAttribute('data-theme', t);
+                    const savedLang = localStorage.getItem('preferred-lang');
+                    const sysLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+                    const wantZh = savedLang === 'zh' || (savedLang !== 'en' && /^zh(?:-|$)/i.test(sysLang));
+                    if (wantZh) {
+                        document.documentElement.setAttribute('data-lang-pending', '');
+                        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
+                    }
+                    var rk = Number(sessionStorage.getItem('nb-rail-keep') || 0);
+                    if (rk && Date.now() - rk < 5000 && matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)').matches) {
+                        document.documentElement.classList.add('nb-rail-open', 'nb-rail-instant');
+                    }
+                } catch (e) { }
+            }
+            syncPrePaint();
+            if (document.prerendering) {
+                document.addEventListener('prerenderingchange', syncPrePaint, { once: true });
+            }
+        })();
+    </script>
+    <script type="speculationrules">
+    {
+      "prerender": [{
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/articles/*" } },
+            { "not": { "selector_matches": "[download], [target='_blank']" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }]
+    }
+    </script>
+    <link rel="stylesheet" href="assets/site.css?v=86a4067f">
+    <script src="assets/site.js?v=8ff428f1" defer></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      },
+      "integrity": {
+        "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js": "sha384-eCdgjbMm+jekI8fyaeCZ4Pnyg5k4Jn45w2qs3lfnAd5ES5IO4hKOXNisVBTyUzDO",
+        "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/controls/OrbitControls.js": "sha384-aJoe4qqS/DgF2jh9njAuvA6QIveJYoCuYOfYjdFY8P3eawzmc9bEQ40jq2TvOyuP"
+      }
+    }
+    </script>
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        <div class="nb-mob-bar no-print">
+            <button type="button" class="nb-mob-menu" onclick="toggleRail()" data-rail-toggle aria-label="Open navigation" aria-expanded="false">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
+                <span data-en="Menu" data-zh="导航">导航</span>
+            </button>
+            <div class="nb-mob-util">
+                <button type="button" class="nb-mob-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">EN</button>
+                <button type="button" onclick="toggleTheme()" class="nb-mob-icon" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+            </div>
+        </div>
+        <div class="nb-rail-scrim no-print" onclick="closeRail()" aria-hidden="true"></div>
+        <aside class="nb-bar no-print" id="nb-rail" aria-label="Site navigation">
+            <div class="nb-rail-mob-head">
+                <span class="nb-rail-mob-title" data-en="Navigation" data-zh="导航">导航</span>
+                <button type="button" class="nb-rail-mob-close" onclick="closeRail()" aria-label="Close navigation" title="Close navigation">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                </button>
+            </div>
+            <nav>
+                <a class="nb-rail-item" href="index.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6.5h-5V21h-5a1 1 0 0 1-1-1v-9.5z"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Home" data-zh="主页">主页</span>
+                </a>
+                <a class="nb-rail-item" href="research/index.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="24" rx="19" ry="7.8"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(-60 24 24)"/><circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Research" data-zh="科研">科研</span>
+                </a>
+                <a class="nb-rail-item" href="notes.zh.html" aria-current="page">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12 C20 10 12 10 7 12 V37 C12 35 20 35 24 37"/><path d="M24 12 C28 10 36 10 41 12 V37 C36 35 28 35 24 37"/><line x1="24" y1="12" x2="24" y2="37"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Notes" data-zh="笔记">笔记</span>
+                </a>
+                <a class="nb-rail-item" href="running.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="9.5" r="4.2" fill="currentColor" stroke="none"/><path d="M23.9 15.1 Q27.2 14.3 29.1 17.9 L23.2 27.7 Q20.4 28.8 18.8 25.3 Z" fill="currentColor" stroke="none"/><path d="M24.8 16.2 L18.2 17.5 L13.5 22.5" stroke-width="4.2"/><path d="M27.6 17.8 L32.5 21.8 L38 19.8" stroke-width="4.2"/><path d="M22.4 26.8 L30.2 29.2 L33.6 39.2" stroke-width="4.6"/><path d="M19.8 26 L16 33.2 L8.8 35.4" stroke-width="4.6"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Running" data-zh="跑步">跑步</span>
+                </a>
+                <a class="nb-rail-item" href="ml.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-opacity="0.65" stroke-width="1.2"><line x1="5" y1="7" x2="12" y2="5"/><line x1="5" y1="7" x2="12" y2="12"/><line x1="5" y1="7" x2="12" y2="19"/><line x1="5" y1="17" x2="12" y2="5"/><line x1="5" y1="17" x2="12" y2="12"/><line x1="5" y1="17" x2="12" y2="19"/><line x1="12" y1="5" x2="19" y2="8"/><line x1="12" y1="5" x2="19" y2="16"/><line x1="12" y1="12" x2="19" y2="8"/><line x1="12" y1="12" x2="19" y2="16"/><line x1="12" y1="19" x2="19" y2="8"/><line x1="12" y1="19" x2="19" y2="16"/></g><circle cx="5" cy="7" r="1.8" fill="rgb(var(--bg))"/><circle cx="5" cy="17" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="5" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="12" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="19" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="8" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="16" r="1.8" fill="rgb(var(--bg))"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="ML" data-zh="机器学习">机器学习</span>
+                </a>
+                <a class="nb-rail-item" href="blog.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 11 L37 21 L32 26 L22 16 Z"/><path d="M22 16 L14 22 L11 37 L26 34 L32 26"/><line x1="11" y1="37" x2="20.6" y2="27.4"/><circle cx="22" cy="26" r="2.2"/><line x1="10" y1="41" x2="38" y2="41"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Blog" data-zh="博客">博客</span>
+                </a>
+            </nav>
+            <div class="util">
+                <div class="nb-rail-group">
+                    <button type="button" class="nb-rail-item is-sm" data-email-copy aria-label="Copy email" title="Copy email">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+                        <span class="nb-rail-lbl" data-email-label data-en="Email" data-zh="邮箱">邮箱</span>
+                    </button>
+                    <a class="nb-rail-item is-sm" href="https://github.com/luozichen" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+                        <span class="nb-rail-lbl">GitHub</span>
+                    </a>
+                    <a class="nb-rail-item is-sm" href="https://x.com/luozhangzichen" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+                        <span class="nb-rail-lbl">X</span>
+                    </a>
+                    <a class="nb-rail-item is-sm" href="https://www.xiaohongshu.com/user/profile/68308c8e000000000a03c72a" target="_blank" rel="noopener" aria-label="小红书" title="小红书">
+                        <span class="nb-rail-slot"><span class="nb-rail-badge" aria-hidden="true">红</span></span>
+                        <span class="nb-rail-lbl nb-rail-lbl-cjk">小红书</span>
+                    </a>
+                </div>
+                <span class="nb-hr" aria-hidden="true"></span>
+                <div class="nb-rail-group">
+                    <button type="button" class="nb-rail-item is-sm" onclick="toggleLang()" data-lang-toggle aria-label="Switch to Chinese" title="Switch to Chinese">
+                        <span class="nb-rail-slot"><span class="nb-rail-badge" data-en="中" data-zh="EN">EN</span></span>
+                        <span class="nb-rail-lbl" data-en="中文" data-zh="English">English</span>
+                    </button>
+                    <button id="theme-toggle" type="button" class="nb-rail-item is-sm" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+                        <span class="nb-rail-slot"><span class="nb-theme-glyph" aria-hidden="true">◐</span></span>
+                        <span class="nb-rail-lbl" data-theme-label>Dark mode</span>
+                    </button>
+                    <button type="button" class="nb-rail-item is-sm" onclick="toggleFullscreen()" data-fs-toggle aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false">
+                        <span class="nb-rail-slot">
+                            <svg class="nb-rail-ico-sm nb-fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+                            <svg class="nb-rail-ico-sm nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+                        </span>
+                        <span class="nb-rail-lbl" data-fs-label>Fullscreen</span>
+                    </button>
+                    <button type="button" class="nb-rail-item is-sm" onclick="togglePresenter()" data-present-toggle aria-label="Enter presenter mode" title="Enter presenter mode" aria-pressed="false">
+                        <span class="nb-rail-slot">
+                            <svg class="nb-rail-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="8" rx="1.2"/><path d="M8 10.5V13.5M5.5 13.5L8 11.5L10.5 13.5"/></svg>
+                        </span>
+                        <span class="nb-rail-lbl" data-present-label>Presenter</span>
+                    </button>
+                    <button type="button" class="nb-rail-item is-sm nb-rail-lock" onclick="openPrivatePanel()" aria-label="Zichen only" title="Zichen only">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="nb-rail-lbl" data-en="Zichen only" data-zh="仅子辰">仅子辰</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+        <div class="nb-fs-pill no-print" aria-label="Presentation controls">
+            <button type="button" class="nb-fs-pill-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">EN</button>
+            <button type="button" class="nb-fs-pill-btn" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+            <button type="button" class="nb-fs-pill-btn" onclick="togglePresenter()" data-present-toggle aria-label="Exit presenter mode" title="Exit presenter mode" aria-pressed="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+            </button>
+        </div>
+
+        <main class="flex-1 pt-10 pb-12">
+
+            <!-- Page Masthead -->
+            <div class="max-w-[52rem]">
+                <div class="nb-eyebrow" data-en="Study Archive" data-zh="学习归档">学习归档</div>
+                <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
+                    data-en="Physics study notes &amp; write-ups" data-zh="物理学习笔记与专题文章">物理学习笔记与专题文章</h1>
+                <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
+                   data-en="Informal study notes, derivations, and course write-ups from my undergraduate studies at Tsinghua. Shared for personal reference and discussion; they may contain typos or inaccuracies."
+                   data-zh="在清华大学物理系就读期间整理的学习笔记、数学推导与课程结项作业。仅供交流参考，其中可能包含疏漏或错误。">在清华大学物理系就读期间整理的学习笔记、数学推导与课程结项作业。仅供交流参考，其中可能包含疏漏或错误。</p>
+                <p id="paper-error" role="alert" class="hidden mt-3 text-xs font-mono nb-error"></p>
+            </div>
+
+            <!-- The "What is ...?" Series -->
+            <section class="mt-14">
+                <h2 class="nb-eyebrow nb-head-blue pb-2" data-en="The &quot;What is ...?&quot; Series" data-zh="“什么是……？”系列">“什么是……？”系列</h2>
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="nb-card is-blue flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3">
+                                <h3 class="text-[1.16rem] font-bold" data-en="What is Electric Charge?" data-zh="什么是电荷？">什么是电荷？</h3>
+                                <span class="nb-meta" data-en="June 2026" data-zh="2026年6月">2026年6月</span>
+                            </div>
+                            <p class="mt-1.5 text-[1.04rem] leading-[1.6] text-muted" data-en="An intuitive look at electric charge, Coulomb's law, and gauge invariance. Available in English and Chinese." data-zh="关于电荷概念、库仑定律与规范不变性的入门梳理。提供中英文双语版本。">关于电荷概念、库仑定律与规范不变性的入门梳理。提供中英文双语版本。</p>
+                        </div>
+                        <div class="pt-2.5 flex flex-wrap items-center gap-3 text-[12.5px] font-mono border-t border-border">
+                            <a href="#" onclick="viewPaper('en-electric-charge.dat', this); return false;" class="nb-link" data-en="English PDF · 13 pp" data-zh="英文 PDF · 13 页">英文 PDF · 13 页</a>
+                            <span class="text-muted/40" aria-hidden="true">/</span>
+                            <a href="#" onclick="viewPaper('cn-electric-charge.dat', this); return false;" class="nb-link" data-en="中文 PDF · 13 pp" data-zh="中文 PDF · 13 页">中文 PDF · 13 页</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Course Write-ups & Topic Summaries -->
+            <section class="mt-16">
+                <h2 class="nb-eyebrow nb-head-amber pb-2" data-en="Course Write-ups &amp; Topic Summaries" data-zh="课程作业与专题论文">课程作业与专题论文</h2>
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <a href="#" onclick="viewPaper('正则量子化与路径积分量子化.dat', this); return false;" class="nb-card flex flex-col justify-between gap-2">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3">
+                                <h3 class="text-[1.16rem] font-bold" data-en="Canonical vs Path Integral Quantization" data-zh="正则量子化与路径积分量子化">正则量子化与路径积分量子化</h3>
+                                <span class="nb-meta" data-en="Spring 2024" data-zh="2024年春季">2024年春季</span>
+                            </div>
+                            <p class="mt-1.5 text-[1.04rem] leading-[1.6] text-muted" data-en="Derivations comparing canonical operator quantization with Feynman's path integral formulation in non-relativistic quantum mechanics." data-zh="非相对论量子力学中算符正则量子化与费曼路径积分形式的推导与对比。">非相对论量子力学中算符正则量子化与费曼路径积分形式的推导与对比。</p>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[12.5px]">
+                            <span class="nb-meta" data-en="ZH · PDF · 16 pp" data-zh="中文 · PDF · 16 页">中文 · PDF · 16 页</span>
+                            <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">打开 →</span>
+                        </div>
+                    </a>
+
+                    <a href="#" onclick="viewPaper('A_Brief_Overview_of_Black_Hole_Thermodynamics (2).dat', this); return false;" class="nb-card flex flex-col justify-between gap-2">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3">
+                                <h3 class="text-[1.16rem] font-bold" data-en="Black Hole Thermodynamics (contains errors)" data-zh="黑洞热力学简述（含错误）">黑洞热力学简述（含错误）</h3>
+                                <span class="nb-meta" data-en="Autumn 2024" data-zh="2024年秋季">2024年秋季</span>
+                            </div>
+                            <p class="mt-1.5 text-[1.04rem] leading-[1.6] text-muted" data-en="A brief survey of the four laws of black hole mechanics, Bekenstein–Hawking entropy, and Hawking radiation." data-zh="黑洞力学四定律、贝肯斯坦-霍金熵与霍金辐射简述。">黑洞力学四定律、贝肯斯坦-霍金熵与霍金辐射简述。</p>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[12.5px]">
+                            <span class="nb-meta" data-en="EN · PDF · 5 pp" data-zh="英文 · PDF · 5 页">英文 · PDF · 5 页</span>
+                            <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">打开 →</span>
+                        </div>
+                    </a>
+
+                    <a href="#" onclick="viewPaper('Statistical_Mechanics_of_the_Quantum_Harmonic_Ensemble_in_Energy__Position__and_Momentum_Representations (1).dat', this); return false;" class="nb-card flex flex-col justify-between gap-2">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3">
+                                <h3 class="text-[1.16rem] font-bold" data-en="Quantum Harmonic Ensemble" data-zh="量子谐振子系综的统计力学">量子谐振子系综的统计力学</h3>
+                                <span class="nb-meta" data-en="Spring 2025" data-zh="2025年春季">2025年春季</span>
+                            </div>
+                            <p class="mt-1.5 text-[1.04rem] leading-[1.6] text-muted" data-en="Deriving the partition function for a canonical ensemble of quantum harmonic oscillators across energy, coordinate, and momentum representations." data-zh="量子谐振子正则系综在能量、坐标与动量表象下配分函数的详细推导。">量子谐振子正则系综在能量、坐标与动量表象下配分函数的详细推导。</p>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[12.5px]">
+                            <span class="nb-meta" data-en="EN · PDF · 11 pp" data-zh="英文 · PDF · 11 页">英文 · PDF · 11 页</span>
+                            <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">打开 →</span>
+                        </div>
+                    </a>
+
+                    <a href="#" onclick="viewPaper('中微子质量与振荡.dat', this); return false;" class="nb-card flex flex-col justify-between gap-2">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3">
+                                <h3 class="text-[1.16rem] font-bold" data-en="Neutrino Mass &amp; Oscillations" data-zh="中微子质量与振荡">中微子质量与振荡</h3>
+                                <span class="nb-meta" data-en="Spring 2025" data-zh="2025年春季">2025年春季</span>
+                            </div>
+                            <p class="mt-1.5 text-[1.04rem] leading-[1.6] text-muted" data-en="Review of experimental evidence for neutrino flavour oscillations (Super-K, SNO), mass mechanisms, and PMNS mixing." data-zh="中微子风味振荡实验证据（Super-K、SNO等）、质量机制与 PMNS 混合矩阵综述。">中微子风味振荡实验证据（Super-K、SNO等）、质量机制与 PMNS 混合矩阵综述。</p>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[12.5px]">
+                            <span class="nb-meta" data-en="ZH · PDF · 15 pp" data-zh="中文 · PDF · 15 页">中文 · PDF · 15 页</span>
+                            <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">打开 →</span>
+                        </div>
+                    </a>
+
+                    <a href="#" onclick="viewPaper('The_Action_Principle_in_Sourceless_Classical_Electrodynamics_v2.dat', this); return false;" class="nb-card flex flex-col justify-between gap-2">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3">
+                                <h3 class="text-[1.16rem] font-bold" data-en="Action Principle in Electrodynamics" data-zh="经典电动力学中的作用量原理">经典电动力学中的作用量原理</h3>
+                                <span class="nb-meta" data-en="Summer 2025" data-zh="2025年夏季">2025年夏季</span>
+                            </div>
+                            <p class="mt-1.5 text-[1.04rem] leading-[1.6] text-muted" data-en="Deriving Maxwell’s equations in vacuum from the relativistic Lagrangian density, gauge invariance, and Noether currents." data-zh="从相对论性拉格朗日密度出发推导真空麦克斯韦方程组，探讨规范自由度与诺特守恒流。">从相对论性拉格朗日密度出发推导真空麦克斯韦方程组，探讨规范自由度与诺特守恒流。</p>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[12.5px]">
+                            <span class="nb-meta" data-en="EN · PDF · 7 pp" data-zh="英文 · PDF · 7 页">英文 · PDF · 7 页</span>
+                            <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">打开 →</span>
+                        </div>
+                    </a>
+
+                    <a href="#" onclick="viewPaper('Polarised_Deuteron_Breakup_as_a_Probe_of_the_Nuclear_Symmetry_Energy (2).dat', this); return false;" class="nb-card flex flex-col justify-between gap-2">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3">
+                                <h3 class="text-[1.16rem] font-bold" data-en="Polarised Deuteron Breakup" data-zh="极化氘核解体与核对称能探测">极化氘核解体与核对称能探测</h3>
+                                <span class="nb-meta" data-en="Summer 2025" data-zh="2025年夏季">2025年夏季</span>
+                            </div>
+                            <p class="mt-1.5 text-[1.04rem] leading-[1.6] text-muted" data-en="Report on polarised deuteron scattering observables and polarimeter design for probing nuclear symmetry energy (undergraduate research training)." data-zh="极化氘核散射可观测量与探测器设计报告，用于探究核对称能（本科生学术研究训练课程）。">极化氘核散射可观测量与探测器设计报告，用于探究核对称能（本科生学术研究训练课程）。</p>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[12.5px]">
+                            <span class="nb-meta" data-en="EN · PDF · 7 pp" data-zh="英文 · PDF · 7 页">英文 · PDF · 7 页</span>
+                            <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">打开 →</span>
+                        </div>
+                    </a>
+
+                    <a href="#" onclick="viewPaper('复标量克莱因–戈尔登场v2.dat', this); return false;" class="nb-card flex flex-col justify-between gap-2">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3">
+                                <h3 class="text-[1.16rem] font-bold" data-en="Complex Scalar Klein-Gordon Field" data-zh="复标量克莱因-戈尔登场">复标量克莱因-戈尔登场</h3>
+                                <span class="nb-meta" data-en="Summer 2025" data-zh="2025年夏季">2025年夏季</span>
+                            </div>
+                            <p class="mt-1.5 text-[1.04rem] leading-[1.6] text-muted" data-en="Derivation of canonical momenta, quantization commutation relations, and global U(1) Noether symmetry for a complex Klein–Gordon field." data-zh="推导复标量克莱因-戈尔登场的正则共轭动量、量子化对易关系以及全局 U(1) 诺特守恒荷。">推导复标量克莱因-戈尔登场的正则共轭动量、量子化对易关系以及全局 U(1) 诺特守恒荷。</p>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-3 pt-1 font-mono text-[12.5px]">
+                            <span class="nb-meta" data-en="ZH · PDF · 16 pp" data-zh="中文 · PDF · 16 页">中文 · PDF · 16 页</span>
+                            <span class="text-primary/80" data-cue data-en="Open →" data-zh="打开 →">打开 →</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <p class="mt-12 text-[12px] text-muted"
+               data-en="Detector hardware and CSHINE working notes live under <a href='research/index.zh.html' class='nb-link'>Research</a>."
+               data-zh="探测器硬件与 CSHINE 工作笔记在<a href='research/index.zh.html' class='nb-link'>科研</a>页。">探测器硬件与 CSHINE 工作笔记在<a href='research/index.zh.html' class='nb-link'>科研</a>页。</p>
+        </main>
+
+        <footer class="mt-auto pt-5 pb-16 sm:pb-12 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[12px] font-mono text-muted">
+            <span class="nb-motto" data-en="Never stop learning. Never stop growing." data-zh="好好学习，天天向上！">好好学习，天天向上！</span>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span data-en="&copy; 2026 Zichen Luo" data-zh="&copy; 2026 罗子辰">© 2026 罗子辰</span>
+                <span id="last-updated"></span>
+            </div>
+        </footer>
+        <div class="nb-engage font-mono no-print" aria-label="Page statistics and like button">
+            <span class="nb-stat" title="Total site views">
+                <svg class="nb-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="nb-stat-lbl" data-en="Views" data-zh="浏览">浏览</span>
+                <strong id="siteViewsCount" class="nb-stat-num">—</strong>
+            </span>
+            <button id="siteLikeBtn" type="button" class="nb-like" aria-pressed="false">
+                <svg id="siteLikeIcon" class="nb-stat-icon nb-like-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span id="siteLikeLabel" class="nb-stat-lbl" data-en="Like" data-zh="点赞">点赞</span>
+                <strong id="siteLikesCount" class="nb-stat-num">—</strong>
+            </button>
+        </div>
+    </div>
+
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+    <script>
+        // Fetch the PDF as a blob so the file keeps its /articles/ path out of search results
+        async function viewPaper(filename, triggerEl) {
+            if (triggerEl && triggerEl.dataset.loading === '1') return;
+            const errEl = document.getElementById('paper-error');
+            if (errEl) { errEl.textContent = ''; errEl.classList.add('hidden'); }
+
+            const zh = document.documentElement.lang === 'zh';
+            const cueEl = triggerEl ? (triggerEl.querySelector('[data-cue]') || triggerEl) : null;
+            if (triggerEl) {
+                triggerEl.dataset.loading = '1';
+                triggerEl.classList.add('is-loading');
+                triggerEl.setAttribute('aria-busy', 'true');
+            }
+            if (cueEl) {
+                cueEl.textContent = zh ? '正在加载…' : 'Loading…';
+            }
+
+            // Open the tab synchronously, before the await: a window opened after an
+            // await is treated as a popup and silently blocked by most browsers.
+            const win = window.open('', '_blank');
+            try {
+                const response = await fetch('articles/' + encodeURIComponent(filename));
+                if (!response.ok) throw new Error("HTTP error " + response.status);
+                const blob = await response.blob();
+                const url = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+                if (win) {
+                    win.location.href = url;
+                } else {
+                    window.location.href = url;
+                }
+            } catch (error) {
+                if (win) win.close();
+                if (errEl) {
+                    const nowZh = document.documentElement.lang === 'zh';
+                    errEl.textContent = nowZh
+                        ? '文档加载失败，请稍后重试。'
+                        : 'Sorry, there was an error loading the document. Please try again later.';
+                    errEl.classList.remove('hidden');
+                }
+            } finally {
+                if (triggerEl) {
+                    delete triggerEl.dataset.loading;
+                    triggerEl.classList.remove('is-loading');
+                    triggerEl.removeAttribute('aria-busy');
+                }
+                if (cueEl) {
+                    const nowZh = document.documentElement.lang === 'zh';
+                    cueEl.textContent = cueEl.getAttribute(nowZh ? 'data-zh' : 'data-en') || cueEl.textContent;
+                }
+            }
+        }
+    </script>
+    <script src="assets/grid-warp.js" defer></script>
+</body>
+
+</html>

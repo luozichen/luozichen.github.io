@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh" data-page-lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="罗子辰的个人网页。清华大学实验核物理方向研究生，CSHINE 探测器笔记、物理笔记、跑步与小型大模型实验。">
+    <meta name="google-site-verification" content="Gefr8Ao6VZ4F2YDwOyKPOAAIfL1fjRW7UpGcTqVIX5k" />
+    <link rel="canonical" href="https://luozichen.github.io/index.zh.html">
+    <link rel="alternate" hreflang="en" href="https://luozichen.github.io/">
+    <link rel="alternate" hreflang="zh" href="https://luozichen.github.io/index.zh.html">
+    <link rel="alternate" hreflang="x-default" href="https://luozichen.github.io/">
+    <title>罗子辰 | 个人网页 | Zichen Luo</title>
+
+    <!-- Open Graph & Social Share Preview -->
+    <meta property="og:site_name" content="Zichen Luo (罗子辰)">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://luozichen.github.io/">
+    <meta property="og:title" content="Zichen Luo (罗子辰)">
+    <meta property="og:description" content="Postgraduate student in experimental nuclear physics at Tsinghua University. CSHINE detector notes, physics archive, running, and small-LLM experiments.">
+    <meta property="og:image" content="https://luozichen.github.io/images/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Zichen Luo, Experimental Nuclear Physics, Tsinghua University">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@luozhangzichen">
+    <meta name="twitter:title" content="Zichen Luo (罗子辰)">
+    <meta name="twitter:description" content="Postgraduate student in experimental nuclear physics at Tsinghua University. CSHINE detector notes, physics archive, running, and small-LLM experiments.">
+    <meta name="twitter:image" content="https://luozichen.github.io/images/og-card.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Zichen Luo (罗子辰)",
+      "url": "https://luozichen.github.io/"
+    }
+    </script>
+
+    <!-- @head-common -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#faf9f5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Zichen Luo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script>
+        // Apply saved theme and hold untranslated text before first paint if Chinese is active (saved or OS default).
+        (function () {
+            function syncPrePaint() {
+                try {
+                    const t = localStorage.getItem('theme');
+                    if (t) document.documentElement.setAttribute('data-theme', t);
+                    const savedLang = localStorage.getItem('preferred-lang');
+                    const sysLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+                    const wantZh = savedLang === 'zh' || (savedLang !== 'en' && /^zh(?:-|$)/i.test(sysLang));
+                    if (wantZh) {
+                        document.documentElement.setAttribute('data-lang-pending', '');
+                        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
+                    }
+                    var rk = Number(sessionStorage.getItem('nb-rail-keep') || 0);
+                    if (rk && Date.now() - rk < 5000 && matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)').matches) {
+                        document.documentElement.classList.add('nb-rail-open', 'nb-rail-instant');
+                    }
+                } catch (e) { }
+            }
+            syncPrePaint();
+            if (document.prerendering) {
+                document.addEventListener('prerenderingchange', syncPrePaint, { once: true });
+            }
+        })();
+    </script>
+    <script type="speculationrules">
+    {
+      "prerender": [{
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/articles/*" } },
+            { "not": { "selector_matches": "[download], [target='_blank']" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }]
+    }
+    </script>
+    <link rel="stylesheet" href="assets/site.css?v=86a4067f">
+    <script src="assets/site.js?v=8ff428f1" defer></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      },
+      "integrity": {
+        "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js": "sha384-eCdgjbMm+jekI8fyaeCZ4Pnyg5k4Jn45w2qs3lfnAd5ES5IO4hKOXNisVBTyUzDO",
+        "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/controls/OrbitControls.js": "sha384-aJoe4qqS/DgF2jh9njAuvA6QIveJYoCuYOfYjdFY8P3eawzmc9bEQ40jq2TvOyuP"
+      }
+    }
+    </script>
+    <!-- /@head-common -->
+</head>
+<body class="bg-background text-foreground min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8" id="top">
+
+        <!-- @nav:home -->
+        <div class="nb-mob-bar no-print">
+            <button type="button" class="nb-mob-menu" onclick="toggleRail()" data-rail-toggle aria-label="Open navigation" aria-expanded="false">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
+                <span data-en="Menu" data-zh="导航">导航</span>
+            </button>
+            <div class="nb-mob-util">
+                <button type="button" class="nb-mob-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">EN</button>
+                <button type="button" onclick="toggleTheme()" class="nb-mob-icon" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+            </div>
+        </div>
+        <div class="nb-rail-scrim no-print" onclick="closeRail()" aria-hidden="true"></div>
+        <aside class="nb-bar no-print" id="nb-rail" aria-label="Site navigation">
+            <div class="nb-rail-mob-head">
+                <span class="nb-rail-mob-title" data-en="Navigation" data-zh="导航">导航</span>
+                <button type="button" class="nb-rail-mob-close" onclick="closeRail()" aria-label="Close navigation" title="Close navigation">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                </button>
+            </div>
+            <nav>
+                <a class="nb-rail-item" href="index.zh.html" aria-current="page">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6.5h-5V21h-5a1 1 0 0 1-1-1v-9.5z"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Home" data-zh="主页">主页</span>
+                </a>
+                <a class="nb-rail-item" href="research/index.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="24" rx="19" ry="7.8"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(-60 24 24)"/><circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Research" data-zh="科研">科研</span>
+                </a>
+                <a class="nb-rail-item" href="notes.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12 C20 10 12 10 7 12 V37 C12 35 20 35 24 37"/><path d="M24 12 C28 10 36 10 41 12 V37 C36 35 28 35 24 37"/><line x1="24" y1="12" x2="24" y2="37"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Notes" data-zh="笔记">笔记</span>
+                </a>
+                <a class="nb-rail-item" href="running.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="9.5" r="4.2" fill="currentColor" stroke="none"/><path d="M23.9 15.1 Q27.2 14.3 29.1 17.9 L23.2 27.7 Q20.4 28.8 18.8 25.3 Z" fill="currentColor" stroke="none"/><path d="M24.8 16.2 L18.2 17.5 L13.5 22.5" stroke-width="4.2"/><path d="M27.6 17.8 L32.5 21.8 L38 19.8" stroke-width="4.2"/><path d="M22.4 26.8 L30.2 29.2 L33.6 39.2" stroke-width="4.6"/><path d="M19.8 26 L16 33.2 L8.8 35.4" stroke-width="4.6"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Running" data-zh="跑步">跑步</span>
+                </a>
+                <a class="nb-rail-item" href="ml.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-opacity="0.65" stroke-width="1.2"><line x1="5" y1="7" x2="12" y2="5"/><line x1="5" y1="7" x2="12" y2="12"/><line x1="5" y1="7" x2="12" y2="19"/><line x1="5" y1="17" x2="12" y2="5"/><line x1="5" y1="17" x2="12" y2="12"/><line x1="5" y1="17" x2="12" y2="19"/><line x1="12" y1="5" x2="19" y2="8"/><line x1="12" y1="5" x2="19" y2="16"/><line x1="12" y1="12" x2="19" y2="8"/><line x1="12" y1="12" x2="19" y2="16"/><line x1="12" y1="19" x2="19" y2="8"/><line x1="12" y1="19" x2="19" y2="16"/></g><circle cx="5" cy="7" r="1.8" fill="rgb(var(--bg))"/><circle cx="5" cy="17" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="5" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="12" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="19" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="8" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="16" r="1.8" fill="rgb(var(--bg))"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="ML" data-zh="机器学习">机器学习</span>
+                </a>
+                <a class="nb-rail-item" href="blog.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 11 L37 21 L32 26 L22 16 Z"/><path d="M22 16 L14 22 L11 37 L26 34 L32 26"/><line x1="11" y1="37" x2="20.6" y2="27.4"/><circle cx="22" cy="26" r="2.2"/><line x1="10" y1="41" x2="38" y2="41"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Blog" data-zh="博客">博客</span>
+                </a>
+            </nav>
+            <div class="util">
+                <div class="nb-rail-group">
+                    <button type="button" class="nb-rail-item is-sm" data-email-copy aria-label="Copy email" title="Copy email">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+                        <span class="nb-rail-lbl" data-email-label data-en="Email" data-zh="邮箱">邮箱</span>
+                    </button>
+                    <a class="nb-rail-item is-sm" href="https://github.com/luozichen" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+                        <span class="nb-rail-lbl">GitHub</span>
+                    </a>
+                    <a class="nb-rail-item is-sm" href="https://x.com/luozhangzichen" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+                        <span class="nb-rail-lbl">X</span>
+                    </a>
+                    <a class="nb-rail-item is-sm" href="https://www.xiaohongshu.com/user/profile/68308c8e000000000a03c72a" target="_blank" rel="noopener" aria-label="小红书" title="小红书">
+                        <span class="nb-rail-slot"><span class="nb-rail-badge" aria-hidden="true">红</span></span>
+                        <span class="nb-rail-lbl nb-rail-lbl-cjk">小红书</span>
+                    </a>
+                </div>
+                <span class="nb-hr" aria-hidden="true"></span>
+                <div class="nb-rail-group">
+                    <button type="button" class="nb-rail-item is-sm" onclick="toggleLang()" data-lang-toggle aria-label="Switch to Chinese" title="Switch to Chinese">
+                        <span class="nb-rail-slot"><span class="nb-rail-badge" data-en="中" data-zh="EN">EN</span></span>
+                        <span class="nb-rail-lbl" data-en="中文" data-zh="English">English</span>
+                    </button>
+                    <button id="theme-toggle" type="button" class="nb-rail-item is-sm" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+                        <span class="nb-rail-slot"><span class="nb-theme-glyph" aria-hidden="true">◐</span></span>
+                        <span class="nb-rail-lbl" data-theme-label>Dark mode</span>
+                    </button>
+                    <button type="button" class="nb-rail-item is-sm" onclick="toggleFullscreen()" data-fs-toggle aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false">
+                        <span class="nb-rail-slot">
+                            <svg class="nb-rail-ico-sm nb-fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+                            <svg class="nb-rail-ico-sm nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+                        </span>
+                        <span class="nb-rail-lbl" data-fs-label>Fullscreen</span>
+                    </button>
+                    <button type="button" class="nb-rail-item is-sm" onclick="togglePresenter()" data-present-toggle aria-label="Enter presenter mode" title="Enter presenter mode" aria-pressed="false">
+                        <span class="nb-rail-slot">
+                            <svg class="nb-rail-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="8" rx="1.2"/><path d="M8 10.5V13.5M5.5 13.5L8 11.5L10.5 13.5"/></svg>
+                        </span>
+                        <span class="nb-rail-lbl" data-present-label>Presenter</span>
+                    </button>
+                    <button type="button" class="nb-rail-item is-sm nb-rail-lock" onclick="openPrivatePanel()" aria-label="Zichen only" title="Zichen only">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="nb-rail-lbl" data-en="Zichen only" data-zh="仅子辰">仅子辰</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+        <div class="nb-fs-pill no-print" aria-label="Presentation controls">
+            <button type="button" class="nb-fs-pill-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">EN</button>
+            <button type="button" class="nb-fs-pill-btn" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+            <button type="button" class="nb-fs-pill-btn" onclick="togglePresenter()" data-present-toggle aria-label="Exit presenter mode" title="Exit presenter mode" aria-pressed="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+            </button>
+        </div>
+        <!-- /@nav -->
+        <section class="nb-hero">
+            <h1 data-en="Zichen Luo" data-zh="罗子辰">罗子辰</h1>
+            <div class="nb-bio">
+                <p data-en="Postgraduate student at Tsinghua University, working on experimental nuclear physics."
+                   data-zh="清华大学研究生，做实验核物理。">清华大学研究生，做实验核物理。</p>
+                <p><span data-en="Londoner in Beijing." data-zh="伦敦人，现居北京。">伦敦人，现居北京。</span>
+                    <span class="nb-flag" role="img" aria-label="British and Chinese flags">
+                        <svg viewBox="0 0 60 40" aria-hidden="true">
+                            <defs>
+                                <clipPath id="uk-quad">
+                                    <path d="M30,20 h30 v20 z v20 h-30 z h-30 v-20 z v-20 h30 z"/>
+                                </clipPath>
+                            </defs>
+                            <rect width="60" height="40" fill="#012169"/>
+                            <path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"/>
+                            <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="5.33"
+                                  clip-path="url(#uk-quad)"/>
+                            <path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="13.33"/>
+                            <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="8"/>
+                        </svg>
+                        <svg viewBox="0 0 30 20" aria-hidden="true">
+                            <rect width="30" height="20" fill="#DE2910"/>
+                            <polygon points="5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07" fill="#FFDE00"/>
+                            <polygon points="9.14,2.51 9.62,1.97 9.25,1.34 9.91,1.63 10.39,1.08 10.33,1.80 11.00,2.09 10.29,2.25 10.22,2.97 9.85,2.35" fill="#FFDE00"/>
+                            <polygon points="11.01,4.14 11.66,3.82 11.56,3.10 12.07,3.62 12.72,3.30 12.38,3.95 12.88,4.47 12.17,4.34 11.83,4.99 11.73,4.27" fill="#FFDE00"/>
+                            <polygon points="11.04,6.73 11.76,6.70 11.96,6.00 12.21,6.68 12.94,6.66 12.37,7.10 12.62,7.79 12.01,7.38 11.44,7.83 11.64,7.13" fill="#FFDE00"/>
+                            <polygon points="9.22,8.38 9.90,8.63 10.35,8.06 10.32,8.79 11.00,9.05 10.30,9.24 10.26,9.96 9.87,9.36 9.16,9.55 9.62,8.98" fill="#FFDE00"/>
+                        </svg>
+                    </span>
+                </p>
+                <p data-en="Middle-distance runner and machine learning enthusiast."
+                   data-zh="中长跑和机器学习爱好者。">中长跑和机器学习爱好者。</p>
+                <p data-en="I write down what I learn along the&nbsp;way."
+                   data-zh="把学到的东西记在这里。">把学到的东西记在这里。</p>
+            </div>
+        </section>
+
+        <div class="nb-band nb-reveal">
+            <figure>
+                <div class="ph"><img src="images/barry.webp" alt="With Nobel laureate Barry Barish at Tsinghua"></div>
+                <figcaption data-en="With Nobel laureate Barry Barish · Tsinghua, 2026" data-zh="与诺贝尔奖得主巴里·巴里什教授合影 · 清华，2026">与诺贝尔奖得主巴里·巴里什教授合影 · 清华，2026</figcaption>
+            </figure>
+            <figure>
+                <div class="ph"><img src="images/graduation.webp" alt="Graduation photo in front of the Tsinghua Department of Physics"></div>
+                <figcaption data-en="Graduation, outside the Department of Physics" data-zh="毕业，物理系楼前">毕业，物理系楼前</figcaption>
+            </figure>
+            <figure>
+                <div class="ph"><img src="images/racing.webp" alt="Racing on a wet track in the rain"></div>
+                <figcaption data-en="Racing through the rain" data-zh="雨中的比赛">雨中的比赛</figcaption>
+            </figure>
+        </div>
+
+        <a class="nb-row nb-reveal" href="research/index.zh.html">
+            <div class="nb-row-head pt-1">
+                <div class="nb-eyebrow" data-en="Research" data-zh="科研">科研</div>
+                <svg class="nb-row-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <ellipse cx="24" cy="24" rx="19" ry="7.5"/>
+                    <ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/>
+                    <ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(-60 24 24)"/>
+                    <circle cx="24" cy="24" r="3" fill="currentColor" stroke="none"/>
+                    <circle cx="33.5" cy="7.55" r="1.8" fill="currentColor" stroke="none"/>
+                </svg>
+            </div>
+            <div class="nb-row-body">
+                <p data-en="CSHINE is an experiment at the RIBLL facility in Lanzhou, China, designed to measure short-range correlation functions between nucleons. It consists of several detector subsystems, including a neutron detector array, which I am currently working on."
+                   data-zh="CSHINE 是位于中国兰州 RIBLL 装置上的一项实验，用于测量核子之间的短程关联函数。它包含多个探测器子系统，其中我正在参与中子探测器阵列的工作。">CSHINE 是位于中国兰州 RIBLL 装置上的一项实验，用于测量核子之间的短程关联函数。它包含多个探测器子系统，其中我正在参与中子探测器阵列的工作。</p>
+                <p data-en="These notes document a systematic study of the detector, starting from the very basics and progressing through to calibration and beyond. They are written to be easy to follow, though they may contain some errors."
+                   data-zh="这些笔记系统记录了我对这套探测器的学习，从最基础的原理一路写到标定和后续工作。写得尽量通俗易懂，不过里面难免会有一些错误。">这些笔记系统记录了我对这套探测器的学习，从最基础的原理一路写到标定和后续工作。写得尽量通俗易懂，不过里面难免会有一些错误。</p>
+            </div>
+            <span class="nb-row-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="nb-row nb-reveal" href="notes.zh.html">
+            <div class="nb-row-head pt-1">
+                <div class="nb-eyebrow" data-en="Notes" data-zh="笔记">笔记</div>
+                <svg class="nb-row-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M24 12 C20 10 12 10 7 12 V37 C12 35 20 35 24 37"/>
+                    <path d="M24 12 C28 10 36 10 41 12 V37 C36 35 28 35 24 37"/>
+                    <line x1="24" y1="12" x2="24" y2="37"/>
+                    <line x1="11.5" y1="18" x2="19.5" y2="18"/>
+                    <line x1="11.5" y1="23" x2="19.5" y2="23"/>
+                    <line x1="11.5" y1="28" x2="17" y2="28"/>
+                    <line x1="28.5" y1="18" x2="36.5" y2="18"/>
+                    <line x1="28.5" y1="23" x2="36.5" y2="23"/>
+                    <line x1="28.5" y1="28" x2="34" y2="28"/>
+                </svg>
+            </div>
+            <div class="nb-row-body">
+                <p data-en="During my undergraduate years, I wrote a few short articles and notes, some related to coursework and others based on my own independent study. Some were submitted as coursework or project requirements, but most were written simply because I wanted to understand the topics better."
+                   data-zh="本科期间我写过几篇短文和笔记，有的和课程有关，有的是自己课外研究整理的。其中一部分曾作为课程或项目作业提交，但大多数纯粹是为了把这些内容真正搞懂。">本科期间我写过几篇短文和笔记，有的和课程有关，有的是自己课外研究整理的。其中一部分曾作为课程或项目作业提交，但大多数纯粹是为了把这些内容真正搞懂。</p>
+                <p data-en="Some of them DO contain mistakes, though!"
+                   data-zh="不过，里面确实是有一些错误的！">不过，里面确实是有一些错误的！</p>
+            </div>
+            <span class="nb-row-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="nb-row nb-reveal" href="running.zh.html">
+            <div class="nb-row-head pt-1">
+                <div class="nb-eyebrow" data-en="Running" data-zh="跑步">跑步</div>
+                <svg class="nb-row-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="30" cy="9.5" r="3.6" fill="currentColor" stroke="none"/>
+                    <path d="M23.9 15.1 Q27.2 14.3 29.1 17.9 L23.2 27.7 Q20.4 28.8 18.8 25.3 Z" fill="currentColor" stroke="none"/>
+                    <path d="M24.8 16.2 L18.2 17.5 L13.5 22.5" stroke-width="3.6"/>
+                    <path d="M27.6 17.8 L32.5 21.8 L38 19.8" stroke-width="3.6"/>
+                    <path d="M22.4 26.8 L30.2 29.2 L33.6 39.2" stroke-width="4.2"/>
+                    <path d="M19.8 26 L16 33.2 L8.8 35.4" stroke-width="4.2"/>
+                </svg>
+            </div>
+            <div class="nb-row-body">
+                <p data-en="I love running, and I actively participate in several running clubs and teams at Tsinghua. I enjoy improving my times, staying healthy, and representing Tsinghua in races, but most importantly, I love meeting new people. Running has brought me together with so many people I might otherwise never have met."
+                   data-zh="我很喜欢跑步，在清华也积极参与了几个跑团和校队。我享受刷新成绩、保持健康以及代表清华参赛的感觉，但最重要的是认识新朋友。跑步让我结识了许多原本可能永远不会遇见的人。">我很喜欢跑步，在清华也积极参与了几个跑团和校队。我享受刷新成绩、保持健康以及代表清华参赛的感觉，但最重要的是认识新朋友。跑步让我结识了许多原本可能永远不会遇见的人。</p>
+            </div>
+            <span class="nb-row-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="nb-row nb-reveal" href="ml.zh.html">
+            <div class="nb-row-head pt-1">
+                <div class="nb-eyebrow" data-en="ML" data-zh="机器学习">机器学习</div>
+                <svg class="nb-row-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <g stroke-width="1" stroke-opacity="0.72">
+                        <line x1="8" y1="12" x2="24" y2="7"/>
+                        <line x1="8" y1="12" x2="24" y2="18.3"/>
+                        <line x1="8" y1="12" x2="24" y2="29.7"/>
+                        <line x1="8" y1="12" x2="24" y2="41"/>
+                        <line x1="8" y1="24" x2="24" y2="7"/>
+                        <line x1="8" y1="24" x2="24" y2="18.3"/>
+                        <line x1="8" y1="24" x2="24" y2="29.7"/>
+                        <line x1="8" y1="24" x2="24" y2="41"/>
+                        <line x1="8" y1="36" x2="24" y2="7"/>
+                        <line x1="8" y1="36" x2="24" y2="18.3"/>
+                        <line x1="8" y1="36" x2="24" y2="29.7"/>
+                        <line x1="8" y1="36" x2="24" y2="41"/>
+                        <line x1="24" y1="7" x2="40" y2="12"/>
+                        <line x1="24" y1="7" x2="40" y2="24"/>
+                        <line x1="24" y1="7" x2="40" y2="36"/>
+                        <line x1="24" y1="18.3" x2="40" y2="12"/>
+                        <line x1="24" y1="18.3" x2="40" y2="24"/>
+                        <line x1="24" y1="18.3" x2="40" y2="36"/>
+                        <line x1="24" y1="29.7" x2="40" y2="12"/>
+                        <line x1="24" y1="29.7" x2="40" y2="24"/>
+                        <line x1="24" y1="29.7" x2="40" y2="36"/>
+                        <line x1="24" y1="41" x2="40" y2="12"/>
+                        <line x1="24" y1="41" x2="40" y2="24"/>
+                        <line x1="24" y1="41" x2="40" y2="36"/>
+                    </g>
+                    <circle cx="8" cy="12" r="2.6" fill="rgb(var(--bg))"/>
+                    <circle cx="8" cy="24" r="2.6" fill="rgb(var(--bg))"/>
+                    <circle cx="8" cy="36" r="2.6" fill="rgb(var(--bg))"/>
+                    <circle cx="24" cy="7" r="2.6" fill="rgb(var(--bg))"/>
+                    <circle cx="24" cy="18.3" r="2.6" fill="rgb(var(--bg))"/>
+                    <circle cx="24" cy="29.7" r="2.6" fill="rgb(var(--bg))"/>
+                    <circle cx="24" cy="41" r="2.6" fill="rgb(var(--bg))"/>
+                    <circle cx="40" cy="12" r="2.6" fill="rgb(var(--bg))"/>
+                    <circle cx="40" cy="24" r="2.6" fill="rgb(var(--bg))"/>
+                    <circle cx="40" cy="36" r="2.6" fill="rgb(var(--bg))"/>
+                </svg>
+            </div>
+            <div class="nb-row-body">
+                <p data-en="I got into machine learning out of curiosity and ended up building NeonBench, a small playground for testing language model architecture ideas under a tight parameter budget. Most of the experiments look at lookahead attention, learned intent streams, and small controlled ablations."
+                   data-zh="出于好奇开始接触机器学习，后来顺手搭了 NeonBench，用来在很小的参数预算下折腾各种语言模型架构想法。主要做了些前瞻注意力、学习意图流和对照消融之类的实验。">出于好奇开始接触机器学习，后来顺手搭了 NeonBench，用来在很小的参数预算下折腾各种语言模型架构想法。主要做了些前瞻注意力、学习意图流和对照消融之类的实验。</p>
+            </div>
+            <span class="nb-row-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="nb-row nb-reveal" href="blog.zh.html">
+            <div class="nb-row-head pt-1">
+                <div class="nb-eyebrow" data-en="Blog" data-zh="博客">博客</div>
+                <svg class="nb-row-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M27 11 L37 21 L32 26 L22 16 Z"/>
+                    <path d="M22 16 L14 22 L11 37 L26 34 L32 26"/>
+                    <line x1="11" y1="37" x2="20.6" y2="27.4"/>
+                    <circle cx="22" cy="26" r="2"/>
+                    <line x1="10" y1="41" x2="38" y2="41"/>
+                </svg>
+            </div>
+            <div class="nb-row-body">
+                <p data-en="A blog. I post here sometimes."
+                   data-zh="一个博客，偶尔在这里发点东西。">一个博客，偶尔在这里发点东西。</p>
+            </div>
+            <span class="nb-row-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- @footer:mt-12 -->
+        <footer class="mt-12 pt-5 pb-16 sm:pb-12 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[12px] font-mono text-muted">
+            <span class="nb-motto" data-en="Never stop learning. Never stop growing." data-zh="好好学习，天天向上！">好好学习，天天向上！</span>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span data-en="&copy; 2026 Zichen Luo" data-zh="&copy; 2026 罗子辰">© 2026 罗子辰</span>
+                <span id="last-updated"></span>
+            </div>
+        </footer>
+        <div class="nb-engage font-mono no-print" aria-label="Page statistics and like button">
+            <span class="nb-stat" title="Total site views">
+                <svg class="nb-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="nb-stat-lbl" data-en="Views" data-zh="浏览">浏览</span>
+                <strong id="siteViewsCount" class="nb-stat-num">—</strong>
+            </span>
+            <button id="siteLikeBtn" type="button" class="nb-like" aria-pressed="false">
+                <svg id="siteLikeIcon" class="nb-stat-icon nb-like-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span id="siteLikeLabel" class="nb-stat-lbl" data-en="Like" data-zh="点赞">点赞</span>
+                <strong id="siteLikesCount" class="nb-stat-num">—</strong>
+            </button>
+        </div>
+        <!-- /@footer -->
+    </div>
+
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+    <script src="assets/grid-warp.js" defer></script>
+</body>
+
+</html>
