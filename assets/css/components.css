@@ -688,63 +688,6 @@
     overflow: hidden;
   }
 
-  .nb-3d-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.55rem 0.9rem;
-    padding: 0.65rem 0.9rem;
-    border-bottom: 1px solid rgb(var(--border));
-    background-color: rgb(var(--bg));
-    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 11.5px;
-    color: rgb(var(--muted));
-  }
-
-  .nb-3d-btns {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.38rem;
-  }
-
-  .nb-3d-btn {
-    padding: 0.28rem 0.66rem;
-    border: 1px solid rgb(var(--border));
-    border-radius: 4px;
-    background-color: rgb(var(--surface));
-    color: rgb(var(--fg) / 0.88);
-    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 11.5px;
-    font-weight: 500;
-    line-height: 1.35;
-    cursor: pointer;
-    transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
-  }
-
-  .nb-3d-btn:hover {
-    border-color: rgb(var(--accent) / 0.5);
-    color: rgb(var(--accent));
-  }
-
-  .nb-3d-btn.is-primary {
-    background-color: rgb(var(--accent));
-    border-color: rgb(var(--accent));
-    color: rgb(var(--bg));
-  }
-
-  .nb-3d-btn.is-primary:hover {
-    color: rgb(var(--bg));
-    opacity: 0.88;
-  }
-
-  .nb-3d-btn.is-active {
-    border-color: rgb(var(--accent) / 0.5);
-    background-color: rgb(var(--accent) / 0.1);
-    color: rgb(var(--accent));
-  }
-
   .nb-3d-stage {
     position: relative;
     width: 100%;
@@ -757,19 +700,55 @@
     cursor: grabbing;
   }
 
+  .nb-3d-stage:focus-visible {
+    outline: 2px solid rgb(var(--accent) / 0.55);
+    outline-offset: -3px;
+  }
+
   .nb-3d-stage canvas {
     display: block;
     width: 100%;
     height: 100%;
   }
 
-  .nb-3d-hud {
+  .nb-3d-chip {
     position: absolute;
+    top: 0.7rem;
+    right: 0.75rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    border: 1px solid rgb(var(--border));
+    border-radius: 50%;
+    background-color: rgb(var(--bg) / 0.9);
+    color: rgb(var(--fg) / 0.88);
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .nb-3d-chip[hidden] {
+    display: none;
+  }
+
+  .nb-3d-chip:hover,
+  .nb-3d-chip[aria-pressed="true"] {
+    border-color: rgb(var(--accent) / 0.55);
+    color: rgb(var(--accent));
+  }
+
+  .nb-3d-hud {
     top: 0.7rem;
     left: 0.75rem;
     z-index: 2;
     pointer-events: none;
-    max-width: calc(100% - 1.5rem);
+    max-width: calc(100% - 4.5rem);
     padding: 0.45rem 0.7rem;
     border-radius: 5px;
     border: 1px solid rgb(var(--border));

@@ -38,23 +38,15 @@
             <h2 class="nb-eyebrow nb-head-blue pb-2"
                 data-en="CSHINE+ 3D Spectrometer Layout" data-zh="CSHINE+ 三维谱仪布局">CSHINE+ 3D Spectrometer Layout</h2>
             <figure class="nb-3d-frame">
-                <div class="nb-3d-bar">
-                    <div class="nb-3d-btns">
-                        <button type="button" id="cshineEventBtn" class="nb-3d-btn is-primary" data-en="⚡ Fire Event" data-zh="⚡ 发射事件">⚡ Fire Event</button>
-                        <button type="button" id="cshinePauseBtn" class="nb-3d-btn" data-en="⏸ Pause" data-zh="⏸ 暂停">⏸ Pause</button>
-                        <button type="button" id="cshineChamberBtn" class="nb-3d-btn" data-en="Vacuum Chamber: Off" data-zh="真空靶室：隐藏">Vacuum Chamber: Off</button>
-                        <button type="button" id="cshineTopBtn" class="nb-3d-btn" data-en="Top View" data-zh="俯视图">Top View</button>
-                        <button type="button" id="cshineResetBtn" class="nb-3d-btn" data-en="Reset 3D" data-zh="重置视角">Reset 3D</button>
-                    </div>
-                    <span data-en="60n · 12 SSDT · 3-Ring RCC · 4×4 γ EMC" data-zh="60 中子 · 12 硅条 · 三环 RCC · 4×4 γ 量能器">60n · 12 SSDT · 3-Ring RCC · 4×4 γ EMC</span>
-                </div>
-                <div id="cshine3dMount" class="nb-3d-stage" aria-label="Interactive 3D CSHINE+ Spectrometer Layout">
+                <div id="cshine3dMount" class="nb-3d-stage" tabindex="0" aria-label="Interactive 3D CSHINE+ Spectrometer Layout: click to fire an event, drag to orbit">
                     <div class="nb-3d-hud" id="cshine3dHud">
                         <div data-en="Outer: 3×20 Neutron Walls (60 ch) · 4×4 γ EMC (16 ch)" data-zh="外围：3×20 中子墙（60 单元）· 4×4 γ 电磁量能器（16 单元）">Outer: 3×20 Neutron Walls (60 ch) · 4×4 γ EMC (16 ch)</div>
                         <div data-en="Chamber: 12× SSDT Telescopes · 3-Ring RCC · 4× Mult" data-zh="靶室内：12 套 SSDT 望远镜 · 三环 RCC · 4 路多重度">Chamber: 12× SSDT Telescopes · 3-Ring RCC · 4× Mult</div>
-                        <div id="cshineEventReadout"><strong>Event:</strong> Ready · click Fire Event or drag to orbit</div>
+                        <div id="cshineEventReadout"><strong>Event:</strong> Ready · click to fire</div>
                     </div>
-                    <div class="nb-3d-hint" data-en="Drag to orbit · Scroll to zoom · Right-drag to pan" data-zh="左键拖拽旋转 · 滚轮缩放 · 右键平移">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+                    <button type="button" id="cshinePauseChip" class="nb-3d-chip" hidden
+                        aria-pressed="false" aria-label="Pause event" title="Pause event">⏸</button>
+                    <div class="nb-3d-hint" data-en="Click to fire · Drag to orbit · Scroll to zoom" data-zh="点击发射 · 拖拽旋转 · 滚轮缩放">Click to fire · Drag to orbit · Scroll to zoom</div>
                 </div>
                 <div class="nb-3d-legend">
                     <span class="nb-3d-leg-item"><span class="nb-3d-dot" style="background:#e2e8f0;border:1px solid #64748b;"></span><span data-en="Neutron Array (3×20)" data-zh="中子阵列 (3×20)">Neutron Array (3×20)</span></span>

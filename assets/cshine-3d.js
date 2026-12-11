@@ -12,11 +12,7 @@ function initCshinePlus3D() {
     const mount = document.getElementById('cshine3dMount');
     if (!mount) return;
 
-    const eventBtn = document.getElementById('cshineEventBtn');
-    const pauseBtn = document.getElementById('cshinePauseBtn');
-    const chamberBtn = document.getElementById('cshineChamberBtn');
-    const topBtn = document.getElementById('cshineTopBtn');
-    const resetBtn = document.getElementById('cshineResetBtn');
+    const pauseChip = document.getElementById('cshinePauseChip');
     const readoutEl = document.getElementById('cshineEventReadout');
 
     function isDarkTheme() {
@@ -77,8 +73,8 @@ function initCshinePlus3D() {
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.copy(defaultTarget);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
+    // Instant stop: no damping, so releasing the mouse ends the orbit exactly where it is.
+    controls.enableDamping = false;
     controls.minDistance = 8;
     controls.maxDistance = 60;
     controls.update();
@@ -222,9 +218,9 @@ function initCshinePlus3D() {
     const basePlate = addMesh(root, basePlateGeo, basePlateMat, 'dark');
     basePlate.position.y = -2.25;
 
-    // Optional translucent cylindrical vacuum target chamber
+    // Translucent cylindrical vacuum target chamber (always drawn)
     const chamberGroup = new THREE.Group();
-    chamberGroup.visible = false;
+    chamberGroup.visible = true; // part of the apparatus: always shown
     const chamberCylGeo = new THREE.CylinderGeometry(5.65, 5.65, 5.2, 48, 1, true);
     const chamberCylMat = new THREE.MeshPhysicalMaterial({
         color: 0xcbd5e1,
@@ -571,7 +567,7 @@ function initCshinePlus3D() {
     function paintReadout() {
         const zh = isZhLang();
         if (lastStatus.kind === 'ready') {
-            setReadout(zh ? '事件：' : 'Event:', zh ? '就绪 · 点击「发射事件」或拖拽 360° 观察' : 'Ready · click Fire Event or drag to orbit');
+            setReadout(zh ? '事件：' : 'Event:', zh ? '就绪 · 点击场景发射' : 'Ready · click to fire');
         } else if (lastStatus.kind === 'beam') {
             setReadout(zh ? '演化阶段：' : 'Stage:', zh ? '重离子束团入射 → 靶心' : 'Heavy-Ion Beam Incoming → Target');
         } else {
@@ -584,13 +580,24 @@ function initCshinePlus3D() {
         }
     }
 
+    // Pause lives on the scene itself: a chip that only exists while an event is in flight,
+    // so the control appears exactly when it is useful and leaves no permanent chrome.
+    function paintPauseChip() {
+        if (!pauseChip) return;
+        const running = evtTime >= 0 && !evtSettled;
+        pauseChip.hidden = !running;
+        if (!running) return;
+        const zh = isZhLang();
+        const label = zh ? (paused ? '继续' : '暂停') : (paused ? 'Resume' : 'Pause');
+        pauseChip.textContent = paused ? '▶' : '⏸';
+        pauseChip.setAttribute('aria-label', label);
+        pauseChip.setAttribute('aria-pressed', String(paused));
+        pauseChip.title = label;
+    }
+
     function setPaused(nextPaused) {
         paused = nextPaused;
-        if (!pauseBtn) return;
-        pauseBtn.classList.toggle('is-active', paused);
-        pauseBtn.setAttribute('data-en', paused ? '▶ Resume' : '⏸ Pause');
-        pauseBtn.setAttribute('data-zh', paused ? '▶ 继续' : '⏸ 暂停');
-        pauseBtn.textContent = isZhLang() ? pauseBtn.getAttribute('data-zh') : pauseBtn.getAttribute('data-en');
+        paintPauseChip();
         if (!paused && evtTime >= 0 && !evtSettled) wake();
     }
 
@@ -780,6 +787,7 @@ function initCshinePlus3D() {
         setPaused(false);
         evtTime = 0;
         evtSettled = false;
+        paintPauseChip();
         projMesh.visible = true;
         projTrail.visible = true;
         wake();
@@ -795,34 +803,39 @@ function initCshinePlus3D() {
         wake();
     });
 
-    if (eventBtn) eventBtn.addEventListener('click', simulateCollision);
-    if (pauseBtn) pauseBtn.addEventListener('click', () => setPaused(!paused));
-    if (chamberBtn) {
-        chamberBtn.addEventListener('click', () => {
-            chamberGroup.visible = !chamberGroup.visible;
-            chamberBtn.classList.toggle('is-active', chamberGroup.visible);
-            chamberBtn.setAttribute('data-en', chamberGroup.visible ? 'Vacuum Chamber: On' : 'Vacuum Chamber: Off');
-            chamberBtn.setAttribute('data-zh', chamberGroup.visible ? '真空靶室：显示' : '真空靶室：隐藏');
-            chamberBtn.textContent = isZhLang() ? chamberBtn.getAttribute('data-zh') : chamberBtn.getAttribute('data-en');
-            wake();
-        });
-    }
-    if (topBtn) {
-        topBtn.addEventListener('click', () => {
-            camera.position.set(0, 31, -0.01);
-            controls.target.set(0, 0, 1.5);
-            controls.update();
-            wake();
-        });
-    }
-    if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-            camera.position.copy(defaultCamPos);
-            controls.target.copy(defaultTarget);
-            controls.update();
-            wake();
-        });
-    }
+    // Click (not drag) on the scene fires a collision: the whole stage is the trigger.
+    let downPoint = null;
+    const CLICK_SLOP_SQ = 36; // px squared: past this the gesture was an orbit drag, not a click
+    const canvasEl = renderer.domElement;
+    canvasEl.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        downPoint = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    });
+    canvasEl.addEventListener('pointercancel', () => { downPoint = null; });
+    canvasEl.addEventListener('pointerup', (e) => {
+        if (!downPoint || e.pointerId !== downPoint.id) return;
+        const dx = e.clientX - downPoint.x;
+        const dy = e.clientY - downPoint.y;
+        downPoint = null;
+        if (e.button !== 0 || dx * dx + dy * dy > CLICK_SLOP_SQ) return;
+        mount.focus({ preventScroll: true });
+        simulateCollision();
+    });
+
+    if (pauseChip) pauseChip.addEventListener('click', () => setPaused(!paused));
+
+    // The stage is focusable, so the scene is reachable without a mouse: Enter fires,
+    // Space pauses, but only while an event is in flight so Space still scrolls the page.
+    mount.addEventListener('keydown', (e) => {
+        if (e.target !== mount) return;
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            simulateCollision();
+        } else if ((e.key === ' ' || e.key === 'Spacebar') && evtTime >= 0 && !evtSettled) {
+            e.preventDefault();
+            setPaused(!paused);
+        }
+    });
 
     function syncTheme() {
         scene.background.setHex(getBgHex());
@@ -834,7 +847,11 @@ function initCshinePlus3D() {
     const themeObs = new MutationObserver(syncTheme);
     themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     colorSchemeMq.addEventListener('change', syncTheme);
-    window.addEventListener('nb:langchange', paintReadout);
+    function syncLabels() {
+        paintReadout();
+        paintPauseChip();
+    }
+    window.addEventListener('nb:langchange', syncLabels);
     paintReadout();
 
     const resizeObs = new ResizeObserver(() => {
@@ -961,6 +978,7 @@ function initCshinePlus3D() {
             shockShell.material.opacity = 0;
             impactLight.intensity = 0;
             evtSettled = true;
+            paintPauseChip();
         }
     }
 
@@ -1004,7 +1022,7 @@ function initCshinePlus3D() {
         resizeObs.disconnect();
         io.disconnect();
         colorSchemeMq.removeEventListener('change', syncTheme);
-        window.removeEventListener('nb:langchange', paintReadout);
+        window.removeEventListener('nb:langchange', syncLabels);
         controls.dispose();
         renderer.dispose();
         if (renderer.domElement && renderer.domElement.parentNode) {
