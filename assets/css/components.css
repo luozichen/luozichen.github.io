@@ -680,9 +680,9 @@
 
   /* Research hub hero: big CSHINE title + timeline badges */
   .nb-hub-title {
-    font-size: clamp(3rem, 9vw, 5.2rem);
-    font-weight: 700;
-    line-height: 0.95;
+    font-size: 2.45rem;
+    font-weight: 500;
+    line-height: 1.1;
     letter-spacing: -0.02em;
   }
 
@@ -712,7 +712,6 @@
 
   /* Interactive 3D spectrometer viewer (Research hub) */
   .nb-3d-frame {
-    max-width: 54rem;
     margin-top: 0.9rem;
     border: 1px solid rgb(var(--border));
     border-left: 3px solid rgb(var(--accent));
@@ -724,7 +723,7 @@
   .nb-3d-stage {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     max-height: 82vh;
     min-height: 320px;
     cursor: grab;
@@ -778,27 +777,6 @@
     color: rgb(var(--accent));
   }
 
-  .nb-3d-hud {
-    top: 0.7rem;
-    left: 0.75rem;
-    z-index: 2;
-    pointer-events: none;
-    max-width: calc(100% - 4.5rem);
-    padding: 0.45rem 0.7rem;
-    border-radius: 5px;
-    border: 1px solid rgb(var(--border));
-    background-color: rgb(var(--bg) / 0.92);
-    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 11px;
-    line-height: 1.5;
-    color: rgb(var(--fg) / 0.86);
-  }
-
-  .nb-3d-hud strong {
-    color: rgb(var(--fg));
-    font-weight: 600;
-  }
-
   .nb-3d-hint {
     position: absolute;
     right: 0.75rem;
@@ -827,6 +805,11 @@
     color: rgb(var(--muted));
   }
 
+  .nb-3d-readout {
+    margin-left: auto;
+    color: rgb(var(--fg) / 0.78);
+  }
+
   .nb-3d-leg-item {
     display: inline-flex;
     align-items: center;
@@ -842,7 +825,7 @@
 
   .nb-3d-cap {
     padding: 0.6rem 0.9rem;
-    border-top: 1px solid rgb(var(--border));
+    border-bottom: 1px solid rgb(var(--border));
     font-size: 0.86rem;
     line-height: 1.55;
     color: rgb(var(--muted));
@@ -860,9 +843,19 @@
   }
 
   @media (max-width: 640px) {
+    .nb-hub-title { font-size: 2rem; }
     .nb-3d-stage { aspect-ratio: 1 / 1; }
-    .nb-3d-hud { font-size: 10px; padding: 0.35rem 0.55rem; }
     .nb-3d-hint { display: none; }
+    /* one key per row reads better than a grid: labels are too wide to split */
+    .nb-3d-legend {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+      padding: 0.55rem 0.75rem;
+    }
+    .nb-3d-readout {
+      margin-left: 0;
+    }
   }
 
   @media (max-width: 640px) {
