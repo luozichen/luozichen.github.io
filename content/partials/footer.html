@@ -1,8 +1,11 @@
 <footer class="{{MARGIN}} pt-5 pb-16 sm:pb-12 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[12px] font-mono text-muted">
     <span class="nb-motto" data-en="Never stop learning. Never stop growing." data-zh="好好学习，天天向上！">Never stop learning. Never stop growing.</span>
-    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
         <span data-en="&copy; 2026 Zichen Luo" data-zh="&copy; 2026 罗子辰">&copy; 2026 Zichen Luo</span>
         <span id="last-updated"></span>
+        <button type="button" class="nb-footer-lock no-print" onclick="openPrivatePanel()" aria-label="Zichen only" title="Zichen only">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+        </button>
     </div>
 </footer>
 <div class="nb-engage font-mono no-print" aria-label="Page statistics and like button">

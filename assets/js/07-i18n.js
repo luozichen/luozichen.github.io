@@ -78,7 +78,7 @@
 
         for (var i = 0; i < nodes.length; i++) {
             var el = nodes[i];
-            if (el.closest('.nb-bar, .nb-mob-bar, .nb-fs-pill, .nb-toc, .nb-toc-mobile, footer')) continue;
+            if (el.closest('.nb-bar, .nb-mob-bar, .nb-top-controls, .nb-fs-pill, .nb-toc, .nb-toc-mobile, footer')) continue;
             // If inside an unmatched bilingual fallback block that hides on switch, anchor to its persistent card
             var langBlock = el.closest('[data-lang-block]');
             var target = langBlock ? (langBlock.closest('.nb-sect, .nb-module, section') || langBlock.parentElement) : el;

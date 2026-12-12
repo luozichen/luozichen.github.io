@@ -2,12 +2,33 @@
 
 @layer components {
   /* Private panel */
-  .nb-rail-lock {
-    opacity: 0.72;
+  .nb-footer-lock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: none;
+    color: rgb(var(--muted));
+    opacity: 0.45;
+    cursor: pointer;
+    transition: opacity 0.16s ease, color 0.16s ease, background-color 0.16s ease;
   }
 
-  .nb-rail-lock:hover {
+  .nb-footer-lock:hover,
+  .nb-footer-lock:focus-visible {
     opacity: 1;
+    color: rgb(var(--fg));
+    background-color: rgb(var(--fg) / 0.06);
+  }
+
+  .nb-footer-lock svg {
+    width: 12px;
+    height: 12px;
+    display: block;
   }
 
   .nb-priv-backdrop {

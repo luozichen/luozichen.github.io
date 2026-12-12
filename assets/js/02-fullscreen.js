@@ -12,8 +12,10 @@
         root.classList.add('nb-no-fs');
     }
 
+    /* Presenter mode temporarily disabled:
     var presenting = false;
     var prevFs = false;
+    */
 
     function isFs() {
         return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
@@ -44,8 +46,10 @@
     function syncUI() {
         var fsOn = isFs();
         root.classList.toggle('is-fullscreen', fsOn);
+        /* Presenter mode temporarily disabled:
         root.classList.toggle('is-presenting', presenting);
         if (presenting && window.closeRail) window.closeRail();
+        */
 
         var zh = root.lang === 'zh';
 
@@ -65,6 +69,7 @@
             el.textContent = fsShort;
         });
 
+        /* Presenter mode temporarily disabled:
         // Presenter buttons
         var prLabel = zh
             ? (presenting ? '\u9000\u51fa\u6f14\u793a\u6a21\u5f0f' : '\u8fdb\u5165\u6f14\u793a\u6a21\u5f0f')
@@ -80,6 +85,7 @@
         document.querySelectorAll('[data-present-label]').forEach(function (el) {
             el.textContent = prShort;
         });
+        */
     }
 
     window.toggleFullscreen = function () {
@@ -88,6 +94,7 @@
         else enterFs();
     };
 
+    /* Presenter mode temporarily disabled:
     window.togglePresenter = function () {
         if (presenting) {
             presenting = false;
@@ -98,27 +105,32 @@
         }
         syncUI();
     };
+    */
 
     function onFsChange() {
+        /* Presenter mode temporarily disabled:
         var nowFs = isFs();
         // Exiting browser fullscreen (e.g. via Esc) also exits presenter mode
         if (prevFs && !nowFs && presenting) {
             presenting = false;
         }
         prevFs = nowFs;
+        */
         syncUI();
     }
 
     document.addEventListener('fullscreenchange', onFsChange);
     document.addEventListener('webkitfullscreenchange', onFsChange);
+    /* Presenter mode temporarily disabled:
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && presenting && !isFs()) {
             presenting = false;
             syncUI();
         }
     });
+    */
     window.addEventListener('nb:langchange', syncUI);
 
-    prevFs = isFs();
+    /* prevFs = isFs(); */
     syncUI();
 })();

@@ -23,9 +23,9 @@
 
     function extractContentNodes(wrap) {
         var nodes = [];
-        var pill = wrap.querySelector('.nb-fs-pill');
+        var anchor = wrap.querySelector('.nb-top-controls') || wrap.querySelector('.nb-fs-pill') || wrap.querySelector('#nb-rail');
         var footer = wrap.querySelector('footer');
-        var cur = pill ? pill.nextSibling : wrap.firstChild;
+        var cur = anchor ? anchor.nextSibling : wrap.firstChild;
         while (cur && cur !== footer) {
             nodes.push(cur);
             cur = cur.nextSibling;

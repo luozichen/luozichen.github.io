@@ -99,8 +99,10 @@
         root.classList.add('nb-no-fs');
     }
 
+    /* Presenter mode temporarily disabled:
     var presenting = false;
     var prevFs = false;
+    */
 
     function isFs() {
         return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
@@ -131,8 +133,10 @@
     function syncUI() {
         var fsOn = isFs();
         root.classList.toggle('is-fullscreen', fsOn);
+        /* Presenter mode temporarily disabled:
         root.classList.toggle('is-presenting', presenting);
         if (presenting && window.closeRail) window.closeRail();
+        */
 
         var zh = root.lang === 'zh';
 
@@ -152,6 +156,7 @@
             el.textContent = fsShort;
         });
 
+        /* Presenter mode temporarily disabled:
         // Presenter buttons
         var prLabel = zh
             ? (presenting ? '\u9000\u51fa\u6f14\u793a\u6a21\u5f0f' : '\u8fdb\u5165\u6f14\u793a\u6a21\u5f0f')
@@ -167,6 +172,7 @@
         document.querySelectorAll('[data-present-label]').forEach(function (el) {
             el.textContent = prShort;
         });
+        */
     }
 
     window.toggleFullscreen = function () {
@@ -175,6 +181,7 @@
         else enterFs();
     };
 
+    /* Presenter mode temporarily disabled:
     window.togglePresenter = function () {
         if (presenting) {
             presenting = false;
@@ -185,28 +192,33 @@
         }
         syncUI();
     };
+    */
 
     function onFsChange() {
+        /* Presenter mode temporarily disabled:
         var nowFs = isFs();
         // Exiting browser fullscreen (e.g. via Esc) also exits presenter mode
         if (prevFs && !nowFs && presenting) {
             presenting = false;
         }
         prevFs = nowFs;
+        */
         syncUI();
     }
 
     document.addEventListener('fullscreenchange', onFsChange);
     document.addEventListener('webkitfullscreenchange', onFsChange);
+    /* Presenter mode temporarily disabled:
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && presenting && !isFs()) {
             presenting = false;
             syncUI();
         }
     });
+    */
     window.addEventListener('nb:langchange', syncUI);
 
-    prevFs = isFs();
+    /* prevFs = isFs(); */
     syncUI();
 })();
 
@@ -840,7 +852,7 @@
 
         for (var i = 0; i < nodes.length; i++) {
             var el = nodes[i];
-            if (el.closest('.nb-bar, .nb-mob-bar, .nb-fs-pill, .nb-toc, .nb-toc-mobile, footer')) continue;
+            if (el.closest('.nb-bar, .nb-mob-bar, .nb-top-controls, .nb-fs-pill, .nb-toc, .nb-toc-mobile, footer')) continue;
             // If inside an unmatched bilingual fallback block that hides on switch, anchor to its persistent card
             var langBlock = el.closest('[data-lang-block]');
             var target = langBlock ? (langBlock.closest('.nb-sect, .nb-module, section') || langBlock.parentElement) : el;
@@ -1585,9 +1597,9 @@
 
     function extractContentNodes(wrap) {
         var nodes = [];
-        var pill = wrap.querySelector('.nb-fs-pill');
+        var anchor = wrap.querySelector('.nb-top-controls') || wrap.querySelector('.nb-fs-pill') || wrap.querySelector('#nb-rail');
         var footer = wrap.querySelector('footer');
-        var cur = pill ? pill.nextSibling : wrap.firstChild;
+        var cur = anchor ? anchor.nextSibling : wrap.firstChild;
         while (cur && cur !== footer) {
             nodes.push(cur);
             cur = cur.nextSibling;
