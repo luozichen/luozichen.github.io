@@ -1,5 +1,5 @@
 /* Blog feed, filtering, likes, and lightbox logic for blog.html */
-const BLOG_API_BASE = 'https://luozichen.pythonanywhere.com';
+const BLOG_API_BASE = (window.nb && window.nb.API_BASE) || 'https://luozichen.pythonanywhere.com';
 const BLOG_API_TIMEOUT_MS = 12000;
 let allPosts = [];
 let activeCategory = 'All';
@@ -26,6 +26,9 @@ function savePostLikesCache() {
 }
 
 function fetchBlogJson(url, options) {
+    if (window.nb && window.nb.fetchWithTimeout) {
+        return window.nb.fetchWithTimeout(url, options, BLOG_API_TIMEOUT_MS);
+    }
     if (typeof AbortController === 'undefined') return fetch(url, options);
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), BLOG_API_TIMEOUT_MS);

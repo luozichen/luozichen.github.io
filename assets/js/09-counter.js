@@ -1,7 +1,9 @@
 /* Footer view counter and like button. */
 (function () {
-    var API_BASE = 'https://luozichen.pythonanywhere.com';
+    var API_BASE = window.nb.API_BASE;
     var API_TIMEOUT_MS = 12000;
+    var isZh = window.nb.isZh;
+    var fetchWithTimeout = window.nb.fetchWithTimeout;
     var elViews = document.getElementById('siteViewsCount');
     var elLikes = document.getElementById('siteLikesCount');
     var btnLike = document.getElementById('siteLikeBtn');
@@ -12,10 +14,6 @@
     var likePending = false;
     var lastKnownLikes = null;
     try { liked = localStorage.getItem('nb_site_liked') === '1'; } catch (e) { /* private mode */ }
-
-    function isZh() {
-        return document.documentElement.lang === 'zh';
-    }
 
     function formatCount(n) {
         return typeof n === 'number' && isFinite(n) && n >= 0 ? n.toLocaleString() : '—';
@@ -67,14 +65,6 @@
 
     paintLiked();
     window.addEventListener('nb:langchange', paintLiked);
-
-    function fetchWithTimeout(url, options, ms) {
-        if (typeof AbortController === 'undefined') return fetch(url, options);
-        var ctrl = new AbortController();
-        var timer = setTimeout(function () { ctrl.abort(); }, ms || API_TIMEOUT_MS);
-        var opts = Object.assign({}, options, { signal: ctrl.signal });
-        return fetch(url, opts).finally(function () { clearTimeout(timer); });
-    }
 
     var page = window.location.pathname.replace(/^\/+/, '') || 'index.html';
     var payload = {

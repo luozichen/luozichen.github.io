@@ -124,15 +124,9 @@
 
         // 3. Notes PDF blob viewer (notes.html)
         if (document.querySelector('[onclick*="viewPaper"]') && typeof window.viewPaper !== 'function') {
-            var scripts = doc.querySelectorAll('body script:not([src])');
-            for (var i = 0; i < scripts.length; i++) {
-                var code = scripts[i].textContent || '';
-                if (code.indexOf('function viewPaper') !== -1) {
-                    var s = document.createElement('script');
-                    s.textContent = code;
-                    document.body.appendChild(s);
-                    break;
-                }
+            var notesTag = doc.querySelector('script[src*="notes.js"]');
+            if (notesTag) {
+                loadExternalScriptOnce(new URL(notesTag.getAttribute('src'), targetUrl).href, false);
             }
         }
     }

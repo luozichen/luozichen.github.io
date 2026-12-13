@@ -1,6 +1,6 @@
 /* Private panel (renders generic server-supplied payload; in-memory session only). */
 (function () {
-    var ENDPOINT = 'https://luozichen.pythonanywhere.com/api/private';
+    var ENDPOINT = window.nb.API_BASE + '/api/private';
     var sessionToken = null;
     var currentPayload = null;
     var activeTabId = null;
@@ -10,27 +10,15 @@
     var titleTextEl = null;
     var bodyEl = null;
 
-    function lang() {
-        return document.documentElement.lang === 'zh' ? 'zh' : 'en';
-    }
+    var lang = window.nb.lang;
+    var el = window.nb.el;
 
     function t(en, zh) {
         return lang() === 'zh' ? zh : en;
     }
 
-    function el(tag, className, text) {
-        var node = document.createElement(tag);
-        if (className) node.className = className;
-        if (text !== undefined && text !== null) node.textContent = String(text);
-        return node;
-    }
-
     function fetchJson(url, options) {
-        if (typeof AbortController === 'undefined') return fetch(url, options);
-        var ctrl = new AbortController();
-        var timer = setTimeout(function () { ctrl.abort(); }, 10000);
-        var opts = Object.assign({}, options, { signal: ctrl.signal });
-        return fetch(url, opts).finally(function () { clearTimeout(timer); });
+        return window.nb.fetchWithTimeout(url, options, 10000);
     }
 
     function ensureModal() {

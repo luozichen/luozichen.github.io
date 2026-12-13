@@ -66,7 +66,7 @@
     }
     </script>
     <link rel="stylesheet" href="assets/site.css?v=86e27c8c">
-    <script src="assets/site.js?v=2cb34570" defer></script>
+    <script src="assets/site.js?v=78c3a229" defer></script>
     <script type="importmap">
     {
       "imports": {
@@ -350,59 +350,7 @@
 
     <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
 
-    <script>
-        // Fetch the PDF as a blob so the file keeps its /articles/ path out of search results
-        async function viewPaper(filename, triggerEl) {
-            if (triggerEl && triggerEl.dataset.loading === '1') return;
-            const errEl = document.getElementById('paper-error');
-            if (errEl) { errEl.textContent = ''; errEl.classList.add('hidden'); }
-
-            const zh = document.documentElement.lang === 'zh';
-            const cueEl = triggerEl ? (triggerEl.querySelector('[data-cue]') || triggerEl) : null;
-            if (triggerEl) {
-                triggerEl.dataset.loading = '1';
-                triggerEl.classList.add('is-loading');
-                triggerEl.setAttribute('aria-busy', 'true');
-            }
-            if (cueEl) {
-                cueEl.textContent = zh ? '正在加载…' : 'Loading…';
-            }
-
-            // Open the tab synchronously, before the await: a window opened after an
-            // await is treated as a popup and silently blocked by most browsers.
-            const win = window.open('', '_blank');
-            try {
-                const response = await fetch('articles/' + encodeURIComponent(filename));
-                if (!response.ok) throw new Error("HTTP error " + response.status);
-                const blob = await response.blob();
-                const url = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
-                if (win) {
-                    win.location.href = url;
-                } else {
-                    window.location.href = url;
-                }
-            } catch (error) {
-                if (win) win.close();
-                if (errEl) {
-                    const nowZh = document.documentElement.lang === 'zh';
-                    errEl.textContent = nowZh
-                        ? '文档加载失败，请稍后重试。'
-                        : 'Sorry, there was an error loading the document. Please try again later.';
-                    errEl.classList.remove('hidden');
-                }
-            } finally {
-                if (triggerEl) {
-                    delete triggerEl.dataset.loading;
-                    triggerEl.classList.remove('is-loading');
-                    triggerEl.removeAttribute('aria-busy');
-                }
-                if (cueEl) {
-                    const nowZh = document.documentElement.lang === 'zh';
-                    cueEl.textContent = cueEl.getAttribute(nowZh ? 'data-zh' : 'data-en') || cueEl.textContent;
-                }
-            }
-        }
-    </script>
+    <script src="assets/notes.js" defer></script>
     <script src="assets/grid-warp.js" defer></script>
 </body>
 

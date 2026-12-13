@@ -42,10 +42,10 @@
         }, 1600);
     }
 
-    document.querySelectorAll('[data-email-copy]').forEach(function (el) {
-        el.addEventListener('click', function () {
-            copyEmail(el.querySelector('[data-email-label]') || el);
-        });
+    document.addEventListener('click', function (e) {
+        var trigger = e.target && e.target.closest ? e.target.closest('[data-email-copy]') : null;
+        if (!trigger) return;
+        copyEmail(trigger.querySelector('[data-email-label]') || trigger);
     });
 
     function syncEmailLabels() {
@@ -58,6 +58,7 @@
     }
     syncEmailLabels();
     window.addEventListener('nb:langchange', syncEmailLabels);
+    window.addEventListener('nb:navigate', syncEmailLabels);
 
     refreshLastUpdated();
 })();
