@@ -654,10 +654,10 @@
     }
 
     /* Prevent text-selection drag when pressing/holding on the background grid
-       outside .nb-wrap, while keeping normal selection inside the page column. */
+       outside .nb-wrap, while keeping normal selection inside the page column and modals. */
     function onMouseDown(e) {
         if (e.button !== 0) return;
-        if (e.target && e.target.closest && e.target.closest('.nb-wrap')) return;
+        if (e.target && e.target.closest && e.target.closest('.nb-wrap, [role="dialog"], input, textarea, select, button, a')) return;
         bgDrag = true;
         var sel = window.getSelection && window.getSelection();
         if (sel && sel.rangeCount) sel.removeAllRanges();
