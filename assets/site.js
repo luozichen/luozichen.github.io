@@ -1523,6 +1523,204 @@
         return cls.join(' ');
     }
 
+    function postPrivateAction(actionPath, bodyObj) {
+        if (!sessionToken) {
+            renderPrompt(t('Session expired.', '会话已过期。'));
+            return Promise.resolve({ ok: false, error: t('Session expired.', '会话已过期。') });
+        }
+        var safePath = (typeof actionPath === 'string' && actionPath.startsWith('/')) ? actionPath : '/action';
+        var payload = Object.assign({}, bodyObj, { lang: lang() });
+        return fetchJson(ENDPOINT + safePath, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + sessionToken
+            },
+            body: JSON.stringify(payload)
+        })
+            .then(function (r) {
+                if (r.status === 401) {
+                    sessionToken = null;
+                    currentPayload = null;
+                    renderPrompt(t('Session expired.', '会话已过期。'));
+                    return { ok: false, error: t('Session expired.', '会话已过期。') };
+                }
+                return r.json().catch(function () { return {}; }).then(function (body) {
+                    return { ok: r.ok, body: body };
+                });
+            })
+            .catch(function () {
+                return { ok: false, body: { error: t('Server unreachable.', '无法连接服务器。') } };
+            });
+    }
+
+    function buildActionCell(cell) {
+        var btn = el('button', 'nb-priv-btn is-danger', cell.label || t('Run', '执行'));
+        btn.type = 'button';
+        var armed = false;
+        var armTimer = 0;
+        btn.addEventListener('click', function () {
+            if (cell.confirm && !armed) {
+                armed = true;
+                btn.textContent = t('Confirm?', '确认？');
+                btn.classList.add('is-armed');
+                clearTimeout(armTimer);
+                armTimer = setTimeout(function () {
+                    armed = false;
+                    btn.textContent = cell.label || t('Run', '执行');
+                    btn.classList.remove('is-armed');
+                }, 3200);
+                return;
+            }
+            clearTimeout(armTimer);
+            btn.disabled = true;
+            btn.textContent = '…';
+            postPrivateAction(cell.action, cell.payload || {}).then(function (res) {
+                if (res && res.ok && res.body && res.body.payload) {
+                    currentPayload = res.body.payload;
+                    renderPayload(currentPayload);
+                    window.dispatchEvent(new CustomEvent('nb:private-action'));
+                } else {
+                    armed = false;
+                    btn.disabled = false;
+                    btn.textContent = cell.label || t('Run', '执行');
+                    btn.classList.remove('is-armed');
+                }
+            });
+        });
+        return btn;
+    }
+
+    function buildTabForm(formSpec) {
+        var wrap = el('section', 'nb-priv-panel is-wide');
+        var form = el('form', 'nb-priv-editor');
+        form.setAttribute('autocomplete', 'off');
+
+        var fieldGetters = [];
+        var fields = Array.isArray(formSpec.fields) ? formSpec.fields : [];
+
+        fields.forEach(function (f) {
+            var group = el('div', 'nb-priv-field' + (f.type === 'textarea' || f.type === 'checkboxes' ? ' is-full' : ''));
+            if (f.label) {
+                group.appendChild(el('label', 'nb-priv-field-lbl', f.label));
+            }
+
+            if (f.type === 'textarea') {
+                var ta = el('textarea', 'nb-priv-input nb-priv-textarea');
+                ta.rows = f.rows || 3;
+                if (f.maxLength) ta.maxLength = f.maxLength;
+                if (f.placeholder) ta.placeholder = f.placeholder;
+                group.appendChild(ta);
+                fieldGetters.push({ name: f.name, get: function () { return ta.value; }, reset: function () { ta.value = ''; } });
+            } else if (f.type === 'select') {
+                var sel = el('select', 'nb-priv-input');
+                (Array.isArray(f.options) ? f.options : []).forEach(function (opt) {
+                    var o = document.createElement('option');
+                    o.value = opt.value;
+                    o.textContent = opt.label || opt.value;
+                    if (f.default && opt.value === f.default) o.selected = true;
+                    sel.appendChild(o);
+                });
+                group.appendChild(sel);
+                fieldGetters.push({
+                    name: f.name,
+                    get: function () { return sel.value; },
+                    reset: function () { if (f.default) sel.value = f.default; }
+                });
+            } else if (f.type === 'checkboxes') {
+                var boxRow = el('div', 'nb-priv-checks');
+                var inputs = [];
+                (Array.isArray(f.options) ? f.options : []).forEach(function (opt) {
+                    var lbl = el('label', 'nb-priv-check');
+                    var cb = document.createElement('input');
+                    cb.type = 'checkbox';
+                    cb.value = opt.value;
+                    lbl.appendChild(cb);
+                    lbl.appendChild(document.createTextNode(opt.label || opt.value));
+                    boxRow.appendChild(lbl);
+                    inputs.push(cb);
+                });
+                group.appendChild(boxRow);
+                fieldGetters.push({
+                    name: f.name,
+                    get: function () {
+                        return inputs.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+                    },
+                    reset: function () {
+                        inputs.forEach(function (c) { c.checked = false; });
+                    }
+                });
+            } else {
+                var inp = el('input', 'nb-priv-input');
+                inp.type = f.type === 'datetime-local' ? 'datetime-local' : 'text';
+                if (f.maxLength) inp.maxLength = f.maxLength;
+                if (f.placeholder) inp.placeholder = f.placeholder;
+                group.appendChild(inp);
+
+                if (Array.isArray(f.presets) && f.presets.length) {
+                    var chips = el('div', 'nb-priv-presets');
+                    f.presets.forEach(function (tag) {
+                        var chip = el('button', 'nb-priv-chip', '+' + tag);
+                        chip.type = 'button';
+                        chip.addEventListener('click', function () {
+                            var cur = inp.value.trim();
+                            var parts = cur ? cur.split(/[,，\s]+/).filter(Boolean) : [];
+                            if (parts.indexOf(tag) === -1) {
+                                parts.push(tag);
+                                inp.value = parts.join(', ');
+                            }
+                        });
+                        chips.appendChild(chip);
+                    });
+                    group.appendChild(chips);
+                }
+
+                fieldGetters.push({ name: f.name, get: function () { return inp.value; }, reset: function () { inp.value = ''; } });
+            }
+
+            form.appendChild(group);
+        });
+
+        var foot = el('div', 'nb-priv-editor-foot');
+        var msgEl = el('span', 'nb-priv-status-msg', '');
+        var submitBtn = el('button', 'nb-priv-btn is-primary', formSpec.submitLabel || t('Submit', '提交'));
+        submitBtn.type = 'submit';
+        foot.appendChild(msgEl);
+        foot.appendChild(submitBtn);
+        form.appendChild(foot);
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var data = { op: formSpec.op || '' };
+            fieldGetters.forEach(function (fg) { data[fg.name] = fg.get(); });
+            submitBtn.disabled = true;
+            submitBtn.textContent = t('Submitting…', '提交中…');
+            msgEl.textContent = '';
+            msgEl.classList.remove('is-err');
+
+            postPrivateAction(formSpec.action, data).then(function (res) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = formSpec.submitLabel || t('Submit', '提交');
+                if (!res || !res.ok) {
+                    msgEl.textContent = (res && res.body && res.body.error) || t('Request failed.', '请求失败。');
+                    msgEl.classList.add('is-err');
+                    return;
+                }
+                fieldGetters.forEach(function (fg) { fg.reset(); });
+                if (res.body && res.body.payload) {
+                    currentPayload = res.body.payload;
+                    renderPayload(currentPayload);
+                    window.dispatchEvent(new CustomEvent('nb:private-action'));
+                } else if (res.body && res.body.message) {
+                    msgEl.textContent = res.body.message;
+                }
+            });
+        });
+
+        wrap.appendChild(form);
+        return wrap;
+    }
+
     function buildTable(panel) {
         var cols = Array.isArray(panel.columns) ? panel.columns : [];
         var rows = Array.isArray(panel.rows) ? panel.rows : [];
@@ -1550,7 +1748,13 @@
                 var tr = document.createElement('tr');
                 (Array.isArray(row) ? row : []).forEach(function (cell, idx) {
                     var col = cols[idx] || {};
-                    var td = el('td', colCellClasses(col, false), cell);
+                    var td;
+                    if (cell && typeof cell === 'object' && cell.type === 'action') {
+                        td = el('td', colCellClasses(col, false), '');
+                        td.appendChild(buildActionCell(cell));
+                    } else {
+                        td = el('td', colCellClasses(col, false), cell);
+                    }
                     if (stackable && col.label) {
                         td.setAttribute('data-label', col.label);
                     }
@@ -1600,6 +1804,9 @@
         }
 
         var grid = el('div', 'nb-priv-grid');
+        if (active.form && typeof active.form === 'object') {
+            grid.appendChild(buildTabForm(active.form));
+        }
         (Array.isArray(active.panels) ? active.panels : []).forEach(function (panel) {
             var sec = el('section', 'nb-priv-panel' + (panel.wide ? ' is-wide' : ''));
             if (panel.heading) sec.appendChild(el('h3', '', panel.heading));
