@@ -3,6 +3,7 @@
 @import "./css/rail.css";
 @import "./css/footer.css";
 @import "./css/panel.css";
+@import "./css/search.css";
 @import "./css/components.css";
 
 @tailwind base;

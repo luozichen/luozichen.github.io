@@ -18,6 +18,7 @@ from .pages import (
     build_running,
     build_sitemap,
 )
+from .search_index import build_search_index
 from .validate import validate_site
 
 
@@ -34,6 +35,7 @@ def build_all() -> int:
     build_zh_mirrors()
     build_sitemap()
     build_feed()
+    build_search_index()
 
     errors = validate_site()
     if errors:
