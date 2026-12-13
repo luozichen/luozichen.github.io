@@ -578,6 +578,8 @@
         prevBtn.disabled = true;
         nextBtn.disabled = true;
 
+        // Force layout of initial opacity:0 state so CSS fade-in plays even on first open
+        void overlay.offsetWidth;
         overlay.classList.add('is-open');
         document.body.style.overflow = 'hidden';
         requestAnimationFrame(function () { closeBtn.focus(); });

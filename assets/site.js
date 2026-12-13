@@ -2284,6 +2284,7 @@
         var zh = isZh();
         inputEl.placeholder = zh ? '搜索笔记、CSHINE、博客、ML…' : 'Search notes, CSHINE, blog, ML…';
         inputEl.value = '';
+        void backdrop.offsetWidth;
         backdrop.classList.add('is-open');
         requestAnimationFrame(function () {
             inputEl.focus();
