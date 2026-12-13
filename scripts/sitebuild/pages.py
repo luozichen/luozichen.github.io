@@ -596,7 +596,7 @@ def build_feed() -> None:
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
         "  <channel>",
-        "    <title>Zichen Luo | Microblog</title>",
+        "    <title>Zichen Luo | Posts</title>",
         f"    <link>{blog_url}</link>",
         f'    <atom:link href="{feed_url}" rel="self" type="application/rss+xml"/>',
         "    <description>Personal microblog by Zichen Luo: experimental nuclear physics at Tsinghua, running, ML experiments, and notes.</description>",

@@ -15,7 +15,7 @@
         page: { en: 'Page', zh: '页面' },
         cshine: { en: 'CSHINE', zh: 'CSHINE' },
         note: { en: 'Note', zh: '笔记' },
-        blog: { en: 'Blog', zh: '微博客' },
+        blog: { en: 'Post', zh: '动态' },
         ml: { en: 'ML', zh: '机器学习' },
         running: { en: 'Running', zh: '跑步' }
     };
@@ -408,7 +408,7 @@
         ensureModal();
         prevFocus = document.activeElement;
         var zh = isZh();
-        inputEl.placeholder = zh ? '搜索笔记、CSHINE、博客、ML…' : 'Search notes, CSHINE, blog, ML…';
+        inputEl.placeholder = zh ? '搜索笔记、CSHINE、动态、ML…' : 'Search notes, CSHINE, posts, ML…';
         inputEl.value = '';
         void backdrop.offsetWidth;
         backdrop.classList.add('is-open');
@@ -461,7 +461,7 @@
     window.addEventListener('nb:navigate', closeSearch);
     window.addEventListener('nb:langchange', function () {
         if (backdrop && backdrop.classList.contains('is-open') && inputEl) {
-            inputEl.placeholder = isZh() ? '搜索笔记、CSHINE、博客、ML…' : 'Search notes, CSHINE, blog, ML…';
+            inputEl.placeholder = isZh() ? '搜索笔记、CSHINE、动态、ML…' : 'Search notes, CSHINE, posts, ML…';
             renderResults(inputEl.value);
         }
     });

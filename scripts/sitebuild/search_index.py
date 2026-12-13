@@ -146,11 +146,11 @@ def build_search_index() -> None:
             "page",
             "blog.html",
             "blog.zh.html",
-            "Microblog",
-            "微博客",
+            "Posts",
+            "动态",
             "Informal updates from the lab, races, talks, and travel.",
             "实验室、比赛、学术报告与旅行的随手记录。",
-            "blog microblog updates feed",
+            "posts blog microblog updates feed",
         ),
     ]
 
