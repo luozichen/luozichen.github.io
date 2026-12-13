@@ -14,14 +14,16 @@ Edit the **source files** below, then run `python3 scripts/build.py` (or push to
 | CSHINE mid-prose animated/tabbed figures | `content/cshine/figures/*.html` | `research/cshine.html` |
 | Research hub layout | `content/research-index.template.html` | `research/index.html` |
 | ML / LLM architectures hub cards | `content/ml.json` (+ `content/ml.template.html`) | `ml.html` |
-| Notes page PDF list | `content/notes.json` (+ `content/notes.template.html`) | `notes.html` |
+| Notes page PDF list & viewer | `content/notes.json`, `content/notes.template.html`, `assets/notes.js` | `notes.html` |
 | Running PBs, race results, photos, goals | `content/running.json` (+ `content/running.template.html`) | `running.html` |
 | Shared `<head>`, nav rail & footer (all 7 pages) | `content/partials/{head-common,nav,footer}.html` | Synced across all 7 pages by `scripts/build.py` |
 | Blog posts | `blog/posts.json` (rendered by `assets/blog.js`) | `blog.html` |
 | Home / Blog pages | `index.html`, `blog.html` (head/nav/footer synced via comment markers) | — |
-| Shared site JavaScript | `assets/js/*.js` | `assets/site.js` (concatenated by `scripts/build.py`) |
-| Styles | `assets/css/{tokens,prose,rail,footer,panel,components,diagrams}.css` (imported by `assets/input.css`) | `assets/site.css` |
-| Sitemap | `SITEMAP_URLS` / `NOTEBOOKS` in `scripts/build.py` | `sitemap.xml` |
+| 3D CSHINE+ spectrometer viewer | `assets/cshine-3d.js`, `assets/cshine-3d/{detectors,fx}.js` | Loaded on `research/index.html` |
+| Shared site JavaScript | `assets/js/*.js` (`00-core.js` … `12-pjax.js`) | `assets/site.js` (concatenated by `scripts/build.py`) |
+| Shared styles | `assets/css/{tokens,prose,rail,footer,panel,components}.css` (imported by `assets/input.css`) | `assets/site.css` |
+| Research diagram styles | `assets/css/diagrams.css` | `assets/diagrams.css` (loaded only on `research/*`) |
+| Build pipeline & sitemap config | `scripts/sitebuild/*.py` (`scripts/build.py` CLI entry) | `sitemap.xml` + generated pages |
 
 ## Build Commands
 
@@ -32,8 +34,9 @@ python3 scripts/build.py
 # 2. Validate existing built pages without rewriting
 python3 scripts/build.py --check
 
-# 3. Rebuild Tailwind CSS (uses standalone Tailwind v3.4.17 CLI)
+# 3. Rebuild Tailwind CSS bundles (uses standalone Tailwind v3.4.17 CLI)
 ~/tools/tw -c tailwind.config.js -i assets/input.css -o assets/site.css --minify
+~/tools/tw -i assets/css/diagrams.css -o assets/diagrams.css --minify
 
 # 4. Local dev server with auto-rebuild on save (HTML, JS, and Tailwind CSS)
 python3 scripts/build.py --watch
@@ -43,15 +46,15 @@ GitHub Actions (`.github/workflows/deploy.yml`) runs steps 1 and 3 automatically
 
 ## Adding a New Long-Form Notebook
 
-`scripts/build.py` uses a reusable `build_notebook(notebook_dir, output_rel)` engine driven by `NOTEBOOKS`:
+`scripts/sitebuild/pages.py` provides a reusable `build_notebook(notebook_dir, output_rel)` engine driven by `NOTEBOOKS` in `scripts/sitebuild/config.py`:
 1. Create a folder `content/<slug>/` with `template.html`, `order.json`, `sections/*.md` (and optional `diagrams/*.svg`, `figures/*.html`).
-2. Add `(CONTENT / "<slug>", "<output/path.html>")` to `NOTEBOOKS` in `scripts/build.py`.
+2. Add `(CONTENT / "<slug>", "<output/path.html>")` to `NOTEBOOKS` in `scripts/sitebuild/config.py`.
 3. Run `python3 scripts/build.py` — the page and `sitemap.xml` update automatically, and `validate_site()` verifies all anchors, links, assets, and SVG IDs.
 
 ## Site Conventions
 
 - **Bilingual (EN / 中文):** `assets/site.js` swaps elements with `data-en` and `data-zh` attributes. In `content/cshine/sections/*.md`, use `<!-- en -->` and `<!-- zh -->` markers (English-only or mismatched EN/ZH structures are supported gracefully).
-- **Chinese mirrors (SEO):** `build_zh_mirrors()` in `scripts/build.py` writes a sibling `<page>.zh.html` for every page in `SITE_HTML_PAGES`, with `data-zh` text pre-rendered, `lang="zh"`, internal links pointed at other mirrors, and `hreflang` alternates on both versions. Never hand-edit `*.zh.html`; per-page Chinese `<title>`/description live in `ZH_META`.
+- **Chinese mirrors (SEO):** `build_zh_mirrors()` in `scripts/sitebuild/i18n_mirrors.py` writes a sibling `<page>.zh.html` for every page in `SITE_HTML_PAGES`, with `data-zh` text pre-rendered, `lang="zh"`, internal links pointed at other mirrors, and `hreflang` alternates on both versions. Never hand-edit `*.zh.html`; per-page Chinese `<title>`/description live in `ZH_META` (`scripts/sitebuild/config.py`).
 - **LaTeX math:** KaTeX `0.19.1` loads automatically on demand from `assets/site.js` whenever `$...$`, `$$...$$`, `\(...\)`, or `\[...\]` appears on any page, bilingual string, or `blog/posts.json` entry.
 - **CSS color tokens:** Accent and foreground variables store raw RGB channels (`--accent`, `--fg`, `--bg`, `--muted`, `--border`, `--surface`), so always wrap them as `rgb(var(--accent))` (never bare `var(--accent)`). Pre-resolved tokens like `--head-amber`, `--diag-accent`, and `--fig-accent` are used directly with `var(...)`.
 - **Diagrams & animations:** Pure CSS + static SVG paths (zero runtime JS for SVG waveforms). Overview cards (`.nb-diagram-box`) are tinted; mid-prose deep-dive figures (`.nb-fig`) use a neutral `rgb(var(--surface))` inset with a 3px left accent bar. All diagram animations are hover-only with a complete static resting state and `@media (prefers-reduced-motion: reduce)` guards. Every SVG `<clipPath>` / `<pattern>` `id` on a page must be unique.
