@@ -45,6 +45,13 @@ def _split_bilingual_md(body: str) -> tuple[str, str]:
     return _clean_text("\n".join(en_parts)), _clean_text("\n".join(zh_parts))
 
 
+def _default_zh_url(url: str) -> str:
+    base, sep, frag = url.partition("#")
+    if base.endswith(".html") and not base.endswith(".zh.html"):
+        return f"{base[:-5]}.zh.html{sep}{frag}"
+    return url
+
+
 def _item(
     kind: str,
     url: str,
@@ -58,10 +65,11 @@ def _item(
     obj: dict[str, str] = {
         "k": kind,
         "u": url,
-        "uz": url_zh,
         "te": te.strip(),
         "tz": (tz or te).strip(),
     }
+    if url_zh and url_zh != _default_zh_url(url):
+        obj["uz"] = url_zh
     if se:
         obj["se"] = se.strip()
     if sz:

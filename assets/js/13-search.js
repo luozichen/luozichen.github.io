@@ -55,7 +55,16 @@
                 return r.json();
             })
             .then(function (data) {
-                indexData = Array.isArray(data) ? data : [];
+                var list = Array.isArray(data) ? data : [];
+                for (var i = 0; i < list.length; i++) {
+                    var it = list[i];
+                    it._te = (it.te || '').toLowerCase();
+                    it._tz = (it.tz || '').toLowerCase();
+                    it._se = (it.se || '').toLowerCase();
+                    it._sz = (it.sz || '').toLowerCase();
+                    it._g = (it.g || '').toLowerCase();
+                }
+                indexData = list;
                 return indexData;
             })
             .catch(function () {
@@ -136,17 +145,11 @@
     }
 
     function scoreItem(item, tokens, zh) {
-        var titlePrimary = (zh ? item.tz : item.te) || '';
-        var titleAlt = (zh ? item.te : item.tz) || '';
-        var snipPrimary = (zh ? item.sz : item.se) || '';
-        var snipAlt = (zh ? item.se : item.sz) || '';
-        var tags = item.g || '';
-
-        var t1 = titlePrimary.toLowerCase();
-        var t2 = titleAlt.toLowerCase();
-        var s1 = snipPrimary.toLowerCase();
-        var s2 = snipAlt.toLowerCase();
-        var g = tags.toLowerCase();
+        var t1 = zh ? item._tz : item._te;
+        var t2 = zh ? item._te : item._tz;
+        var s1 = zh ? item._sz : item._se;
+        var s2 = zh ? item._se : item._sz;
+        var g = item._g;
 
         var total = 0;
         for (var i = 0; i < tokens.length; i++) {
@@ -165,8 +168,19 @@
         return total;
     }
 
+    function toZhUrl(u) {
+        if (!u) return u;
+        var hashIdx = u.indexOf('#');
+        var base = hashIdx === -1 ? u : u.slice(0, hashIdx);
+        var frag = hashIdx === -1 ? '' : u.slice(hashIdx);
+        if (/\.html$/i.test(base) && !/\.zh\.html$/i.test(base)) {
+            return base.slice(0, -5) + '.zh.html' + frag;
+        }
+        return u;
+    }
+
     function resolveItemUrl(item) {
-        var raw = isZhMirrorPage() ? (item.uz || item.u) : (item.u || item.uz);
+        var raw = isZhMirrorPage() ? (item.uz || toZhUrl(item.u)) : (item.u || item.uz);
         if (!raw) return null;
         try {
             var url = new URL(raw, getAssetBase().siteRoot);
@@ -186,11 +200,19 @@
             window.open(href, '_blank', 'noopener,noreferrer');
             return;
         }
-        if (parsed.pathname === location.pathname && parsed.hash) {
-            location.hash = parsed.hash;
+        if (parsed.pathname === location.pathname && parsed.search === location.search) {
+            if (parsed.hash) {
+                location.hash = parsed.hash;
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
             return;
         }
-        location.href = href;
+        if (typeof window.nbNavigate === 'function') {
+            window.nbNavigate(href, true);
+        } else {
+            location.href = href;
+        }
     }
 
     function syncActiveRow() {

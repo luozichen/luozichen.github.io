@@ -251,6 +251,8 @@
         navigate(a.href, true);
     });
 
+    window.nbNavigate = navigate;
+
     window.addEventListener('popstate', function () {
         var nextKey = location.pathname + location.search;
         if (nextKey === currentPathKey) {
