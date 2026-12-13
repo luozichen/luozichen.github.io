@@ -831,6 +831,18 @@
     color: rgb(var(--danger));
   }
 
+  .nb-comment-done {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .nb-comment-done[hidden],
+  .nb-comment-form[hidden] {
+    display: none;
+  }
+
   .nb-hp {
     position: absolute;
     left: -9999px;

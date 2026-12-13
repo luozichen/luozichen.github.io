@@ -269,6 +269,27 @@ function buildCommentsDrawer(postId, lang) {
     form.appendChild(statusEl);
     drawer.appendChild(form);
 
+    const doneBar = document.createElement('div');
+    doneBar.className = 'nb-comment-done';
+    doneBar.hidden = true;
+
+    const doneMsg = document.createElement('span');
+    doneMsg.className = 'nb-comment-empty';
+    doneMsg.textContent = lang === 'zh' ? '评论已发表' : 'Comment posted';
+    doneBar.appendChild(doneMsg);
+
+    const againBtn = document.createElement('button');
+    againBtn.type = 'button';
+    againBtn.className = 'nb-post-copy';
+    againBtn.textContent = lang === 'zh' ? '再写一条' : 'Write another';
+    againBtn.addEventListener('click', () => {
+        doneBar.hidden = true;
+        form.hidden = false;
+        bodyInput.focus();
+    });
+    doneBar.appendChild(againBtn);
+    drawer.appendChild(doneBar);
+
     form.addEventListener('submit', e => {
         e.preventDefault();
         const nowZh = currentLang() === 'zh';
@@ -316,6 +337,10 @@ function buildCommentsDrawer(postId, lang) {
                 syncAllPostCommentButtons();
                 renderCommentItems(listEl, list, currentLang());
                 bodyInput.value = '';
+                form.hidden = true;
+                doneMsg.textContent = currentLang() === 'zh' ? '评论已发表' : 'Comment posted';
+                againBtn.textContent = currentLang() === 'zh' ? '再写一条' : 'Write another';
+                doneBar.hidden = false;
             })
             .catch(() => {
                 statusEl.textContent = nowZh ? '网络异常，请稍后重试。' : 'Network error. Please try again.';
