@@ -9,7 +9,7 @@ import re
 import urllib.parse
 from html.parser import HTMLParser
 
-from .config import REPO, SITE_HTML_PAGES, ZH_META
+from .config import REPO, SITE_HTML_PAGES, SITE_ORIGIN, ZH_META
 from .html_utils import attr_escape, page_url, zh_rel
 
 _VOID_TAGS = frozenset(
@@ -17,6 +17,10 @@ _VOID_TAGS = frozenset(
 )
 
 _HREFLANG_RE = re.compile(r'[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n')
+_OG_BLOCK_RE = re.compile(
+    r'(?:[ \t]*<!-- Open Graph & Social Share Preview -->\n)?'
+    r'(?:[ \t]*<meta (?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\n)+'
+)
 
 
 class _ZhSpanFinder(HTMLParser):
@@ -88,6 +92,50 @@ def _with_hreflang(text: str, rel: str, canonical: str) -> str:
     return text[: m.start()] + line + _hreflang_block(rel, m.group(1)) + text[m.end():]
 
 
+def _extract_title_desc(text: str) -> tuple[str, str]:
+    tm = re.search(r"<title>([\s\S]*?)</title>", text)
+    title = html.unescape(tm.group(1)).strip() if tm else "Zichen Luo"
+    dm = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', text)
+    desc = html.unescape(dm.group(1)).strip() if dm else ""
+    return title, desc
+
+
+def _with_social_meta(text: str, rel: str, canonical: str, lang: str) -> str:
+    """Inject or refresh Open Graph and Twitter card metadata right after <title>."""
+    text = _OG_BLOCK_RE.sub("", text)
+    title, desc = _extract_title_desc(text)
+    og_type = "article" if rel == "research/cshine.html" else "website"
+    og_locale = "zh_CN" if lang == "zh" else "en_US"
+    og_image = f"{SITE_ORIGIN}/images/og-card.png"
+    og_alt = (
+        "罗子辰，清华大学实验核物理"
+        if lang == "zh"
+        else "Zichen Luo, Experimental Nuclear Physics, Tsinghua University"
+    )
+    m = re.search(r'^([ \t]*)<title>[\s\S]*?</title>\n', text, flags=re.MULTILINE)
+    if not m:
+        return text
+    ind = m.group(1)
+    block = (
+        f'{ind}<meta property="og:site_name" content="Zichen Luo (罗子辰)">\n'
+        f'{ind}<meta property="og:type" content="{og_type}">\n'
+        f'{ind}<meta property="og:locale" content="{og_locale}">\n'
+        f'{ind}<meta property="og:url" content="{attr_escape(canonical)}">\n'
+        f'{ind}<meta property="og:title" content="{attr_escape(title)}">\n'
+        f'{ind}<meta property="og:description" content="{attr_escape(desc)}">\n'
+        f'{ind}<meta property="og:image" content="{og_image}">\n'
+        f'{ind}<meta property="og:image:width" content="1200">\n'
+        f'{ind}<meta property="og:image:height" content="630">\n'
+        f'{ind}<meta property="og:image:alt" content="{attr_escape(og_alt)}">\n'
+        f'{ind}<meta name="twitter:card" content="summary_large_image">\n'
+        f'{ind}<meta name="twitter:site" content="@luozhangzichen">\n'
+        f'{ind}<meta name="twitter:title" content="{attr_escape(title)}">\n'
+        f'{ind}<meta name="twitter:description" content="{attr_escape(desc)}">\n'
+        f'{ind}<meta name="twitter:image" content="{og_image}">\n'
+    )
+    return text[: m.end()] + block + text[m.end():]
+
+
 def build_zh_mirrors() -> None:
     """Emit `<page>.zh.html` with Chinese pre-rendered, and cross-link both versions via hreflang."""
     pages = list(SITE_HTML_PAGES)
@@ -95,12 +143,15 @@ def build_zh_mirrors() -> None:
     for rel in pages:
         src = REPO / rel
         en_text = src.read_text(encoding="utf-8")
-        updated_en = _with_hreflang(en_text, rel, page_url(rel))
+        en_canonical = page_url(rel)
+        updated_en = _with_hreflang(en_text, rel, en_canonical)
+        updated_en = _with_social_meta(updated_en, rel, en_canonical, "en")
         if updated_en != en_text:
             src.write_text(updated_en, encoding="utf-8")
 
+        zh_canonical = page_url(zh_rel(rel))
         out = prerender_zh(updated_en)
-        out = _with_hreflang(out, rel, page_url(zh_rel(rel)))
+        out = _with_hreflang(out, rel, zh_canonical)
         out = re.sub(r'<html lang="en"', '<html lang="zh" data-page-lang="zh"', out, count=1)
         if rel in ZH_META:
             title, desc = ZH_META[rel]
@@ -111,6 +162,7 @@ def build_zh_mirrors() -> None:
                 out,
                 count=1,
             )
+        out = _with_social_meta(out, rel, zh_canonical, "zh")
 
         # Point links to other site pages at their Chinese mirrors (scripts left untouched).
         page_dir = src.parent
