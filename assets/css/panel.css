@@ -66,7 +66,7 @@
   }
 
   .nb-priv-dialog.is-wide {
-    max-width: 64rem;
+    max-width: 76rem;
   }
 
   .nb-priv-head {
@@ -230,7 +230,7 @@
 
   .nb-priv-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
     gap: 0.85rem;
   }
 
@@ -271,6 +271,7 @@
   .nb-priv-table th {
     color: rgb(var(--muted));
     font-weight: 600;
+    white-space: nowrap;
   }
 
   .nb-priv-table .is-right {
@@ -279,9 +280,92 @@
     white-space: nowrap;
   }
 
+  .nb-priv-table .is-nowrap {
+    white-space: nowrap;
+  }
+
+  .nb-priv-table .is-clamp,
+  .nb-priv-panel.is-wide .nb-priv-table td:not(.is-wrap):not(.is-right):not(.is-nowrap) {
+    max-width: 11.5rem;
+    overflow-wrap: anywhere;
+  }
+
   .nb-priv-table .is-wrap {
-    max-width: 18rem;
+    min-width: 15rem;
+    max-width: 26rem;
     overflow-wrap: anywhere;
     color: rgb(var(--muted));
+  }
+
+  .nb-priv-table .is-wide-col {
+    min-width: 17rem;
+    max-width: 30rem;
+  }
+
+  @media (max-width: 640px) {
+    .nb-priv-backdrop {
+      padding: 0.5rem;
+    }
+
+    .nb-priv-dialog {
+      max-height: 92dvh;
+    }
+
+    .nb-priv-head {
+      padding: 0.7rem 0.85rem;
+    }
+
+    .nb-priv-body {
+      padding: 0.8rem;
+    }
+
+    .nb-priv-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .nb-priv-panel {
+      padding: 0.65rem;
+    }
+
+    .nb-priv-table.is-stackable thead {
+      display: none;
+    }
+
+    .nb-priv-table.is-stackable tbody {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .nb-priv-table.is-stackable tbody tr:not(.is-empty) {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.6rem 0.7rem;
+      border: 1px solid rgb(var(--border));
+      border-radius: 5px;
+      background-color: rgb(var(--bg));
+    }
+
+    .nb-priv-table.is-stackable tbody tr:not(.is-empty) td {
+      display: grid;
+      grid-template-columns: 6.8rem minmax(0, 1fr);
+      gap: 0.5rem;
+      padding: 0.14rem 0;
+      border-bottom: 0;
+      min-width: 0;
+      max-width: none;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+
+    .nb-priv-table.is-stackable tbody tr:not(.is-empty) td::before {
+      content: attr(data-label);
+      color: rgb(var(--muted));
+      font-weight: 600;
+      font-size: 10.5px;
+    }
   }
 }

@@ -207,15 +207,26 @@
             .catch(function () {});
     }
 
+    function colCellClasses(col, isHeader) {
+        var cls = [];
+        if (col.align === 'right') cls.push('is-right');
+        if (col.nowrap) cls.push('is-nowrap');
+        if (col.clamp) cls.push('is-clamp');
+        if (col.wide) cls.push('is-wide-col');
+        if (!isHeader && col.wrap) cls.push('is-wrap');
+        return cls.join(' ');
+    }
+
     function buildTable(panel) {
         var cols = Array.isArray(panel.columns) ? panel.columns : [];
         var rows = Array.isArray(panel.rows) ? panel.rows : [];
-        var table = el('table', 'nb-priv-table');
+        var stackable = Boolean(panel.wide && cols.length >= 4);
+        var table = el('table', 'nb-priv-table' + (stackable ? ' is-stackable' : ''));
 
         var thead = document.createElement('thead');
         var trHead = document.createElement('tr');
         cols.forEach(function (col) {
-            trHead.appendChild(el('th', col.align === 'right' ? 'is-right' : '', col.label || ''));
+            trHead.appendChild(el('th', colCellClasses(col, true), col.label || ''));
         });
         thead.appendChild(trHead);
         table.appendChild(thead);
@@ -223,6 +234,7 @@
         var tbody = document.createElement('tbody');
         if (!rows.length) {
             var emptyTr = document.createElement('tr');
+            emptyTr.className = 'is-empty';
             var emptyTd = el('td', 'nb-priv-hint', panel.empty || '—');
             emptyTd.setAttribute('colspan', String(Math.max(1, cols.length)));
             emptyTr.appendChild(emptyTd);
@@ -232,8 +244,11 @@
                 var tr = document.createElement('tr');
                 (Array.isArray(row) ? row : []).forEach(function (cell, idx) {
                     var col = cols[idx] || {};
-                    var cls = col.align === 'right' ? 'is-right' : (col.wrap ? 'is-wrap' : '');
-                    tr.appendChild(el('td', cls, cell));
+                    var td = el('td', colCellClasses(col, false), cell);
+                    if (stackable && col.label) {
+                        td.setAttribute('data-label', col.label);
+                    }
+                    tr.appendChild(td);
                 });
                 tbody.appendChild(tr);
             });
