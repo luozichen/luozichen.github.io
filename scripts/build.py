@@ -106,7 +106,7 @@ ZH_META: dict[str, tuple[str, str]] = {
     "blog.html": ("罗子辰 | 微博客", "罗子辰的个人微博客：实验室、比赛与旅行的随手记录。"),
 }
 
-_ASSET_VERSIONS: dict[str, str] = {"css": "", "js": ""}
+_ASSET_VERSIONS: dict[str, str] = {"css": "", "diagrams": "", "js": ""}
 
 
 def _short_hash(paths: list[pathlib.Path]) -> str:
@@ -125,8 +125,15 @@ def compute_css_version() -> str:
         if p.is_file():
             sources.append(p)
     if CSS_SRC_DIR.is_dir():
-        sources.extend(sorted(CSS_SRC_DIR.glob("*.css")))
+        sources.extend(
+            p for p in sorted(CSS_SRC_DIR.glob("*.css")) if p.name != "diagrams.css"
+        )
     return _short_hash(sources)
+
+
+def compute_diagrams_css_version() -> str:
+    diag = CSS_SRC_DIR / "diagrams.css"
+    return _short_hash([diag]) if diag.is_file() else ""
 
 
 def build_site_js() -> str:
@@ -183,6 +190,7 @@ def apply_partials(text: str) -> str:
     text = re.sub(r"\{\{HEAD_COMMON(?::([^}]*))?\}\}", repl_head, text)
     text = re.sub(r"\{\{NAV:([a-z]+)(?::([^}]*))?\}\}", repl_nav, text)
     text = re.sub(r"\{\{FOOTER(?::([^}]*))?\}\}", repl_footer, text)
+    text = text.replace("{{DIAG_VER}}", _ASSET_VERSIONS["diagrams"])
     return text
 
 
@@ -1238,7 +1246,7 @@ def build_sitemap() -> None:
 _UNRESOLVED_TOKEN_RE = re.compile(
     r"\{\{\s*(?:HEAD_COMMON|NAV|FOOTER|MOBILE_TOC|SIDEBAR_TOC|SECTIONS_BODY|"
     r"CSHINE_HUB_SECTIONS|ML_SECTIONS|WHAT_IS_CARDS|WRITEUP_CARDS|"
-    r"RUNNING_[A-Z]+|PREFIX|CSS_VER|JS_VER|ACTIVE_[A-Z]+|MARGIN|"
+    r"RUNNING_[A-Z]+|PREFIX|CSS_VER|DIAG_VER|JS_VER|ACTIVE_[A-Z]+|MARGIN|"
     r"diagram\s*:|figure\s*:)[^{}]*\}\}"
 )
 
@@ -1357,6 +1365,7 @@ def validate_site() -> list[str]:
 
 def build_all() -> int:
     _ASSET_VERSIONS["css"] = compute_css_version()
+    _ASSET_VERSIONS["diagrams"] = compute_diagrams_css_version()
     _ASSET_VERSIONS["js"] = build_site_js()
 
     for notebook_dir, output_rel in NOTEBOOKS:
@@ -1380,22 +1389,26 @@ def build_all() -> int:
 
 
 def _find_tailwind_cli() -> str | None:
-    home_tw = pathlib.Path.home() / "tools" / "tw"
-    if home_tw.is_file():
-        return str(home_tw)
+    for candidate in (
+        pathlib.Path.home() / "tools" / "tw",
+        pathlib.Path.home() / "archived" / "tools" / "tw",
+    ):
+        if candidate.is_file():
+            return str(candidate)
     return shutil.which("tailwindcss")
 
 
 def _run_tailwind(tw_bin: str | None) -> None:
     if not tw_bin:
         return
-    res = subprocess.run(
+    jobs = [
         [tw_bin, "-c", "tailwind.config.js", "-i", "assets/input.css", "-o", "assets/site.css", "--minify"],
-        cwd=REPO,
-        check=False,
-    )
-    if res.returncode != 0:
-        print("Tailwind build exited with error", file=sys.stderr)
+        [tw_bin, "-i", "assets/css/diagrams.css", "-o", "assets/diagrams.css", "--minify"],
+    ]
+    for cmd in jobs:
+        res = subprocess.run(cmd, cwd=REPO, check=False)
+        if res.returncode != 0:
+            print(f"Tailwind build exited with error: {' '.join(cmd)}", file=sys.stderr)
 
 
 def _snapshot_sources() -> dict[str, tuple[int, int]]:

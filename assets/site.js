@@ -1655,6 +1655,28 @@
         }
     }
 
+    function ensurePageStyles(doc, targetUrl) {
+        var links = doc.querySelectorAll('link[rel="stylesheet"][data-page-style]');
+        var pending = [];
+        for (var i = 0; i < links.length; i++) {
+            var key = links[i].getAttribute('data-page-style');
+            if (!key || document.head.querySelector('link[data-page-style="' + key + '"]')) continue;
+            var rawHref = links[i].getAttribute('href');
+            if (!rawHref) continue;
+            var absHref = new URL(rawHref, targetUrl).href;
+            pending.push(new Promise(function (resolve) {
+                var el = document.createElement('link');
+                el.rel = 'stylesheet';
+                el.href = absHref;
+                el.setAttribute('data-page-style', key);
+                el.onload = resolve;
+                el.onerror = resolve;
+                document.head.appendChild(el);
+            }));
+        }
+        return pending.length ? Promise.all(pending) : Promise.resolve();
+    }
+
     function loadExternalScriptOnce(absSrc, isModule) {
         if (loadedScripts[absSrc]) return;
         loadedScripts[absSrc] = true;
@@ -1790,12 +1812,14 @@
                     runPageScripts(doc, targetUrl);
                 };
 
-                var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                if (document.startViewTransition && !reduced) {
-                    document.startViewTransition(doSwap);
-                } else {
-                    doSwap();
-                }
+                return ensurePageStyles(doc, data.finalUrl).then(function () {
+                    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    if (document.startViewTransition && !reduced) {
+                        document.startViewTransition(doSwap);
+                    } else {
+                        doSwap();
+                    }
+                });
             })
             .catch(function (err) {
                 if (err && err.name === 'AbortError') return;

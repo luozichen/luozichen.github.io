@@ -4,7 +4,6 @@
 @import "./css/footer.css";
 @import "./css/panel.css";
 @import "./css/components.css";
-@import "./css/diagrams.css";
 
 @tailwind base;
 @tailwind components;

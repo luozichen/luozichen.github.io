@@ -1,6 +1,6 @@
-/* Schematic cards, inline animated deep-dive figures, and hover keyframes */
+/* Schematic cards, inline animated deep-dive figures, and hover keyframes
+   Loaded only on research pages (built to assets/diagrams.css). */
 
-@layer components {
   /* mini schematic diagram inside research hub cards */
   .nb-diagram {
     margin-top: 0.9rem;
@@ -582,7 +582,6 @@
   @media (max-width: 640px) {
     .nb-fig { margin: 1.1rem 0 1.2rem; padding: 0.85rem 0.9rem; }
   }
-}
 
 @keyframes nb-sc-march {
   from { stroke-dashoffset: 28; }
