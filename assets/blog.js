@@ -563,13 +563,39 @@ function focusHashPost(smooth) {
     target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
 }
 
-// Load Blog Posts from JSON
+function mergeAndSortPosts(staticPosts, livePosts) {
+    const byId = Object.create(null);
+    const merged = [];
+    const addList = list => {
+        if (!Array.isArray(list)) return;
+        list.forEach(p => {
+            if (!p || typeof p !== 'object') return;
+            const pid = isSafePostId(p.id) ? p.id : null;
+            if (pid && byId[pid]) return;
+            if (pid) byId[pid] = true;
+            merged.push(p);
+        });
+    };
+    addList(livePosts);
+    addList(staticPosts);
+    merged.sort((a, b) => new Date(b.date) - new Date(a.date));
+    return merged;
+}
+
+// Load posts from static JSON and merge any live API posts
 async function loadFeed() {
     try {
-        const response = await fetch('blog/posts.json');
-        if (!response.ok) throw new Error("Failed to fetch posts");
-        allPosts = await response.json();
-        allPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
+        const staticPromise = fetch('blog/posts.json').then(r => {
+            if (!r.ok) throw new Error('Failed to fetch posts');
+            return r.json();
+        });
+        const livePromise = fetchBlogJson(BLOG_API_BASE + '/api/posts', { method: 'GET' })
+            .then(r => (r.ok ? r.json() : null))
+            .then(d => (d && Array.isArray(d.posts) ? d.posts : []))
+            .catch(() => []);
+
+        const [staticPosts, livePosts] = await Promise.all([staticPromise, livePromise]);
+        allPosts = mergeAndSortPosts(staticPosts, livePosts);
         renderTimeline();
         if (window.location.hash) {
             requestAnimationFrame(() => focusHashPost(false));
@@ -937,6 +963,10 @@ window.addEventListener('hashchange', () => {
 
 window.addEventListener('nb:langchange', () => {
     if (document.getElementById('timeline') && allPosts.length > 0) renderTimeline();
+});
+
+window.addEventListener('nb:private-action', () => {
+    if (document.getElementById('timeline')) loadFeed();
 });
 
 window.nbInitBlog = function () {
