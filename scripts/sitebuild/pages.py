@@ -39,12 +39,16 @@ def render_section(
     overview = meta.get("overview_diagram")
 
     parts: list[str] = []
+    anchor_link = (
+        f'<a class="nb-anchor-link" href="#{attr_escape(sec_id)}" data-anchor-copy '
+        f'aria-label="Copy link to section" title="Copy link to section">#</a>'
+    )
     if kind == "module":
         sub_en = meta.get("subtitle_en", "")
         sub_zh = meta.get("subtitle_zh", sub_en)
         parts.append(f'<div class="nb-module nb-anchor" id="{attr_escape(sec_id)}">')
         parts.append('    <div class="mh">')
-        parts.append(f'        <span class="mn">{html.escape(title_en)}</span>')
+        parts.append(f'        <span class="mn">{html.escape(title_en)}{anchor_link}</span>')
         if sub_en:
             parts.append(
                 f'        <span class="mf" data-en="{attr_escape(sub_en)}" data-zh="{attr_escape(sub_zh)}">{html.escape(sub_en)}</span>'
@@ -57,7 +61,7 @@ def render_section(
         parts.append(f'<div class="nb-sect" id="{attr_escape(card_id)}">')
         parts.append(
             f'    <h3 class="nb-anchor" id="{attr_escape(sec_id)}">{num_html}'
-            f'<span data-en="{attr_escape(title_en)}" data-zh="{attr_escape(title_zh)}">{html.escape(title_en)}</span></h3>'
+            f'<span data-en="{attr_escape(title_en)}" data-zh="{attr_escape(title_zh)}">{html.escape(title_en)}</span>{anchor_link}</h3>'
         )
 
     if overview:
@@ -103,11 +107,15 @@ def build_notebook(notebook_dir: pathlib.Path, output_rel: str) -> None:
             f'{html.escape(part["toc_en"])}</a>'
         )
 
+        part_anchor = (
+            f'<a class="nb-anchor-link" href="#{attr_escape(pid)}" data-anchor-copy '
+            f'aria-label="Copy link to section" title="Copy link to section">#</a>'
+        )
         part_buf: list[str] = [
             f'<section id="{attr_escape(pid)}" class="{sect_cls}">',
             '    <div class="pb-3 border-b-2 border-border">',
             f'        <div class="nb-eyebrow {head_cls}" data-en="{attr_escape(part["eyebrow_en"])}" data-zh="{attr_escape(part["eyebrow_zh"])}">{html.escape(part["eyebrow_en"])}</div>',
-            f'        <h2 class="text-[1.75rem] font-bold font-serif mt-1.5 leading-tight" data-en="{attr_escape(part["title_en"])}" data-zh="{attr_escape(part["title_zh"])}">{html.escape(part["title_en"])}</h2>',
+            f'        <h2 class="text-[1.75rem] font-bold font-serif mt-1.5 leading-tight"><span data-en="{attr_escape(part["title_en"])}" data-zh="{attr_escape(part["title_zh"])}">{html.escape(part["title_en"])}</span>{part_anchor}</h2>',
             "    </div>",
         ]
 

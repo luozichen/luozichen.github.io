@@ -83,6 +83,27 @@
 
     initTocSpy();
     window.addEventListener('nb:navigate', initTocSpy);
+
+    /* Copyable section heading anchors (#) */
+    document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[data-anchor-copy]') : null;
+        if (!a) return;
+        var hash = a.getAttribute('href') || '';
+        if (!hash.startsWith('#')) return;
+        var url = location.origin + location.pathname + hash;
+        try { history.replaceState(null, '', hash); } catch (err) { /* ignore */ }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+                a.textContent = '\u2713';
+                a.classList.add('is-copied');
+                clearTimeout(a._nbCopyTimer);
+                a._nbCopyTimer = setTimeout(function () {
+                    a.textContent = '#';
+                    a.classList.remove('is-copied');
+                }, 1400);
+            }).catch(function () { /* ignore */ });
+        }
+    });
 })();
 
 /* Hover prefetch fallback for browsers without Speculation Rules prerendering (Safari/Firefox). */

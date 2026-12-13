@@ -65,6 +65,40 @@
     color: rgb(var(--accent) / 0.55);
   }
 
+  .nb-anchor-link {
+    display: inline-block;
+    margin-left: 0.42rem;
+    padding: 0 0.16rem;
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 0.78em;
+    font-weight: 400;
+    color: rgb(var(--muted));
+    text-decoration: none;
+    opacity: 0;
+    vertical-align: 0.03em;
+    transition: opacity 0.15s ease, color 0.15s ease;
+  }
+
+  h2:hover .nb-anchor-link,
+  h3:hover .nb-anchor-link,
+  .nb-module .mh:hover .nb-anchor-link,
+  .nb-anchor-link:focus-visible,
+  .nb-anchor-link.is-copied {
+    opacity: 0.72;
+  }
+
+  .nb-anchor-link:hover,
+  .nb-anchor-link.is-copied {
+    opacity: 1;
+    color: rgb(var(--accent));
+  }
+
+  @media (hover: none) {
+    .nb-anchor-link {
+      opacity: 0.42;
+    }
+  }
+
   /* marginal note */
   .nb-aside {
     margin: 1.35rem 0;
