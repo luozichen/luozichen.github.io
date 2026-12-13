@@ -1,10 +1,15 @@
 /* PDF blob viewer for notes.html.
    Fetches each PDF as a blob so /articles/ paths stay out of browser address bars and search indices. */
 (function () {
-    var SAFE_FILENAME_RE = /^[A-Za-z0-9._-]+\.pdf$/i;
+    function isSafeArticleFilename(name) {
+        if (typeof name !== 'string' || !name || name.length > 240) return false;
+        if (name.indexOf('/') !== -1 || name.indexOf('\\') !== -1 || name.indexOf('..') !== -1) return false;
+        if (/[\u0000-\u001f]/.test(name)) return false;
+        return /\.(?:dat|pdf)$/i.test(name);
+    }
 
     async function viewPaper(filename, triggerEl) {
-        if (typeof filename !== 'string' || !SAFE_FILENAME_RE.test(filename) || filename.indexOf('..') !== -1) {
+        if (!isSafeArticleFilename(filename)) {
             return;
         }
         if (triggerEl && triggerEl.dataset.loading === '1') return;
