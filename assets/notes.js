@@ -13,6 +13,9 @@
 
     var pdfjsPromise = null;
     var workerBlobUrl = null;
+    var pdfBufCache = Object.create(null);
+    var pdfBufOrder = [];
+    var PDF_CACHE_MAX = 4;
 
     var overlay = null;
     var titleEl = null;
@@ -39,6 +42,23 @@
     var queueRunning = false;
     var prevFocus = null;
     var scrollTick = false;
+    var resizeTimer = 0;
+
+    function getCachedPdfBuf(filename) {
+        if (pdfBufCache[filename]) return Promise.resolve(pdfBufCache[filename]);
+        return fetch('articles/' + encodeURIComponent(filename)).then(function (response) {
+            if (!response.ok) throw new Error('HTTP error ' + response.status);
+            return response.arrayBuffer();
+        }).then(function (buf) {
+            pdfBufCache[filename] = buf;
+            pdfBufOrder.push(filename);
+            while (pdfBufOrder.length > PDF_CACHE_MAX) {
+                var oldest = pdfBufOrder.shift();
+                delete pdfBufCache[oldest];
+            }
+            return buf;
+        });
+    }
 
     function isZh() {
         return window.nb && window.nb.isZh ? window.nb.isZh() : document.documentElement.lang === 'zh';
@@ -365,7 +385,12 @@
         var targetScale = currentScale;
         slot.rendering = true;
 
-        currentPdf.getPage(slot.pageNum).then(function (page) {
+        var pagePromise = slot.page ? Promise.resolve(slot.page) : currentPdf.getPage(slot.pageNum).then(function (p) {
+            if (epoch === renderEpoch && currentPdf) slot.page = p;
+            return p;
+        });
+
+        pagePromise.then(function (page) {
             if (epoch !== renderEpoch || !currentPdf) {
                 slot.rendering = false;
                 return;
@@ -441,6 +466,7 @@
                 frag.appendChild(wrap);
                 pageSlots.push({
                     pageNum: p,
+                    page: p === 1 ? firstPage : null,
                     wrap: wrap,
                     canvas: canvas,
                     renderedScale: 0,
@@ -456,6 +482,35 @@
             updateNavButtons(1);
             pumpRenderQueue();
         });
+    }
+
+    function refitPages() {
+        if (!currentPdf || !stageEl || !pageSlots.length) return;
+        var firstPage = pageSlots[0].page;
+        if (!firstPage) return;
+        var unscaled = firstPage.getViewport({ scale: 1 });
+        var availW = Math.max(260, Math.min(860, stageEl.clientWidth - 36));
+        var nextBase = availW / unscaled.width;
+        if (Math.abs(nextBase - baseScale) < 0.02) return;
+        baseScale = nextBase;
+        var curPage = getCurrentPage();
+        renderEpoch++;
+        queueRunning = false;
+        var cssW = Math.round(unscaled.width * baseScale * currentScale);
+        var cssH = Math.round(unscaled.height * baseScale * currentScale);
+        pageSlots.forEach(function (slot) {
+            if (slot.renderTask) {
+                try { slot.renderTask.cancel(); } catch (e) { /* ignore */ }
+            }
+            slot.renderedScale = 0;
+            slot.rendering = false;
+            slot.wrap.classList.remove('is-rendered');
+            slot.wrap.style.width = cssW + 'px';
+            slot.wrap.style.height = cssH + 'px';
+        });
+        var targetSlot = pageSlots[curPage - 1];
+        if (targetSlot) targetSlot.wrap.scrollIntoView({ behavior: 'auto', block: 'start' });
+        pumpRenderQueue();
     }
 
     function setZoom(nextScale) {
@@ -585,16 +640,17 @@
         requestAnimationFrame(function () { closeBtn.focus(); });
 
         try {
-            var response = await fetch('articles/' + encodeURIComponent(filename));
-            if (!response.ok) throw new Error('HTTP error ' + response.status);
-            var buf = await response.arrayBuffer();
+            // Fetch PDF bytes and PDF.js library/worker in parallel to minimize first-open latency
+            var results = await Promise.all([
+                getCachedPdfBuf(filename),
+                loadPdfJs().catch(function () { return null; })
+            ]);
+            var buf = results[0];
+            var lib = results[1];
             var pdfBlob = new Blob([buf], { type: 'application/pdf' });
             currentBlobUrl = URL.createObjectURL(pdfBlob);
 
-            var lib;
-            try {
-                lib = await loadPdfJs();
-            } catch (libErr) {
+            if (!lib) {
                 var fallbackUrl = currentBlobUrl;
                 currentBlobUrl = null;
                 closeViewer();
@@ -663,6 +719,11 @@
         }
     });
 
+    window.addEventListener('resize', function () {
+        if (!overlay || !overlay.classList.contains('is-open')) return;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(refitPages, 160);
+    }, { passive: true });
     window.addEventListener('nb:navigate', closeViewer);
     window.addEventListener('nb:langchange', syncButtonLabels);
     window.viewPaper = viewPaper;
