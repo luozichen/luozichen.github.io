@@ -422,11 +422,9 @@
 
     const desktopRailMq = window.matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)');
     var openTimer = 0;
-    var closeTimer = 0;
 
     function clearTimers() {
         if (openTimer) { clearTimeout(openTimer); openTimer = 0; }
-        if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
     }
 
     function syncRailLabels() {
@@ -466,7 +464,7 @@
     if (rail) {
         var PROXIMITY_OPEN_X = 74;   // 54px rail + 20px magnetic approach zone
         var RAIL_EDGE_X = 54;        // instant open once cursor is directly over rail
-        var HYSTERESIS_CLOSE_X = 228; // 212px expanded rail + 16px buffer
+        var RAIL_EXPANDED_X = 212;   // expanded rail width; collapse immediately once cursor leaves
         var keepingAcrossNav = false;
 
         function consumeRailKeep() {
@@ -488,18 +486,10 @@
         }
 
         function scheduleOpen(delay) {
-            if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
             if (root.classList.contains('nb-rail-open')) return;
             if (delay <= 0) { openRail(); return; }
             if (openTimer) return;
             openTimer = setTimeout(openRail, delay);
-        }
-
-        function scheduleClose(delay) {
-            if (openTimer) { clearTimeout(openTimer); openTimer = 0; }
-            if (!root.classList.contains('nb-rail-open')) return;
-            if (closeTimer) return;
-            closeTimer = setTimeout(window.closeRail, delay);
         }
 
         function hasKeyboardFocus() {
@@ -531,14 +521,11 @@
                 scheduleOpen(0);
             } else if (x <= PROXIMITY_OPEN_X) {
                 scheduleOpen(55);
-            } else if (x > HYSTERESIS_CLOSE_X) {
+            } else if (x > RAIL_EXPANDED_X) {
                 if (!hasKeyboardFocus()) {
-                    scheduleClose(160);
+                    window.closeRail();
                 }
-            } else if (root.classList.contains('nb-rail-open')) {
-                // Inside expanded rail + hysteresis zone: keep open
-                if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
-            } else if (openTimer) {
+            } else if (!root.classList.contains('nb-rail-open') && openTimer) {
                 // Moved out of approach zone before open delay elapsed
                 clearTimeout(openTimer);
                 openTimer = 0;
@@ -551,7 +538,7 @@
         });
 
         document.addEventListener('pointerleave', function () {
-            if (desktopRailMq.matches && !keepingAcrossNav) scheduleClose(180);
+            if (desktopRailMq.matches && !keepingAcrossNav) window.closeRail();
         });
 
         addEventListener('blur', function () {
@@ -566,7 +553,7 @@
         rail.addEventListener('focusout', function (e) {
             if (!desktopRailMq.matches) return;
             if (e.relatedTarget && rail.contains(e.relatedTarget)) return;
-            scheduleClose(120);
+            window.closeRail();
         });
 
         document.addEventListener('keydown', function (e) {
