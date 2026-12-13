@@ -1,4 +1,4 @@
-/* In-site PDF.js viewer for notes.html.
+/* In-site PDF.js viewer modal for notes.html.
    Fetches each PDF as a blob so /articles/ paths stay out of browser address bars and search indices,
    then lazily loads PDF.js (pinned version with SRI) to render a site-styled reader. */
 (function () {
@@ -9,6 +9,7 @@
     var PDFJS_WORKER_URL = PDFJS_CDN + 'pdf.worker.min.js';
     var PDFJS_WORKER_SRI = 'sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2';
     var PDFJS_CMAPS_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@' + PDFJS_VER + '/cmaps/';
+    var PDFJS_STD_FONTS_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@' + PDFJS_VER + '/standard_fonts/';
 
     var pdfjsPromise = null;
     var workerBlobUrl = null;
@@ -23,7 +24,6 @@
     var zoomOutBtn = null;
     var zoomResetBtn = null;
     var zoomInBtn = null;
-    var invertBtn = null;
     var newTabBtn = null;
     var downloadBtn = null;
     var closeBtn = null;
@@ -35,20 +35,13 @@
     var currentScale = 1.0;
     var baseScale = 1.0;
     var pageSlots = [];
-    var pageObserver = null;
     var renderEpoch = 0;
+    var queueRunning = false;
     var prevFocus = null;
     var scrollTick = false;
 
     function isZh() {
         return window.nb && window.nb.isZh ? window.nb.isZh() : document.documentElement.lang === 'zh';
-    }
-
-    function isDarkTheme() {
-        var attr = document.documentElement.getAttribute('data-theme');
-        if (attr === 'dark') return true;
-        if (attr === 'light') return false;
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
 
     function isSafeArticleFilename(name) {
@@ -127,8 +120,6 @@
         zoomResetBtn.title = zh ? '重置缩放 (0)' : 'Reset zoom (0)';
         zoomInBtn.title = zh ? '放大 (+)' : 'Zoom in (+)';
         zoomInBtn.setAttribute('aria-label', zoomInBtn.title);
-        invertBtn.title = zh ? '切换护眼深色纸张' : 'Toggle dark paper invert';
-        invertBtn.setAttribute('aria-label', invertBtn.title);
         newTabBtn.title = zh ? '在新标签页打开' : 'Open in new tab';
         newTabBtn.setAttribute('aria-label', newTabBtn.title);
         downloadBtn.title = zh ? '下载 PDF' : 'Download PDF';
@@ -144,6 +135,12 @@
         overlay.setAttribute('role', 'dialog');
         overlay.setAttribute('aria-modal', 'true');
         overlay.setAttribute('aria-label', 'PDF viewer');
+        overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) closeViewer();
+        });
+
+        var modal = document.createElement('div');
+        modal.className = 'nb-pdf-modal';
 
         var bar = document.createElement('div');
         bar.className = 'nb-pdf-bar';
@@ -217,16 +214,6 @@
         sep2.className = 'nb-pdf-sep';
         sep2.setAttribute('aria-hidden', 'true');
 
-        invertBtn = document.createElement('button');
-        invertBtn.type = 'button';
-        invertBtn.className = 'nb-pdf-btn';
-        invertBtn.appendChild(svgIcon(['M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7Z']));
-        invertBtn.addEventListener('click', function () {
-            var on = overlay.classList.toggle('is-inverted');
-            invertBtn.classList.toggle('is-active', on);
-            invertBtn.setAttribute('aria-pressed', String(on));
-        });
-
         newTabBtn = document.createElement('button');
         newTabBtn.type = 'button';
         newTabBtn.className = 'nb-pdf-btn';
@@ -266,7 +253,6 @@
         controls.appendChild(zoomResetBtn);
         controls.appendChild(zoomInBtn);
         controls.appendChild(sep2);
-        controls.appendChild(invertBtn);
         controls.appendChild(newTabBtn);
         controls.appendChild(downloadBtn);
         controls.appendChild(closeBtn);
@@ -281,11 +267,13 @@
             requestAnimationFrame(function () {
                 scrollTick = false;
                 updateActivePageFromScroll();
+                pumpRenderQueue();
             });
         }, { passive: true });
 
-        overlay.appendChild(bar);
-        overlay.appendChild(stageEl);
+        modal.appendChild(bar);
+        modal.appendChild(stageEl);
+        overlay.appendChild(modal);
         document.body.appendChild(overlay);
         syncButtonLabels();
     }
@@ -304,17 +292,22 @@
         if (nextBtn) nextBtn.disabled = pageNum >= total;
     }
 
-    function updateActivePageFromScroll() {
-        if (!stageEl || !pageSlots.length) return;
+    function getActivePageIndex() {
+        if (!stageEl || !pageSlots.length) return 0;
         var stageRect = stageEl.getBoundingClientRect();
         var mid = stageRect.top + stageRect.height * 0.35;
-        var active = 1;
+        var active = 0;
         for (var i = 0; i < pageSlots.length; i++) {
             var r = pageSlots[i].wrap.getBoundingClientRect();
-            if (r.top <= mid) active = i + 1;
+            if (r.top <= mid) active = i;
             else break;
         }
-        updateNavButtons(active);
+        return active;
+    }
+
+    function updateActivePageFromScroll() {
+        if (!pageSlots.length) return;
+        updateNavButtons(getActivePageIndex() + 1);
     }
 
     function jumpToPage(num) {
@@ -324,16 +317,61 @@
         if (slot && slot.wrap) {
             slot.wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
             updateNavButtons(clamped);
+            pumpRenderQueue();
         }
     }
 
-    function renderSlot(slot, epoch) {
-        if (!currentPdf || slot.renderedScale === currentScale || slot.rendering) return;
+    function evictFarPages(centerIdx) {
+        // Keep rendered canvases within +/- 5 pages of viewport to avoid browser GPU canvas eviction
+        for (var i = 0; i < pageSlots.length; i++) {
+            var slot = pageSlots[i];
+            if (Math.abs(i - centerIdx) > 5 && slot.renderedScale > 0 && !slot.rendering) {
+                slot.canvas.width = 0;
+                slot.canvas.height = 0;
+                slot.renderedScale = 0;
+                slot.wrap.classList.remove('is-rendered');
+            }
+        }
+    }
+
+    function pickNextSlotToRender() {
+        if (!stageEl || !pageSlots.length) return null;
+        var centerIdx = getActivePageIndex();
+        evictFarPages(centerIdx);
+
+        // Priority order: current page, then alternating +1/-1 outward within window of +/- 4 pages
+        var maxOffset = Math.min(4, pageSlots.length - 1);
+        for (var d = 0; d <= maxOffset; d++) {
+            var candidates = d === 0 ? [centerIdx] : [centerIdx + d, centerIdx - d];
+            for (var c = 0; c < candidates.length; c++) {
+                var idx = candidates[c];
+                if (idx < 0 || idx >= pageSlots.length) continue;
+                var slot = pageSlots[idx];
+                if (slot.renderedScale !== currentScale && !slot.rendering) {
+                    return slot;
+                }
+            }
+        }
+        return null;
+    }
+
+    function pumpRenderQueue() {
+        if (queueRunning || !currentPdf || !pageSlots.length) return;
+        var slot = pickNextSlotToRender();
+        if (!slot) return;
+
+        queueRunning = true;
+        var epoch = renderEpoch;
+        var targetScale = currentScale;
         slot.rendering = true;
+
         currentPdf.getPage(slot.pageNum).then(function (page) {
-            if (epoch !== renderEpoch || !currentPdf) { slot.rendering = false; return; }
-            var scale = baseScale * currentScale;
-            var dpr = Math.min(window.devicePixelRatio || 1, 2.2);
+            if (epoch !== renderEpoch || !currentPdf) {
+                slot.rendering = false;
+                return;
+            }
+            var scale = baseScale * targetScale;
+            var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
             var cssVp = page.getViewport({ scale: scale });
             var renderVp = page.getViewport({ scale: scale * dpr });
 
@@ -345,18 +383,26 @@
             canvas.height = Math.round(renderVp.height);
 
             var ctx = canvas.getContext('2d', { alpha: false });
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
             var task = page.render({ canvasContext: ctx, viewport: renderVp });
             slot.renderTask = task;
             return task.promise.then(function () {
-                if (epoch === renderEpoch) {
-                    slot.renderedScale = currentScale;
+                if (epoch === renderEpoch && targetScale === currentScale) {
+                    slot.renderedScale = targetScale;
+                    slot.wrap.classList.add('is-rendered');
                 }
-                slot.rendering = false;
-                slot.renderTask = null;
             });
         }).catch(function () {
+            /* Cancelled on zoom/close or transient error; slot remains unrendered for retry */
+        }).finally(function () {
             slot.rendering = false;
             slot.renderTask = null;
+            queueRunning = false;
+            if (epoch === renderEpoch && currentPdf) {
+                requestAnimationFrame(pumpRenderQueue);
+            }
         });
     }
 
@@ -364,15 +410,16 @@
         if (!currentPdf || !stageEl) return;
         renderEpoch++;
         var epoch = renderEpoch;
-        if (pageObserver) { pageObserver.disconnect(); pageObserver = null; }
+        queueRunning = false;
         pageSlots = [];
 
         currentPdf.getPage(1).then(function (firstPage) {
             if (epoch !== renderEpoch || !currentPdf) return;
             var unscaled = firstPage.getViewport({ scale: 1 });
-            var availW = Math.max(280, Math.min(920, stageEl.clientWidth - 36));
+            var availW = Math.max(260, Math.min(860, stageEl.clientWidth - 36));
             baseScale = availW / unscaled.width;
 
+            var zh = isZh();
             var frag = document.createDocumentFragment();
             var cssW = Math.round(unscaled.width * baseScale * currentScale);
             var cssH = Math.round(unscaled.height * baseScale * currentScale);
@@ -382,8 +429,15 @@
                 wrap.className = 'nb-pdf-page-wrap';
                 wrap.style.width = cssW + 'px';
                 wrap.style.height = cssH + 'px';
+
                 var canvas = document.createElement('canvas');
                 wrap.appendChild(canvas);
+
+                var ph = document.createElement('div');
+                ph.className = 'nb-pdf-page-placeholder';
+                ph.textContent = zh ? '第 ' + p + ' 页' : 'Page ' + p;
+                wrap.appendChild(ph);
+
                 frag.appendChild(wrap);
                 pageSlots.push({
                     pageNum: p,
@@ -395,27 +449,12 @@
                 });
             }
             stageEl.replaceChildren(frag);
+            stageEl.scrollTop = 0;
             zoomResetBtn.textContent = Math.round(currentScale * 100) + '%';
             pageTotalEl.textContent = '/ ' + currentPdf.numPages;
             pageInput.max = String(currentPdf.numPages);
             updateNavButtons(1);
-
-            if ('IntersectionObserver' in window) {
-                pageObserver = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (!entry.isIntersecting) return;
-                        var idx = Number(entry.target.getAttribute('data-page-idx'));
-                        if (pageSlots[idx]) renderSlot(pageSlots[idx], epoch);
-                    });
-                }, { root: stageEl, rootMargin: '600px 0px' });
-                pageSlots.forEach(function (slot, idx) {
-                    slot.wrap.setAttribute('data-page-idx', String(idx));
-                    pageObserver.observe(slot.wrap);
-                });
-            } else {
-                pageSlots.forEach(function (slot) { renderSlot(slot, epoch); });
-            }
-            if (pageSlots[0]) renderSlot(pageSlots[0], epoch);
+            pumpRenderQueue();
         });
     }
 
@@ -428,9 +467,10 @@
         zoomResetBtn.textContent = Math.round(currentScale * 100) + '%';
         renderEpoch++;
         var epoch = renderEpoch;
+        queueRunning = false;
 
         currentPdf.getPage(1).then(function (firstPage) {
-            if (epoch !== renderEpoch) return;
+            if (epoch !== renderEpoch || !currentPdf) return;
             var unscaled = firstPage.getViewport({ scale: 1 });
             var cssW = Math.round(unscaled.width * baseScale * currentScale);
             var cssH = Math.round(unscaled.height * baseScale * currentScale);
@@ -440,24 +480,21 @@
                 }
                 slot.renderedScale = 0;
                 slot.rendering = false;
+                slot.wrap.classList.remove('is-rendered');
                 slot.wrap.style.width = cssW + 'px';
                 slot.wrap.style.height = cssH + 'px';
             });
-            if (pageObserver) {
-                pageObserver.disconnect();
-                pageSlots.forEach(function (slot) { pageObserver.observe(slot.wrap); });
-            }
             var targetSlot = pageSlots[curPage - 1];
             if (targetSlot) {
                 targetSlot.wrap.scrollIntoView({ behavior: 'auto', block: 'start' });
-                renderSlot(targetSlot, epoch);
             }
+            pumpRenderQueue();
         });
     }
 
     function cleanupCurrentDoc() {
         renderEpoch++;
-        if (pageObserver) { pageObserver.disconnect(); pageObserver = null; }
+        queueRunning = false;
         pageSlots.forEach(function (slot) {
             if (slot.renderTask) {
                 try { slot.renderTask.cancel(); } catch (e) { /* ignore */ }
@@ -530,10 +567,6 @@
 
         titleEl.textContent = deriveTitle(filename, triggerEl);
         syncButtonLabels();
-        var startInverted = isDarkTheme();
-        overlay.classList.toggle('is-inverted', startInverted);
-        invertBtn.classList.toggle('is-active', startInverted);
-        invertBtn.setAttribute('aria-pressed', String(startInverted));
 
         var loadingMsg = document.createElement('div');
         loadingMsg.className = 'nb-pdf-status';
@@ -560,7 +593,6 @@
             try {
                 lib = await loadPdfJs();
             } catch (libErr) {
-                // Fallback to native browser PDF tab if CDN is unreachable
                 var fallbackUrl = currentBlobUrl;
                 currentBlobUrl = null;
                 closeViewer();
@@ -570,9 +602,10 @@
 
             if (!overlay.classList.contains('is-open')) return;
             var doc = await lib.getDocument({
-                data: new Uint8Array(buf),
+                data: new Uint8Array(buf.slice(0)),
                 cMapUrl: PDFJS_CMAPS_URL,
-                cMapPacked: true
+                cMapPacked: true,
+                standardFontDataUrl: PDFJS_STD_FONTS_URL
             }).promise;
             if (!overlay.classList.contains('is-open')) {
                 doc.destroy();
