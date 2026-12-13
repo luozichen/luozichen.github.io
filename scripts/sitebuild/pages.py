@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
+from email.utils import format_datetime
 import html
 import json
 import pathlib
 import re
 from typing import Any
+from xml.sax.saxutils import escape as xml_escape
 
 from .assets import apply_partials
 from .config import CONTENT, NOTEBOOKS, REPO, SITE_HTML_PAGES, SITE_ORIGIN, SITEMAP_URLS
@@ -545,3 +548,78 @@ def build_sitemap() -> None:
     dest = REPO / "sitemap.xml"
     dest.write_text(out, encoding="utf-8")
     print(f"Built sitemap.xml ({len(urls)} URLs)")
+
+
+def _parse_iso_dt(raw: str) -> datetime:
+    s = raw.strip()
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+    dt = datetime.fromisoformat(s)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _rss_title(text: str, limit: int = 84) -> str:
+    clean = re.sub(r"\s+", " ", text).strip()
+    if len(clean) <= limit:
+        return clean
+    cut = clean[:limit].rsplit(" ", 1)[0].rstrip(".,;:!?")
+    return (cut or clean[:limit]) + "…"
+
+
+def build_feed() -> None:
+    """Generate RSS 2.0 feed (feed.xml) from blog/posts.json."""
+    posts_path = REPO / "blog" / "posts.json"
+    posts = json.loads(posts_path.read_text(encoding="utf-8"))
+    dated: list[tuple[datetime, dict[str, Any]]] = []
+    for p in posts:
+        try:
+            dated.append((_parse_iso_dt(p["date"]), p))
+        except (KeyError, ValueError):
+            continue
+    dated.sort(key=lambda pair: pair[0], reverse=True)
+
+    feed_url = f"{SITE_ORIGIN}/feed.xml"
+    blog_url = f"{SITE_ORIGIN}/blog.html"
+    last_build = format_datetime(dated[0][0]) if dated else format_datetime(datetime.now(timezone.utc))
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+        "  <channel>",
+        "    <title>Zichen Luo | Microblog</title>",
+        f"    <link>{blog_url}</link>",
+        f'    <atom:link href="{feed_url}" rel="self" type="application/rss+xml"/>',
+        "    <description>Personal microblog by Zichen Luo: experimental nuclear physics at Tsinghua, running, ML experiments, and notes.</description>",
+        "    <language>en</language>",
+        f"    <lastBuildDate>{last_build}</lastBuildDate>",
+    ]
+
+    for dt, post in dated:
+        pid = str(post.get("id", "")).strip()
+        content = post.get("content") or {}
+        en = str(content.get("en") or "").strip()
+        zh = str(content.get("zh") or "").strip()
+        title = _rss_title(en or zh or pid or "Update")
+        link = f"{blog_url}#{pid}" if pid else blog_url
+        desc_parts = [p for p in (en, zh) if p]
+        desc = "\n\n".join(desc_parts)
+        cats = post.get("category") or []
+        if isinstance(cats, str):
+            cats = [cats]
+
+        lines.append("    <item>")
+        lines.append(f"      <title>{xml_escape(title)}</title>")
+        lines.append(f"      <link>{xml_escape(link)}</link>")
+        lines.append(f'      <guid isPermaLink="true">{xml_escape(link)}</guid>')
+        lines.append(f"      <pubDate>{format_datetime(dt)}</pubDate>")
+        for c in cats:
+            lines.append(f"      <category>{xml_escape(str(c))}</category>")
+        lines.append(f"      <description>{xml_escape(desc)}</description>")
+        lines.append("    </item>")
+
+    lines.extend(["  </channel>", "</rss>"])
+    dest = REPO / "feed.xml"
+    dest.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Built feed.xml ({len(dated)} items)")

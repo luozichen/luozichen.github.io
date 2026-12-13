@@ -10,6 +10,7 @@ from .config import NOTEBOOKS, SITE_HTML_PAGES
 from .devserver import watch_and_serve
 from .i18n_mirrors import build_zh_mirrors
 from .pages import (
+    build_feed,
     build_ml,
     build_notebook,
     build_notes,
@@ -32,6 +33,7 @@ def build_all() -> int:
     sync_in_place_partials()
     build_zh_mirrors()
     build_sitemap()
+    build_feed()
 
     errors = validate_site()
     if errors:
