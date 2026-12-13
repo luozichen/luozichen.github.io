@@ -653,8 +653,43 @@
     padding-top: 0.35rem;
   }
 
-  .nb-post-like {
+  .nb-post-actions {
     margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .nb-post-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.16rem 0.52rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 999px;
+    background-color: transparent;
+    color: rgb(var(--muted));
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .nb-post-copy:hover,
+  .nb-post-copy:focus-visible {
+    border-color: rgb(var(--accent) / 0.4);
+    color: rgb(var(--accent));
+    background-color: rgb(var(--accent) / 0.06);
+  }
+
+  .nb-post-copy.is-copied {
+    border-color: rgb(var(--accent) / 0.5);
+    color: rgb(var(--accent));
+    background-color: rgb(var(--accent) / 0.1);
+  }
+
+  .nb-post-like {
     font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
     font-size: 11.5px;
     padding: 0.16rem 0.54rem;

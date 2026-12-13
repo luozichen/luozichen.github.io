@@ -53,6 +53,39 @@ function createHeartSvg() {
     return svg;
 }
 
+function createLinkSvg() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'nb-stat-icon');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.9');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    const p1 = document.createElementNS(NS, 'path');
+    p1.setAttribute('d', 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71');
+    const p2 = document.createElementNS(NS, 'path');
+    p2.setAttribute('d', 'M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71');
+    svg.appendChild(p1);
+    svg.appendChild(p2);
+    return svg;
+}
+
+function copyPostPermalink(postId, postEl, onCopied) {
+    highlightedPostId = postId;
+    document.querySelectorAll('.nb-post.is-target').forEach(el => el.classList.remove('is-target'));
+    if (postEl) postEl.classList.add('is-target');
+    const url = window.location.origin + window.location.pathname + '#' + postId;
+    try { history.replaceState(null, '', '#' + postId); } catch (e) { /* ignore */ }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+            if (onCopied) onCopied();
+        }).catch(() => {});
+    }
+}
+
 function paintPostLikeButton(btn, postId, lang) {
     const liked = postLikedSet.has(postId);
     const pending = pendingPostLikes.has(postId);
@@ -406,6 +439,34 @@ function renderTimeline() {
             }
 
             if (validId) {
+                const actions = document.createElement('div');
+                actions.className = 'nb-post-actions';
+
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'nb-post-copy';
+                const copyTitle = lang === 'zh' ? '复制直达链接' : 'Copy link to post';
+                copyBtn.setAttribute('aria-label', copyTitle);
+                copyBtn.title = copyTitle;
+                copyBtn.appendChild(createLinkSvg());
+                const copyLbl = document.createElement('span');
+                copyLbl.textContent = lang === 'zh' ? '链接' : 'Link';
+                copyBtn.appendChild(copyLbl);
+                let copyBtnTimer = 0;
+                copyBtn.addEventListener('click', () => {
+                    copyPostPermalink(validId, postEl, () => {
+                        const nowZh = currentLang() === 'zh';
+                        copyLbl.textContent = nowZh ? '已复制' : 'Copied';
+                        copyBtn.classList.add('is-copied');
+                        clearTimeout(copyBtnTimer);
+                        copyBtnTimer = setTimeout(() => {
+                            copyLbl.textContent = currentLang() === 'zh' ? '链接' : 'Link';
+                            copyBtn.classList.remove('is-copied');
+                        }, 1400);
+                    });
+                });
+                actions.appendChild(copyBtn);
+
                 const likeBtn = document.createElement('button');
                 likeBtn.type = 'button';
                 likeBtn.className = 'nb-like nb-post-like';
@@ -419,7 +480,9 @@ function renderTimeline() {
                 likeBtn.appendChild(numStrong);
                 paintPostLikeButton(likeBtn, validId, lang);
                 likeBtn.addEventListener('click', () => handlePostLikeClick(validId, likeBtn));
-                footRow.appendChild(likeBtn);
+                actions.appendChild(likeBtn);
+
+                footRow.appendChild(actions);
             }
 
             postEl.appendChild(footRow);
