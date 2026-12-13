@@ -547,7 +547,14 @@ window.nbInitBlog = function () {
     activeCategory = 'All';
     activeTag = null;
     highlightedPostId = null;
-    loadFeed();
+    if (allPosts.length > 0) {
+        renderTimeline();
+        if (window.location.hash) {
+            requestAnimationFrame(() => focusHashPost(false));
+        }
+    } else {
+        loadFeed();
+    }
     loadPostLikes();
 };
 

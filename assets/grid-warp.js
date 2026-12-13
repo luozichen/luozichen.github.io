@@ -328,8 +328,10 @@
                 uploadThemeUniforms();
             },
             resize: function () {
-                cv.width = Math.round(W * dpr);
-                cv.height = Math.round(H * dpr);
+                var nextW = Math.round(W * dpr);
+                var nextH = Math.round(H * dpr);
+                if (cv.width !== nextW) cv.width = nextW;
+                if (cv.height !== nextH) cv.height = nextH;
                 if (!contextLost && !gl.isContextLost()) {
                     gl.viewport(0, 0, cv.width, cv.height);
                     uploadResizeUniforms();
@@ -454,9 +456,13 @@
                 colours.faint = cssVar('--grid-line');
             },
             resize: function () {
-                cv.width = Math.round(W * dpr);
-                cv.height = Math.round(H * dpr);
-                flat = null;
+                var nextW = Math.round(W * dpr);
+                var nextH = Math.round(H * dpr);
+                if (cv.width !== nextW || cv.height !== nextH) {
+                    cv.width = nextW;
+                    cv.height = nextH;
+                    flat = null;
+                }
             },
             draw: function () {
                 if (!hasVisible) return;

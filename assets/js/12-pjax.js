@@ -214,7 +214,8 @@
                     }
                     curWrap.insertBefore(frag, curFooter);
 
-                    if (window.nbApplyLangCurrent) window.nbApplyLangCurrent();
+                    var newSourceLang = (doc.documentElement.getAttribute('data-page-lang') === 'zh' || doc.documentElement.lang === 'zh') ? 'zh' : 'en';
+                    if (window.nbApplyLangCurrent) window.nbApplyLangCurrent(curWrap, newSourceLang);
                     if (window.nbRefreshLastUpdated) window.nbRefreshLastUpdated(data.lastMod || undefined);
                     if (window.nbRenderMath) window.nbRenderMath(curWrap);
 

@@ -808,12 +808,14 @@
         return frag;
     }
 
+    var sharedParser = null;
     function setTranslatedContent(el, text) {
         if (!text.includes('<') && !text.includes('&')) {
             el.textContent = text;
             return;
         }
-        var parsed = new DOMParser().parseFromString(text, 'text/html');
+        if (!sharedParser) sharedParser = new DOMParser();
+        var parsed = sharedParser.parseFromString(text, 'text/html');
         var nodes = [];
         for (var i = 0; i < parsed.body.childNodes.length; i++) {
             var clean = sanitizeNode(parsed.body.childNodes[i]);
@@ -904,11 +906,12 @@
         }
     }
 
-    function applyLang(lang, persist) {
+    function applyLang(lang, persist, root) {
         var normalized = lang === 'zh' ? 'zh' : 'en';
         var zh = normalized === 'zh';
+        var scope = root || document;
 
-        document.querySelectorAll('[data-zh]').forEach(function (el) {
+        scope.querySelectorAll('[data-zh]').forEach(function (el) {
             var translation = el.getAttribute(zh ? 'data-zh' : 'data-en');
             if (translation !== null && translation !== '') {
                 setTranslatedContent(el, translation);
@@ -925,8 +928,22 @@
         window.dispatchEvent(new CustomEvent('nb:langchange', { detail: { lang: normalized } }));
     }
 
-    window.nbApplyLangCurrent = function () {
-        applyLang(document.documentElement.lang, false);
+    function finishMatchingLang(lang) {
+        var normalized = lang === 'zh' ? 'zh' : 'en';
+        document.documentElement.lang = normalized;
+        document.documentElement.removeAttribute('data-lang-pending');
+        normaliseButtons(normalized === 'zh');
+        if (window.nbRefreshLastUpdated) window.nbRefreshLastUpdated();
+    }
+
+    window.nbApplyLangCurrent = function (root, sourceLang) {
+        var cur = document.documentElement.lang === 'zh' ? 'zh' : 'en';
+        var src = sourceLang === 'zh' ? 'zh' : 'en';
+        if (sourceLang && src === cur) {
+            finishMatchingLang(cur);
+            return;
+        }
+        applyLang(cur, false, root || null);
     };
 
     window.changeLang = function (lang) {
@@ -968,15 +985,19 @@
     }
 
     function syncSavedLang() {
-        // Static Chinese mirrors (*.zh.html) always open in Chinese, so crawlers and
-        // visitors arriving from a Chinese search result see the language they asked for.
+        var renderedLang = document.documentElement.getAttribute('data-page-lang') === 'zh' ? 'zh' : (document.documentElement.lang === 'zh' ? 'zh' : 'en');
+        // Static Chinese mirrors (*.zh.html) always open in Chinese, already pre-rendered at build time.
         if (document.documentElement.getAttribute('data-page-lang') === 'zh') {
-            applyLang('zh', false);
+            finishMatchingLang('zh');
             return;
         }
         var saved = null;
         try { saved = localStorage.getItem('preferred-lang'); } catch (e) { /* private mode */ }
         var preferred = (saved === 'zh' || saved === 'en') ? saved : (isSystemZh() ? 'zh' : 'en');
+        if (preferred === renderedLang) {
+            finishMatchingLang(preferred);
+            return;
+        }
         applyLang(preferred, false);
     }
     syncSavedLang();
@@ -1803,7 +1824,8 @@
                     }
                     curWrap.insertBefore(frag, curFooter);
 
-                    if (window.nbApplyLangCurrent) window.nbApplyLangCurrent();
+                    var newSourceLang = (doc.documentElement.getAttribute('data-page-lang') === 'zh' || doc.documentElement.lang === 'zh') ? 'zh' : 'en';
+                    if (window.nbApplyLangCurrent) window.nbApplyLangCurrent(curWrap, newSourceLang);
                     if (window.nbRefreshLastUpdated) window.nbRefreshLastUpdated(data.lastMod || undefined);
                     if (window.nbRenderMath) window.nbRenderMath(curWrap);
 
