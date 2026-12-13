@@ -481,6 +481,17 @@ export function buildDetectors(root) {
         slot.mat.emissiveIntensity = emissiveIntensity;
     }
 
+    function clearUnitHitGlow(unit) {
+        const slot = activeHighlights.get(unit);
+        if (!slot) return;
+        unit.inst.setMatrixAt(unit.idx, unit.matrix);
+        unit.inst.instanceMatrix.needsUpdate = true;
+        slot.inUse = false;
+        slot.unit = null;
+        slot.mesh.visible = false;
+        activeHighlights.delete(unit);
+    }
+
     function resetHighlights() {
         if (activeHighlights.size === 0) return;
         const touchedInsts = new Set();
@@ -505,6 +516,7 @@ export function buildDetectors(root) {
         neutronUnits,
         emcCells,
         setUnitHitGlow,
+        clearUnitHitGlow,
         resetHighlights
     };
 }
