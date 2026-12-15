@@ -98,14 +98,14 @@
     }
 
     function runPageScripts(doc, targetUrl) {
-        // 1. Blog feed (blog.html)
+        // 1. Feed (feed.html)
         if (document.getElementById('timeline')) {
-            if (typeof window.nbInitBlog === 'function') {
-                window.nbInitBlog();
+            if (typeof window.nbInitFeed === 'function') {
+                window.nbInitFeed();
             } else {
-                var blogTag = doc.querySelector('script[src*="blog.js"]');
-                if (blogTag) {
-                    loadExternalScriptOnce(new URL(blogTag.getAttribute('src'), targetUrl).href, false);
+                var feedTag = doc.querySelector('script[src*="feed.js"]');
+                if (feedTag) {
+                    loadExternalScriptOnce(new URL(feedTag.getAttribute('src'), targetUrl).href, false);
                 }
             }
         }

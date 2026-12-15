@@ -12,7 +12,7 @@ JS_SRC_DIR = ASSETS_DIR / "js"
 CSS_SRC_DIR = ASSETS_DIR / "css"
 
 SITE_ORIGIN = "https://luozichen.github.io"
-NAV_KEYS = ("home", "research", "notes", "running", "ml", "blog")
+NAV_KEYS = ("home", "research", "notes", "running", "ml", "feed")
 ACTIVE_ATTR = ' aria-current="page"'
 
 # Long-form Markdown+SVG notebooks built with the shared notebook engine.
@@ -22,7 +22,7 @@ NOTEBOOKS: list[tuple[pathlib.Path, str]] = [
 ]
 
 # Hand-edited root pages whose shared head/nav/footer blocks are synced in place.
-IN_PLACE_PAGES: tuple[str, ...] = ("index.html", "blog.html")
+IN_PLACE_PAGES: tuple[str, ...] = ("index.html",)
 
 # Canonical public pages included in sitemap.xml (notebooks are appended if not listed).
 SITEMAP_URLS: tuple[str, ...] = (
@@ -32,7 +32,7 @@ SITEMAP_URLS: tuple[str, ...] = (
     "/notes.html",
     "/running.html",
     "/ml.html",
-    "/blog.html",
+    "/feed.html",
 )
 
 # All built/synced HTML pages checked by validate_site().
@@ -43,7 +43,7 @@ SITE_HTML_PAGES: tuple[str, ...] = (
     "notes.html",
     "running.html",
     "ml.html",
-    "blog.html",
+    "feed.html",
 )
 
 # Static Chinese mirrors: every page above gets a sibling `<name>.zh.html` with the
@@ -68,5 +68,5 @@ ZH_META: dict[str, tuple[str, str]] = {
         "罗子辰 | 机器学习 | 大语言模型架构",
         "关于大语言模型架构的笔记：预训练、从原始 Transformer 到前沿设计的演变，以及 NeonBench。",
     ),
-    "blog.html": ("罗子辰 | 动态", "罗子辰的个人动态：实验室、比赛与旅行的随手记录。"),
+    "feed.html": ("罗子辰 | 动态", "罗子辰的个人动态：实验室、比赛与旅行的随手记录。"),
 }

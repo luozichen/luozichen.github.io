@@ -12,7 +12,7 @@ from .html_utils import zh_rel
 
 _UNRESOLVED_TOKEN_RE = re.compile(
     r"\{\{\s*(?:HEAD_COMMON|NAV|FOOTER|MOBILE_TOC|SIDEBAR_TOC|SECTIONS_BODY|"
-    r"CSHINE_HUB_SECTIONS|ML_SECTIONS|WHAT_IS_CARDS|WRITEUP_CARDS|"
+    r"CSHINE_HUB_SECTIONS|ML_SECTIONS|FEED_FILTERS|FEED_POSTS|WHAT_IS_CARDS|WRITEUP_CARDS|"
     r"RUNNING_[A-Z]+|PREFIX|CSS_VER|DIAG_VER|JS_VER|ACTIVE_[A-Z]+|MARGIN|"
     r"diagram\s*:|figure\s*:)[^{}]*\}\}"
 )
@@ -51,11 +51,16 @@ def validate_site() -> list[str]:
 
     posts_data = json.loads((REPO / "blog/posts.json").read_text(encoding="utf-8"))
     for post in posts_data:
-        img = post.get("image")
-        if img and not img.startswith(("http://", "https://")):
-            p = REPO / img.lstrip("/")
-            if not p.is_file():
-                errors.append(f"blog/posts.json ({post.get('id')}) missing image: {img}")
+        imgs = []
+        if post.get("image"):
+            imgs.append(post["image"])
+        if isinstance(post.get("images"), list):
+            imgs.extend(post["images"])
+        for img in imgs:
+            if isinstance(img, str) and img and not img.startswith(("http://", "https://")):
+                p = REPO / img.lstrip("/")
+                if not p.is_file():
+                    errors.append(f"blog/posts.json ({post.get('id')}) missing image: {img}")
 
     # 2. Parse all built HTML pages for IDs, SVG duplicate IDs, links, and unresolved placeholders
     page_ids: dict[str, set[str]] = {}

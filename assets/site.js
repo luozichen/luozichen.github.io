@@ -1938,14 +1938,14 @@
     }
 
     function runPageScripts(doc, targetUrl) {
-        // 1. Blog feed (blog.html)
+        // 1. Feed (feed.html)
         if (document.getElementById('timeline')) {
-            if (typeof window.nbInitBlog === 'function') {
-                window.nbInitBlog();
+            if (typeof window.nbInitFeed === 'function') {
+                window.nbInitFeed();
             } else {
-                var blogTag = doc.querySelector('script[src*="blog.js"]');
-                if (blogTag) {
-                    loadExternalScriptOnce(new URL(blogTag.getAttribute('src'), targetUrl).href, false);
+                var feedTag = doc.querySelector('script[src*="feed.js"]');
+                if (feedTag) {
+                    loadExternalScriptOnce(new URL(feedTag.getAttribute('src'), targetUrl).href, false);
                 }
             }
         }
@@ -2120,7 +2120,7 @@
         page: { en: 'Page', zh: '页面' },
         cshine: { en: 'CSHINE', zh: 'CSHINE' },
         note: { en: 'Note', zh: '笔记' },
-        blog: { en: 'Post', zh: '动态' },
+        feed: { en: 'Feed', zh: '动态' },
         ml: { en: 'ML', zh: '机器学习' },
         running: { en: 'Running', zh: '跑步' }
     };
@@ -2513,7 +2513,7 @@
         ensureModal();
         prevFocus = document.activeElement;
         var zh = isZh();
-        inputEl.placeholder = zh ? '搜索笔记、CSHINE、动态、ML…' : 'Search notes, CSHINE, posts, ML…';
+        inputEl.placeholder = zh ? '搜索笔记、CSHINE、动态、ML…' : 'Search notes, CSHINE, feed, ML…';
         inputEl.value = '';
         void backdrop.offsetWidth;
         backdrop.classList.add('is-open');
@@ -2566,7 +2566,7 @@
     window.addEventListener('nb:navigate', closeSearch);
     window.addEventListener('nb:langchange', function () {
         if (backdrop && backdrop.classList.contains('is-open') && inputEl) {
-            inputEl.placeholder = isZh() ? '搜索笔记、CSHINE、动态、ML…' : 'Search notes, CSHINE, posts, ML…';
+            inputEl.placeholder = isZh() ? '搜索笔记、CSHINE、动态、ML…' : 'Search notes, CSHINE, feed, ML…';
             renderResults(inputEl.value);
         }
     });

@@ -144,13 +144,13 @@ def build_search_index() -> None:
         ),
         _item(
             "page",
-            "blog.html",
-            "blog.zh.html",
-            "Posts",
+            "feed.html",
+            "feed.zh.html",
+            "Feed",
             "动态",
-            "Informal updates from the lab, races, talks, and travel.",
+            "Short updates and moments from the lab, races, talks, and travel.",
             "实验室、比赛、学术报告与旅行的随手记录。",
-            "posts blog microblog updates feed",
+            "feed posts blog microblog updates moments timeline",
         ),
     ]
 
@@ -269,28 +269,31 @@ def build_search_index() -> None:
             )
         )
 
-    # 5. Blog posts
+    # 5. Feed posts
     posts_data = json.loads((REPO / "blog" / "posts.json").read_text(encoding="utf-8"))
     posts_sorted = sorted(posts_data, key=lambda p: str(p.get("date", "")), reverse=True)
     for post in posts_sorted:
         pid = str(post.get("id", "")).strip()
         content: dict[str, Any] = post.get("content") or {}
-        en = _clean_text(str(content.get("en", "")), 220)
-        zh = _clean_text(str(content.get("zh", "")), 220)
+        title_obj: dict[str, Any] = post.get("title") or {}
+        raw_en = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", str(content.get("en", "")))
+        raw_zh = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", str(content.get("zh", "")))
+        en = _clean_text(raw_en, 220)
+        zh = _clean_text(raw_zh, 220)
         date_day = str(post.get("date", ""))[:10]
         cats = post.get("category") or []
         if isinstance(cats, str):
             cats = [cats]
         tags = post.get("tags") or []
         tag_str = " ".join([date_day] + [str(c) for c in cats] + [str(t) for t in tags])
-        te = _clean_text(str(content.get("en", "")), 72) or date_day
-        tz = _clean_text(str(content.get("zh", "")), 44) or te
+        te = _clean_text(str(title_obj.get("en", "")), 72) or _clean_text(raw_en, 72) or date_day
+        tz = _clean_text(str(title_obj.get("zh", "")), 44) or _clean_text(raw_zh, 44) or te
         frag = f"#{pid}" if pid else ""
         items.append(
             _item(
-                "blog",
-                f"blog.html{frag}",
-                f"blog.zh.html{frag}",
+                "feed",
+                f"feed.html{frag}",
+                f"feed.zh.html{frag}",
                 te,
                 tz,
                 en,

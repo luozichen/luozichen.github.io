@@ -11,6 +11,7 @@ from .devserver import watch_and_serve
 from .i18n_mirrors import build_zh_mirrors
 from .pages import (
     build_feed,
+    build_feed_page,
     build_ml,
     build_notebook,
     build_notes,
@@ -31,6 +32,7 @@ def build_all() -> int:
     build_notes()
     build_running()
     build_ml()
+    build_feed_page()
     sync_in_place_partials()
     build_zh_mirrors()
     build_sitemap()

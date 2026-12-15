@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Short updates and moments from Zichen Luo: lab life, races, and travel.">
+    <link rel="canonical" href="https://luozichen.github.io/feed.html">
+    <link rel="alternate" hreflang="en" href="https://luozichen.github.io/feed.html">
+    <link rel="alternate" hreflang="zh" href="https://luozichen.github.io/feed.zh.html">
+    <link rel="alternate" hreflang="x-default" href="https://luozichen.github.io/feed.html">
+    <title>Zichen Luo | Feed</title>
+    <meta property="og:site_name" content="Zichen Luo (罗子辰)">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://luozichen.github.io/feed.html">
+    <meta property="og:title" content="Zichen Luo | Feed">
+    <meta property="og:description" content="Short updates and moments from Zichen Luo: lab life, races, and travel.">
+    <meta property="og:image" content="https://luozichen.github.io/images/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Zichen Luo, Experimental Nuclear Physics, Tsinghua University">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@luozhangzichen">
+    <meta name="twitter:title" content="Zichen Luo | Feed">
+    <meta name="twitter:description" content="Short updates and moments from Zichen Luo: lab life, races, and travel.">
+    <meta name="twitter:image" content="https://luozichen.github.io/images/og-card.png">
+    <link rel="preload" href="blog/posts.json" as="fetch" crossorigin>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="alternate" type="application/rss+xml" title="Zichen Luo | Feed" href="feed.xml">
+    <meta name="theme-color" content="#faf9f5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Zichen Luo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <script>
+        // Apply saved theme and hold untranslated text before first paint if Chinese is active (saved or OS default).
+        (function () {
+            function syncPrePaint() {
+                try {
+                    const t = localStorage.getItem('theme');
+                    if (t) document.documentElement.setAttribute('data-theme', t);
+                    const savedLang = localStorage.getItem('preferred-lang');
+                    const sysLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+                    const wantZh = savedLang === 'zh' || (savedLang !== 'en' && /^zh(?:-|$)/i.test(sysLang));
+                    if (wantZh) {
+                        document.documentElement.setAttribute('data-lang-pending', '');
+                        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
+                    }
+                    var rk = Number(sessionStorage.getItem('nb-rail-keep') || 0);
+                    if (rk && Date.now() - rk < 5000 && matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)').matches) {
+                        document.documentElement.classList.add('nb-rail-open', 'nb-rail-instant');
+                    }
+                } catch (e) { }
+            }
+            syncPrePaint();
+            if (document.prerendering) {
+                document.addEventListener('prerenderingchange', syncPrePaint, { once: true });
+            }
+        })();
+    </script>
+    <script type="speculationrules">
+    {
+      "prerender": [{
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/articles/*" } },
+            { "not": { "selector_matches": "[download], [target='_blank']" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }]
+    }
+    </script>
+    <link rel="stylesheet" href="assets/site.css?v=f4df8a4b">
+    <script src="assets/site.js?v=6f89f933" defer></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      },
+      "integrity": {
+        "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js": "sha384-eCdgjbMm+jekI8fyaeCZ4Pnyg5k4Jn45w2qs3lfnAd5ES5IO4hKOXNisVBTyUzDO",
+        "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/controls/OrbitControls.js": "sha384-aJoe4qqS/DgF2jh9njAuvA6QIveJYoCuYOfYjdFY8P3eawzmc9bEQ40jq2TvOyuP"
+      }
+    }
+    </script>
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        <div class="nb-mob-bar no-print">
+            <button type="button" class="nb-mob-menu" onclick="toggleRail()" data-rail-toggle aria-label="Open navigation" aria-expanded="false">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
+                <span data-en="Menu" data-zh="导航">Menu</span>
+            </button>
+            <div class="nb-mob-util">
+                <button type="button" class="nb-top-btn" data-search-open onclick="openSearch()" aria-label="Search site" title="Search (/)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                </button>
+                <button type="button" class="nb-top-btn" data-lang-toggle onclick="toggleLang()" aria-label="Switch to Chinese" title="Switch to Chinese">
+                    <span class="nb-lang-glyph" data-en="中" data-zh="EN">中</span>
+                </button>
+                <button type="button" class="nb-top-btn" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+                    <svg class="nb-ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7Z"/></svg>
+                    <svg class="nb-ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+                <button type="button" class="nb-top-btn" onclick="toggleFullscreen()" data-fs-toggle aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false">
+                    <svg class="nb-fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+                    <svg class="nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="nb-rail-scrim no-print" onclick="closeRail()" aria-hidden="true"></div>
+        <aside class="nb-bar no-print" id="nb-rail" aria-label="Site navigation">
+            <div class="nb-rail-mob-head">
+                <span class="nb-rail-mob-title" data-en="Navigation" data-zh="导航">Navigation</span>
+                <button type="button" class="nb-rail-mob-close" onclick="closeRail()" aria-label="Close navigation" title="Close navigation">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                </button>
+            </div>
+            <nav>
+                <a class="nb-rail-item" href="index.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6.5h-5V21h-5a1 1 0 0 1-1-1v-9.5z"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Home" data-zh="主页">Home</span>
+                </a>
+                <a class="nb-rail-item" href="research/index.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="24" rx="19" ry="7.8"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(-60 24 24)"/><circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Research" data-zh="科研">Research</span>
+                </a>
+                <a class="nb-rail-item" href="notes.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12 C20 10 12 10 7 12 V37 C12 35 20 35 24 37"/><path d="M24 12 C28 10 36 10 41 12 V37 C36 35 28 35 24 37"/><line x1="24" y1="12" x2="24" y2="37"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Notes" data-zh="笔记">Notes</span>
+                </a>
+                <a class="nb-rail-item" href="running.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="9.5" r="4.2" fill="currentColor" stroke="none"/><path d="M23.9 15.1 Q27.2 14.3 29.1 17.9 L23.2 27.7 Q20.4 28.8 18.8 25.3 Z" fill="currentColor" stroke="none"/><path d="M24.8 16.2 L18.2 17.5 L13.5 22.5" stroke-width="4.2"/><path d="M27.6 17.8 L32.5 21.8 L38 19.8" stroke-width="4.2"/><path d="M22.4 26.8 L30.2 29.2 L33.6 39.2" stroke-width="4.6"/><path d="M19.8 26 L16 33.2 L8.8 35.4" stroke-width="4.6"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Running" data-zh="跑步">Running</span>
+                </a>
+                <a class="nb-rail-item" href="ml.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-opacity="0.65" stroke-width="1.2"><line x1="5" y1="7" x2="12" y2="5"/><line x1="5" y1="7" x2="12" y2="12"/><line x1="5" y1="7" x2="12" y2="19"/><line x1="5" y1="17" x2="12" y2="5"/><line x1="5" y1="17" x2="12" y2="12"/><line x1="5" y1="17" x2="12" y2="19"/><line x1="12" y1="5" x2="19" y2="8"/><line x1="12" y1="5" x2="19" y2="16"/><line x1="12" y1="12" x2="19" y2="8"/><line x1="12" y1="12" x2="19" y2="16"/><line x1="12" y1="19" x2="19" y2="8"/><line x1="12" y1="19" x2="19" y2="16"/></g><circle cx="5" cy="7" r="1.8" fill="rgb(var(--bg))"/><circle cx="5" cy="17" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="5" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="12" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="19" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="8" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="16" r="1.8" fill="rgb(var(--bg))"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="ML" data-zh="机器学习">ML</span>
+                </a>
+                <a class="nb-rail-item" href="feed.html" aria-current="page">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 11 L37 21 L32 26 L22 16 Z"/><path d="M22 16 L14 22 L11 37 L26 34 L32 26"/><line x1="11" y1="37" x2="20.6" y2="27.4"/><circle cx="22" cy="26" r="2.2"/><line x1="10" y1="41" x2="38" y2="41"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Feed" data-zh="动态">Feed</span>
+                </a>
+            </nav>
+            <div class="util">
+                <div class="nb-rail-group">
+                    <button type="button" class="nb-rail-item is-sm" data-email-copy aria-label="Copy email" title="Copy email">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+                        <span class="nb-rail-lbl" data-email-label data-en="Email" data-zh="邮箱">Email</span>
+                    </button>
+                    <a class="nb-rail-item is-sm" href="https://github.com/luozichen" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+                        <span class="nb-rail-lbl">GitHub</span>
+                    </a>
+                    <a class="nb-rail-item is-sm" href="https://x.com/luozhangzichen" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+                        <span class="nb-rail-lbl">X</span>
+                    </a>
+                    <a class="nb-rail-item is-sm" href="https://www.xiaohongshu.com/user/profile/68308c8e000000000a03c72a" target="_blank" rel="noopener" aria-label="小红书" title="小红书">
+                        <span class="nb-rail-slot"><span class="nb-rail-badge" aria-hidden="true">红</span></span>
+                        <span class="nb-rail-lbl nb-rail-lbl-cjk">小红书</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+        <div class="nb-top-controls no-print" aria-label="Display controls">
+            <button type="button" class="nb-top-btn" data-search-open onclick="openSearch()" aria-label="Search site" title="Search (Cmd/Ctrl+K)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            </button>
+            <button type="button" class="nb-top-btn" data-lang-toggle onclick="toggleLang()" aria-label="Switch to Chinese" title="Switch to Chinese">
+                <span class="nb-lang-glyph" data-en="中" data-zh="EN">中</span>
+            </button>
+            <button id="theme-toggle" type="button" class="nb-top-btn" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+                <svg class="nb-ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7Z"/></svg>
+                <svg class="nb-ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </button>
+            <button type="button" class="nb-top-btn" onclick="toggleFullscreen()" data-fs-toggle aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false">
+                <svg class="nb-fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+                <svg class="nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+            </button>
+        </div>
+        <!-- Presenter mode temporarily disabled:
+        <div class="nb-fs-pill no-print" aria-label="Presentation controls">
+            <button type="button" class="nb-fs-pill-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">中文</button>
+            <button type="button" class="nb-fs-pill-btn" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+            <button type="button" class="nb-fs-pill-btn" onclick="togglePresenter()" data-present-toggle aria-label="Exit presenter mode" title="Exit presenter mode" aria-pressed="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+            </button>
+        </div>
+        -->
+
+        <main class="flex-1 pt-10 pb-12">
+
+            <!-- Masthead -->
+            <div class="max-w-[50rem]">
+                <div class="nb-eyebrow" data-en="Feed" data-zh="动态">Feed</div>
+                <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
+                    data-en="Updates &amp; moments" data-zh="动态与记录">Updates &amp; moments</h1>
+                <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
+                   data-en="Short updates from the lab, races, and trips, kept in reverse chronological order."
+                   data-zh="实验室、比赛与旅途里的零散记录，按时间倒序整理。">
+                    Short updates from the lab, races, and trips, kept in reverse chronological order.
+                </p>
+            </div>
+
+            <!-- Category Filters -->
+            <section class="mt-8 flex flex-wrap items-center gap-2" id="filters-container" aria-label="Filter feed by category">
+                <button type="button" onclick="filterPosts('All')" id="filter-all" class="nb-filter is-on" aria-pressed="true"><span data-en="All" data-zh="全部">All</span><span class="nb-filter-n" data-filter-count="All">35</span></button>
+                <button type="button" onclick="filterPosts('Physics')" id="filter-physics" class="nb-filter" aria-pressed="false"><span data-en="Physics" data-zh="物理">Physics</span><span class="nb-filter-n" data-filter-count="Physics">20</span></button>
+                <button type="button" onclick="filterPosts('Machine Learning')" id="filter-ml" class="nb-filter" aria-pressed="false"><span data-en="ML &amp; AI" data-zh="机器学习">ML &amp; AI</span><span class="nb-filter-n" data-filter-count="Machine Learning">2</span></button>
+                <button type="button" onclick="filterPosts('Running')" id="filter-running" class="nb-filter" aria-pressed="false"><span data-en="Running" data-zh="跑步">Running</span><span class="nb-filter-n" data-filter-count="Running">13</span></button>
+                <button type="button" onclick="filterPosts('Theory')" id="filter-theory" class="nb-filter" aria-pressed="false"><span data-en="Theory" data-zh="理论">Theory</span><span class="nb-filter-n" data-filter-count="Theory">8</span></button>
+            </section>
+            <div id="active-tag-bar" class="hidden mt-3 flex items-center gap-2 text-[12.5px] font-mono text-muted"></div>
+
+            <!-- Timeline Feed (pre-rendered at build time, hydrated by assets/feed.js) -->
+            <div class="mt-8 max-w-[52rem] nb-feed" id="timeline">
+                <section class="nb-year-group" data-year="2026">
+                    <h2 class="nb-year-head"><span>2026</span><span class="nb-year-count" data-en="8 posts" data-zh="8 条">8 posts</span></h2>
+                    <div class="nb-year-list">
+                        <article id="post-26" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-26" class="nb-permalink" title="Copy link to post" data-en="Jun 27, 2026 · 10:00 CST" data-zh="2026年6月27日 10:00 CST">Jun 27, 2026 · 10:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University, Beijing" data-zh="· 北京，清华大学">· Tsinghua University, Beijing</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Today I graduated</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天我毕业了</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('Graduation')">#Graduation</button><button type="button" class="nb-tag" onclick="filterByTag('Tsinghua')">#Tsinghua</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-25" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-25" class="nb-permalink" title="Copy link to post" data-en="May 28, 2026 · 18:45 CST" data-zh="2026年5月28日 18:45 CST">May 28, 2026 · 18:45 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University, Beijing" data-zh="· 北京，清华大学">· Tsinghua University, Beijing</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Finalizing the drafts of my bachelor&#x27;s thesis today. Correcting formatting issues here and there, and also started preparing for the defense.</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天在整理本科毕业论文的定稿，到处改了些格式问题，也开始准备答辩了。</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('NuclearPhysics')">#NuclearPhysics</button><button type="button" class="nb-tag" onclick="filterByTag('Tsinghua')">#Tsinghua</button><button type="button" class="nb-tag" onclick="filterByTag('Thesis')">#Thesis</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-22" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-22" class="nb-permalink" title="Copy link to post" data-en="Apr 16, 2026 · 15:30 CST" data-zh="2026年4月16日 15:30 CST">Apr 16, 2026 · 15:30 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University" data-zh="· 清华大学">· Tsinghua University</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Today I met Barry Barish (Nobel laureate, who spearheaded the LIGO project) in the physics department building. He gave a talk about gravitational wave detection, and after the lecture I came down to ask questions. My supervisor took this photo.</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天在物理系楼见到了巴里·巴里什（Barry Barish，诺贝尔奖得主，LIGO 项目的带头人）。他做了一场关于引力波探测的报告，讲座结束后我走下去问了些问题。这张照片是导师帮忙拍的。</p>
+                            <div class="nb-post-media"><button type="button" class="nb-post-img-btn" onclick="openImageModal('images/barry.webp', this)" aria-label="Zoom image"><img src="images/barry.webp" alt="Post attachment" loading="lazy"></button></div>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('Astrophysics')">#Astrophysics</button><button type="button" class="nb-tag" onclick="filterByTag('NobelLaureate')">#NobelLaureate</button><button type="button" class="nb-tag" onclick="filterByTag('Tsinghua')">#Tsinghua</button><button type="button" class="nb-tag" onclick="filterByTag('LIGO')">#LIGO</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-21" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-21" class="nb-permalink" title="Copy link to post" data-en="Apr 14, 2026 · 18:00 CST" data-zh="2026年4月14日 18:00 CST">Apr 14, 2026 · 18:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua Gym" data-zh="· 清华健身房">· Tsinghua Gym</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-running" data-en="Running" data-zh="跑步">Running</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">I often see Wang Wenjie around campus, jogging or in the gym. Today, I decided to ask for a photo with him along with some of my friends from the running team. Our running team has always admired Wang Wenjie. Hoping he breaks more records soon!</p>
+                            <p class="nb-post-body" data-lang-block="zh">经常在校园里看到王文杰，不是在慢跑就是在健身房。今天和跑队的几个朋友一起找他合了张影。我们跑队一直很佩服王文杰，希望他早日打破更多纪录！</p>
+                            <div class="nb-post-media"><button type="button" class="nb-post-img-btn" onclick="openImageModal('images/wangwenjie.webp', this)" aria-label="Zoom image"><img src="images/wangwenjie.webp" alt="Post attachment" loading="lazy"></button></div>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('RunningAssociation')">#RunningAssociation</button><button type="button" class="nb-tag" onclick="filterByTag('TsinghuaGym')">#TsinghuaGym</button><button type="button" class="nb-tag" onclick="filterByTag('WangWenjie')">#WangWenjie</button><button type="button" class="nb-tag" onclick="filterByTag('Inspiration')">#Inspiration</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-20" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-20" class="nb-permalink" title="Copy link to post" data-en="Apr 11, 2026 · 11:30 CST" data-zh="2026年4月11日 11:30 CST">Apr 11, 2026 · 11:30 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University, Beijing" data-zh="· 北京，清华大学">· Tsinghua University, Beijing</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-running" data-en="Running" data-zh="跑步">Running</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Incredibly proud to finish in 4th place at the 2026 Tsinghua Campus Marathon today! I struggled with severe side stitches during the middle stages of the race and couldn&#x27;t hit my target pace, but fought hard until the end to secure 4th. Standing on the podium next to these phenomenal runners is a moment I&#x27;ll never forget. Tsinghua&#x27;s running community is unmatched!</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天在2026年清华校园马拉松中获得第四名，感到无比自豪！比赛中程遭遇了严重的岔气，未能跑到预期配速，但最终还是咬牙坚持拼下了第四。站在领奖台上，与这些优秀的跑友们并肩，是我难以忘怀的时刻。清华的爱跑氛围真是太棒了！</p>
+                            <div class="nb-post-media"><button type="button" class="nb-post-img-btn" onclick="openImageModal('images/podium.webp', this)" aria-label="Zoom image"><img src="images/podium.webp" alt="Post attachment" loading="lazy"></button></div>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('Marathon')">#Marathon</button><button type="button" class="nb-tag" onclick="filterByTag('Podium')">#Podium</button><button type="button" class="nb-tag" onclick="filterByTag('TsinghuaRunners')">#TsinghuaRunners</button><button type="button" class="nb-tag" onclick="filterByTag('10K')">#10K</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-neonbench-intro-2026" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-neonbench-intro-2026" class="nb-permalink" title="Copy link to post" data-en="Feb 24, 2026 · 22:00 CST" data-zh="2026年2月24日 22:00 CST">Feb 24, 2026 · 22:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University, Beijing" data-zh="· 北京，清华大学">· Tsinghua University, Beijing</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-ml" data-en="ML &amp; AI" data-zh="机器学习">ML &amp; AI</span><span class="nb-badge is-theory" data-en="Theory" data-zh="理论">Theory</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Introducing NeonBench, my new playground for LLM architecture and intent-state analysis! What started as a pivot when my lab detectors broke down has evolved into a fully fledged benchmarking project. I&#x27;m building it to study representations in tight parameter environments. Excited to share the initial code repository today!</p>
+                            <p class="nb-post-body" data-lang-block="zh">正式介绍 NeonBench——我研究大语言模型架构与意图状态分析的全新游乐场！这原本是实验室探测器故障后的无奈转型，如今已演变成一个初具规模的基准测试项目。我构建它的目的是在受限的参数环境下探索表征特性。非常高兴今天能开源最初的代码仓库！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('NeonBench')">#NeonBench</button><button type="button" class="nb-tag" onclick="filterByTag('LLM')">#LLM</button><button type="button" class="nb-tag" onclick="filterByTag('DeepLearning')">#DeepLearning</button><button type="button" class="nb-tag" onclick="filterByTag('Beijing')">#Beijing</button><button type="button" class="nb-tag" onclick="filterByTag('OpenSource')">#OpenSource</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-detector-breakdown-2026" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-detector-breakdown-2026" class="nb-permalink" title="Copy link to post" data-en="Feb 10, 2026 · 19:00 CST" data-zh="2026年2月10日 19:00 CST">Feb 10, 2026 · 19:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University, Beijing" data-zh="· 北京，清华大学">· Tsinghua University, Beijing</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span><span class="nb-badge is-ml" data-en="ML &amp; AI" data-zh="机器学习">ML &amp; AI</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">A bit of a setback in the lab today: one of the key detectors broke down, and to make matters worse, I cannot fix it myself. The PCB manufacturer is currently closed to celebrate the Chinese New Year, so replacements will have to wait. I decided to pivot and do some other work in the meantime, particularly AI and machine learning, which has fascinated me for a long time!</p>
+                            <p class="nb-post-body" data-lang-block="zh">实验室里遇到了一点小挫折——其中一台关键的探测器故障罢工了，更糟糕的是我自己无法修复。PCB板制造商目前因放假庆祝春节而歇业，因此只能等待年后返工。我决定趁这段时间做点别的事，比如我一直非常感兴趣的人工智能与机器学习研究！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('PhysicsLab')">#PhysicsLab</button><button type="button" class="nb-tag" onclick="filterByTag('Setback')">#Setback</button><button type="button" class="nb-tag" onclick="filterByTag('Pivoting')">#Pivoting</button><button type="button" class="nb-tag" onclick="filterByTag('ChineseNewYear')">#ChineseNewYear</button><button type="button" class="nb-tag" onclick="filterByTag('MachineLearning')">#MachineLearning</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-thesis-detectors-2026" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-thesis-detectors-2026" class="nb-permalink" title="Copy link to post" data-en="Feb 3, 2026 · 18:00 CST" data-zh="2026年2月3日 18:00 CST">Feb 3, 2026 · 18:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University, Beijing" data-zh="· 北京，清华大学">· Tsinghua University, Beijing</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Decided to stay in Beijing for the winter break to focus on my undergraduate thesis. Looking forward to a highly productive winter break! I have just designed and fully assembled 4 physics detectors in the lab, and will be doing experiments soon. Exciting times ahead!</p>
+                            <p class="nb-post-body" data-lang-block="zh">决定今年寒假留京全力撰写毕业论文。期待度过一个高产的冬日！刚刚在实验室完成设计并完整组装了4台物理探测器，接下来就要开始进行实验测试了。动力满满！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('Thesis')">#Thesis</button><button type="button" class="nb-tag" onclick="filterByTag('PhysicsLab')">#PhysicsLab</button><button type="button" class="nb-tag" onclick="filterByTag('Detectors')">#Detectors</button><button type="button" class="nb-tag" onclick="filterByTag('WinterBreak')">#WinterBreak</button><button type="button" class="nb-tag" onclick="filterByTag('Tsinghua')">#Tsinghua</button></div>
+                            </footer>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="nb-year-group" data-year="2025">
+                    <h2 class="nb-year-head"><span>2025</span><span class="nb-year-count" data-en="16 posts" data-zh="16 条">16 posts</span></h2>
+                    <div class="nb-year-list">
+                        <article id="post-8" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-8" class="nb-permalink" title="Copy link to post" data-en="Nov 30, 2025 · 17:00 CST" data-zh="2025年11月30日 17:00 CST">Nov 30, 2025 · 17:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University, Beijing" data-zh="· 北京，清华大学">· Tsinghua University, Beijing</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-running" data-en="Running" data-zh="跑步">Running</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Completed the 2025 Tsinghua Winter Minimarathon (5k) today! Extremely excited to finish in 5th place overall. All those cold winter training sessions are paying off, and my pacing felt strong from start to finish, and the kick at the end was solid. Sub-17:30 target is drawing closer!</p>
+                            <p class="nb-post-body" data-lang-block="zh">顺利完成了2025年清华大学冬季迷你马拉松（5公里组别）比赛！非常高兴能获得总名次第5名。冬训的汗水没有白流——从起跑至终点步频与呼吸都极其稳定，最后的冲刺也非常有力。离5公里突破17分30秒的目标越来越近了！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('Minimarathon')">#Minimarathon</button><button type="button" class="nb-tag" onclick="filterByTag('5K')">#5K</button><button type="button" class="nb-tag" onclick="filterByTag('TsinghuaRunners')">#TsinghuaRunners</button><button type="button" class="nb-tag" onclick="filterByTag('Achievement')">#Achievement</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-changsha-2025" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-changsha-2025" class="nb-permalink" title="Copy link to post" data-en="Oct 26, 2025 · 16:00 CST" data-zh="2025年10月26日 16:00 CST">Oct 26, 2025 · 16:00 CST</a> <span class="nb-post-loc" data-en="· Changsha, Hunan" data-zh="· 湖南，长沙">· Changsha, Hunan</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-running" data-en="Running" data-zh="跑步">Running</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Completed the 2025 Changsha Half Marathon today, my debut HM! Thrilled to cross the finish line in an official time of 1:27:04. The atmosphere along the Xiang River was absolutely electric, and my pacing felt incredibly locked in from start to finish. Breaking 1:30 in my very first half marathon is a huge boost for my training!</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天顺利完成了2025年长沙半程马拉松——我的半马首秀！以1:27:04的官方成绩越过终点线，感到无比兴奋。湘江两岸的赛事氛围极其热烈，我的配速从头到尾都非常稳定。首马便成功突破1小时30分大关，为我的系统训练注入了强劲动力！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('ChangshaMarathon')">#ChangshaMarathon</button><button type="button" class="nb-tag" onclick="filterByTag('HalfMarathon')">#HalfMarathon</button><button type="button" class="nb-tag" onclick="filterByTag('Debut')">#Debut</button><button type="button" class="nb-tag" onclick="filterByTag('PersonalBest')">#PersonalBest</button><button type="button" class="nb-tag" onclick="filterByTag('RunningAssociation')">#RunningAssociation</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-19" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-19" class="nb-permalink" title="Copy link to post" data-en="Oct 1, 2025 · 08:30 CST" data-zh="2025年10月1日 08:30 CST">Oct 1, 2025 · 08:30 CST</a> <span class="nb-post-loc" data-en="· Zijing Playground, Tsinghua" data-zh="· 清华紫荆操场">· Zijing Playground, Tsinghua</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-running" data-en="Running" data-zh="跑步">Running</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Celebrating the 76th National Day today by running 76 laps around the Zijing Playground track with the Tsinghua Running Association! It was a fantastic test of mental grit and consistent pacing. Happy National Day!</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天为庆祝国庆76周年，与清华长跑协会的跑友们一起在紫荆操场刷了76圈（30.4公里）！这是一次对耐力和意志力的极佳锤炼。祝祖国生日快乐！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('NationalDay')">#NationalDay</button><button type="button" class="nb-tag" onclick="filterByTag('76Laps')">#76Laps</button><button type="button" class="nb-tag" onclick="filterByTag('ZijingPlayground')">#ZijingPlayground</button><button type="button" class="nb-tag" onclick="filterByTag('Endurance')">#Endurance</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-18" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-18" class="nb-permalink" title="Copy link to post" data-en="Aug 29, 2025 · 15:00 JST" data-zh="2025年8月29日 15:00 JST">Aug 29, 2025 · 15:00 JST</a> <span class="nb-post-loc" data-en="· Haneda Airport, Tokyo" data-zh="· 东京羽田机场">· Haneda Airport, Tokyo</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Final day in Japan. Leaving Saitama Wakoshi and heading back to Tokyo Haneda Airport today. This world-class research immersion has been an absolutely wonderful experience. Grateful for all the brilliant minds I met, the physics discussions, and the hospitality. Heading home with fresh motivation!</p>
+                            <p class="nb-post-body" data-lang-block="zh">日本之行的最后一天。今天离开和光市前往东京羽田机场登机。这次世界一流的研究体验非常美妙。十分感激在这里遇到的各位优秀学者、精彩的物理讨论以及热情的招待。带着满满的动力启程回国！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('JapanTrip')">#JapanTrip</button><button type="button" class="nb-tag" onclick="filterByTag('Farewell')">#Farewell</button><button type="button" class="nb-tag" onclick="filterByTag('Wakoshi')">#Wakoshi</button><button type="button" class="nb-tag" onclick="filterByTag('Memory')">#Memory</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-17" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-17" class="nb-permalink" title="Copy link to post" data-en="Aug 28, 2025 · 17:00 JST" data-zh="2025年8月28日 17:00 JST">Aug 28, 2025 · 17:00 JST</a> <span class="nb-post-loc" data-en="· RIKEN, Saitama, Japan" data-zh="· 日本理化学研究所">· RIKEN, Saitama, Japan</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Unbelievable news today: I received the Outstanding Poster Award at the conference! Truly humbled and thrilled to have my work on deuteron polarimeter simulations recognized among so many exceptional presentations. This wraps up an unforgettable trip to RIKEN.</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天收到了令人难以置信的好消息——我获得了本次研讨会的优秀海报奖（Outstanding Poster Award）！在众多杰出的展示报告中，我关于极化氘核偏振仪模拟的研究工作能获得认可，深感荣幸和激动。这为我难忘的理化所之行画上了完美的句号。</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('OutstandingPoster')">#OutstandingPoster</button><button type="button" class="nb-tag" onclick="filterByTag('Award')">#Award</button><button type="button" class="nb-tag" onclick="filterByTag('RIKEN')">#RIKEN</button><button type="button" class="nb-tag" onclick="filterByTag('Achievement')">#Achievement</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-16" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-16" class="nb-permalink" title="Copy link to post" data-en="Aug 27, 2025 · 17:30 JST" data-zh="2025年8月27日 17:30 JST">Aug 27, 2025 · 17:30 JST</a> <span class="nb-post-loc" data-en="· RIKEN, Saitama, Japan" data-zh="· 日本理化学研究所">· RIKEN, Saitama, Japan</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Gave my conference poster presentation today! There were over 15 poster presentations, and the discussions with doctoral researchers and staff scientists were incredibly engaging and rigorous. Also, celebrating my 18th birthday today in Saitama. Could not have asked for a better way to turn 18!</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天完成了我的会议海报展示！现场有超过15个海报展位，与各位博士后及研究员的学术讨论既严谨又极具启发性。另外，今天也是我在和光市度过的18岁生日——没有什么能比用一次学术报告来迎接成年礼更棒的了！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('RIKEN')">#RIKEN</button><button type="button" class="nb-tag" onclick="filterByTag('PosterPresentation')">#PosterPresentation</button><button type="button" class="nb-tag" onclick="filterByTag('18thBirthday')">#18thBirthday</button><button type="button" class="nb-tag" onclick="filterByTag('Conference')">#Conference</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-15" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-15" class="nb-permalink" title="Copy link to post" data-en="Aug 23, 2025 · 18:00 JST" data-zh="2025年8月23日 18:00 JST">Aug 23, 2025 · 18:00 JST</a> <span class="nb-post-loc" data-en="· RIKEN, Saitama" data-zh="· 日本和光，理化学研究所">· RIKEN, Saitama</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">First official day at the RIKEN campus. There are a lot of brilliant doctoral and post-graduate researchers here, and I&#x27;m one of the only two undergraduate attendees. The welcome ceremony was incredibly warm, the lab tours were fascinating, and the local sushi tonight was absolutely delicious!</p>
+                            <p class="nb-post-body" data-lang-block="zh">在理化学研究所（RIKEN）的第一天。这里汇聚了众多杰出的博士和研究生研究员，而我是仅有的两名本科生参会者之一。欢迎仪式非常温馨，实验室参观令人大开眼界，今晚的当地寿司也无比美味！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('RIKEN')">#RIKEN</button><button type="button" class="nb-tag" onclick="filterByTag('PhysicsCamp')">#PhysicsCamp</button><button type="button" class="nb-tag" onclick="filterByTag('AcademicExchange')">#AcademicExchange</button><button type="button" class="nb-tag" onclick="filterByTag('Sushi')">#Sushi</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-14" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-14" class="nb-permalink" title="Copy link to post" data-en="Aug 22, 2025 · 17:30 JST" data-zh="2025年8月22日 17:30 JST">Aug 22, 2025 · 17:30 JST</a> <span class="nb-post-loc" data-en="· Haneda Airport, Tokyo" data-zh="· 东京羽田机场">· Haneda Airport, Tokyo</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Just arrived in Japan, landing at Tokyo Haneda Airport! Settling into Saitama Wakoshi now for my 7-day academic exchange trip. Exploring the neighborhood tonight before heading to the RIKEN campus tomorrow morning. Looking forward to an intense week of physics!</p>
+                            <p class="nb-post-body" data-lang-block="zh">刚刚顺利降落日本东京羽田机场！已抵达埼玉县和光市安顿下来，开启为期7天的学术交流之旅。今晚在周边转了转，明天一早将前往理化学研究所（RIKEN）园区。期待充满挑战的物理学术周！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('JapanTrip')">#JapanTrip</button><button type="button" class="nb-tag" onclick="filterByTag('TravelLog')">#TravelLog</button><button type="button" class="nb-tag" onclick="filterByTag('Wakoshi')">#Wakoshi</button><button type="button" class="nb-tag" onclick="filterByTag('PhysicsVisit')">#PhysicsVisit</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-13" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-13" class="nb-permalink" title="Copy link to post" data-en="Aug 5, 2025 · 16:00 CST" data-zh="2025年8月5日 16:00 CST">Aug 5, 2025 · 16:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University" data-zh="· 清华大学">· Tsinghua University</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Finished finalising my research poster layout today and just got it printed out! It&#x27;s going to be a very busy next few weeks preparing for the presentation, rehearsing the talk, and packing. Looking forward immensely to the upcoming trip to Japan and exchanging ideas with researchers at RIKEN!</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天终于完成了学术海报的设计并打印了出来！接下来的几周将非常忙碌：打磨演讲稿、反复模拟宣讲并打包行李。非常期待即将到来的日本之行，以及在理化学研究所（RIKEN）与各位学者交流讨论！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('PosterPrinting')">#PosterPrinting</button><button type="button" class="nb-tag" onclick="filterByTag('RIKENConference')">#RIKENConference</button><button type="button" class="nb-tag" onclick="filterByTag('Preparation')">#Preparation</button><button type="button" class="nb-tag" onclick="filterByTag('AcademicLog')">#AcademicLog</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-12" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-12" class="nb-permalink" title="Copy link to post" data-en="Aug 1, 2025 · 14:00 CST" data-zh="2025年8月1日 14:00 CST">Aug 1, 2025 · 14:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University" data-zh="· 清华大学">· Tsinghua University</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-theory" data-en="Theory" data-zh="理论">Theory</span><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Just completed a detailed derivation of the canonical quantization of a complex scalar Klein-Gordon field. From the global U(1) Noether symmetry, we show the emergence of conserved charges representing particles and antiparticles, and extend the model to SU(2) and SU(N) non-abelian internal symmetries. The monograph is live in the Notes section.</p>
+                            <p class="nb-post-body" data-lang-block="zh">刚刚完成了复标量克莱因-戈尔登场正则量子化的详细推导。通过全局 U(1) 诺特对称性，推导出粒子与反粒子守恒电荷的产生，并将该模型进一步拓展到了 SU(2) 与 SU(N) 非阿贝尔内部对称性。专论已在Notes页面上线。</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('QFT')">#QFT</button><button type="button" class="nb-tag" onclick="filterByTag('Symmetry')">#Symmetry</button><button type="button" class="nb-tag" onclick="filterByTag('PhysicsNotes')">#PhysicsNotes</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-11" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-11" class="nb-permalink" title="Copy link to post" data-en="Jul 18, 2025 · 15:45 CST" data-zh="2025年7月18日 15:45 CST">Jul 18, 2025 · 15:45 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University, Beijing" data-zh="· 北京，清华大学">· Tsinghua University, Beijing</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-theory" data-en="Theory" data-zh="理论">Theory</span><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Just uploaded my final report on Polarised Deuteron Breakup! I was introduced to this project by my seniors a while ago and wrote this report as a submission for my undergraduate research training course. Also, incredibly excited that my supervisor has given me an opportunity to visit Japan for a conference later this summer to present a poster on this work. Preparing for Saitama Wakoshi!</p>
+                            <p class="nb-post-body" data-lang-block="zh">刚刚上传了我关于极化氘核解体的结题报告！前阵子在学长学姐的介绍下接触了这个课题，并作为本科生学术研究训练课的结项报告撰写了这篇笔记。非常兴奋的是，导师还给了我今年夏天去日本参加学术会议并进行海报展示的机会。开始为和光市学术研讨会做准备！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('NuclearPhysics')">#NuclearPhysics</button><button type="button" class="nb-tag" onclick="filterByTag('UndergradResearch')">#UndergradResearch</button><button type="button" class="nb-tag" onclick="filterByTag('JapanConference')">#JapanConference</button><button type="button" class="nb-tag" onclick="filterByTag('AcademicLog')">#AcademicLog</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-10" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-10" class="nb-permalink" title="Copy link to post" data-en="Jul 15, 2025 · 11:20 CST" data-zh="2025年7月15日 11:20 CST">Jul 15, 2025 · 11:20 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University" data-zh="· 清华大学">· Tsinghua University</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-theory" data-en="Theory" data-zh="理论">Theory</span><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Completed a short monograph deriving classical electrodynamics directly from the relativistic action principle. It covers Lagrangian densities, variational derivations of Maxwell&#x27;s equations in vacuum, gauge symmetries, and Noether conservation currents for energy-momentum. Read it on the Notes page!</p>
+                            <p class="nb-post-body" data-lang-block="zh">完成了一篇从相对论性作用量原理直接推导经典电动力学方程的微专题笔记。内容涵盖拉格朗日密度、真空麦克斯韦方程组的变分推导、规范对称性以及通过诺特定理导出的电磁能量动量守恒流。已在笔记页面更新！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('Electrodynamics')">#Electrodynamics</button><button type="button" class="nb-tag" onclick="filterByTag('ActionPrinciple')">#ActionPrinciple</button><button type="button" class="nb-tag" onclick="filterByTag('NoetherTheorem')">#NoetherTheorem</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-9" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-9" class="nb-permalink" title="Copy link to post" data-en="Apr 26, 2025 · 08:30 CST" data-zh="2025年4月26日 08:30 CST">Apr 26, 2025 · 08:30 CST</a> <span class="nb-post-loc" data-en="· West Playground, Tsinghua" data-zh="· 清华西大操场">· West Playground, Tsinghua</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-running" data-en="Running" data-zh="跑步">Running</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Participated in the Tsinghua 114th Anniversary campus run today! The goal of the event was to run 114 laps around the historic West Stadium track. Managed to complete as many laps as I could, though I had to take a few hydration breaks in between. The atmosphere was incredibly festive!</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天参加了清华大学114周年校庆纪念长跑活动！活动的目标是在历史悠久的西大操场上跑完114圈。在不断的坚持中完成了目标，中间停下来补水了几次。全校同庆的氛围真的太赞了！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('TsinghuaAnniversary')">#TsinghuaAnniversary</button><button type="button" class="nb-tag" onclick="filterByTag('114Laps')">#114Laps</button><button type="button" class="nb-tag" onclick="filterByTag('WestPlayground')">#WestPlayground</button><button type="button" class="nb-tag" onclick="filterByTag('RunningAssociation')">#RunningAssociation</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-6" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-6" class="nb-permalink" title="Copy link to post" data-en="Apr 20, 2025 · 16:00 CST" data-zh="2025年4月20日 16:00 CST">Apr 20, 2025 · 16:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University, Beijing" data-zh="· 北京，清华大学">· Tsinghua University, Beijing</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-running" data-en="Running" data-zh="跑步">Running</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Completed the 2025 Tsinghua Campus Marathon (10k) this morning! Finished in 9th place overall with strong pacing throughout the road course. Breaking into the top 10 at Tsinghua&#x27;s premier running event is a huge milestone for my training logs. Onwards and upwards!</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天早晨完成了2025年清华校园马拉松（10公里）比赛！在起伏的校内公路上保持了强有力的配速，最终获得总名次第9名。能在清华顶级的校园跑步赛事中闯入前十，是我训练生涯中的一个重要里程碑。继续加油！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('Marathon')">#Marathon</button><button type="button" class="nb-tag" onclick="filterByTag('10K')">#10K</button><button type="button" class="nb-tag" onclick="filterByTag('TsinghuaRunners')">#TsinghuaRunners</button><button type="button" class="nb-tag" onclick="filterByTag('Top10')">#Top10</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-7" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-7" class="nb-permalink" title="Copy link to post" data-en="Apr 12, 2025 · 16:00 CST" data-zh="2025年4月12日 16:00 CST">Apr 12, 2025 · 16:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University" data-zh="· 清华大学">· Tsinghua University</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-theory" data-en="Theory" data-zh="理论">Theory</span><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Submitted my review paper on Neutrino Mass and Flavor Oscillations today. It reviews the experimental evidence from solar and atmospheric anomalies (like Super-Kamiokande), electroweak symmetry breaking in the Standard Model, Majorana vs Dirac mass formulations, and the seesaw mechanism. Uploaded to the Notes section.</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天提交了关于中微子质量与风味振荡的文献综述论文。文中系统梳理了太阳与大气中微子异常的实验证据（如Super-Kamiokande）、标准模型中的电弱对称性破缺、狄拉克与马约拉纳质量形式，以及跷跷板机制。已同步至笔记（Notes）栏目。</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('ParticlePhysics')">#ParticlePhysics</button><button type="button" class="nb-tag" onclick="filterByTag('StandardModel')">#StandardModel</button><button type="button" class="nb-tag" onclick="filterByTag('Neutrinos')">#Neutrinos</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-5" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-5" class="nb-permalink" title="Copy link to post" data-en="Mar 4, 2025 · 09:15 CST" data-zh="2025年3月4日 09:15 CST">Mar 4, 2025 · 09:15 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University" data-zh="· 清华大学">· Tsinghua University</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-theory" data-en="Theory" data-zh="理论">Theory</span><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Just finished deriving the statistical mechanics of a quantum harmonic oscillator ensemble across energy, position, and momentum representations. Showing that the partition function is invariant under basis transformations while the density matrix transforms accordingly is a beautiful mathematical exercise. Available under the Notes section!</p>
+                            <p class="nb-post-body" data-lang-block="zh">刚刚完成了量子谐振子系综在能量、坐标和动量表征下的配分函数与物理特性详细推导。证明配分函数在表象变换下保持不变、而密度矩阵作相应变换是一个非常优美的数学练习。欢迎在笔记页面查阅！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('StatisticalMechanics')">#StatisticalMechanics</button><button type="button" class="nb-tag" onclick="filterByTag('QuantumEnsemble')">#QuantumEnsemble</button><button type="button" class="nb-tag" onclick="filterByTag('PhysicsNotes')">#PhysicsNotes</button></div>
+                            </footer>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="nb-year-group" data-year="2024">
+                    <h2 class="nb-year-head"><span>2024</span><span class="nb-year-count" data-en="9 posts" data-zh="9 条">9 posts</span></h2>
+                    <div class="nb-year-list">
+                        <article id="post-4" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-4" class="nb-permalink" title="Copy link to post" data-en="Dec 25, 2024 · 16:00 CST" data-zh="2024年12月25日 16:00 CST">Dec 25, 2024 · 16:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University" data-zh="· 清华大学">· Tsinghua University</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-running" data-en="Running" data-zh="跑步">Running</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Best Christmas gift ever! Officially entered the Tsinghua Middle- and Long-Distance Athletics Team (Team Two) today after meeting three strict B-standards. My recorded test times: 5k in 18:24, 3k in 10:41, and 1.5k in 4:50. Thrilled to start training rigorously with some of the best runners on campus!</p>
+                            <p class="nb-post-body" data-lang-block="zh">最棒的圣诞礼物！在成功达到三个严格的“二队B标”后，我今天正式加入了清华大学中长跑二队！我的考核成绩为：5公里 18:24，3公里 10:41，1.5公里 4:50。非常兴奋能与学校里最优秀的一群跑友们开启系统化、高强度的合练！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('MiddleAndLongDistance')">#MiddleAndLongDistance</button><button type="button" class="nb-tag" onclick="filterByTag('SecondTeam')">#SecondTeam</button><button type="button" class="nb-tag" onclick="filterByTag('Milestone')">#Milestone</button><button type="button" class="nb-tag" onclick="filterByTag('Athletics')">#Athletics</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-minimarathon-2024" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-minimarathon-2024" class="nb-permalink" title="Copy link to post" data-en="Dec 1, 2024 · 17:00 CST" data-zh="2024年12月1日 17:00 CST">Dec 1, 2024 · 17:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University, Beijing" data-zh="· 北京，清华大学">· Tsinghua University, Beijing</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-running" data-en="Running" data-zh="跑步">Running</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Completed the 2024 Tsinghua Winter Minimarathon (5k) today! Super excited to finish in 23rd place overall. My endurance is improving steadily since I began structured runs, and my leg strength felt solid during the final kilometer. Sub-18:00 feels achievable soon!</p>
+                            <p class="nb-post-body" data-lang-block="zh">顺利完成了2024年清华大学冬季迷你马拉松（5公里组别）比赛！非常开心能获得男子第23名。自接触系统性训练以来，心肺耐力一直在稳步提升，最后一公里的双腿冲刺感非常扎实。感觉很快就能实现突破18分钟大关的目标！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('Minimarathon')">#Minimarathon</button><button type="button" class="nb-tag" onclick="filterByTag('5K')">#5K</button><button type="button" class="nb-tag" onclick="filterByTag('TsinghuaRunners')">#TsinghuaRunners</button><button type="button" class="nb-tag" onclick="filterByTag('Improvement')">#Improvement</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-3" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-3" class="nb-permalink" title="Copy link to post" data-en="Oct 28, 2024 · 14:30 CST" data-zh="2024年10月28日 14:30 CST">Oct 28, 2024 · 14:30 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University" data-zh="· 清华大学">· Tsinghua University</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-theory" data-en="Theory" data-zh="理论">Theory</span><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Written a brief overview on Black Hole Thermodynamics today. Investigating the four laws of black hole mechanics, Bekenstein-Hawking entropy, and Hawking radiation reveals the fascinating interplay between general relativity, thermodynamics, and quantum mechanics. Check it out on the Notes page.</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天整理并撰写了一篇关于黑洞热力学的简要概述。深入探讨黑洞力学四定律、贝肯斯坦-霍金熵和霍金辐射，能清晰地揭示广义相对论、热力学与量子力学之间美妙的交汇点。已上传至笔记页面。</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('GeneralRelativity')">#GeneralRelativity</button><button type="button" class="nb-tag" onclick="filterByTag('BlackHoles')">#BlackHoles</button><button type="button" class="nb-tag" onclick="filterByTag('Thermodynamics')">#Thermodynamics</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-2" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-2" class="nb-permalink" title="Copy link to post" data-en="Oct 1, 2024 · 08:30 CST" data-zh="2024年10月1日 08:30 CST">Oct 1, 2024 · 08:30 CST</a> <span class="nb-post-loc" data-en="· East Playground, Tsinghua" data-zh="· 清华东大操场">· East Playground, Tsinghua</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-running" data-en="Running" data-zh="跑步">Running</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Ran 75 laps around the East Playground track (30.0 km) with the Tsinghua Running Association this morning to celebrate the 75th National Day! Truly a phenomenal group effort and an amazing test of physical limits. A perfect way to spend National Day morning!</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天清晨与清华长跑协会的伙伴们一起在东大操场跑了75圈（30公里），共同庆祝国庆75周年！一次了不起的集体耐力挑战，也是对自己体能极限的绝佳摸底。用跑步开启国庆假期，完美！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('NationalDay')">#NationalDay</button><button type="button" class="nb-tag" onclick="filterByTag('75Laps')">#75Laps</button><button type="button" class="nb-tag" onclick="filterByTag('Endurance')">#Endurance</button><button type="button" class="nb-tag" onclick="filterByTag('TsinghuaRunners')">#TsinghuaRunners</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-1" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-1" class="nb-permalink" title="Copy link to post" data-en="Aug 19, 2024 · 17:00 SGT" data-zh="2024年8月19日 17:00 SGT">Aug 19, 2024 · 17:00 SGT</a> <span class="nb-post-loc" data-en="· Changi Airport, Singapore" data-zh="· 新加坡樟宜机场">· Changi Airport, Singapore</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Leaving Singapore today. Had an absolutely wonderful experience visiting world-class quantum research labs and tech hubs across the country. Next week will be packed with writing up all the detailed reports for the visited research centers, but it was worth every single second! Thank you, Singapore!</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天启程离开新加坡。参访世界顶级的量子研究实验室和高科技中心是一次极其美妙的体验。下周要忙着写各个参访机构的学术报告了，但这一趟绝对收获满满，不虚此行！再见，新加坡！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('SingaporeExchange')">#SingaporeExchange</button><button type="button" class="nb-tag" onclick="filterByTag('Farewell')">#Farewell</button><button type="button" class="nb-tag" onclick="filterByTag('QuantumResearch')">#QuantumResearch</button><button type="button" class="nb-tag" onclick="filterByTag('AcademicReport')">#AcademicReport</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-singapore-1" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-singapore-1" class="nb-permalink" title="Copy link to post" data-en="Aug 12, 2024 · 13:00 SGT" data-zh="2024年8月12日 13:00 SGT">Aug 12, 2024 · 13:00 SGT</a> <span class="nb-post-loc" data-en="· Changi Airport, Singapore" data-zh="· 新加坡樟宜机场">· Changi Airport, Singapore</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Just arrived in Singapore with my Tsinghua classmates! Over the next week, we will be visiting A*STAR, the National University of Singapore (specifically the Centre for Quantum Technologies - CQT), Nanyang Technological University, Huawei&#x27;s research facilities, and others. Looking forward to it immensely. It&#x27;s my first time visiting another country in Asia!</p>
+                            <p class="nb-post-body" data-lang-block="zh">和清华同学们刚刚降落新加坡！在接下来的这一周里，我们将陆续参访新加坡科研局（A*STAR）、新加坡国立大学（特别是量子技术中心 CQT）、南洋理工大学（NTU）、华为研发中心等知名机构。非常期待——这也是我第一次访问其他亚洲国家！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('SingaporeTrip')">#SingaporeTrip</button><button type="button" class="nb-tag" onclick="filterByTag('CQT')">#CQT</button><button type="button" class="nb-tag" onclick="filterByTag('NUS')">#NUS</button><button type="button" class="nb-tag" onclick="filterByTag('AcademicExchange')">#AcademicExchange</button><button type="button" class="nb-tag" onclick="filterByTag('FirstTimeAbroad')">#FirstTimeAbroad</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-quantization" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-quantization" class="nb-permalink" title="Copy link to post" data-en="May 15, 2024 · 10:00 CST" data-zh="2024年5月15日 10:00 CST">May 15, 2024 · 10:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University" data-zh="· 清华大学">· Tsinghua University</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-theory" data-en="Theory" data-zh="理论">Theory</span><span class="nb-badge is-physics" data-en="Physics" data-zh="物理">Physics</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Completed my term paper on the comparison between Canonical Operator Quantization and Feynman&#x27;s Path Integral formalism. Tracing the mathematical bridge from commutation relations to functional integration over classical actions has been a deeply rewarding experience. The notes are uploaded to the Theory section.</p>
+                            <p class="nb-post-body" data-lang-block="zh">完成了关于算符正则量子化与费曼路径积分量子化对比的课程期末论文。从算符对易关系一步步推导并建立通往经典作用量泛函积分的数学桥梁，是一次非常治愈且有收获的体验。笔记已上传至理论物理（Notes）页面。</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('QFT')">#QFT</button><button type="button" class="nb-tag" onclick="filterByTag('QuantumMechanics')">#QuantumMechanics</button><button type="button" class="nb-tag" onclick="filterByTag('PhysicsNotes')">#PhysicsNotes</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-anniversary-113" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-anniversary-113" class="nb-permalink" title="Copy link to post" data-en="Apr 27, 2024 · 08:30 CST" data-zh="2024年4月27日 08:30 CST">Apr 27, 2024 · 08:30 CST</a> <span class="nb-post-loc" data-en="· West Playground, Tsinghua" data-zh="· 清华西大操场">· West Playground, Tsinghua</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-running" data-en="Running" data-zh="跑步">Running</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Ran around the West Stadium track today for the Tsinghua 113th Anniversary campus run! The goal was to run 113 laps to celebrate the university&#x27;s history. I ran as much as I possibly could, though I had to take breaks and walk in between laps. Exhausting but extremely rewarding experience with the Running Association!</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天参加了清华大学113周年校庆纪念跑活动，围绕西大操场进行挑战！活动的目标是完成113圈的长跑。我尽了自己最大的努力跑了大部分路程，虽然中途也不得不进行间歇休息和步行调整。虽然极其疲惫，但与长协的跑友们一起坚持下来真的太有成就感了！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('TsinghuaAnniversary')">#TsinghuaAnniversary</button><button type="button" class="nb-tag" onclick="filterByTag('113Laps')">#113Laps</button><button type="button" class="nb-tag" onclick="filterByTag('WestPlayground')">#WestPlayground</button><button type="button" class="nb-tag" onclick="filterByTag('RunningAssociation')">#RunningAssociation</button></div>
+                            </footer>
+                        </article>
+
+                        <article id="post-marathon-2024" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-marathon-2024" class="nb-permalink" title="Copy link to post" data-en="Apr 13, 2024 · 10:00 CST" data-zh="2024年4月13日 10:00 CST">Apr 13, 2024 · 10:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University, Beijing" data-zh="· 北京，清华大学">· Tsinghua University, Beijing</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-running" data-en="Running" data-zh="跑步">Running</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Finished the 2024 Tsinghua Campus Marathon (10k) today! Placed 82nd overall in the field. It was a tough, undulating road course, and I felt the fatigue in the later stages, but pushing through to cross the line was a fantastic learning experience. Lots of lessons for my training journals!</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天完成了2024年清华校园马拉松（10公里）比赛！最终在全体参赛者中获得第82名。校内高低起伏的柏油路很有挑战性，后半程大腿感到有些紧绷，但咬牙冲过终点线是一次极佳的历练。在我的训练日记中记录下了许多可改进的地方！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('Marathon')">#Marathon</button><button type="button" class="nb-tag" onclick="filterByTag('10K')">#10K</button><button type="button" class="nb-tag" onclick="filterByTag('TsinghuaRunners')">#TsinghuaRunners</button><button type="button" class="nb-tag" onclick="filterByTag('RoadRun')">#RoadRun</button></div>
+                            </footer>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="nb-year-group" data-year="2023">
+                    <h2 class="nb-year-head"><span>2023</span><span class="nb-year-count" data-en="1 post" data-zh="1 条">1 post</span></h2>
+                    <div class="nb-year-list">
+                        <article id="post-minimarathon-2023" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-minimarathon-2023" class="nb-permalink" title="Copy link to post" data-en="Apr 16, 2023 · 17:00 CST" data-zh="2023年4月16日 17:00 CST">Apr 16, 2023 · 17:00 CST</a> <span class="nb-post-loc" data-en="· Tsinghua University, Beijing" data-zh="· 北京，清华大学">· Tsinghua University, Beijing</span></div>
+                                <div class="nb-post-cats"><span class="nb-badge is-running" data-en="Running" data-zh="跑步">Running</span></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Completed the 2023 Tsinghua Minimarathon (5k) this morning! Finished in 966th place overall. I had to walk multiple times in the middle and struggled to catch my breath in the final kilometer. This is a clear wake-up call: Tsinghua&#x27;s PE running requirements are tough, and I need to start building actual cardiovascular fitness. My running journey starts here!</p>
+                            <p class="nb-post-body" data-lang-block="zh">今天早晨参加了2023年清华校庆半程马拉松（5公里组别）比赛，获得了总第966名。中途不得不走了好几次，最后一公里更是觉得呼吸困难。这绝对是给我的一个警钟——清华的体育阳光长跑打卡确实有道理，我必须开始建立真正的耐力和体能了。我的跑步之旅就从这里正式出发！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('Minimarathon')">#Minimarathon</button><button type="button" class="nb-tag" onclick="filterByTag('5K')">#5K</button><button type="button" class="nb-tag" onclick="filterByTag('FirstRace')">#FirstRace</button><button type="button" class="nb-tag" onclick="filterByTag('WakeUpCall')">#WakeUpCall</button></div>
+                            </footer>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="nb-year-group" data-year="2007">
+                    <h2 class="nb-year-head"><span>2007</span><span class="nb-year-count" data-en="1 post" data-zh="1 条">1 post</span></h2>
+                    <div class="nb-year-list">
+                        <article id="post-born-2007" class="nb-post">
+                            <header class="nb-post-meta">
+                                <div class="nb-post-meta-left"><a href="#post-born-2007" class="nb-permalink" title="Copy link to post" data-en="Aug 27, 2007 · 10:00 UTC" data-zh="2007年8月27日 10:00 UTC">Aug 27, 2007 · 10:00 UTC</a></div>
+                            </header>
+                            <p class="nb-post-body" data-lang-block="en">Hello world. Great to be born!</p>
+                            <p class="nb-post-body" data-lang-block="zh">你好，世界。出生真好！</p>
+                            <footer class="nb-post-foot">
+                                <div class="flex flex-wrap gap-1.5"><button type="button" class="nb-tag" onclick="filterByTag('HelloWorld')">#HelloWorld</button><button type="button" class="nb-tag" onclick="filterByTag('Born')">#Born</button></div>
+                            </footer>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+
+        <footer class="mt-auto pt-5 pb-28 sm:pb-12 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[12px] font-mono text-muted">
+            <div class="flex items-center gap-2">
+                <span class="nb-motto" data-en="Never stop learning. Never stop growing." data-zh="好好学习，天天向上！">Never stop learning. Never stop growing.</span>
+                <button type="button" class="nb-footer-lock no-print" onclick="openPrivatePanel()" aria-label="Zichen only" title="Zichen only">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+                </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span data-en="&copy; 2026 Zichen Luo" data-zh="&copy; 2026 罗子辰">&copy; 2026 Zichen Luo</span>
+                <span id="last-updated"></span>
+            </div>
+        </footer>
+        <div class="nb-engage font-mono no-print" aria-label="Page statistics and like button">
+            <span class="nb-stat" title="Total site views">
+                <svg class="nb-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="nb-stat-lbl" data-en="Views" data-zh="浏览">Views</span>
+                <strong id="siteViewsCount" class="nb-stat-num">—</strong>
+            </span>
+            <button id="siteLikeBtn" type="button" class="nb-like" aria-pressed="false">
+                <svg id="siteLikeIcon" class="nb-stat-icon nb-like-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span id="siteLikeLabel" class="nb-stat-lbl" data-en="Like" data-zh="点赞">Like</span>
+                <strong id="siteLikesCount" class="nb-stat-num">—</strong>
+            </button>
+        </div>
+    </div>
+
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+    <!-- Image Zoom Modal -->
+    <div id="image-modal" role="dialog" aria-modal="true" aria-label="Image preview" onclick="closeImageModal()" class="fixed inset-0 bg-black/85 hidden items-center justify-center z-50 cursor-zoom-out opacity-0 transition-opacity duration-200 p-4">
+        <button id="modal-close" type="button" onclick="event.stopPropagation(); closeImageModal();" aria-label="Close preview" class="absolute top-4 right-4 px-2.5 py-1 rounded border border-white/25 bg-black/60 text-white/90 hover:text-white hover:border-white/50 font-mono text-xs cursor-pointer">ESC ×</button>
+        <img id="modal-img" alt="Fullscreen preview" onclick="event.stopPropagation()" class="max-w-[90%] max-h-[90%] object-contain rounded border border-border shadow-2xl cursor-default">
+    </div>
+
+    <script src="assets/feed.js?v=1" defer></script>
+    <script src="assets/grid-warp.js" defer></script>
+</body>
+
+</html>

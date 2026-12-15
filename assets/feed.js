@@ -1,6 +1,6 @@
-/* Blog feed, filtering, likes, and lightbox logic for blog.html */
-const BLOG_API_BASE = (window.nb && window.nb.API_BASE) || 'https://luozichen.pythonanywhere.com';
-const BLOG_API_TIMEOUT_MS = 12000;
+/* Feed timeline, filtering, inline Markdown, likes, comments, and lightbox for feed.html */
+const FEED_API_BASE = (window.nb && window.nb.API_BASE) || 'https://luozichen.pythonanywhere.com';
+const FEED_API_TIMEOUT_MS = 12000;
 let allPosts = [];
 let activeCategory = 'All';
 let activeTag = null;
@@ -37,13 +37,13 @@ function savePostLikesCache() {
     } catch (e) { /* private mode */ }
 }
 
-function fetchBlogJson(url, options) {
+function fetchFeedJson(url, options) {
     if (window.nb && window.nb.fetchWithTimeout) {
-        return window.nb.fetchWithTimeout(url, options, BLOG_API_TIMEOUT_MS);
+        return window.nb.fetchWithTimeout(url, options, FEED_API_TIMEOUT_MS);
     }
     if (typeof AbortController === 'undefined') return fetch(url, options);
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), BLOG_API_TIMEOUT_MS);
+    const timer = setTimeout(() => ctrl.abort(), FEED_API_TIMEOUT_MS);
     const opts = Object.assign({}, options, { signal: ctrl.signal });
     return fetch(url, opts).finally(() => clearTimeout(timer));
 }
@@ -102,6 +102,60 @@ function createCommentSvg() {
     return svg;
 }
 
+function isSafeHref(url) {
+    if (typeof url !== 'string') return false;
+    const u = url.trim();
+    if (/^https?:\/\//i.test(u)) return true;
+    if (u.includes('..')) return false;
+    return /^(?:#[A-Za-z0-9_-]+|[A-Za-z0-9_./-]+\.html(?:#[A-Za-z0-9_-]+)?)$/.test(u);
+}
+
+// Safely render lightweight inline Markdown ([label](url), **bold**, *italic*, `code`) using DOM nodes only.
+function appendInlineMarkdown(parent, text) {
+    const str = typeof text === 'string' ? text : '';
+    const re = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`/g;
+    let pos = 0;
+    let m;
+    while ((m = re.exec(str)) !== null) {
+        if (m.index > pos) {
+            parent.appendChild(document.createTextNode(str.slice(pos, m.index)));
+        }
+        if (m[1] !== undefined && m[2] !== undefined) {
+            const label = m[1];
+            const href = m[2];
+            if (isSafeHref(href)) {
+                const a = document.createElement('a');
+                a.href = href;
+                a.className = 'nb-feed-link';
+                if (/^https?:\/\//i.test(href)) {
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                }
+                a.textContent = label;
+                parent.appendChild(a);
+            } else {
+                parent.appendChild(document.createTextNode(m[0]));
+            }
+        } else if (m[3] !== undefined) {
+            const strong = document.createElement('strong');
+            strong.textContent = m[3];
+            parent.appendChild(strong);
+        } else if (m[4] !== undefined) {
+            const em = document.createElement('em');
+            em.textContent = m[4];
+            parent.appendChild(em);
+        } else if (m[5] !== undefined) {
+            const code = document.createElement('code');
+            code.textContent = m[5];
+            parent.appendChild(code);
+        }
+        pos = re.lastIndex;
+    }
+    if (pos < str.length) {
+        parent.appendChild(document.createTextNode(str.slice(pos)));
+    }
+}
+
 function paintPostCommentButton(btn, postId, lang) {
     const isOpen = openCommentPosts.has(postId);
     const count = typeof postCommentCounts[postId] === 'number' && isFinite(postCommentCounts[postId])
@@ -134,7 +188,7 @@ function syncAllPostCommentButtons() {
 }
 
 function loadPostCommentCounts() {
-    fetchBlogJson(BLOG_API_BASE + '/api/posts/comments', { method: 'GET' })
+    fetchFeedJson(FEED_API_BASE + '/api/posts/comments', { method: 'GET' })
         .then(r => (r.ok ? r.json() : null))
         .then(d => {
             if (!d || typeof d !== 'object' || !d.counts || typeof d.counts !== 'object') return;
@@ -305,7 +359,7 @@ function buildCommentsDrawer(postId, lang) {
         statusEl.hidden = true;
         statusEl.textContent = '';
 
-        fetchBlogJson(BLOG_API_BASE + '/api/posts/comment', {
+        fetchFeedJson(FEED_API_BASE + '/api/posts/comment', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -353,7 +407,7 @@ function buildCommentsDrawer(postId, lang) {
     });
 
     if (!Array.isArray(postCommentsCache[postId])) {
-        fetchBlogJson(BLOG_API_BASE + '/api/posts/comments?post_id=' + encodeURIComponent(postId), { method: 'GET' })
+        fetchFeedJson(FEED_API_BASE + '/api/posts/comments?post_id=' + encodeURIComponent(postId), { method: 'GET' })
             .then(r => (r.ok ? r.json() : null))
             .then(d => {
                 if (!d || !Array.isArray(d.comments)) throw new Error('bad response');
@@ -379,7 +433,7 @@ function copyPostPermalink(postId, postEl, onCopied) {
     document.querySelectorAll('.nb-post.is-target').forEach(el => el.classList.remove('is-target'));
     if (postEl) postEl.classList.add('is-target');
     const url = window.location.origin + window.location.pathname + '#' + postId;
-    try { history.replaceState(null, '', '#' + postId); } catch (e) { /* ignore */ }
+    try { history.replaceState(null, '', window.location.pathname + window.location.search + '#' + postId); } catch (e) { /* ignore */ }
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(() => {
             if (onCopied) onCopied();
@@ -424,7 +478,7 @@ function syncAllPostLikeButtons() {
 }
 
 function loadPostLikes() {
-    fetchBlogJson(BLOG_API_BASE + '/api/posts/likes', { method: 'GET' })
+    fetchFeedJson(FEED_API_BASE + '/api/posts/likes', { method: 'GET' })
         .then(r => (r.ok ? r.json() : null))
         .then(d => {
             if (!d || typeof d !== 'object') return;
@@ -457,7 +511,7 @@ function handlePostLikeClick(postId, btn) {
     postLikedSet.add(postId);
     paintPostLikeButton(btn, postId, currentLang());
 
-    fetchBlogJson(BLOG_API_BASE + '/api/posts/like', {
+    fetchFeedJson(FEED_API_BASE + '/api/posts/like', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ post_id: postId })
@@ -502,13 +556,63 @@ function isSafePostId(id) {
     return typeof id === 'string' && /^[A-Za-z0-9_-]+$/.test(id);
 }
 
-// Categories are data keys; the badge label depends on the active language
 const CATEGORY_LABELS = {
     'Physics': { en: 'Physics', zh: '物理', cls: 'is-physics' },
-    'Machine Learning': { en: 'Machine Learning', zh: '机器学习', cls: 'is-ml' },
+    'Machine Learning': { en: 'ML & AI', zh: '机器学习', cls: 'is-ml' },
     'Running': { en: 'Running', zh: '跑步', cls: 'is-running' },
     'Theory': { en: 'Theory', zh: '理论', cls: 'is-theory' }
 };
+
+function syncUrlFilterParams() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        if (activeTag) {
+            params.set('tag', activeTag);
+            params.delete('cat');
+        } else if (activeCategory && activeCategory !== 'All') {
+            params.set('cat', activeCategory);
+            params.delete('tag');
+        } else {
+            params.delete('cat');
+            params.delete('tag');
+        }
+        const qs = params.toString();
+        const nextUrl = window.location.pathname + (qs ? '?' + qs : '') + (window.location.hash || '');
+        history.replaceState(null, '', nextUrl);
+    } catch (e) { /* ignore */ }
+}
+
+function readInitialFilterFromUrl() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const tag = params.get('tag');
+        const cat = params.get('cat');
+        if (tag && /^[A-Za-z0-9_-]+$/.test(tag)) {
+            activeTag = tag;
+            activeCategory = 'All';
+            return;
+        }
+        if (cat && (cat === 'All' || Object.prototype.hasOwnProperty.call(CATEGORY_LABELS, cat))) {
+            activeCategory = cat;
+            activeTag = null;
+            return;
+        }
+    } catch (e) { /* ignore */ }
+    activeCategory = 'All';
+    activeTag = null;
+}
+
+function updateFilterCounts() {
+    const counts = { All: allPosts.length };
+    allPosts.forEach(post => {
+        const cats = Array.isArray(post.category) ? post.category : (post.category ? [post.category] : []);
+        cats.forEach(c => { counts[c] = (counts[c] || 0) + 1; });
+    });
+    document.querySelectorAll('[data-filter-count]').forEach(el => {
+        const key = el.getAttribute('data-filter-count');
+        if (key) el.textContent = String(counts[key] || 0);
+    });
+}
 
 function updateActiveTagBar() {
     const bar = document.getElementById('active-tag-bar');
@@ -582,6 +686,28 @@ function mergeAndSortPosts(staticPosts, livePosts) {
     return merged;
 }
 
+function getPostImages(post) {
+    const imgs = [];
+    if (Array.isArray(post.images)) {
+        post.images.forEach(src => {
+            if (isSafeImagePath(src)) imgs.push(src);
+        });
+    } else if (isSafeImagePath(post.image)) {
+        imgs.push(post.image);
+    }
+    return imgs;
+}
+
+function getLocalYear(date, tz) {
+    const targetTz = tz || 'Asia/Shanghai';
+    try {
+        const y = new Intl.DateTimeFormat('en-US', { timeZone: targetTz, year: 'numeric' }).format(date);
+        const n = parseInt(y, 10);
+        if (!isNaN(n)) return n;
+    } catch (e) { /* fallback */ }
+    return date.getUTCFullYear();
+}
+
 // Load posts from static JSON and merge any live API posts
 async function loadFeed() {
     try {
@@ -589,19 +715,21 @@ async function loadFeed() {
             if (!r.ok) throw new Error('Failed to fetch posts');
             return r.json();
         });
-        const livePromise = fetchBlogJson(BLOG_API_BASE + '/api/posts', { method: 'GET' })
+        const livePromise = fetchFeedJson(FEED_API_BASE + '/api/posts', { method: 'GET' })
             .then(r => (r.ok ? r.json() : null))
             .then(d => (d && Array.isArray(d.posts) ? d.posts : []))
             .catch(() => []);
 
         const [staticPosts, livePosts] = await Promise.all([staticPromise, livePromise]);
         allPosts = mergeAndSortPosts(staticPosts, livePosts);
+        updateFilterCounts();
         renderTimeline();
         if (window.location.hash) {
             requestAnimationFrame(() => focusHashPost(false));
         }
     } catch (error) {
         const timeline = document.getElementById('timeline');
+        if (!timeline || timeline.children.length > 0) return; // keep pre-rendered HTML if fetch failed
         const lang = currentLang();
         const errBox = document.createElement('div');
         errBox.className = 'py-10 nb-error font-mono text-xs';
@@ -610,9 +738,238 @@ async function loadFeed() {
     }
 }
 
-// Render Timeline based on category/tag filters and language selection
+function buildPostCard(post, lang) {
+    const date = new Date(post.date);
+    const dateStr = formatDate(date, lang, post.timezone);
+    const content = (post.content && (lang === 'zh' ? (post.content.zh || post.content.en) : (post.content.en || post.content.zh))) || '';
+    const titleObj = post.title;
+    const titleStr = (titleObj && typeof titleObj === 'object')
+        ? (lang === 'zh' ? (titleObj.zh || titleObj.en || '') : (titleObj.en || titleObj.zh || '')).trim()
+        : '';
+    const location = post.location ? (lang === 'zh' ? post.location.zh : post.location.en) : '';
+
+    const postEl = document.createElement('article');
+    const validId = isSafePostId(post.id) ? post.id : null;
+    if (validId) postEl.id = validId;
+    postEl.className = 'nb-post' + (validId && validId === highlightedPostId ? ' is-target' : '');
+
+    // Crisp metadata header (no repeated avatar/name)
+    const metaHeader = document.createElement('header');
+    metaHeader.className = 'nb-post-meta';
+
+    const metaLeft = document.createElement('div');
+    metaLeft.className = 'nb-post-meta-left';
+
+    if (validId) {
+        const permalink = document.createElement('a');
+        permalink.href = '#' + validId;
+        permalink.className = 'nb-permalink';
+        permalink.title = lang === 'zh' ? '复制直达链接' : 'Copy link to post';
+        permalink.textContent = dateStr;
+        let copyTimer = 0;
+        permalink.addEventListener('click', () => {
+            highlightedPostId = validId;
+            document.querySelectorAll('.nb-post.is-target').forEach(el => el.classList.remove('is-target'));
+            postEl.classList.add('is-target');
+            const url = window.location.origin + window.location.pathname + '#' + validId;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => {
+                    const nowZh = currentLang() === 'zh';
+                    permalink.textContent = nowZh ? '已复制链接' : 'Link copied';
+                    clearTimeout(copyTimer);
+                    copyTimer = setTimeout(() => { permalink.textContent = dateStr; }, 1400);
+                }).catch(() => {});
+            }
+        });
+        metaLeft.appendChild(permalink);
+    } else {
+        const dateSpan = document.createElement('span');
+        dateSpan.textContent = dateStr;
+        metaLeft.appendChild(dateSpan);
+    }
+
+    if (location) {
+        const locSpan = document.createElement('span');
+        locSpan.className = 'nb-post-loc';
+        locSpan.textContent = '· ' + location;
+        metaLeft.appendChild(locSpan);
+    }
+    metaHeader.appendChild(metaLeft);
+
+    const categories = Array.isArray(post.category) ? post.category : (post.category ? [post.category] : []);
+    if (categories.length > 0) {
+        const catsWrap = document.createElement('div');
+        catsWrap.className = 'nb-post-cats';
+        categories.forEach(cat => {
+            const meta = CATEGORY_LABELS[cat];
+            const badge = document.createElement('span');
+            badge.className = 'nb-badge' + (meta ? ' ' + meta.cls : '');
+            badge.textContent = (meta && meta[lang]) || cat;
+            catsWrap.appendChild(badge);
+        });
+        metaHeader.appendChild(catsWrap);
+    }
+    postEl.appendChild(metaHeader);
+
+    // Optional milestone title
+    if (titleStr) {
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'nb-post-title';
+        titleEl.textContent = titleStr;
+        postEl.appendChild(titleEl);
+    }
+
+    // Post body with safe inline Markdown
+    const bodyP = document.createElement('p');
+    bodyP.className = 'nb-post-body';
+    appendInlineMarkdown(bodyP, content);
+    postEl.appendChild(bodyP);
+
+    // Optional single image or multi-image grid
+    const imgs = getPostImages(post);
+    if (imgs.length === 1) {
+        const imgWrap = document.createElement('div');
+        imgWrap.className = 'nb-post-media';
+        const imgBtn = document.createElement('button');
+        imgBtn.type = 'button';
+        imgBtn.className = 'nb-post-img-btn';
+        imgBtn.setAttribute('aria-label', lang === 'zh' ? '放大查看图片' : 'Zoom image');
+        const img = document.createElement('img');
+        img.src = imgs[0];
+        img.alt = 'Post attachment';
+        img.loading = 'lazy';
+        imgBtn.addEventListener('click', () => openImageModal(imgs[0], imgBtn));
+        imgBtn.appendChild(img);
+        imgWrap.appendChild(imgBtn);
+        postEl.appendChild(imgWrap);
+    } else if (imgs.length > 1) {
+        const grid = document.createElement('div');
+        grid.className = 'nb-post-gallery ' + (imgs.length === 2 ? 'is-2' : 'is-3');
+        imgs.forEach(src => {
+            const imgBtn = document.createElement('button');
+            imgBtn.type = 'button';
+            imgBtn.className = 'nb-post-img-btn';
+            imgBtn.setAttribute('aria-label', lang === 'zh' ? '放大查看图片' : 'Zoom image');
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = 'Post attachment';
+            img.loading = 'lazy';
+            imgBtn.addEventListener('click', () => openImageModal(src, imgBtn));
+            imgBtn.appendChild(img);
+            grid.appendChild(imgBtn);
+        });
+        postEl.appendChild(grid);
+    }
+
+    // Post footer row: clickable tags + quieter actions
+    const hasTags = Array.isArray(post.tags) && post.tags.length > 0;
+    if (hasTags || validId) {
+        const footRow = document.createElement('footer');
+        footRow.className = 'nb-post-foot';
+
+        if (hasTags) {
+            const tagsWrap = document.createElement('div');
+            tagsWrap.className = 'flex flex-wrap gap-1.5';
+            post.tags.forEach(tag => {
+                const tagBtn = document.createElement('button');
+                tagBtn.type = 'button';
+                const isSelected = activeTag === tag;
+                tagBtn.className = isSelected ? 'nb-tag is-on' : 'nb-tag';
+                tagBtn.setAttribute('aria-pressed', String(isSelected));
+                tagBtn.textContent = '#' + tag;
+                tagBtn.addEventListener('click', () => filterByTag(isSelected ? null : tag));
+                tagsWrap.appendChild(tagBtn);
+            });
+            footRow.appendChild(tagsWrap);
+        }
+
+        if (validId) {
+            const actions = document.createElement('div');
+            actions.className = 'nb-post-actions';
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'nb-post-copy';
+            const copyTitle = lang === 'zh' ? '复制直达链接' : 'Copy link to post';
+            copyBtn.setAttribute('aria-label', copyTitle);
+            copyBtn.title = copyTitle;
+            copyBtn.appendChild(createLinkSvg());
+            const copyLbl = document.createElement('span');
+            copyLbl.textContent = lang === 'zh' ? '链接' : 'Link';
+            copyBtn.appendChild(copyLbl);
+            let copyBtnTimer = 0;
+            copyBtn.addEventListener('click', () => {
+                copyPostPermalink(validId, postEl, () => {
+                    const nowZh = currentLang() === 'zh';
+                    copyLbl.textContent = nowZh ? '已复制' : 'Copied';
+                    copyBtn.classList.add('is-copied');
+                    clearTimeout(copyBtnTimer);
+                    copyBtnTimer = setTimeout(() => {
+                        copyLbl.textContent = currentLang() === 'zh' ? '链接' : 'Link';
+                        copyBtn.classList.remove('is-copied');
+                    }, 1400);
+                });
+            });
+            actions.appendChild(copyBtn);
+
+            const commentBtn = document.createElement('button');
+            commentBtn.type = 'button';
+            commentBtn.className = 'nb-post-copy nb-post-comment';
+            commentBtn.setAttribute('data-post-id', validId);
+            commentBtn.appendChild(createCommentSvg());
+            const commLbl = document.createElement('span');
+            commLbl.className = 'nb-post-comment-lbl';
+            commentBtn.appendChild(commLbl);
+            const commNum = document.createElement('strong');
+            commNum.className = 'nb-stat-num';
+            commentBtn.appendChild(commNum);
+            paintPostCommentButton(commentBtn, validId, lang);
+            commentBtn.addEventListener('click', () => {
+                const existing = postEl.querySelector('.nb-comments[data-comments-for="' + validId + '"]');
+                if (openCommentPosts.has(validId)) {
+                    openCommentPosts.delete(validId);
+                    if (existing) existing.remove();
+                } else {
+                    openCommentPosts.add(validId);
+                    if (!existing) {
+                        postEl.appendChild(buildCommentsDrawer(validId, currentLang()));
+                    }
+                }
+                paintPostCommentButton(commentBtn, validId, currentLang());
+            });
+            actions.appendChild(commentBtn);
+
+            const likeBtn = document.createElement('button');
+            likeBtn.type = 'button';
+            likeBtn.className = 'nb-like nb-post-like';
+            likeBtn.setAttribute('data-post-id', validId);
+            likeBtn.appendChild(createHeartSvg());
+            const lblSpan = document.createElement('span');
+            lblSpan.className = 'nb-post-like-lbl';
+            likeBtn.appendChild(lblSpan);
+            const numStrong = document.createElement('strong');
+            numStrong.className = 'nb-stat-num';
+            likeBtn.appendChild(numStrong);
+            paintPostLikeButton(likeBtn, validId, lang);
+            likeBtn.addEventListener('click', () => handlePostLikeClick(validId, likeBtn));
+            actions.appendChild(likeBtn);
+
+            footRow.appendChild(actions);
+        }
+
+        postEl.appendChild(footRow);
+        if (validId && openCommentPosts.has(validId)) {
+            postEl.appendChild(buildCommentsDrawer(validId, lang));
+        }
+    }
+
+    return postEl;
+}
+
+// Render Timeline grouped by year
 function renderTimeline() {
     const timeline = document.getElementById('timeline');
+    if (!timeline) return;
     const lang = currentLang();
     updateActiveTagBar();
     syncCategoryButtons();
@@ -640,213 +997,45 @@ function renderTimeline() {
         return;
     }
 
-    const frag = document.createDocumentFragment();
+    const yearsOrder = [];
+    const byYear = Object.create(null);
     filteredPosts.forEach(post => {
-        const date = new Date(post.date);
-        const dateStr = formatDate(date, lang, post.timezone);
-        const content = lang === 'zh' ? post.content.zh : post.content.en;
-        const location = post.location ? (lang === 'zh' ? post.location.zh : post.location.en) : '';
-
-        const postEl = document.createElement('article');
-        const validId = isSafePostId(post.id) ? post.id : null;
-        if (validId) postEl.id = validId;
-        postEl.className = 'nb-post space-y-3' + (validId && validId === highlightedPostId ? ' is-target' : '');
-
-        // Header row
-        const header = document.createElement('div');
-        header.className = 'flex items-center gap-3';
-
-        const avatar = document.createElement('img');
-        avatar.src = 'images/profile.jpg';
-        avatar.alt = 'Zichen';
-        avatar.className = 'w-8 h-8 rounded border border-border bg-surface shrink-0 object-cover';
-        header.appendChild(avatar);
-
-        const metaCol = document.createElement('div');
-        metaCol.className = 'min-w-0';
-
-        const heading = document.createElement('h2');
-        heading.className = 'text-[1.08rem] font-bold text-foreground flex flex-wrap items-center gap-1.5';
-        heading.appendChild(document.createTextNode(lang === 'zh' ? '罗子辰' : 'Zichen Luo'));
-
-        const categories = Array.isArray(post.category) ? post.category : (post.category ? [post.category] : []);
-        categories.forEach(cat => {
-            const meta = CATEGORY_LABELS[cat];
-            const badge = document.createElement('span');
-            badge.className = 'nb-badge' + (meta ? ' ' + meta.cls : '');
-            badge.textContent = (meta && meta[lang]) || cat;
-            heading.appendChild(badge);
-        });
-        metaCol.appendChild(heading);
-
-        const metaRow = document.createElement('div');
-        metaRow.className = 'text-[12px] font-mono text-muted mt-0.5 flex flex-wrap items-baseline gap-x-1.5';
-        if (validId) {
-            const permalink = document.createElement('a');
-            permalink.href = '#' + validId;
-            permalink.className = 'nb-permalink';
-            permalink.title = lang === 'zh' ? '复制直达链接' : 'Copy link to post';
-            permalink.textContent = dateStr;
-            let copyTimer = 0;
-            permalink.addEventListener('click', () => {
-                highlightedPostId = validId;
-                document.querySelectorAll('.nb-post.is-target').forEach(el => el.classList.remove('is-target'));
-                postEl.classList.add('is-target');
-                const url = window.location.origin + window.location.pathname + '#' + validId;
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(url).then(() => {
-                        const nowZh = currentLang() === 'zh';
-                        permalink.textContent = nowZh ? '已复制链接' : 'Link copied';
-                        clearTimeout(copyTimer);
-                        copyTimer = setTimeout(() => { permalink.textContent = dateStr; }, 1400);
-                    }).catch(() => {});
-                }
-            });
-            metaRow.appendChild(permalink);
-        } else {
-            const dateSpan = document.createElement('span');
-            dateSpan.textContent = dateStr;
-            metaRow.appendChild(dateSpan);
+        const yr = getLocalYear(new Date(post.date), post.timezone);
+        if (!byYear[yr]) {
+            yearsOrder.push(yr);
+            byYear[yr] = [];
         }
-        if (location) {
-            const locSpan = document.createElement('span');
-            locSpan.textContent = '· ' + location;
-            metaRow.appendChild(locSpan);
-        }
-        metaCol.appendChild(metaRow);
-
-        header.appendChild(metaCol);
-        postEl.appendChild(header);
-
-        // Post body
-        const bodyP = document.createElement('p');
-        bodyP.className = 'text-[1.12rem] text-foreground/90 leading-[1.75] whitespace-pre-line';
-        bodyP.textContent = content || '';
-        postEl.appendChild(bodyP);
-
-        // Optional attached image
-        if (isSafeImagePath(post.image)) {
-            const imgWrap = document.createElement('div');
-            imgWrap.className = 'mt-3 border border-border rounded overflow-hidden max-w-md bg-surface flex justify-center';
-            const imgBtn = document.createElement('button');
-            imgBtn.type = 'button';
-            imgBtn.className = 'block w-full p-0 border-0 bg-transparent cursor-zoom-in flex justify-center';
-            imgBtn.setAttribute('aria-label', lang === 'zh' ? '放大查看图片' : 'Zoom image');
-            const img = document.createElement('img');
-            img.src = post.image;
-            img.alt = 'Post attachment';
-            img.loading = 'lazy';
-            img.className = 'max-w-full h-auto max-h-[28rem] object-contain hover:opacity-95 transition-opacity duration-150';
-            imgBtn.addEventListener('click', () => openImageModal(post.image, imgBtn));
-            imgBtn.appendChild(img);
-            imgWrap.appendChild(imgBtn);
-            postEl.appendChild(imgWrap);
-        }
-
-        // Post footer row: clickable tags + per-post like button
-        const hasTags = Array.isArray(post.tags) && post.tags.length > 0;
-        if (hasTags || validId) {
-            const footRow = document.createElement('div');
-            footRow.className = 'nb-post-foot';
-
-            if (hasTags) {
-                const tagsWrap = document.createElement('div');
-                tagsWrap.className = 'flex flex-wrap gap-1.5';
-                post.tags.forEach(tag => {
-                    const tagBtn = document.createElement('button');
-                    tagBtn.type = 'button';
-                    const isSelected = activeTag === tag;
-                    tagBtn.className = isSelected ? 'nb-tag is-on' : 'nb-tag';
-                    tagBtn.setAttribute('aria-pressed', String(isSelected));
-                    tagBtn.textContent = '#' + tag;
-                    tagBtn.addEventListener('click', () => filterByTag(isSelected ? null : tag));
-                    tagsWrap.appendChild(tagBtn);
-                });
-                footRow.appendChild(tagsWrap);
-            }
-
-            if (validId) {
-                const actions = document.createElement('div');
-                actions.className = 'nb-post-actions';
-
-                const copyBtn = document.createElement('button');
-                copyBtn.type = 'button';
-                copyBtn.className = 'nb-post-copy';
-                const copyTitle = lang === 'zh' ? '复制直达链接' : 'Copy link to post';
-                copyBtn.setAttribute('aria-label', copyTitle);
-                copyBtn.title = copyTitle;
-                copyBtn.appendChild(createLinkSvg());
-                const copyLbl = document.createElement('span');
-                copyLbl.textContent = lang === 'zh' ? '链接' : 'Link';
-                copyBtn.appendChild(copyLbl);
-                let copyBtnTimer = 0;
-                copyBtn.addEventListener('click', () => {
-                    copyPostPermalink(validId, postEl, () => {
-                        const nowZh = currentLang() === 'zh';
-                        copyLbl.textContent = nowZh ? '已复制' : 'Copied';
-                        copyBtn.classList.add('is-copied');
-                        clearTimeout(copyBtnTimer);
-                        copyBtnTimer = setTimeout(() => {
-                            copyLbl.textContent = currentLang() === 'zh' ? '链接' : 'Link';
-                            copyBtn.classList.remove('is-copied');
-                        }, 1400);
-                    });
-                });
-                actions.appendChild(copyBtn);
-
-                const commentBtn = document.createElement('button');
-                commentBtn.type = 'button';
-                commentBtn.className = 'nb-post-copy nb-post-comment';
-                commentBtn.setAttribute('data-post-id', validId);
-                commentBtn.appendChild(createCommentSvg());
-                const commLbl = document.createElement('span');
-                commLbl.className = 'nb-post-comment-lbl';
-                commentBtn.appendChild(commLbl);
-                const commNum = document.createElement('strong');
-                commNum.className = 'nb-stat-num';
-                commentBtn.appendChild(commNum);
-                paintPostCommentButton(commentBtn, validId, lang);
-                commentBtn.addEventListener('click', () => {
-                    const existing = postEl.querySelector('.nb-comments[data-comments-for="' + validId + '"]');
-                    if (openCommentPosts.has(validId)) {
-                        openCommentPosts.delete(validId);
-                        if (existing) existing.remove();
-                    } else {
-                        openCommentPosts.add(validId);
-                        if (!existing) {
-                            postEl.appendChild(buildCommentsDrawer(validId, currentLang()));
-                        }
-                    }
-                    paintPostCommentButton(commentBtn, validId, currentLang());
-                });
-                actions.appendChild(commentBtn);
-
-                const likeBtn = document.createElement('button');
-                likeBtn.type = 'button';
-                likeBtn.className = 'nb-like nb-post-like';
-                likeBtn.setAttribute('data-post-id', validId);
-                likeBtn.appendChild(createHeartSvg());
-                const lblSpan = document.createElement('span');
-                lblSpan.className = 'nb-post-like-lbl';
-                likeBtn.appendChild(lblSpan);
-                const numStrong = document.createElement('strong');
-                numStrong.className = 'nb-stat-num';
-                likeBtn.appendChild(numStrong);
-                paintPostLikeButton(likeBtn, validId, lang);
-                likeBtn.addEventListener('click', () => handlePostLikeClick(validId, likeBtn));
-                actions.appendChild(likeBtn);
-
-                footRow.appendChild(actions);
-            }
-
-            postEl.appendChild(footRow);
-            if (validId && openCommentPosts.has(validId)) {
-                postEl.appendChild(buildCommentsDrawer(validId, lang));
-            }
-        }
-
-        frag.appendChild(postEl);
+        byYear[yr].push(post);
     });
+
+    const frag = document.createDocumentFragment();
+    yearsOrder.forEach(yr => {
+        const entries = byYear[yr];
+        const group = document.createElement('section');
+        group.className = 'nb-year-group';
+        group.setAttribute('data-year', String(yr));
+
+        const head = document.createElement('h2');
+        head.className = 'nb-year-head';
+        const yrSpan = document.createElement('span');
+        yrSpan.textContent = String(yr);
+        const cntSpan = document.createElement('span');
+        cntSpan.className = 'nb-year-count';
+        cntSpan.textContent = lang === 'zh'
+            ? entries.length + ' 条'
+            : entries.length + (entries.length === 1 ? ' post' : ' posts');
+        head.appendChild(yrSpan);
+        head.appendChild(cntSpan);
+        group.appendChild(head);
+
+        const list = document.createElement('div');
+        list.className = 'nb-year-list';
+        entries.forEach(post => list.appendChild(buildPostCard(post, lang)));
+        group.appendChild(list);
+
+        frag.appendChild(group);
+    });
+
     timeline.replaceChildren(frag);
     if (window.nbRenderMath) window.nbRenderMath(timeline);
 }
@@ -868,7 +1057,6 @@ function formatDate(date, lang, tz) {
         day: 'numeric'
     }).format(date);
 
-    // Timezone suffix abbreviation (CST, SGT, JST, GMT, BST, UTC, ...)
     let tzName = ' CST';
     const TZ_ABBR = {
         'Asia/Shanghai': 'CST',
@@ -898,18 +1086,20 @@ function formatDate(date, lang, tz) {
 
     return lang === 'zh'
         ? `${dateStr} ${timeStr}${tzName}`
-        : `${dateStr} at ${timeStr}${tzName}`;
+        : `${dateStr} · ${timeStr}${tzName}`;
 }
 
 function filterPosts(category) {
     activeCategory = category;
     activeTag = null;
+    syncUrlFilterParams();
     renderTimeline();
 }
 
 function filterByTag(tag) {
     activeTag = tag;
     if (tag) activeCategory = 'All';
+    syncUrlFilterParams();
     renderTimeline();
 }
 
@@ -956,6 +1146,7 @@ window.addEventListener('hashchange', () => {
     if (!document.getElementById(raw) && (activeCategory !== 'All' || activeTag)) {
         activeCategory = 'All';
         activeTag = null;
+        syncUrlFilterParams();
         renderTimeline();
     }
     focusHashPost(true);
@@ -969,12 +1160,12 @@ window.addEventListener('nb:private-action', () => {
     if (document.getElementById('timeline')) loadFeed();
 });
 
-window.nbInitBlog = function () {
+window.nbInitFeed = function () {
     if (!document.getElementById('timeline')) return;
-    activeCategory = 'All';
-    activeTag = null;
+    readInitialFilterFromUrl();
     highlightedPostId = null;
     if (allPosts.length > 0) {
+        updateFilterCounts();
         renderTimeline();
         if (window.location.hash) {
             requestAnimationFrame(() => focusHashPost(false));
@@ -986,4 +1177,5 @@ window.nbInitBlog = function () {
     loadPostCommentCounts();
 };
 
-window.nbInitBlog();
+window.nbInitBlog = window.nbInitFeed;
+window.nbInitFeed();
