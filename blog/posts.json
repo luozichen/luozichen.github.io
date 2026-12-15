@@ -2,6 +2,10 @@
   {
     "id": "post-26",
     "date": "2026-06-27T02:00:00Z",
+    "title": {
+      "en": "Graduated from Tsinghua",
+      "zh": "清华大学本科毕业"
+    },
     "content": {
       "en": "Today I graduated",
       "zh": "今天我毕业了"
@@ -32,6 +36,10 @@
   {
     "id": "post-22",
     "date": "2026-04-16T07:30:00Z",
+    "title": {
+      "en": "Meeting Barry Barish",
+      "zh": "见到巴里·巴里什教授"
+    },
     "content": {
       "en": "Today I met Barry Barish (Nobel laureate, who spearheaded the LIGO project) in the physics department building. He gave a talk about gravitational wave detection, and after the lecture I came down to ask questions. My supervisor took this photo.",
       "zh": "今天在物理系楼见到了巴里·巴里什（Barry Barish，诺贝尔奖得主，LIGO 项目的带头人）。他做了一场关于引力波探测的报告，讲座结束后我走下去问了些问题。这张照片是导师帮忙拍的。"
@@ -64,6 +72,10 @@
   {
     "id": "post-20",
     "date": "2026-04-11T03:30:00Z",
+    "title": {
+      "en": "4th Place at the Tsinghua Campus Marathon",
+      "zh": "2026 清华校园马拉松第四名"
+    },
     "content": {
       "en": "Incredibly proud to finish in 4th place at the 2026 Tsinghua Campus Marathon today! I struggled with severe side stitches during the middle stages of the race and couldn't hit my target pace, but fought hard until the end to secure 4th. Standing on the podium next to these phenomenal runners is a moment I'll never forget. Tsinghua's running community is unmatched!",
       "zh": "今天在2026年清华校园马拉松中获得第四名，感到无比自豪！比赛中程遭遇了严重的岔气，未能跑到预期配速，但最终还是咬牙坚持拼下了第四。站在领奖台上，与这些优秀的跑友们并肩，是我难以忘怀的时刻。清华的爱跑氛围真是太棒了！"
@@ -80,9 +92,13 @@
   {
     "id": "post-neonbench-intro-2026",
     "date": "2026-02-24T14:00:00Z",
+    "title": {
+      "en": "Introducing NeonBench",
+      "zh": "开源 NeonBench"
+    },
     "content": {
-      "en": "Introducing NeonBench, my new playground for LLM architecture and intent-state analysis! What started as a pivot when my lab detectors broke down has evolved into a fully fledged benchmarking project. I'm building it to study representations in tight parameter environments. Excited to share the initial code repository today!",
-      "zh": "正式介绍 NeonBench——我研究大语言模型架构与意图状态分析的全新游乐场！这原本是实验室探测器故障后的无奈转型，如今已演变成一个初具规模的基准测试项目。我构建它的目的是在受限的参数环境下探索表征特性。非常高兴今天能开源最初的代码仓库！"
+      "en": "Introducing [NeonBench](ml.html), my new playground for LLM architecture and intent-state analysis! What started as a pivot when my lab detectors broke down has evolved into a fully fledged benchmarking project. I'm building it to study representations in tight parameter environments. Excited to share the initial code repository today!",
+      "zh": "正式介绍 [NeonBench](ml.html)——我研究大语言模型架构与意图状态分析的全新游乐场！这原本是实验室探测器故障后的无奈转型，如今已演变成一个初具规模的基准测试项目。我构建它的目的是在受限的参数环境下探索表征特性。非常高兴今天能开源最初的代码仓库！"
     },
     "category": ["Machine Learning", "Theory"],
     "tags": ["NeonBench", "LLM", "DeepLearning", "Beijing", "OpenSource"],
@@ -170,6 +186,10 @@
   {
     "id": "post-17",
     "date": "2025-08-28T08:00:00Z",
+    "title": {
+      "en": "Outstanding Poster Award at RIKEN",
+      "zh": "RIKEN 研讨会优秀海报奖"
+    },
     "content": {
       "en": "Unbelievable news today: I received the Outstanding Poster Award at the conference! Truly humbled and thrilled to have my work on deuteron polarimeter simulations recognized among so many exceptional presentations. This wraps up an unforgettable trip to RIKEN.",
       "zh": "今天收到了令人难以置信的好消息——我获得了本次研讨会的优秀海报奖（Outstanding Poster Award）！在众多杰出的展示报告中，我关于极化氘核偏振仪模拟的研究工作能获得认可，深感荣幸和激动。这为我难忘的理化所之行画上了完美的句号。"
@@ -246,8 +266,8 @@
     "id": "post-12",
     "date": "2025-08-01T06:00:00Z",
     "content": {
-      "en": "Just completed a detailed derivation of the canonical quantization of a complex scalar Klein-Gordon field. From the global U(1) Noether symmetry, we show the emergence of conserved charges representing particles and antiparticles, and extend the model to SU(2) and SU(N) non-abelian internal symmetries. The monograph is live in the Notes section.",
-      "zh": "刚刚完成了复标量克莱因-戈尔登场正则量子化的详细推导。通过全局 U(1) 诺特对称性，推导出粒子与反粒子守恒电荷的产生，并将该模型进一步拓展到了 SU(2) 与 SU(N) 非阿贝尔内部对称性。专论已在Notes页面上线。"
+      "en": "Just completed a detailed derivation of the canonical quantization of a complex scalar Klein-Gordon field. From the global U(1) Noether symmetry, we show the emergence of conserved charges representing particles and antiparticles, and extend the model to SU(2) and SU(N) non-abelian internal symmetries. The monograph is live in the [Notes](notes.html) section.",
+      "zh": "刚刚完成了复标量克莱因-戈尔登场正则量子化的详细推导。通过全局 U(1) 诺特对称性，推导出粒子与反粒子守恒电荷的产生，并将该模型进一步拓展到了 SU(2) 与 SU(N) 非阿贝尔内部对称性。专论已在 [Notes](notes.html) 页面上线。"
     },
     "category": ["Theory", "Physics"],
     "tags": ["QFT", "Symmetry", "PhysicsNotes"],
@@ -276,8 +296,8 @@
     "id": "post-10",
     "date": "2025-07-15T03:20:00Z",
     "content": {
-      "en": "Completed a short monograph deriving classical electrodynamics directly from the relativistic action principle. It covers Lagrangian densities, variational derivations of Maxwell's equations in vacuum, gauge symmetries, and Noether conservation currents for energy-momentum. Read it on the Notes page!",
-      "zh": "完成了一篇从相对论性作用量原理直接推导经典电动力学方程的微专题笔记。内容涵盖拉格朗日密度、真空麦克斯韦方程组的变分推导、规范对称性以及通过诺特定理导出的电磁能量动量守恒流。已在笔记页面更新！"
+      "en": "Completed a short monograph deriving classical electrodynamics directly from the relativistic action principle. It covers Lagrangian densities, variational derivations of Maxwell's equations in vacuum, gauge symmetries, and Noether conservation currents for energy-momentum. Read it on the [Notes](notes.html) page!",
+      "zh": "完成了一篇从相对论性作用量原理直接推导经典电动力学方程的微专题笔记。内容涵盖拉格朗日密度、真空麦克斯韦方程组的变分推导、规范对称性以及通过诺特定理导出的电磁能量动量守恒流。已在[笔记页面](notes.html)更新！"
     },
     "category": ["Theory", "Physics"],
     "tags": ["Electrodynamics", "ActionPrinciple", "NoetherTheorem"],
