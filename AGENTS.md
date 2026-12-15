@@ -17,8 +17,8 @@ Edit the **source files** below, then run `python3 scripts/build.py` (or push to
 | Notes page PDF list & viewer | `content/notes.json`, `content/notes.template.html`, `assets/notes.js` | `notes.html` |
 | Running PBs, race results, photos, goals | `content/running.json` (+ `content/running.template.html`) | `running.html` |
 | Shared `<head>`, nav rail & footer (all 7 pages) | `content/partials/{head-common,nav,footer}.html` | Synced across all 7 pages by `scripts/build.py` |
-| Blog posts | `blog/posts.json` (rendered by `assets/blog.js`) | `blog.html` |
-| Home / Blog pages | `index.html`, `blog.html` (head/nav/footer synced via comment markers) | — |
+| Feed entries & layout | `blog/posts.json` (+ `content/feed.template.html`, `assets/feed.js`) | `feed.html`, `feed.xml` |
+| Home page | `index.html` (head/nav/footer & feed preview synced via comment markers) | — |
 | 3D CSHINE+ spectrometer viewer | `assets/cshine-3d.js`, `assets/cshine-3d/{detectors,fx}.js` | Loaded on `research/index.html` |
 | Shared site JavaScript | `assets/js/*.js` (`00-core.js` … `12-pjax.js`) | `assets/site.js` (concatenated by `scripts/build.py`) |
 | Shared styles | `assets/css/{tokens,prose,rail,footer,panel,components}.css` (imported by `assets/input.css`) | `assets/site.css` |
