@@ -87,11 +87,24 @@
         label();
     }
 
+    // Switch the theme in a single frame, with every element's own transition suppressed for
+    // that frame. The fixed rail carries `background-color 0.2s` (assets/css/rail.css), so
+    // without this it eases into the new palette ~200 ms after the page has already flipped.
+    function applyThemeSnapped(next) {
+        root.classList.add('nb-theme-snap');
+        applyTheme(next);
+        requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+                root.classList.remove('nb-theme-snap');
+            });
+        });
+    }
+
     window.toggleTheme = function () {
         const next = current() === 'dark' ? 'light' : 'dark';
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduceMotion) {
-            applyTheme(next);
+            applyThemeSnapped(next);
             return;
         }
         if (typeof document.startViewTransition === 'function') {

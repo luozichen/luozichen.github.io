@@ -305,6 +305,17 @@ html.nb-theme-fading *::after {
     box-shadow 0.28s ease !important;
 }
 
+/* One frame with every element's own transition switched off, applied by toggleTheme()
+   when the visitor's system asks for reduced motion. Without it the fixed rail keeps its
+   own `background-color 0.2s` (rail.css) and eases into the new palette after the page
+   has already flipped, so the rail visibly arrives late. */
+html.nb-theme-snap,
+html.nb-theme-snap *,
+html.nb-theme-snap *::before,
+html.nb-theme-snap *::after {
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
   ::view-transition-new(root) {
