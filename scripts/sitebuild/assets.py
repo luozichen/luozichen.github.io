@@ -43,6 +43,11 @@ def compute_css_version() -> str:
     return _short_hash(sources)
 
 
+def compute_feed_js_version() -> str:
+    feed_js = ASSETS_DIR / "feed.js"
+    return _short_hash([feed_js]) if feed_js.is_file() else ""
+
+
 def compute_diagrams_css_version() -> str:
     diag = CSS_SRC_DIR / "diagrams.css"
     return _short_hash([diag]) if diag.is_file() else ""
@@ -66,6 +71,7 @@ def build_site_js() -> str:
 def refresh_asset_versions() -> None:
     _ASSET_VERSIONS["css"] = compute_css_version()
     _ASSET_VERSIONS["diagrams"] = compute_diagrams_css_version()
+    _ASSET_VERSIONS["feed"] = compute_feed_js_version()
     _ASSET_VERSIONS["js"] = build_site_js()
 
 
@@ -109,6 +115,7 @@ def apply_partials(text: str) -> str:
     text = re.sub(r"\{\{NAV:([a-z]+)(?::([^}]*))?\}\}", repl_nav, text)
     text = re.sub(r"\{\{FOOTER(?::([^}]*))?\}\}", repl_footer, text)
     text = text.replace("{{DIAG_VER}}", _ASSET_VERSIONS["diagrams"])
+    text = text.replace("{{FEED_VER}}", _ASSET_VERSIONS["feed"])
     return text
 
 

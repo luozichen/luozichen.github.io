@@ -738,15 +738,18 @@ async function loadFeed() {
     }
 }
 
+// Feed entries are English-only by his call (the builder in
+// scripts/sitebuild/pages.py applies the same rule): post-derived text never
+// follows the language toggle, so switching to 中文 leaves the posts in English.
 function buildPostCard(post, lang) {
     const date = new Date(post.date);
-    const dateStr = formatDate(date, lang, post.timezone);
-    const content = (post.content && (lang === 'zh' ? (post.content.zh || post.content.en) : (post.content.en || post.content.zh))) || '';
+    const dateStr = formatDate(date, post.timezone);
+    const content = (post.content && (post.content.en || post.content.zh)) || '';
     const titleObj = post.title;
     const titleStr = (titleObj && typeof titleObj === 'object')
-        ? (lang === 'zh' ? (titleObj.zh || titleObj.en || '') : (titleObj.en || titleObj.zh || '')).trim()
+        ? (titleObj.en || titleObj.zh || '').trim()
         : '';
-    const location = post.location ? (lang === 'zh' ? post.location.zh : post.location.en) : '';
+    const location = post.location ? post.location.en : '';
 
     const postEl = document.createElement('article');
     const validId = isSafePostId(post.id) ? post.id : null;
@@ -804,7 +807,7 @@ function buildPostCard(post, lang) {
             const meta = CATEGORY_LABELS[cat];
             const badge = document.createElement('span');
             badge.className = 'nb-badge' + (meta ? ' ' + meta.cls : '');
-            badge.textContent = (meta && meta[lang]) || cat;
+            badge.textContent = (meta && meta.en) || cat;
             catsWrap.appendChild(badge);
         });
         metaHeader.appendChild(catsWrap);
@@ -1021,9 +1024,7 @@ function renderTimeline() {
         yrSpan.textContent = String(yr);
         const cntSpan = document.createElement('span');
         cntSpan.className = 'nb-year-count';
-        cntSpan.textContent = lang === 'zh'
-            ? entries.length + ' 条'
-            : entries.length + (entries.length === 1 ? ' post' : ' posts');
+        cntSpan.textContent = entries.length + (entries.length === 1 ? ' post' : ' posts');
         head.appendChild(yrSpan);
         head.appendChild(cntSpan);
         group.appendChild(head);
@@ -1040,7 +1041,7 @@ function renderTimeline() {
     if (window.nbRenderMath) window.nbRenderMath(timeline);
 }
 
-function formatDate(date, lang, tz) {
+function formatDate(date, tz) {
     const targetTz = tz || 'Asia/Shanghai';
 
     const timeStr = new Intl.DateTimeFormat('en-GB', {
@@ -1050,7 +1051,7 @@ function formatDate(date, lang, tz) {
         hour12: false
     }).format(date);
 
-    const dateStr = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-US', {
+    const dateStr = new Intl.DateTimeFormat('en-US', {
         timeZone: targetTz,
         year: 'numeric',
         month: 'short',
@@ -1084,9 +1085,7 @@ function formatDate(date, lang, tz) {
         }
     }
 
-    return lang === 'zh'
-        ? `${dateStr} ${timeStr}${tzName}`
-        : `${dateStr} · ${timeStr}${tzName}`;
+    return `${dateStr} · ${timeStr}${tzName}`;
 }
 
 function filterPosts(category) {

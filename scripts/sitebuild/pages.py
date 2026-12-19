@@ -702,18 +702,17 @@ def _sync_index_feed_preview(dated_posts: list[tuple[datetime, dict[str, Any]]])
         offset_h, _ = _TZ_OFFSETS.get(tz_key, (8, "CST"))
         local = dt.astimezone(timezone(timedelta(hours=offset_h)))
         d_en = f"{months[local.month - 1]} {local.day}, {local.year}"
-        d_zh = f"{local.year}.{local.month:02d}.{local.day:02d}"
         title_obj = post.get("title") or {}
         content = post.get("content") or {}
-        en_raw = _strip_inline_md(str(title_obj.get("en") or content.get("en") or "")).strip()
-        zh_raw = _strip_inline_md(str(title_obj.get("zh") or content.get("zh") or en_raw)).strip()
+        en_raw = _strip_inline_md(
+            str(title_obj.get("en") or title_obj.get("zh") or content.get("en") or content.get("zh") or "")
+        ).strip()
         en_snip = _rss_title(en_raw, 110)
-        zh_snip = _rss_title(zh_raw, 62)
         preview_items.append(
             "\n".join([
                 '<div class="nb-feed-preview-item">',
-                f'    <span class="nb-feed-preview-date" data-en="{attr_escape(d_en)}" data-zh="{attr_escape(d_zh)}">{html.escape(d_en)}</span>',
-                f'    <span class="nb-feed-preview-text" data-en="{attr_escape(en_snip)}" data-zh="{attr_escape(zh_snip)}">{html.escape(en_snip)}</span>',
+                f'    <span class="nb-feed-preview-date">{html.escape(d_en)}</span>',
+                f'    <span class="nb-feed-preview-text">{html.escape(en_snip)}</span>',
                 "</div>",
             ])
         )
@@ -765,23 +764,26 @@ def build_feed_page() -> None:
             f"</button>"
         )
 
+    # Feed entries are English-only by his call: the zh fields stay in blog/posts.json but
+    # are never rendered here, and no post-derived string carries data-zh, so switching to
+    # 中文 leaves the feed in English. Do not add a translation back to these strings
+    # (data-lang-block="en" would also be hidden while lang is zh - see components.css).
     # Group posts by local year
     years_order: list[int] = []
-    by_year: dict[int, list[tuple[str, str, dict[str, Any]]]] = {}
+    by_year: dict[int, list[tuple[str, dict[str, Any]]]] = {}
     for dt, post in dated:
-        en_dt, zh_dt, yr = _format_feed_dt(dt, post.get("timezone"))
+        en_dt, _zh_dt, yr = _format_feed_dt(dt, post.get("timezone"))
         if yr not in by_year:
             years_order.append(yr)
             by_year[yr] = []
-        by_year[yr].append((en_dt, zh_dt, post))
+        by_year[yr].append((en_dt, post))
 
     year_blocks: list[str] = []
     for yr in years_order:
         entries = by_year[yr]
         yr_en = f"{len(entries)} {'post' if len(entries) == 1 else 'posts'}"
-        yr_zh = f"{len(entries)} 条"
         cards: list[str] = []
-        for en_dt, zh_dt, post in entries:
+        for en_dt, post in entries:
             raw_id = str(post.get("id", "")).strip()
             valid_id = raw_id if _SAFE_ID_RE.match(raw_id) else ""
             id_attr = f' id="{attr_escape(valid_id)}"' if valid_id else ""
@@ -798,26 +800,22 @@ def build_feed_page() -> None:
             if valid_id:
                 meta_left.append(
                     f'<a href="#{attr_escape(valid_id)}" class="nb-permalink" '
-                    f'title="Copy link to post" data-en="{attr_escape(en_dt)}" data-zh="{attr_escape(zh_dt)}">{html.escape(en_dt)}</a>'
+                    f'title="Copy link to post">{html.escape(en_dt)}</a>'
                 )
             else:
                 meta_left.append(
-                    f'<span data-en="{attr_escape(en_dt)}" data-zh="{attr_escape(zh_dt)}">{html.escape(en_dt)}</span>'
+                    f'<span>{html.escape(en_dt)}</span>'
                 )
-            if loc_en or loc_zh:
-                l_en = f"· {loc_en}" if loc_en else ""
-                l_zh = f"· {loc_zh}" if loc_zh else l_en
+            if loc_en:
                 meta_left.append(
-                    f'<span class="nb-post-loc" data-en="{attr_escape(l_en)}" data-zh="{attr_escape(l_zh)}">{html.escape(l_en)}</span>'
+                    f'<span class="nb-post-loc">· {html.escape(loc_en)}</span>'
                 )
 
             badge_html: list[str] = []
             for c in cats:
                 c_en, c_zh, c_cls = _FEED_CAT_META.get(c, (str(c), str(c), ""))
                 cls_str = f"nb-badge {c_cls}".strip()
-                badge_html.append(
-                    f'<span class="{cls_str}" data-en="{attr_escape(c_en)}" data-zh="{attr_escape(c_zh)}">{html.escape(c_en)}</span>'
-                )
+                badge_html.append(f'<span class="{cls_str}">{html.escape(c_en)}</span>')
 
             parts: list[str] = [f'<article{id_attr} class="nb-post">']
             parts.append('    <header class="nb-post-meta">')
@@ -829,16 +827,11 @@ def build_feed_page() -> None:
             title_obj = post.get("title") or {}
             if isinstance(title_obj, dict) and (title_obj.get("en") or title_obj.get("zh")):
                 t_en = str(title_obj.get("en") or title_obj.get("zh") or "").strip()
-                t_zh = str(title_obj.get("zh") or t_en).strip()
-                parts.append(
-                    f'    <h3 class="nb-post-title" data-en="{attr_escape(t_en)}" data-zh="{attr_escape(t_zh)}">{html.escape(t_en)}</h3>'
-                )
+                parts.append(f'    <h3 class="nb-post-title">{html.escape(t_en)}</h3>')
 
             content = post.get("content") or {}
-            body_en = _render_inline_md(str(content.get("en") or ""))
-            body_zh = _render_inline_md(str(content.get("zh") or content.get("en") or ""))
-            parts.append(f'    <p class="nb-post-body" data-lang-block="en">{body_en}</p>')
-            parts.append(f'    <p class="nb-post-body" data-lang-block="zh">{body_zh}</p>')
+            body_en = _render_inline_md(str(content.get("en") or content.get("zh") or ""))
+            parts.append(f'    <p class="nb-post-body">{body_en}</p>')
 
             imgs = _post_images(post)
             if len(imgs) == 1:
@@ -875,7 +868,7 @@ def build_feed_page() -> None:
         year_blocks.append(
             "\n".join([
                 f'<section class="nb-year-group" data-year="{yr}">',
-                f'    <h2 class="nb-year-head"><span>{yr}</span><span class="nb-year-count" data-en="{attr_escape(yr_en)}" data-zh="{attr_escape(yr_zh)}">{html.escape(yr_en)}</span></h2>',
+                f'    <h2 class="nb-year-head"><span>{yr}</span><span class="nb-year-count">{html.escape(yr_en)}</span></h2>',
                 '    <div class="nb-year-list">',
                 indent_block("\n\n".join(cards), 8),
                 "    </div>",
