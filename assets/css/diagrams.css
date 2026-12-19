@@ -26,6 +26,12 @@
     --diag-accent: var(--head-red);
   }
 
+  .nb-card.is-cyan .nb-diagram,
+  .nb-slot.is-cyan .nb-diagram {
+    border-top-color: var(--card-cyan-line);
+    --diag-accent: var(--head-cyan);
+  }
+
   .nb-diagram svg {
     display: block;
     width: 100%;
@@ -84,6 +90,17 @@
   .nb-diagram-box.is-red:is(:hover, :focus-visible, .is-playing) {
     border-color: var(--card-red-hover);
     box-shadow: 0 10px 24px -18px rgb(185 28 28 / 0.36);
+  }
+
+  .nb-diagram-box.is-cyan {
+    border-color: var(--card-cyan-line);
+    background-color: var(--card-cyan-fill);
+    --diag-accent: var(--head-cyan);
+  }
+
+  .nb-diagram-box.is-cyan:is(:hover, :focus-visible, .is-playing) {
+    border-color: var(--card-cyan-hover);
+    box-shadow: 0 10px 24px -18px rgb(14 116 144 / 0.36);
   }
 
   .nb-diagram-box svg {
