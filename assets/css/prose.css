@@ -56,15 +56,6 @@
     letter-spacing: -0.01em;
   }
 
-  .nb-prose h3 .num {
-    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 0.84rem;
-    font-weight: 500;
-    margin-right: 0.6rem;
-    vertical-align: 0.14em;
-    color: rgb(var(--accent) / 0.55);
-  }
-
   .nb-anchor-link {
     display: inline-block;
     margin-left: 0.42rem;
