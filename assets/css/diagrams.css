@@ -11,7 +11,7 @@
 
   .nb-card.is-blue .nb-diagram {
     border-top-color: var(--card-blue-line);
-    --diag-accent: rgb(var(--accent));
+    --diag-accent: rgb(var(--blue));
   }
 
   .nb-card.is-amber .nb-diagram,
@@ -54,14 +54,14 @@
     border: 1px solid var(--card-blue-line);
     border-radius: 5px;
     background-color: var(--card-blue-fill);
-    --diag-accent: rgb(var(--accent));
+    --diag-accent: rgb(var(--blue));
     cursor: pointer;
     transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .nb-diagram-box:is(:hover, :focus-visible, .is-playing) {
-    border-color: rgb(var(--accent) / 0.56);
-    box-shadow: 0 10px 24px -18px rgb(var(--accent) / 0.36);
+    border-color: rgb(var(--blue) / 0.56);
+    box-shadow: 0 10px 24px -18px rgb(var(--blue) / 0.36);
   }
 
   .nb-diagram-box.is-amber {

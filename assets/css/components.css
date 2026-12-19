@@ -129,7 +129,7 @@
   }
 
   .nb-row:hover .nb-row-icon {
-    color: rgb(var(--tsinghua));
+    color: rgb(var(--accent));
     transform: translateY(-1px);
   }
 
@@ -272,10 +272,10 @@
   }
 
   /* the ENPG credit line at the top of the research hub */
-  .nb-eyebrow .nb-link { color: rgb(var(--tsinghua)); }
+  .nb-eyebrow .nb-link { color: rgb(var(--accent)); }
 
   /* a link that carries the university colour, e.g. the footer's Notes pointer */
-  .nb-link.is-tsinghua { color: rgb(var(--tsinghua)); }
+  .nb-link.is-tsinghua { color: rgb(var(--accent)); }
 
   /* section headings on hub pages (The Basics, Nuclear Electronics, etc.) */
   h2.nb-eyebrow {
@@ -344,9 +344,9 @@
   }
 
   .nb-card.is-blue:hover {
-    border-color: rgb(var(--accent) / 0.58);
+    border-color: rgb(var(--blue) / 0.58);
     background-color: var(--card-blue-fill);
-    box-shadow: 0 14px 28px -18px rgb(var(--accent) / 0.42);
+    box-shadow: 0 14px 28px -18px rgb(var(--blue) / 0.42);
   }
 
   .nb-card.is-emerald,
@@ -396,6 +396,7 @@
 
   /* section marker: a coloured tick before the heading, so no rule is needed */
   .nb-head-blue::before,
+  .nb-head-accent::before,
   .nb-head-emerald::before,
   .nb-head-amber::before,
   .nb-head-indigo::before,
@@ -409,7 +410,8 @@
     vertical-align: 0.06em;
   }
 
-  .nb-head-blue::before { background: rgb(var(--accent) / 0.85); }
+  .nb-head-blue::before { background: rgb(var(--blue) / 0.85); }
+  .nb-head-accent::before { background: rgb(var(--accent) / 0.85); }
   .nb-head-emerald::before { background: var(--head-emerald); }
   .nb-head-amber::before { background: var(--head-amber); }
   .nb-head-indigo::before { background: var(--head-indigo); }
@@ -467,8 +469,8 @@
   }
 
   .nb-btn-primary {
-    background-color: rgb(var(--tsinghua));
-    border: 1px solid rgb(var(--tsinghua));
+    background-color: rgb(var(--accent));
+    border: 1px solid rgb(var(--accent));
     color: rgb(var(--bg));
     font-family: inherit;
     font-size: 0.96rem;
@@ -1196,16 +1198,16 @@
   }
 
   .nb-hub-badge.is-next {
-    border-color: rgb(var(--tsinghua) / 0.55);
-    color: rgb(var(--tsinghua));
-    background-color: rgb(var(--tsinghua) / 0.07);
+    border-color: rgb(var(--accent) / 0.55);
+    color: rgb(var(--accent));
+    background-color: rgb(var(--accent) / 0.07);
   }
 
   /* Interactive 3D spectrometer viewer (Research hub) */
   .nb-3d-frame {
     margin-top: 0.9rem;
     border: 1px solid rgb(var(--border));
-    border-left: 3px solid rgb(var(--tsinghua));
+    border-left: 3px solid rgb(var(--accent));
     border-radius: 6px;
     background-color: rgb(var(--surface));
     overflow: hidden;

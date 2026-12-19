@@ -259,8 +259,8 @@
   }
 
   .nb-rail-item[aria-current="page"] {
-    color: rgb(var(--tsinghua));
-    background-color: rgb(var(--tsinghua) / 0.1);
+    color: rgb(var(--accent));
+    background-color: rgb(var(--accent) / 0.1);
     font-weight: 600;
   }
 
@@ -272,7 +272,7 @@
     bottom: 8px;
     width: 2.5px;
     border-radius: 2px;
-    background-color: rgb(var(--tsinghua));
+    background-color: rgb(var(--accent));
   }
 
   .nb-rail-slot {
