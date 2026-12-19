@@ -108,11 +108,23 @@
             return;
         }
         if (typeof document.startViewTransition === 'function') {
-            document.startViewTransition(function () {
+            // Element-level transitions have to be off while the new state is snapshotted. The rail
+            // carries `background-color 0.2s` (rail.css), and a transition that has only just
+            // started is captured at its *starting* colour - so the crossfade showed the rail still
+            // in the old theme while the page underneath had already switched. The class goes on
+            // before the change and comes off once the new snapshot exists (vt.ready).
+            root.classList.add('nb-theme-snap');
+            const release = function () { root.classList.remove('nb-theme-snap'); };
+            const vt = document.startViewTransition(function () {
                 applyTheme(next);
                 // Flush MutationObserver microtasks (e.g. grid-warp.js canvas redraw) before snapshot.
                 return Promise.resolve();
             });
+            if (vt && vt.ready && typeof vt.ready.then === 'function') {
+                vt.ready.then(release, release);
+            } else {
+                setTimeout(release, 350);
+            }
             return;
         }
         clearTimeout(fadeTimer);
