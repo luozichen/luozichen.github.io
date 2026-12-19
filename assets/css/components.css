@@ -434,6 +434,14 @@
   .nb-head-red::before { background: var(--head-red); }
   .nb-head-cyan::before { background: var(--head-cyan); }
 
+  /* per-chapter bar and accent, set by render_section() as acc-<chapter> */
+  .acc-blue { --acc-rgb: var(--blue); --acc-line: rgb(var(--blue)); --acc-bar: rgb(var(--blue) / 0.55); --acc-fill: var(--card-blue-fill); }
+  .acc-amber { --acc-rgb: 180 83 9; --acc-line: var(--head-amber); --acc-bar: var(--card-amber-hover); --acc-fill: var(--card-amber-fill); }
+  .acc-red { --acc-rgb: 185 28 28; --acc-line: var(--head-red); --acc-bar: var(--card-red-hover); --acc-fill: var(--card-red-fill); }
+  .acc-cyan { --acc-rgb: 14 116 144; --acc-line: var(--head-cyan); --acc-bar: var(--card-cyan-hover); --acc-fill: var(--card-cyan-fill); }
+  .acc-emerald { --acc-rgb: 5 150 105; --acc-line: var(--head-emerald); --acc-bar: var(--card-emerald-hover); --acc-fill: var(--card-emerald-fill); }
+  .acc-indigo { --acc-rgb: 67 56 202; --acc-line: var(--head-indigo); --acc-bar: var(--card-indigo-hover); --acc-fill: var(--card-indigo-fill); }
+
   /* empty slot on the research hub: a place for the next note */
   .nb-slot {
     padding: 1.15rem 1.25rem;

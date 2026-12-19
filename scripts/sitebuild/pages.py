@@ -50,7 +50,7 @@ def render_section(
     if kind == "module":
         sub_en = meta.get("subtitle_en", "")
         sub_zh = meta.get("subtitle_zh", sub_en)
-        parts.append(f'<div class="nb-module nb-anchor" id="{attr_escape(sec_id)}">')
+        parts.append(f'<div class="nb-module nb-anchor acc-{part_accent}" id="{attr_escape(sec_id)}">')
         parts.append('    <div class="mh">')
         parts.append(f'        <span class="mn">{html.escape(title_en)}{anchor_link}</span>')
         if sub_en:
@@ -62,7 +62,7 @@ def render_section(
         card_id = meta.get("card_id", f"{sec_id}-card")
         num = str(meta.get("num", "")).strip()
         num_html = f'<span class="num">{html.escape(num)}</span>' if num else ""
-        parts.append(f'<div class="nb-sect" id="{attr_escape(card_id)}">')
+        parts.append(f'<div class="nb-sect acc-{part_accent}" id="{attr_escape(card_id)}">')
         parts.append(
             f'    <h3 class="nb-anchor" id="{attr_escape(sec_id)}">{num_html}'
             f'<span data-en="{attr_escape(title_en)}" data-zh="{attr_escape(title_zh)}">{html.escape(title_en)}</span>{anchor_link}</h3>'

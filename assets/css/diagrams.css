@@ -124,10 +124,10 @@
     margin: 1.4rem 0 1.55rem;
     padding: 1.05rem 1.25rem;
     border: 1px solid rgb(var(--border));
-    border-left: 3px solid rgb(var(--accent) / 0.55);
+    border-left: 3px solid var(--acc-bar, rgb(var(--accent) / 0.55));
     border-radius: 4px 6px 6px 4px;
     background-color: rgb(var(--surface));
-    --fig-accent: rgb(var(--accent));
+    --fig-accent: var(--acc-line, rgb(var(--accent)));
     --fig-warn: var(--head-amber);
     --fig-danger: rgb(var(--danger));
     --fig-ok: var(--badge-emerald-fg);
@@ -135,17 +135,8 @@
   }
 
   .nb-fig:hover {
-    border-left-color: rgb(var(--accent));
+    border-left-color: var(--acc-line, rgb(var(--accent)));
     box-shadow: 0 10px 26px -20px rgb(var(--fg) / 0.26);
-  }
-
-  .nb-fig.is-amber {
-    border-left-color: var(--card-amber-hover);
-    --fig-accent: var(--head-amber);
-  }
-
-  .nb-fig.is-amber:hover {
-    border-left-color: var(--head-amber);
   }
 
   .nb-fig-head {
@@ -248,20 +239,10 @@
   }
 
   .nb-dyn-tab.is-on {
-    background-color: rgb(var(--accent) / 0.12);
-    border-color: rgb(var(--accent) / 0.6);
-    color: rgb(var(--accent));
+    background-color: var(--acc-fill, rgb(var(--accent) / 0.12));
+    border-color: var(--acc-bar, rgb(var(--accent) / 0.6));
+    color: var(--acc-line, rgb(var(--accent)));
     font-weight: 600;
-  }
-
-  .nb-fig.is-amber .nb-dyn-tab:hover {
-    border-color: var(--card-amber-hover);
-  }
-
-  .nb-fig.is-amber .nb-dyn-tab.is-on {
-    background-color: var(--card-amber-fill);
-    border-color: var(--card-amber-hover);
-    color: var(--head-amber);
   }
 
   .nb-dyn-pane { display: none; }

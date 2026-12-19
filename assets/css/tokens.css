@@ -131,6 +131,11 @@
   --badge-indigo-bg: rgb(67 56 202 / 0.08);
   --badge-indigo-line: rgb(67 56 202 / 0.24);
 
+  /* Colour for content inside a section - the mid-prose figures and marginal notes
+     take the chapter's accent, not the UI accent. render_section() puts acc-<chapter>
+     on the section wrapper. */
+  --acc-bar: rgb(var(--blue) / 0.55);
+  --acc-line: rgb(var(--blue));
   /* graph-paper grid, drawn on the page and masked by the content column */
   --grid-line: rgb(25 22 19 / 0.055);
   --grid-strong: rgb(25 22 19 / 0.11);
