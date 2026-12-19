@@ -2,7 +2,7 @@
 id: pmt-signal
 card_id: pmt-signal-card
 kind: sect
-title_en: PMT signal
+title_en: PMT Signal
 title_zh: PMT 信号
 hub_desc_en: "Analogue PMT pulses."
 hub_desc_zh: "PMT 模拟脉冲。"

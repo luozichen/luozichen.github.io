@@ -2,7 +2,7 @@
 id: nim-signal
 card_id: nim-signal-card
 kind: sect
-title_en: NIM signal
+title_en: NIM Signal
 title_zh: NIM 信号
 hub_desc_en: "Fast NIM logic: −16 mA / −0.8 V across 50 Ω."
 hub_desc_zh: "快 NIM 逻辑信号：50 Ω 端接下 −16 mA / −0.8 V。"

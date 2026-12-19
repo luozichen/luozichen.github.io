@@ -2,7 +2,7 @@
 id: pmt
 card_id: pmt-card
 kind: sect
-title_en: The photomultiplier tube
+title_en: The Photomultiplier Tube
 title_zh: 光电倍增管
 hub_title_en: PMT
 hub_title_zh: 光电倍增管

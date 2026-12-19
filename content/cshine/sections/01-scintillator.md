@@ -2,7 +2,7 @@
 id: scintillator
 card_id: scintillator-card
 kind: sect
-title_en: The scintillator
+title_en: The Scintillator
 title_zh: 闪烁体
 hub_title_en: Scintillator
 hub_title_zh: 闪烁体

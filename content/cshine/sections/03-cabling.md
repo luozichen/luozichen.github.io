@@ -2,7 +2,7 @@
 id: cabling
 card_id: cabling-card
 kind: sect
-title_en: Cabling and connectors
+title_en: Cabling and Connectors
 title_zh: 线缆与接头
 hub_title_en: Wire
 hub_title_zh: 线缆
