@@ -12,8 +12,8 @@
     border: 0;
     border-radius: 9999px;
     background: none;
-    color: rgb(var(--muted));
-    opacity: 0.45;
+    color: rgb(var(--gold));
+    opacity: 0.6;
     cursor: pointer;
     transition: opacity 0.16s ease, color 0.16s ease, background-color 0.16s ease;
   }
@@ -21,8 +21,8 @@
   .nb-footer-lock:hover,
   .nb-footer-lock:focus-visible {
     opacity: 1;
-    color: rgb(var(--fg));
-    background-color: rgb(var(--fg) / 0.06);
+    color: rgb(var(--gold));
+    background-color: rgb(var(--gold) / 0.12);
   }
 
   .nb-footer-lock svg {

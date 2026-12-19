@@ -129,7 +129,7 @@
   }
 
   .nb-row:hover .nb-row-icon {
-    color: rgb(var(--accent));
+    color: rgb(var(--tsinghua));
     transform: translateY(-1px);
   }
 
@@ -270,6 +270,12 @@
     text-transform: uppercase;
     color: rgb(var(--fg) / 0.75);
   }
+
+  /* the ENPG credit line at the top of the research hub */
+  .nb-eyebrow .nb-link { color: rgb(var(--tsinghua)); }
+
+  /* a link that carries the university colour, e.g. the footer's Notes pointer */
+  .nb-link.is-tsinghua { color: rgb(var(--tsinghua)); }
 
   /* section headings on hub pages (The Basics, Nuclear Electronics, etc.) */
   h2.nb-eyebrow {
@@ -444,8 +450,8 @@
   }
 
   .nb-btn-primary {
-    background-color: rgb(var(--accent));
-    border: 1px solid rgb(var(--accent));
+    background-color: rgb(var(--tsinghua));
+    border: 1px solid rgb(var(--tsinghua));
     color: rgb(var(--bg));
     font-family: inherit;
     font-size: 0.96rem;
@@ -1173,16 +1179,16 @@
   }
 
   .nb-hub-badge.is-next {
-    border-color: rgb(var(--accent) / 0.55);
-    color: rgb(var(--accent));
-    background-color: rgb(var(--accent) / 0.07);
+    border-color: rgb(var(--tsinghua) / 0.55);
+    color: rgb(var(--tsinghua));
+    background-color: rgb(var(--tsinghua) / 0.07);
   }
 
   /* Interactive 3D spectrometer viewer (Research hub) */
   .nb-3d-frame {
     margin-top: 0.9rem;
     border: 1px solid rgb(var(--border));
-    border-left: 3px solid rgb(var(--accent));
+    border-left: 3px solid rgb(var(--tsinghua));
     border-radius: 6px;
     background-color: rgb(var(--surface));
     overflow: hidden;

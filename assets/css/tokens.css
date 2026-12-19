@@ -75,6 +75,11 @@
   --border: 231 229 228;
   --muted: 120 113 108;
   --accent: 29 78 216;
+  /* Tsinghua University's theme purple (visual identity #660874), used for the
+     identity bits: the ENPG credit, the primary button, the rail's current item,
+     the CSHINE+ badge, the 3D frame's accent bar and the home row icons. */
+  --tsinghua: 102 8 116;
+  --gold: 168 118 16;       /* footer lock */
   /* text selection gets its own alpha per theme: a 14 % tint reads on paper
      and is invisible on ink */
   --sel: rgb(29 78 216 / 0.18);
@@ -131,6 +136,8 @@
   --border: 46 42 38;
   --muted: 168 162 158;
   --accent: 129 165 255;
+  --tsinghua: 197 148 214;
+  --gold: 226 186 96;
   --sel: rgb(129 165 255 / 0.40);
 
   --stone-50: 24 21 19;
@@ -180,6 +187,8 @@
     --border: 46 42 38;
     --muted: 168 162 158;
     --accent: 129 165 255;
+    --tsinghua: 197 148 214;
+    --gold: 226 186 96;
     --sel: rgb(129 165 255 / 0.40);
 
     --stone-50: 24 21 19;
