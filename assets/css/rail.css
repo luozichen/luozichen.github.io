@@ -308,6 +308,22 @@
     line-height: 1;
   }
 
+  .nb-rail-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 18px;
+    padding: 0 3px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: 0.85;
+  }
+
   .nb-rail-lbl {
     position: relative;
     top: 0.15em;
