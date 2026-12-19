@@ -332,6 +332,10 @@
     color: var(--head-indigo);
   }
 
+  a.nb-card.is-red:hover .nb-card-arrow {
+    color: var(--head-red);
+  }
+
   /* tinted cards & slots by section accent */
   .nb-card.is-blue,
   .nb-slot.is-blue {
@@ -378,12 +382,24 @@
     box-shadow: 0 14px 28px -18px rgb(67 56 202 / 0.42);
   }
 
+  .nb-card.is-red,
+  .nb-slot.is-red {
+    background-color: var(--card-red-fill);
+    border-color: var(--card-red-line);
+  }
+
+  .nb-card.is-red:hover {
+    border-color: var(--card-red-hover);
+    box-shadow: 0 14px 28px -18px rgb(185 28 28 / 0.42);
+  }
+
 
   /* section marker: a coloured tick before the heading, so no rule is needed */
   .nb-head-blue::before,
   .nb-head-emerald::before,
   .nb-head-amber::before,
-  .nb-head-indigo::before {
+  .nb-head-indigo::before,
+  .nb-head-red::before {
     content: "";
     display: inline-block;
     width: 9px;
@@ -397,6 +413,7 @@
   .nb-head-emerald::before { background: var(--head-emerald); }
   .nb-head-amber::before { background: var(--head-amber); }
   .nb-head-indigo::before { background: var(--head-indigo); }
+  .nb-head-red::before { background: var(--head-red); }
 
   /* empty slot on the research hub: a place for the next note */
   .nb-slot {

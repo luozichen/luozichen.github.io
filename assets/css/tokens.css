@@ -108,6 +108,10 @@
   --card-indigo-line: rgb(67 56 202 / 0.22);
   --card-indigo-hover: rgb(67 56 202 / 0.5);
   --head-indigo: rgb(55 48 163 / 0.85);
+  --card-red-fill: rgb(185 28 28 / 0.045);
+  --card-red-line: rgb(185 28 28 / 0.22);
+  --card-red-hover: rgb(185 28 28 / 0.5);
+  --head-red: rgb(185 28 28 / 0.85);
 
   /* semantic category badge tokens */
   --badge-amber-fg: #92400e;
@@ -161,6 +165,10 @@
   --card-indigo-line: rgb(165 180 252 / 0.26);
   --card-indigo-hover: rgb(165 180 252 / 0.52);
   --head-indigo: rgb(165 180 252 / 0.85);
+  --card-red-fill: rgb(248 113 113 / 0.07);
+  --card-red-line: rgb(248 113 113 / 0.26);
+  --card-red-hover: rgb(248 113 113 / 0.52);
+  --head-red: rgb(248 113 113 / 0.85);
   --danger: 248 113 113;
 
   --badge-amber-fg: #fcd34d;
@@ -212,6 +220,10 @@
     --card-indigo-line: rgb(165 180 252 / 0.26);
     --card-indigo-hover: rgb(165 180 252 / 0.52);
     --head-indigo: rgb(165 180 252 / 0.85);
+    --card-red-fill: rgb(248 113 113 / 0.07);
+    --card-red-line: rgb(248 113 113 / 0.26);
+    --card-red-hover: rgb(248 113 113 / 0.52);
+    --head-red: rgb(248 113 113 / 0.85);
     --danger: 248 113 113;
 
     --badge-amber-fg: #fcd34d;

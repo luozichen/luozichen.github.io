@@ -20,6 +20,12 @@
     --diag-accent: var(--head-amber);
   }
 
+  .nb-card.is-red .nb-diagram,
+  .nb-slot.is-red .nb-diagram {
+    border-top-color: var(--card-red-line);
+    --diag-accent: var(--head-red);
+  }
+
   .nb-diagram svg {
     display: block;
     width: 100%;
@@ -67,6 +73,17 @@
   .nb-diagram-box.is-amber:is(:hover, :focus-visible, .is-playing) {
     border-color: var(--card-amber-hover);
     box-shadow: 0 10px 24px -18px rgb(180 83 9 / 0.36);
+  }
+
+  .nb-diagram-box.is-red {
+    border-color: var(--card-red-line);
+    background-color: var(--card-red-fill);
+    --diag-accent: var(--head-red);
+  }
+
+  .nb-diagram-box.is-red:is(:hover, :focus-visible, .is-playing) {
+    border-color: var(--card-red-hover);
+    box-shadow: 0 10px 24px -18px rgb(185 28 28 / 0.36);
   }
 
   .nb-diagram-box svg {
