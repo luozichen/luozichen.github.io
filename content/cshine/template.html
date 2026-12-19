@@ -27,11 +27,13 @@
             <a href="#part-1" class="hover:text-primary" data-en="CSHINE" data-zh="CSHINE">CSHINE</a>
         </nav>
 
-        <div>
+        <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-x-12 gap-y-10 items-start mt-10">
+
+            <header class="max-w-[54rem] lg:col-start-2 lg:row-start-1">
             <h1 class="text-[clamp(1.75rem,3.1vw,2.35rem)] font-bold leading-[1.18] text-foreground font-serif"
                 data-en="Characterisation of Plastic Scintillator Detector Units"
                 data-zh="塑料闪烁体探测器模块性能表征">Characterisation of Plastic Scintillator Detector Units</h1>
-            <p class="mt-2 text-[1.18rem] md:text-[1.26rem] text-muted font-serif italic"
+            <p class="mt-2 text-[1.18rem] md:text-[1.26rem] text-foreground font-semibold font-serif italic"
                data-en="for the CSHINE neutron detector array"
                data-zh="——用于 CSHINE 中子探测器阵列">for the CSHINE neutron detector array</p>
             <div class="mt-4 max-w-[54rem] flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-mono text-muted border-t border-border pt-3">
@@ -41,26 +43,23 @@
                 <span class="text-muted/40">|</span>
                 <span data-en="Experimental Nuclear Physics Group" data-zh="实验核物理组">Experimental Nuclear Physics Group</span>
             </div>
-        </div>
 
-        <details class="nb-toc-mobile lg:hidden mt-6 max-w-[40rem]">
+            <details class="nb-toc-mobile lg:hidden mt-6 max-w-[40rem]">
             <summary data-en="Contents" data-zh="目录">Contents</summary>
             <div class="nb-toc">
                 {{MOBILE_TOC}}
             </div>
-        </details>
+            </header>
 
-        <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-x-12 gap-y-8 items-start mt-10">
-
-            <aside class="hidden lg:block lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto">
+            <aside class="hidden lg:block lg:col-start-1 lg:row-start-2 lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto">
             <a href="../research/index.html" class="nb-back" data-en="&#8592; All notes" data-zh="&#8592; 全部笔记">&#8592; All notes</a>
             <div class="nb-toc mt-4">
-                <div class="text-[11px] uppercase tracking-[0.14em] text-muted/70 mb-1" data-en="Contents" data-zh="目录">Contents</div>
+                <div class="text-[13px] uppercase tracking-[0.14em] text-foreground mb-1" data-en="Contents" data-zh="目录">Contents</div>
                 {{SIDEBAR_TOC}}
             </div>
             </aside>
 
-            <main class="nb-prose min-w-0 max-w-[48rem]">
+            <main class="nb-prose min-w-0 max-w-[54rem] lg:col-start-2 lg:row-start-2">
 
 
                 {{SECTIONS_BODY}}
