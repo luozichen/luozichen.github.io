@@ -2,16 +2,16 @@
 id: signal
 card_id: signal-card
 kind: sect
-num: 04
+num: 01
 title_en: Signal types
 title_zh: 信号类型
-hub_desc_en: "Analogue PMT pulses, fast NIM logic (−16 mA / −0.8 V), and ECL."
-hub_desc_zh: "模拟 PMT 脉冲、快 NIM 逻辑信号（−16 mA / −0.8 V）与 ECL。"
+hub_desc_en: "Analogue PMT pulses, fast NIM logic (−16 mA / −0.8 V), TTL, and ECL."
+hub_desc_zh: "模拟 PMT 脉冲、快 NIM 逻辑信号（−16 mA / −0.8 V）、TTL 与 ECL。"
 overview_diagram: signal
 ---
 
 <!-- en -->
-### PMT pulses
+### PMT signal
 
 Detector pulses arrive in different shapes, and a general detector suffers from two kinds of timing jitter:
 
@@ -22,7 +22,7 @@ Both problems can be solved. To define precisely when a signal arrives we use a 
 
 The second problem, fortunately, does not arise here. Like most scintillators, plastic scintillators have a *nearly* constant rise time: every pulse takes roughly the same time to reach its peak. This makes the CFD much easier to implement. There is no need to store the whole waveform, find the peak, scale it and analyse it, all of which costs time. If all pulses are assumed to share the same rise time, there is a mathematically equivalent and much faster way to perform CFD.
 
-### NIM signals
+### NIM signal
 
 NIM (Nuclear Instrumentation Module) pulses are fast current-mode logic signals used for triggers, timing, and coincidence logic, representing a strict boolean state.
 
@@ -30,12 +30,16 @@ An active (true) state is defined as a current of −16 mA, while an inactive 
 
 In practice, NIM signals are almost always carried over $50\,\Omega$ coaxial cables with LEMO connectors.
 
-### ECL signals
+### TTL signal
+
+Below +0.4 V in the quiescent state, and +4 V for an output pulse.
+
+### ECL signal
 
 *Not yet written.*
 
 <!-- zh -->
-### PMT 脉冲
+### PMT 信号
 
 探测器脉冲的形状各不相同，一般而言一个探测器存在两类时间抖动：
 
@@ -53,6 +57,10 @@ NIM（Nuclear Instrumentation Module，核仪器插件标准）脉冲是一种�
 有效（true）状态定义为 −16 mA 的电流，无效（false）状态为 0 mA。在标准的 $50\,\Omega$ 端接负载下，对应的电压电平为 −800 mV（true）和 0 V（false）。
 
 实际实验中，NIM 信号几乎都通过 $50\,\Omega$ 同轴线缆与 LEMO 接头传输。
+
+### TTL 信号
+
+静态时低于 +0.4 V，输出脉冲时为 +4 V。
 
 ### ECL 信号
 
