@@ -29,7 +29,10 @@
       "toc_zh": "第二部分 · 信号类型",
       "accent": "indigo",
       "sections": [
-        "04-signal.md"
+        "pmt-signal.md",
+        "nim-signal.md",
+        "ttl-signal.md",
+        "ecl-signal.md"
       ]
     },
     {

@@ -236,7 +236,10 @@
                 <a href="#pmt" class="is-sub" data-en="The photomultiplier tube" data-zh="光电倍增管">光电倍增管</a>
                 <a href="#cabling" class="is-sub" data-en="Cabling and connectors" data-zh="线缆与接头">线缆与接头</a>
                 <a href="#part-2" class="is-part" data-en="Part 2 · Signal types" data-zh="第二部分 · 信号类型">第二部分 · 信号类型</a>
-                <a href="#signal" class="is-sub" data-en="Signal types" data-zh="信号类型">信号类型</a>
+                <a href="#pmt-signal" class="is-sub" data-en="PMT signal" data-zh="PMT 信号">PMT 信号</a>
+                <a href="#nim-signal" class="is-sub" data-en="NIM signal" data-zh="NIM 信号">NIM 信号</a>
+                <a href="#ttl-signal" class="is-sub" data-en="TTL signal" data-zh="TTL 信号">TTL 信号</a>
+                <a href="#ecl-signal" class="is-sub" data-en="ECL signal" data-zh="ECL 信号">ECL 信号</a>
                 <a href="#part-3a" class="is-part" data-en="Part 3a · CAEN NIM modules" data-zh="第三部分 a · CAEN NIM 模块">第三部分 a · CAEN NIM 模块</a>
                 <a href="#n625" class="is-sub" data-en="N625 <span class=&quot;nb-toc-desc&quot;>· Fan-in/out</span>" data-zh="N625 <span class=&quot;nb-toc-desc&quot;>· 扇入扇出</span>">N625 <span class="nb-toc-desc">· 扇入扇出</span></a>
                 <a href="#n914" class="is-sub" data-en="N914 <span class=&quot;nb-toc-desc&quot;>· Charge preamp</span>" data-zh="N914 <span class=&quot;nb-toc-desc&quot;>· 电荷前放</span>">N914 <span class="nb-toc-desc">· 电荷前放</span></a>
@@ -263,7 +266,10 @@
                 <a href="#pmt" class="is-sub" data-en="The photomultiplier tube" data-zh="光电倍增管">光电倍增管</a>
                 <a href="#cabling" class="is-sub" data-en="Cabling and connectors" data-zh="线缆与接头">线缆与接头</a>
                 <a href="#part-2" class="is-part" data-en="Part 2 · Signal types" data-zh="第二部分 · 信号类型">第二部分 · 信号类型</a>
-                <a href="#signal" class="is-sub" data-en="Signal types" data-zh="信号类型">信号类型</a>
+                <a href="#pmt-signal" class="is-sub" data-en="PMT signal" data-zh="PMT 信号">PMT 信号</a>
+                <a href="#nim-signal" class="is-sub" data-en="NIM signal" data-zh="NIM 信号">NIM 信号</a>
+                <a href="#ttl-signal" class="is-sub" data-en="TTL signal" data-zh="TTL 信号">TTL 信号</a>
+                <a href="#ecl-signal" class="is-sub" data-en="ECL signal" data-zh="ECL 信号">ECL 信号</a>
                 <a href="#part-3a" class="is-part" data-en="Part 3a · CAEN NIM modules" data-zh="第三部分 a · CAEN NIM 模块">第三部分 a · CAEN NIM 模块</a>
                 <a href="#n625" class="is-sub" data-en="N625 <span class=&quot;nb-toc-desc&quot;>· Fan-in/out</span>" data-zh="N625 <span class=&quot;nb-toc-desc&quot;>· 扇入扇出</span>">N625 <span class="nb-toc-desc">· 扇入扇出</span></a>
                 <a href="#n914" class="is-sub" data-en="N914 <span class=&quot;nb-toc-desc&quot;>· Charge preamp</span>" data-zh="N914 <span class=&quot;nb-toc-desc&quot;>· 电荷前放</span>">N914 <span class="nb-toc-desc">· 电荷前放</span></a>
@@ -1260,59 +1266,39 @@
                         <h2 class="text-[1.75rem] font-bold font-serif mt-1.5 leading-tight"><span data-en="Signal types" data-zh="信号类型">信号类型</span><a class="nb-anchor-link" href="#part-2" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h2>
                     </div>
 
-                    <div class="nb-sect" id="signal-card">
-                        <h3 class="nb-anchor" id="signal"><span class="num">01</span><span data-en="Signal types" data-zh="信号类型">信号类型</span><a class="nb-anchor-link" href="#signal" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h3>
+                    <div class="nb-sect" id="pmt-signal-card">
+                        <h3 class="nb-anchor" id="pmt-signal"><span class="num">01</span><span data-en="PMT signal" data-zh="PMT 信号">PMT 信号</span><a class="nb-anchor-link" href="#pmt-signal" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h3>
                         <div class="nb-diagram-box is-indigo" aria-hidden="true">
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <defs>
                                                             <clipPath id="nb-cp-sig-pmt"><rect class="nb-sig-pmt-clip" x="11" y="20" width="122" height="62"/></clipPath>
-                                                            <clipPath id="nb-cp-sig-nim"><rect class="nb-sig-nim-clip" x="149" y="20" width="120" height="56"/></clipPath>
                                                         </defs>
-                                                        <!-- Panel titles & baselines -->
+                                                        <g transform="translate(70 0)">
+                                                        <!-- Panel title & baseline -->
                                                         <text x="12" y="14" opacity="0.84">PMT</text>
                                                         <text x="132" y="14" text-anchor="end" opacity="0.52" style="font-size:7px">analogue</text>
-                                                        <text x="150" y="14" style="fill:var(--diag-accent)">NIM</text>
-                                                        <text x="268" y="14" text-anchor="end" opacity="0.52" style="font-size:7px">logic</text>
 
                                                         <text x="12" y="23.5" opacity="0.48" style="font-size:6.5px">0 V</text>
-                                                        <text x="150" y="23.5" opacity="0.48" style="font-size:6.5px">0 V</text>
                                                         <line x1="12" y1="26" x2="132" y2="26" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
-                                                        <line x1="150" y1="26" x2="268" y2="26" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
-                                                        <line x1="150" y1="68" x2="268" y2="68" stroke="var(--diag-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
-                                                        <text x="150" y="78.5" style="fill:var(--diag-accent);font-size:6.8px" opacity="0.82">−0.8 V</text>
-
-                                                        <!-- Vertical split divider -->
-                                                        <line x1="140" y1="12" x2="140" y2="94" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.28"/>
 
                                                         <!-- Static resting base (dims cleanly on hover) -->
                                                         <g class="nb-el-base">
-                                                            <!-- PMT: two smooth negative analogue pulses with same rise time, different heights -->
                                                             <path d="M12.0 26.0 L17.6 26.0 L19.5 26.6 L21.4 31.4 L23.2 44.0 L25.1 60.0 L27.0 71.6 L28.9 75.6 L30.8 72.1 L32.6 67.7 L34.5 62.7 L36.4 57.6 L38.2 53.0 L40.1 48.9 L42.0 45.4 L43.9 42.4 L45.8 39.9 L47.6 37.8 L49.5 36.0 L51.4 34.6 L53.2 33.3 L55.1 32.2 L57.0 31.3 L58.9 30.6 L60.8 29.9 L62.6 29.4 L64.5 28.9 L66.4 28.5 L68.2 28.2 L70.1 27.9 L72.0 27.6 L73.9 27.4 L75.8 27.7 L77.6 30.5 L79.5 37.4 L81.4 45.5 L83.2 50.9 L85.1 52.1 L87.0 50.2 L88.9 47.8 L90.8 45.1 L92.6 42.4 L94.5 40.0 L96.4 37.9 L98.2 36.1 L100.1 34.6 L102.0 33.3 L103.9 32.2 L105.8 31.2 L107.6 30.5 L109.5 29.8 L111.4 29.3 L113.2 28.8 L115.1 28.4 L117.0 28.1 L118.9 27.8 L120.8 27.5 L122.6 27.3 L124.5 27.1 L126.4 27.0 L128.2 26.8 L130.1 26.7 L132.0 26.6" stroke="currentColor" stroke-width="1.55"/>
                                                             <circle cx="29" cy="75.6" r="2.1" fill="currentColor" stroke="none" opacity="0.65"/>
                                                             <circle cx="85" cy="51.8" r="2.1" fill="currentColor" stroke="none" opacity="0.65"/>
-                                                            <!-- NIM: two crisp negative boolean logic pulses hitting exact -0.8 V rail -->
-                                                            <path d="M150 26 H166 V68 H194 V26 H216 V68 H248 V26 H268" stroke="var(--diag-accent)" stroke-width="1.75"/>
                                                         </g>
 
-                                                        <!-- Hover-animated real-time oscilloscope sweep -->
                                                         <g class="nb-el-anim nb-sig-pmt-g" clip-path="url(#nb-cp-sig-pmt)">
                                                             <path d="M12.0 26.0 L17.6 26.0 L19.5 26.6 L21.4 31.4 L23.2 44.0 L25.1 60.0 L27.0 71.6 L28.9 75.6 L30.8 72.1 L32.6 67.7 L34.5 62.7 L36.4 57.6 L38.2 53.0 L40.1 48.9 L42.0 45.4 L43.9 42.4 L45.8 39.9 L47.6 37.8 L49.5 36.0 L51.4 34.6 L53.2 33.3 L55.1 32.2 L57.0 31.3 L58.9 30.6 L60.8 29.9 L62.6 29.4 L64.5 28.9 L66.4 28.5 L68.2 28.2 L70.1 27.9 L72.0 27.6 L73.9 27.4 L75.8 27.7 L77.6 30.5 L79.5 37.4 L81.4 45.5 L83.2 50.9 L85.1 52.1 L87.0 50.2 L88.9 47.8 L90.8 45.1 L92.6 42.4 L94.5 40.0 L96.4 37.9 L98.2 36.1 L100.1 34.6 L102.0 33.3 L103.9 32.2 L105.8 31.2 L107.6 30.5 L109.5 29.8 L111.4 29.3 L113.2 28.8 L115.1 28.4 L117.0 28.1 L118.9 27.8 L120.8 27.5 L122.6 27.3 L124.5 27.1 L126.4 27.0 L128.2 26.8 L130.1 26.7 L132.0 26.6" stroke="currentColor" stroke-width="1.75"/>
                                                         </g>
                                                         <circle class="nb-sig-ring1" cx="29" cy="75.6" r="2.6" stroke="currentColor" stroke-width="1.15" fill="none" opacity="0"/>
                                                         <circle class="nb-sig-ring2" cx="85" cy="51.8" r="2.6" stroke="currentColor" stroke-width="1.15" fill="none" opacity="0"/>
 
-                                                        <g class="nb-el-anim nb-sig-nim-g" clip-path="url(#nb-cp-sig-nim)">
-                                                            <path d="M150 26 H166 V68 H194 V26 H216 V68 H248 V26 H268" stroke="var(--diag-accent)" stroke-width="1.95"/>
-                                                        </g>
-                                                        <circle class="nb-sig-nring1" cx="166" cy="26" r="2.6" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
-                                                        <circle class="nb-sig-nring2" cx="216" cy="26" r="2.6" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
-
-                                                        <!-- Bottom summary labels -->
+                                                        <!-- Summary label -->
                                                         <text x="72" y="94" text-anchor="middle" opacity="0.62" style="font-size:7.2px">variable height</text>
-                                                        <text x="209" y="94" text-anchor="middle" style="fill:var(--diag-accent);font-size:7.2px" opacity="0.88">−16 mA · 50 Ω</text>
+                                                                                </g>
                                                     </svg>
                         </div>
-                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="PMT signal" data-zh="PMT 信号">PMT 信号</h4>
                         <p data-en="Detector pulses arrive in different shapes, and a general detector suffers from two kinds of timing jitter:" data-zh="探测器脉冲的形状各不相同，一般而言一个探测器存在两类时间抖动：">探测器脉冲的形状各不相同，一般而言一个探测器存在两类时间抖动：</p>
                         <ol>
                             <li data-en="Pulses rise to different heights. A naive fixed voltage threshold therefore fires early for large pulses, which cross it sooner, and late for small ones." data-zh="脉冲上升的高度不同。若天真地设一个固定电压阈值，大脉冲会更早越过阈值而提早触发，小脉冲则偏晚。">脉冲上升的高度不同。若天真地设一个固定电压阈值，大脉冲会更早越过阈值而提早触发，小脉冲则偏晚。</li>
@@ -1320,14 +1306,54 @@
                         </ol>
                         <p data-en="Both problems can be solved. To define precisely when a signal arrives we use a Constant Fraction Discriminator (CFD): take the pulse height, multiply it by a fraction (0.4 is standard), and record the time at which the waveform crosses that fraction." data-zh="两个问题都能解决。为了精确定义信号到达的时刻，我们使用恒比定时甄别器（CFD）：取脉冲峰值高度乘以一个比例（常用 0.4），记录波形越过该比例高度的准确时刻。">两个问题都能解决。为了精确定义信号到达的时刻，我们使用恒比定时甄别器（CFD）：取脉冲峰值高度乘以一个比例（常用 0.4），记录波形越过该比例高度的准确时刻。</p>
                         <p data-en="The second problem, fortunately, does not arise here. Like most scintillators, plastic scintillators have a <em>nearly</em> constant rise time: every pulse takes roughly the same time to reach its peak. This makes the CFD much easier to implement. There is no need to store the whole waveform, find the peak, scale it and analyse it, all of which costs time. If all pulses are assumed to share the same rise time, there is a mathematically equivalent and much faster way to perform CFD." data-zh="幸运的是第二个问题在这里并不存在。与多数闪烁体一样，塑料闪烁体的上升时间是<em>近乎</em>恒定的：每个脉冲到达峰值所需的时间大体相同。这使得 CFD 的实现容易得多，不必保存整条波形再去求峰、按比例缩放并分析，那些都会引入延迟。若假定所有脉冲上升时间相同，就存在数学上等价而快得多的 CFD 实现方式。">幸运的是第二个问题在这里并不存在。与多数闪烁体一样，塑料闪烁体的上升时间是<em>近乎</em>恒定的：每个脉冲到达峰值所需的时间大体相同。这使得 CFD 的实现容易得多，不必保存整条波形再去求峰、按比例缩放并分析，那些都会引入延迟。若假定所有脉冲上升时间相同，就存在数学上等价而快得多的 CFD 实现方式。</p>
-                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="NIM signal" data-zh="NIM 信号">NIM 信号</h4>
+                    </div>
+
+                    <div class="nb-sect" id="nim-signal-card">
+                        <h3 class="nb-anchor" id="nim-signal"><span class="num">02</span><span data-en="NIM signal" data-zh="NIM 信号">NIM 信号</span><a class="nb-anchor-link" href="#nim-signal" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h3>
+                        <div class="nb-diagram-box is-indigo" aria-hidden="true">
+                            <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                        <defs>
+                                                            <clipPath id="nb-cp-sig-nim"><rect class="nb-sig-nim-clip" x="149" y="20" width="120" height="56"/></clipPath>
+                                                        </defs>
+                                                        <g transform="translate(-69 0)">
+                                                        <!-- Panel title & baselines -->
+                                                        <text x="150" y="14" style="fill:var(--diag-accent)">NIM</text>
+                                                        <text x="268" y="14" text-anchor="end" opacity="0.52" style="font-size:7px">logic</text>
+
+                                                        <text x="150" y="23.5" opacity="0.48" style="font-size:6.5px">0 V</text>
+                                                        <line x1="150" y1="26" x2="268" y2="26" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
+                                                        <line x1="150" y1="68" x2="268" y2="68" stroke="var(--diag-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
+                                                        <text x="150" y="78.5" style="fill:var(--diag-accent);font-size:6.8px" opacity="0.82">−0.8 V</text>
+
+                                                        <!-- Static resting base (dims cleanly on hover) -->
+                                                        <g class="nb-el-base">
+                                                            <path d="M150 26 H166 V68 H194 V26 H216 V68 H248 V26 H268" stroke="var(--diag-accent)" stroke-width="1.75"/>
+                                                        </g>
+
+                                                        <g class="nb-el-anim nb-sig-nim-g" clip-path="url(#nb-cp-sig-nim)">
+                                                            <path d="M150 26 H166 V68 H194 V26 H216 V68 H248 V26 H268" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                                        </g>
+                                                        <circle class="nb-sig-nring1" cx="166" cy="26" r="2.6" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+                                                        <circle class="nb-sig-nring2" cx="216" cy="26" r="2.6" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+
+                                                        <!-- Summary label -->
+                                                        <text x="209" y="94" text-anchor="middle" style="fill:var(--diag-accent);font-size:7.2px" opacity="0.88">−16 mA · 50 Ω</text>
+                                                                                </g>
+                                                    </svg>
+                        </div>
                         <p data-en="NIM (Nuclear Instrumentation Module) pulses are fast current-mode logic signals used for triggers, timing, and coincidence logic, representing a strict boolean state." data-zh="NIM（Nuclear Instrumentation Module，核仪器插件标准）脉冲是一种高速电流型逻辑信号，用于触发、定时和符合逻辑，表示严格的布尔状态。">NIM（Nuclear Instrumentation Module，核仪器插件标准）脉冲是一种高速电流型逻辑信号，用于触发、定时和符合逻辑，表示严格的布尔状态。</p>
                         <p data-en="An active (true) state is defined as a current of −16 mA, while an inactive (false) state is 0 mA. Across the standard $50\,\Omega$ termination, that gives voltage levels of −800 mV (true) and 0 V (false)." data-zh="有效（true）状态定义为 −16 mA 的电流，无效（false）状态为 0 mA。在标准的 $50\,\Omega$ 端接负载下，对应的电压电平为 −800 mV（true）和 0 V（false）。">有效（true）状态定义为 −16 mA 的电流，无效（false）状态为 0 mA。在标准的 $50\,\Omega$ 端接负载下，对应的电压电平为 −800 mV（true）和 0 V（false）。</p>
                         <p data-en="In practice, NIM signals are almost always carried over $50\,\Omega$ coaxial cables with LEMO connectors." data-zh="实际实验中，NIM 信号几乎都通过 $50\,\Omega$ 同轴线缆与 LEMO 接头传输。">实际实验中，NIM 信号几乎都通过 $50\,\Omega$ 同轴线缆与 LEMO 接头传输。</p>
-                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="TTL signal" data-zh="TTL 信号">TTL 信号</h4>
+                    </div>
+
+                    <div class="nb-sect" id="ttl-signal-card">
+                        <h3 class="nb-anchor" id="ttl-signal"><span class="num">03</span><span data-en="TTL signal" data-zh="TTL 信号">TTL 信号</span><a class="nb-anchor-link" href="#ttl-signal" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h3>
                         <p data-en="Below +0.4 V in the quiescent state, and +4 V for an output pulse." data-zh="静态时低于 +0.4 V，输出脉冲时为 +4 V。">静态时低于 +0.4 V，输出脉冲时为 +4 V。</p>
-                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="ECL signal" data-zh="ECL 信号">ECL 信号</h4>
-                        <p data-en="<em>Not yet written.</em>" data-zh="<em>待补充。</em>"><em>待补充。</em></p>
+                    </div>
+
+                    <div class="nb-sect" id="ecl-signal-card">
+                        <h3 class="nb-anchor" id="ecl-signal"><span class="num">04</span><span data-en="ECL signal" data-zh="ECL 信号">ECL 信号</span><a class="nb-anchor-link" href="#ecl-signal" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h3>
+                        <p class="text-muted italic" data-en="Notes coming soon." data-zh="笔记待补充。">笔记待补充。</p>
                     </div>
                 </section>
 

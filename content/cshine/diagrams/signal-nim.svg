@@ -1,0 +1,29 @@
+<svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <defs>
+                                <clipPath id="nb-cp-sig-nim"><rect class="nb-sig-nim-clip" x="149" y="20" width="120" height="56"/></clipPath>
+                            </defs>
+                            <g transform="translate(-69 0)">
+                            <!-- Panel title & baselines -->
+                            <text x="150" y="14" style="fill:var(--diag-accent)">NIM</text>
+                            <text x="268" y="14" text-anchor="end" opacity="0.52" style="font-size:7px">logic</text>
+
+                            <text x="150" y="23.5" opacity="0.48" style="font-size:6.5px">0 V</text>
+                            <line x1="150" y1="26" x2="268" y2="26" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
+                            <line x1="150" y1="68" x2="268" y2="68" stroke="var(--diag-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
+                            <text x="150" y="78.5" style="fill:var(--diag-accent);font-size:6.8px" opacity="0.82">−0.8 V</text>
+
+                            <!-- Static resting base (dims cleanly on hover) -->
+                            <g class="nb-el-base">
+                                <path d="M150 26 H166 V68 H194 V26 H216 V68 H248 V26 H268" stroke="var(--diag-accent)" stroke-width="1.75"/>
+                            </g>
+
+                            <g class="nb-el-anim nb-sig-nim-g" clip-path="url(#nb-cp-sig-nim)">
+                                <path d="M150 26 H166 V68 H194 V26 H216 V68 H248 V26 H268" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                            </g>
+                            <circle class="nb-sig-nring1" cx="166" cy="26" r="2.6" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+                            <circle class="nb-sig-nring2" cx="216" cy="26" r="2.6" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+
+                            <!-- Summary label -->
+                            <text x="209" y="94" text-anchor="middle" style="fill:var(--diag-accent);font-size:7.2px" opacity="0.88">−16 mA · 50 Ω</text>
+                                                    </g>
+                        </svg>
