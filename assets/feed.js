@@ -708,20 +708,26 @@ function getLocalYear(date, tz) {
     return date.getUTCFullYear();
 }
 
+// blog/posts.json plus whatever the live API has, newest first. Shared by the
+// feed timeline and the two-post preview on the home page.
+async function fetchAllPosts() {
+    const staticPromise = fetch('blog/posts.json').then(r => {
+        if (!r.ok) throw new Error('Failed to fetch posts');
+        return r.json();
+    });
+    const livePromise = fetchFeedJson(FEED_API_BASE + '/api/posts', { method: 'GET' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => (d && Array.isArray(d.posts) ? d.posts : []))
+        .catch(() => []);
+
+    const [staticPosts, livePosts] = await Promise.all([staticPromise, livePromise]);
+    return mergeAndSortPosts(staticPosts, livePosts);
+}
+
 // Load posts from static JSON and merge any live API posts
 async function loadFeed() {
     try {
-        const staticPromise = fetch('blog/posts.json').then(r => {
-            if (!r.ok) throw new Error('Failed to fetch posts');
-            return r.json();
-        });
-        const livePromise = fetchFeedJson(FEED_API_BASE + '/api/posts', { method: 'GET' })
-            .then(r => (r.ok ? r.json() : null))
-            .then(d => (d && Array.isArray(d.posts) ? d.posts : []))
-            .catch(() => []);
-
-        const [staticPosts, livePosts] = await Promise.all([staticPromise, livePromise]);
-        allPosts = mergeAndSortPosts(staticPosts, livePosts);
+        allPosts = await fetchAllPosts();
         updateFilterCounts();
         renderTimeline();
         if (window.location.hash) {
@@ -735,6 +741,54 @@ async function loadFeed() {
         errBox.className = 'py-10 nb-error font-mono text-xs';
         errBox.textContent = lang === 'zh' ? '加载动态流失败，请稍后再试。' : 'Failed to load feed. Please try again later.';
         timeline.replaceChildren(errBox);
+    }
+}
+
+// Home page preview: the two newest posts, resolved the same way as the feed so a
+// post that only exists live appears without waiting for a rebuild. English only,
+// like the rest of the feed's post text.
+function previewDateString(date, tz) {
+    try {
+        return new Intl.DateTimeFormat('en-US', {
+            timeZone: tz || 'Asia/Shanghai',
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        }).format(date);
+    } catch (error) {
+        return date.toISOString().slice(0, 10);
+    }
+}
+
+function previewText(post) {
+    const title = post.title && typeof post.title === 'object' ? (post.title.en || post.title.zh) : '';
+    const body = post.content && typeof post.content === 'object' ? (post.content.en || post.content.zh) : '';
+    const plain = String(title || body || '')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/`([^`]+)`/g, '$1')
+        .trim();
+    return plain.length > 110 ? plain.slice(0, 109).trimEnd() + '…' : plain;
+}
+
+async function loadFeedPreview(mount) {
+    try {
+        const posts = await fetchAllPosts();
+        const items = posts.slice(0, 2).map(post => {
+            const item = document.createElement('div');
+            item.className = 'nb-feed-preview-item';
+            const dateEl = document.createElement('span');
+            dateEl.className = 'nb-feed-preview-date';
+            dateEl.textContent = previewDateString(new Date(post.date), post.timezone);
+            const textEl = document.createElement('span');
+            textEl.className = 'nb-feed-preview-text';
+            textEl.textContent = previewText(post);
+            item.append(dateEl, textEl);
+            return item;
+        });
+        if (items.length) mount.replaceChildren(...items);
+    } catch (error) {
+        /* the pre-rendered preview stays if the fetch fails */
     }
 }
 
@@ -1178,3 +1232,9 @@ window.nbInitFeed = function () {
 
 window.nbInitBlog = window.nbInitFeed;
 window.nbInitFeed();
+
+// The home page has no timeline, only the two-post preview.
+if (!document.getElementById('timeline')) {
+    const previewMount = document.querySelector('.nb-feed-preview');
+    if (previewMount) loadFeedPreview(previewMount);
+}

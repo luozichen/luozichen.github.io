@@ -165,6 +165,14 @@ def sync_in_place_partials() -> None:
             updated,
             flags=re.MULTILINE,
         )
+        # In-place pages may carry asset version tokens outside the synced blocks
+        # (index.html's feed preview needs assets/feed.js, which only that page loads).
+        for token, value in (("{{FEED_VER}}", _ASSET_VERSIONS["feed"]),
+                             ("{{CSS_VER}}", _ASSET_VERSIONS["css"]),
+                             ("{{JS_VER}}", _ASSET_VERSIONS["js"]),
+                             ("{{DIAG_VER}}", _ASSET_VERSIONS["diagrams"])):
+            updated = updated.replace(token, value)
+
         if updated != raw:
             path.write_text(updated, encoding="utf-8")
             print(f"Synced partials in {rel}")
