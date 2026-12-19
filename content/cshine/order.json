@@ -2,14 +2,14 @@
   "parts": [
     {
       "id": "part-1",
-      "eyebrow_en": "Part 1",
-      "eyebrow_zh": "第一部分",
+      "eyebrow_en": "Chapter 1",
+      "eyebrow_zh": "第一章",
       "title_en": "The detector unit",
       "title_zh": "探测器模块",
       "hub_title_en": "The Basics",
       "hub_title_zh": "基础部分",
-      "toc_en": "Part 1 · The detector unit",
-      "toc_zh": "第一部分 · 探测器模块",
+      "toc_en": "Chapter 1 · The detector unit",
+      "toc_zh": "第一章 · 探测器模块",
       "accent": "blue",
       "sections": [
         "01-scintillator.md",
@@ -19,14 +19,14 @@
     },
     {
       "id": "part-2",
-      "eyebrow_en": "Part 2",
-      "eyebrow_zh": "第二部分",
+      "eyebrow_en": "Chapter 2",
+      "eyebrow_zh": "第二章",
       "title_en": "Signal types",
       "title_zh": "信号类型",
       "hub_title_en": "Signal types",
       "hub_title_zh": "信号类型",
-      "toc_en": "Part 2 · Signal types",
-      "toc_zh": "第二部分 · 信号类型",
+      "toc_en": "Chapter 2 · Signal types",
+      "toc_zh": "第二章 · 信号类型",
       "accent": "indigo",
       "sections": [
         "pmt-signal.md",
@@ -37,81 +37,51 @@
     },
     {
       "id": "part-3a",
-      "eyebrow_en": "Part 3a",
-      "eyebrow_zh": "第三部分 a",
+      "eyebrow_en": "Chapter 3a",
+      "eyebrow_zh": "第三章 a",
       "title_en": "CAEN NIM nuclear electronic modules",
       "title_zh": "CAEN NIM 核电子学模块",
       "hub_title_en": "CAEN NIM modules",
       "hub_title_zh": "CAEN NIM 模块",
-      "toc_en": "Part 3a · CAEN NIM modules",
-      "toc_zh": "第三部分 a · CAEN NIM 模块",
+      "toc_en": "Chapter 3a · CAEN NIM modules",
+      "toc_zh": "第三章 a · CAEN NIM 模块",
       "accent": "amber",
       "sections": [
         "n625.md",
         "n914.md",
         "n405.md",
-        "n93b.md"
-      ],
-      "not_yet_written": [
-        {
-          "name": "N568E",
-          "desc_en": "16-channel preamplifier",
-          "desc_zh": "16 路前置放大器",
-          "hub_desc_en": "16-channel preamplifier.",
-          "hub_desc_zh": "16 路前置放大器。",
-          "hub_before": "n405"
-        }
+        "n93b.md",
+        "n568e.md"
       ]
     },
     {
       "id": "part-3b",
-      "eyebrow_en": "Part 3b",
-      "eyebrow_zh": "第三部分 b",
+      "eyebrow_en": "Chapter 3b",
+      "eyebrow_zh": "第三章 b",
       "title_en": "CAEN VME nuclear electronic modules",
       "title_zh": "CAEN VME 核电子学模块",
       "hub_title_en": "CAEN VME modules",
       "hub_title_zh": "CAEN VME 模块",
-      "toc_en": "Part 3b · CAEN VME modules",
-      "toc_zh": "第三部分 b · CAEN VME 模块",
+      "toc_en": "Chapter 3b · CAEN VME modules",
+      "toc_zh": "第三章 b · CAEN VME 模块",
       "accent": "amber",
       "sections": [
-        "v785.md"
-      ],
-      "not_yet_written": [
-        {
-          "name": "V775",
-          "desc_en": "multievent TDC",
-          "desc_zh": "多事件 TDC",
-          "hub_desc_en": "CAEN multievent TDC (Time-to-Digital Conversion).",
-          "hub_desc_zh": "CAEN 多事件 TDC（时间数字转换）。",
-          "hub_before": "v785"
-        },
-        {
-          "name": "VME8011",
-          "desc_en": "VME crate",
-          "desc_zh": "VME 机箱",
-          "hub_desc_en": "VME crate.",
-          "hub_desc_zh": "VME 机箱。"
-        },
-        {
-          "name": "VME8002",
-          "desc_en": "VME readout",
-          "desc_zh": "VME 读出",
-          "hub_desc_en": "VME readout.",
-          "hub_desc_zh": "VME 读出。"
-        }
+        "v785.md",
+        "v775.md",
+        "vme8011.md",
+        "vme8002.md"
       ]
     },
     {
       "id": "part-3c",
-      "eyebrow_en": "Part 3c",
-      "eyebrow_zh": "第三部分 c",
+      "eyebrow_en": "Chapter 3c",
+      "eyebrow_zh": "第三章 c",
       "title_en": "Other nuclear electronics modules",
       "title_zh": "其他核电子学模块",
       "hub_title_en": "Other modules",
       "hub_title_zh": "其他模块",
-      "toc_en": "Part 3c · Other modules",
-      "toc_zh": "第三部分 c · 其他模块",
+      "toc_en": "Chapter 3c · Other modules",
+      "toc_zh": "第三章 c · 其他模块",
       "accent": "amber",
       "sections": [
         "cf8000.md",
@@ -120,14 +90,14 @@
     },
     {
       "id": "part-4",
-      "eyebrow_en": "Part 4",
-      "eyebrow_zh": "第四部分",
+      "eyebrow_en": "Chapter 4",
+      "eyebrow_zh": "第四章",
       "title_en": "Cosmic ray data acquisition setup and calibration",
       "title_zh": "宇宙线数据获取装置与标定",
       "hub_title_en": "Cosmic ray DAQ",
       "hub_title_zh": "宇宙线数据获取",
-      "toc_en": "Part 4 · Cosmic ray DAQ",
-      "toc_zh": "第四部分 · 宇宙线数据获取",
+      "toc_en": "Chapter 4 · Cosmic ray DAQ",
+      "toc_zh": "第四章 · 宇宙线数据获取",
       "hub_desc_en": "Cosmic ray test setup: acquisition and calibration. Notes coming soon.",
       "hub_desc_zh": "宇宙线测试装置：数据获取与标定。笔记敬请期待。",
       "accent": "indigo",
@@ -136,14 +106,14 @@
     },
     {
       "id": "part-5",
-      "eyebrow_en": "Part 5",
-      "eyebrow_zh": "第五部分",
+      "eyebrow_en": "Chapter 5",
+      "eyebrow_zh": "第五章",
       "title_en": "CSHINE ROOT",
       "title_zh": "CSHINE ROOT",
       "hub_title_en": "CSHINE ROOT",
       "hub_title_zh": "CSHINE ROOT",
-      "toc_en": "Part 5 · CSHINE ROOT",
-      "toc_zh": "第五部分 · CSHINE ROOT",
+      "toc_en": "Chapter 5 · CSHINE ROOT",
+      "toc_zh": "第五章 · CSHINE ROOT",
       "intro_en": "Notes on CSHINEROOT, the FairRoot-based Geant4 simulation, digitization, ImQMD+GEMINI generator, and VME DAQ unpacking framework for CSHINE/CSHINE+.",
       "intro_zh": "关于 CSHINEROOT 的笔记：基于 FairRoot 的 CSHINE/CSHINE+ 统一 Geant4 模拟、数字化、ImQMD+GEMINI 事件产生器与 VME 数据解包框架。",
       "hub_card_title": "CSHINEROOT",
