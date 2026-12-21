@@ -391,6 +391,36 @@
     color: rgb(var(--muted));
   }
 
+  .nb-priv-field-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .nb-priv-field-act {
+    padding: 0.08rem 0.42rem;
+    border-radius: 4px;
+    border: 1px solid rgb(var(--border));
+    background-color: rgb(var(--bg));
+    color: rgb(var(--muted));
+    font: inherit;
+    font-size: 10.5px;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .nb-priv-field-act:hover:not(:disabled) {
+    border-color: rgb(var(--accent) / 0.5);
+    color: rgb(var(--accent));
+  }
+
+  .nb-priv-field-act:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
   .nb-priv-textarea {
     resize: vertical;
     min-height: 4.2rem;

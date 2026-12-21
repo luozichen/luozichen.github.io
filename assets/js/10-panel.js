@@ -4,6 +4,7 @@
     var sessionToken = null;
     var currentPayload = null;
     var activeTabId = null;
+    var geoCache = Object.create(null);
     var backdrop = null;
     var dialog = null;
     var actionsEl = null;
@@ -63,6 +64,7 @@
         sessionToken = null;
         currentPayload = null;
         activeTabId = null;
+        geoCache = Object.create(null);
         if (bodyEl) bodyEl.replaceChildren();
         if (dialog) dialog.classList.remove('is-wide');
         if (!backdrop) return;
@@ -273,17 +275,172 @@
         return btn;
     }
 
+    function resolveDeviceTz() {
+        try {
+            return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function cleanGeoPart(s, isZh) {
+        if (typeof s !== 'string') return '';
+        var out = s.trim();
+        if (!isZh) {
+            out = out.replace(/\s+(?:Sheng|Shi|Province|Municipality)$/i, '').trim();
+        }
+        return out;
+    }
+
+    function formatGeoPlace(data, langKey) {
+        if (!data || typeof data !== 'object') return '';
+        var isZh = langKey === 'zh';
+        var city = cleanGeoPart(data.city, isZh);
+        var locality = cleanGeoPart(data.locality, isZh);
+        var subdiv = cleanGeoPart(data.principalSubdivision, isZh);
+        var country = cleanGeoPart(data.countryName, isZh);
+        var cc = typeof data.countryCode === 'string' ? data.countryCode.toUpperCase() : '';
+        if (!isZh) {
+            if (cc === 'GB') country = 'UK';
+            else if (cc === 'US') country = 'USA';
+            if (city) {
+                if (subdiv && subdiv.toLowerCase() !== city.toLowerCase() && cc !== 'SG') {
+                    return city + ', ' + subdiv;
+                }
+                if (locality && locality.toLowerCase() !== city.toLowerCase()) {
+                    return locality + ', ' + city;
+                }
+                if (country && country.toLowerCase() !== city.toLowerCase()) {
+                    return city + ', ' + country;
+                }
+                return city;
+            }
+            return [locality, subdiv, country].filter(Boolean).slice(0, 2).join(', ');
+        }
+        if (subdiv && city && subdiv !== city) return subdiv + '，' + city;
+        if (city && locality && locality !== city) return city + '，' + locality;
+        return city || locality || subdiv || country || '';
+    }
+
+    function reverseGeocode(lat, lon, langKey) {
+        var locLang = langKey === 'zh' ? 'zh' : 'en';
+        var url = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='
+            + encodeURIComponent(lat.toFixed(4))
+            + '&longitude=' + encodeURIComponent(lon.toFixed(4))
+            + '&localityLanguage=' + encodeURIComponent(locLang);
+        return window.nb.fetchWithTimeout(url, { method: 'GET' }, 8000)
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) { return formatGeoPlace(d, locLang); })
+            .catch(function () { return ''; });
+    }
+
     function buildTabForm(formSpec) {
         var wrap = el('section', 'nb-priv-panel is-wide');
         var form = el('form', 'nb-priv-editor');
         form.setAttribute('autocomplete', 'off');
 
         var fieldGetters = [];
+        var geoTargets = [];
+        var geoBusy = false;
+        var msgEl = el('span', 'nb-priv-status-msg', '');
         var fields = Array.isArray(formSpec.fields) ? formSpec.fields : [];
+
+        function setGeoButtonsBusy(busy) {
+            geoTargets.forEach(function (gt) {
+                if (!gt.btn) return;
+                gt.btn.disabled = busy;
+                gt.btn.textContent = busy ? '…' : gt.label;
+            });
+        }
+
+        function runGeoAutofill(force) {
+            if (!geoTargets.length || geoBusy) return;
+            if (!navigator.geolocation) {
+                if (force) {
+                    msgEl.textContent = t('Unavailable.', '无法获取。');
+                    msgEl.classList.add('is-err');
+                }
+                return;
+            }
+            geoBusy = true;
+            setGeoButtonsBusy(true);
+            if (force) {
+                msgEl.textContent = '';
+                msgEl.classList.remove('is-err');
+            }
+            navigator.geolocation.getCurrentPosition(
+                function (pos) {
+                    var lat = pos.coords.latitude;
+                    var lon = pos.coords.longitude;
+                    var langs = [];
+                    geoTargets.forEach(function (gt) {
+                        if (langs.indexOf(gt.langKey) === -1) langs.push(gt.langKey);
+                    });
+                    Promise.all(langs.map(function (lk) {
+                        return reverseGeocode(lat, lon, lk).then(function (place) {
+                            return { langKey: lk, place: place };
+                        });
+                    })).then(function (results) {
+                        var byLang = Object.create(null);
+                        var anyFound = false;
+                        results.forEach(function (res) {
+                            if (res.place) {
+                                byLang[res.langKey] = res.place;
+                                geoCache[res.langKey] = res.place;
+                                anyFound = true;
+                            }
+                        });
+                        geoTargets.forEach(function (gt) {
+                            var val = byLang[gt.langKey];
+                            if (!val) return;
+                            if (gt.maxLength && val.length > gt.maxLength) {
+                                val = val.slice(0, gt.maxLength);
+                            }
+                            if (gt.input.isConnected && (force || !gt.input.value.trim())) {
+                                gt.input.value = val;
+                            }
+                        });
+                        if (force && !anyFound) {
+                            msgEl.textContent = t('Unavailable.', '无法获取。');
+                            msgEl.classList.add('is-err');
+                        }
+                    }).finally(function () {
+                        geoBusy = false;
+                        setGeoButtonsBusy(false);
+                    });
+                },
+                function (err) {
+                    geoBusy = false;
+                    setGeoButtonsBusy(false);
+                    if (force) {
+                        var denied = err && err.code === 1;
+                        msgEl.textContent = denied
+                            ? t('Permission denied.', '未获得权限。')
+                            : t('Unavailable.', '无法获取。');
+                        msgEl.classList.add('is-err');
+                    }
+                },
+                { enableHighAccuracy: false, timeout: 8000, maximumAge: force ? 0 : 300000 }
+            );
+        }
 
         fields.forEach(function (f) {
             var group = el('div', 'nb-priv-field' + (f.type === 'textarea' || f.type === 'checkboxes' ? ' is-full' : ''));
-            if (f.label) {
+            var isGeo = f.autofill === 'geo';
+            var geoBtn = null;
+            var geoBtnLabel = f.autofillLabel || t('Auto', '自动');
+
+            if (isGeo) {
+                var headRow = el('div', 'nb-priv-field-head');
+                if (f.label) {
+                    headRow.appendChild(el('label', 'nb-priv-field-lbl', f.label));
+                }
+                geoBtn = el('button', 'nb-priv-field-act', geoBtnLabel);
+                geoBtn.type = 'button';
+                geoBtn.addEventListener('click', function () { runGeoAutofill(true); });
+                headRow.appendChild(geoBtn);
+                group.appendChild(headRow);
+            } else if (f.label) {
                 group.appendChild(el('label', 'nb-priv-field-lbl', f.label));
             }
 
@@ -296,18 +453,26 @@
                 fieldGetters.push({ name: f.name, get: function () { return ta.value; }, reset: function () { ta.value = ''; } });
             } else if (f.type === 'select') {
                 var sel = el('select', 'nb-priv-input');
-                (Array.isArray(f.options) ? f.options : []).forEach(function (opt) {
+                var opts = Array.isArray(f.options) ? f.options : [];
+                var defaultVal = f.default || '';
+                if (f.autofill === 'tz') {
+                    var devTz = resolveDeviceTz();
+                    if (devTz && opts.some(function (opt) { return opt.value === devTz; })) {
+                        defaultVal = devTz;
+                    }
+                }
+                opts.forEach(function (opt) {
                     var o = document.createElement('option');
                     o.value = opt.value;
                     o.textContent = opt.label || opt.value;
-                    if (f.default && opt.value === f.default) o.selected = true;
+                    if (defaultVal && opt.value === defaultVal) o.selected = true;
                     sel.appendChild(o);
                 });
                 group.appendChild(sel);
                 fieldGetters.push({
                     name: f.name,
                     get: function () { return sel.value; },
-                    reset: function () { if (f.default) sel.value = f.default; }
+                    reset: function () { if (defaultVal) sel.value = defaultVal; }
                 });
             } else if (f.type === 'checkboxes') {
                 var boxRow = el('div', 'nb-priv-checks');
@@ -337,7 +502,22 @@
                 inp.type = f.type === 'datetime-local' ? 'datetime-local' : 'text';
                 if (f.maxLength) inp.maxLength = f.maxLength;
                 if (f.placeholder) inp.placeholder = f.placeholder;
+                var geoLangKey = f.autofillLang === 'zh' ? 'zh' : 'en';
+                if (isGeo && geoCache[geoLangKey]) {
+                    var cachedVal = geoCache[geoLangKey];
+                    inp.value = f.maxLength ? cachedVal.slice(0, f.maxLength) : cachedVal;
+                }
                 group.appendChild(inp);
+
+                if (isGeo) {
+                    geoTargets.push({
+                        input: inp,
+                        langKey: geoLangKey,
+                        btn: geoBtn,
+                        label: geoBtnLabel,
+                        maxLength: f.maxLength || 0
+                    });
+                }
 
                 if (Array.isArray(f.presets) && f.presets.length) {
                     var chips = el('div', 'nb-priv-presets');
@@ -357,19 +537,33 @@
                     group.appendChild(chips);
                 }
 
-                fieldGetters.push({ name: f.name, get: function () { return inp.value; }, reset: function () { inp.value = ''; } });
+                fieldGetters.push({
+                    name: f.name,
+                    get: function () { return inp.value; },
+                    reset: function () {
+                        if (isGeo && geoCache[geoLangKey]) {
+                            var cached = geoCache[geoLangKey];
+                            inp.value = f.maxLength ? cached.slice(0, f.maxLength) : cached;
+                        } else {
+                            inp.value = '';
+                        }
+                    }
+                });
             }
 
             form.appendChild(group);
         });
 
         var foot = el('div', 'nb-priv-editor-foot');
-        var msgEl = el('span', 'nb-priv-status-msg', '');
         var submitBtn = el('button', 'nb-priv-btn is-primary', formSpec.submitLabel || t('Submit', '提交'));
         submitBtn.type = 'submit';
         foot.appendChild(msgEl);
         foot.appendChild(submitBtn);
         form.appendChild(foot);
+
+        if (geoTargets.some(function (gt) { return !geoCache[gt.langKey] && !gt.input.value.trim(); })) {
+            runGeoAutofill(false);
+        }
 
         form.addEventListener('submit', function (e) {
             e.preventDefault();
