@@ -48,7 +48,7 @@ GitHub Actions (`.github/workflows/deploy.yml`) runs steps 1 and 3 automatically
 
 ## Adding a New Long-Form Notebook
 
-`scripts/sitebuild/pages.py` provides a reusable `build_notebook(notebook_dir, output_rel)` engine driven by `NOTEBOOKS` in `scripts/sitebuild/config.py`:
+`scripts/sitebuild/notebooks.py` provides a reusable `build_notebook(notebook_dir, output_rel)` engine driven by `NOTEBOOKS` in `scripts/sitebuild/config.py`:
 1. Create a folder `content/<slug>/` with `template.html`, `order.json`, `sections/*.md` (and optional `diagrams/*.svg`, `figures/*.html`).
 2. Add `(CONTENT / "<slug>", "<output/path.html>")` to `NOTEBOOKS` in `scripts/sitebuild/config.py`.
 3. Run `python3 scripts/build.py` — the page and `sitemap.xml` update automatically, and `validate_site()` verifies all anchors, links, assets, and SVG IDs.

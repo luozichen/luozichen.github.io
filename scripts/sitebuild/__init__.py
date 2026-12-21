@@ -9,14 +9,12 @@ from .assets import refresh_asset_versions, sync_in_place_partials
 from .blog import blog_page_rels, build_blog
 from .config import NOTEBOOKS, SITE_HTML_PAGES
 from .devserver import watch_and_serve
+from .feed import build_feed, build_feed_page
 from .i18n_mirrors import build_zh_mirrors
+from .notebooks import build_notebook, build_research_index
 from .pages import (
-    build_feed,
-    build_feed_page,
     build_ml,
-    build_notebook,
     build_notes,
-    build_research_index,
     build_running,
     build_sitemap,
     build_static_page,
