@@ -1886,10 +1886,18 @@
         return true;
     }
 
+    function getPageFooter(wrap) {
+        if (!wrap) return null;
+        for (var i = wrap.children.length - 1; i >= 0; i--) {
+            if (wrap.children[i].tagName === 'FOOTER') return wrap.children[i];
+        }
+        return null;
+    }
+
     function extractContentNodes(wrap) {
         var nodes = [];
         var anchor = wrap.querySelector('.nb-top-controls') || wrap.querySelector('.nb-fs-pill') || wrap.querySelector('#nb-rail');
-        var footer = wrap.querySelector('footer');
+        var footer = getPageFooter(wrap);
         var cur = anchor ? anchor.nextSibling : wrap.firstChild;
         while (cur && cur !== footer) {
             nodes.push(cur);
@@ -2037,50 +2045,54 @@
                 var doc = new DOMParser().parseFromString(data.html, 'text/html');
                 var newWrap = doc.querySelector('.nb-wrap');
                 var curWrap = document.querySelector('.nb-wrap');
-                var curFooter = curWrap ? curWrap.querySelector('footer') : null;
-                var newFooter = newWrap ? newWrap.querySelector('footer') : null;
+                var curFooter = getPageFooter(curWrap);
+                var newFooter = getPageFooter(newWrap);
                 if (!newWrap || !curWrap || !curFooter || !newFooter) {
                     location.href = targetUrl;
                     return;
                 }
 
                 var doSwap = function () {
-                    if (typeof window.nbDestroyCshine3D === 'function') {
-                        window.nbDestroyCshine3D();
+                    try {
+                        if (typeof window.nbDestroyCshine3D === 'function') {
+                            window.nbDestroyCshine3D();
+                        }
+
+                        if (pushHistory) {
+                            history.pushState(null, '', targetUrl);
+                        }
+                        currentPathKey = location.pathname + location.search;
+
+                        syncHeadMeta(doc);
+                        document.body.className = doc.body.className;
+                        curWrap.className = newWrap.className;
+                        curFooter.className = newFooter.className;
+                        syncRailNav(doc);
+                        syncBodyModal(doc);
+
+                        // Swap content between .nb-top-controls and direct-child <footer>
+                        var curNodes = extractContentNodes(curWrap);
+                        for (var i = 0; i < curNodes.length; i++) {
+                            curWrap.removeChild(curNodes[i]);
+                        }
+                        var newNodes = extractContentNodes(newWrap);
+                        var frag = document.createDocumentFragment();
+                        for (var j = 0; j < newNodes.length; j++) {
+                            frag.appendChild(document.importNode(newNodes[j], true));
+                        }
+                        curWrap.insertBefore(frag, curFooter);
+
+                        var newSourceLang = (doc.documentElement.getAttribute('data-page-lang') === 'zh' || doc.documentElement.lang === 'zh') ? 'zh' : 'en';
+                        if (window.nbApplyLangCurrent) window.nbApplyLangCurrent(curWrap, newSourceLang);
+                        if (window.nbRefreshLastUpdated) window.nbRefreshLastUpdated(data.lastMod || undefined);
+                        if (window.nbRenderMath) window.nbRenderMath(curWrap);
+
+                        scrollAfterNav(targetUrl, !pushHistory);
+                        window.dispatchEvent(new CustomEvent('nb:navigate', { detail: { url: targetUrl } }));
+                        runPageScripts(doc, targetUrl);
+                    } catch (swapErr) {
+                        location.href = targetUrl;
                     }
-
-                    if (pushHistory) {
-                        history.pushState(null, '', targetUrl);
-                    }
-                    currentPathKey = location.pathname + location.search;
-
-                    syncHeadMeta(doc);
-                    document.body.className = doc.body.className;
-                    curWrap.className = newWrap.className;
-                    curFooter.className = newFooter.className;
-                    syncRailNav(doc);
-                    syncBodyModal(doc);
-
-                    // Swap content between .nb-fs-pill and <footer>
-                    var curNodes = extractContentNodes(curWrap);
-                    for (var i = 0; i < curNodes.length; i++) {
-                        curWrap.removeChild(curNodes[i]);
-                    }
-                    var newNodes = extractContentNodes(newWrap);
-                    var frag = document.createDocumentFragment();
-                    for (var j = 0; j < newNodes.length; j++) {
-                        frag.appendChild(document.importNode(newNodes[j], true));
-                    }
-                    curWrap.insertBefore(frag, curFooter);
-
-                    var newSourceLang = (doc.documentElement.getAttribute('data-page-lang') === 'zh' || doc.documentElement.lang === 'zh') ? 'zh' : 'en';
-                    if (window.nbApplyLangCurrent) window.nbApplyLangCurrent(curWrap, newSourceLang);
-                    if (window.nbRefreshLastUpdated) window.nbRefreshLastUpdated(data.lastMod || undefined);
-                    if (window.nbRenderMath) window.nbRenderMath(curWrap);
-
-                    scrollAfterNav(targetUrl, !pushHistory);
-                    window.dispatchEvent(new CustomEvent('nb:navigate', { detail: { url: targetUrl } }));
-                    runPageScripts(doc, targetUrl);
                 };
 
                 return ensurePageStyles(doc, data.finalUrl).then(function () {
