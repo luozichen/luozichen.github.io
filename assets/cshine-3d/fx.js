@@ -281,17 +281,19 @@ export function createCollisionFX(root, detectors, callbacks) {
             }
         }
 
-        const nRcc = randInt(cfg.rcc[0], cfg.rcc[1]);
-        const usedRcc = new Set();
-        const rccColors = [0x38bdf8, 0x60a5fa, 0x818cf8];
-        for (let i = 0; i < nRcc; i++) {
-            const idx = Math.floor(Math.random() * detectors.rccUnits.length);
-            if (usedRcc.has(idx)) continue;
-            usedRcc.add(idx);
-            const rc = detectors.rccUnits[idx];
-            const col = rccColors[Math.floor(Math.random() * rccColors.length)];
-            spawnParticle(rc.pos.x, rc.pos.y, rc.pos.z, col, 8.5 + Math.random() * 5.5, 'rcc', { unit: rc, base: 0.08, hold: 1.15, peak: 1.9, hitColor: col }, impactTime);
-            spawnedPrimary++;
+        if (detectors.rccUnits.length > 0) {
+            const nRcc = randInt(cfg.rcc[0], cfg.rcc[1]);
+            const usedRcc = new Set();
+            const rccColors = [0x38bdf8, 0x60a5fa, 0x818cf8];
+            for (let i = 0; i < nRcc; i++) {
+                const idx = Math.floor(Math.random() * detectors.rccUnits.length);
+                if (usedRcc.has(idx)) continue;
+                usedRcc.add(idx);
+                const rc = detectors.rccUnits[idx];
+                const col = rccColors[Math.floor(Math.random() * rccColors.length)];
+                spawnParticle(rc.pos.x, rc.pos.y, rc.pos.z, col, 8.5 + Math.random() * 5.5, 'rcc', { unit: rc, base: 0.08, hold: 1.15, peak: 1.9, hitColor: col }, impactTime);
+                spawnedPrimary++;
+            }
         }
 
         const nSsdt = randInt(cfg.ssdt[0], cfg.ssdt[1]);
@@ -699,9 +701,39 @@ export function createCollisionFX(root, detectors, callbacks) {
         setPaused(!paused);
     }
 
+    function reset() {
+        activeBeams.length = 0;
+        for (let i = 0; i < particles.length; i++) releaseRing(particles[i].ringSlot);
+        particles.length = 0;
+        activeUnitGlows.clear();
+        for (let i = 0; i < fireballPool.length; i++) {
+            fireballPool[i].inUse = false;
+            fireballPool[i].mesh.visible = false;
+            fireballPool[i].mat.opacity = 0;
+        }
+        projCoreInst.count = 0;
+        projGlowInst.count = 0;
+        trailLines.visible = false;
+        headInst.count = 0;
+        sparkInst.count = 0;
+        impactLight.intensity = 0;
+        detectors.resetHighlights();
+        simTime = 0;
+        running = false;
+        paused = false;
+        totalEvents = 0;
+        totalGamma = 0;
+        totalCharged = 0;
+        totalN = 0;
+        lastStatus = { kind: 'ready', events: 0, tNs: '0.0', hitGamma: 0, hitCharged: 0, hitN: 0 };
+        notifyStatus();
+        onRunningChange(false, false);
+    }
+
     return {
         simulateCollision,
         step,
+        reset,
         isRunning,
         isAnimating,
         isPaused: () => paused,

@@ -34,6 +34,69 @@ function initCshinePlus3D() {
 
     const pauseChip = document.getElementById('cshinePauseChip');
     const readoutEl = document.getElementById('cshineEventReadout');
+    const capEl = document.getElementById('cshine3dCap');
+    const eraButtons = Array.from(document.querySelectorAll('[data-cshine-era]'));
+    const legNeutronEl = document.getElementById('cshineLegNeutron');
+    const legSsdEl = document.getElementById('cshineLegSsd');
+    const legGammaEl = document.getElementById('cshineLegGamma');
+    const legRccItem = document.getElementById('cshineLegRccItem');
+
+    const ERA_META = {
+        '2024': {
+            capEn: 'CSHINE 2024 (RIBLL1) layout matching CSHINEROOT v2024: 1×20 neutron wall (15 cm), 8 SSDTs, 15 CsI(Tl) γ crystals (corner missing) with 3-sided veto and Al/Pb shielding, and 4 T0 + 4 multiplicity units.',
+            capZh: 'CSHINE 2024（RIBLL1）布局（与 CSHINEROOT v2024 一致）：1 组 20 单元 15 cm 中子墙、8 套 SSDT、15 块 CsI(Tl) γ 阵列（缺一角）配三面反符合与铝/铅屏蔽、以及 4 T0 + 4 多重度单元。',
+            neuEn: 'Neutron Wall (1×20 · 15 cm)',
+            neuZh: '中子墙 (1×20 · 15 cm)',
+            ssdEn: 'SSDT (8)',
+            ssdZh: 'SSDT 望远镜 (8)',
+            gamEn: 'CsI(Tl) γ (15) + 3 Veto',
+            gamZh: 'CsI(Tl) γ (15) + 3 反符合',
+            hasRcc: false
+        },
+        '2027': {
+            capEn: 'CSHINE 2027 layout matching CSHINEROOT v2027: 2×20 neutron walls (15 cm + 10 cm), 12 SSDTs, 15 CsI(Tl) γ crystals (corner missing) with 3-sided veto and Al/Pb shielding, and 4 T0 + 4 multiplicity units.',
+            capZh: 'CSHINE 2027 布局（与 CSHINEROOT v2027 一致）：2 组 20 单元中子墙（15 cm + 10 cm）、12 套 SSDT、15 块 CsI(Tl) γ 阵列（缺一角）配三面反符合与铝/铅屏蔽、以及 4 T0 + 4 多重度单元。',
+            neuEn: 'Neutron Walls (2×20 · 15+10 cm)',
+            neuZh: '中子墙 (2×20 · 15+10 cm)',
+            ssdEn: 'SSDT (12)',
+            ssdZh: 'SSDT 望远镜 (12)',
+            gamEn: 'CsI(Tl) γ (15) + 3 Veto',
+            gamZh: 'CsI(Tl) γ (15) + 3 反符合',
+            hasRcc: false
+        },
+        '2030': {
+            capEn: 'CSHINE+ (2030) layout matching CSHINEROOT v2030_plus: 3×20 neutron walls (15 + 10 + 10 cm), 12 SSDTs, full 4×4 CsI(Tl) γ array (16) with 3-sided veto and rear Pb, 4 T0 + 4 multiplicity units, and forward 3-ring RCC.',
+            capZh: 'CSHINE+（2030）布局（与 CSHINEROOT v2030_plus 一致）：3 组 20 单元中子墙（15+10+10 cm）、12 套 SSDT、完整 4×4 CsI(Tl) γ 阵列（16 块）配三面反符合与后铅块、4 T0 + 4 多重度与前角三环 RCC。',
+            neuEn: 'Neutron Walls (3×20 · 15+10+10 cm)',
+            neuZh: '中子墙 (3×20 · 15+10+10 cm)',
+            ssdEn: 'SSDT (12)',
+            ssdZh: 'SSDT 望远镜 (12)',
+            gamEn: '4×4 CsI(Tl) γ (16) + 3 Veto',
+            gamZh: '4×4 CsI(Tl) γ (16) + 3 反符合',
+            hasRcc: true
+        }
+    };
+
+    function setBiText(el, en, zh) {
+        if (!el) return;
+        el.setAttribute('data-en', en);
+        el.setAttribute('data-zh', zh);
+        el.textContent = isZhLang() ? zh : en;
+    }
+
+    function paintEraMeta(era) {
+        const m = ERA_META[era] || ERA_META['2030'];
+        setBiText(capEl, m.capEn, m.capZh);
+        setBiText(legNeutronEl, m.neuEn, m.neuZh);
+        setBiText(legSsdEl, m.ssdEn, m.ssdZh);
+        setBiText(legGammaEl, m.gamEn, m.gamZh);
+        if (legRccItem) legRccItem.hidden = !m.hasRcc;
+        for (const btn of eraButtons) {
+            const active = btn.getAttribute('data-cshine-era') === era;
+            btn.setAttribute('aria-selected', String(active));
+            btn.classList.toggle('is-active', active);
+        }
+    }
 
     function isDarkTheme() {
         const attr = document.documentElement.getAttribute('data-theme');
@@ -159,7 +222,9 @@ function initCshinePlus3D() {
         pauseChip.title = label;
     }
 
-    const detectors = buildDetectors(root);
+    const initialBtn = eraButtons.find((b) => b.classList.contains('is-active'));
+    const initialEra = initialBtn ? initialBtn.getAttribute('data-cshine-era') : '2030';
+    const detectors = buildDetectors(root, initialEra);
     const fx = createCollisionFX(root, detectors, {
         isZhLang,
         onStatusChange: setReadout,
@@ -168,6 +233,17 @@ function initCshinePlus3D() {
             if (running && !paused) wake();
         }
     });
+    paintEraMeta(detectors.getEra());
+
+    function onEraClick(e) {
+        const era = e.currentTarget.getAttribute('data-cshine-era');
+        if (!era || era === detectors.getEra()) return;
+        fx.reset();
+        detectors.setEra(era);
+        paintEraMeta(era);
+        wake();
+    }
+    for (const btn of eraButtons) btn.addEventListener('click', onEraClick);
 
     const _prevCamPos = new THREE.Vector3().copy(camera.position);
     const _prevTarget = new THREE.Vector3().copy(controls.target);
@@ -274,6 +350,7 @@ function initCshinePlus3D() {
     colorSchemeMq.addEventListener('change', syncTheme);
 
     function syncLabels() {
+        paintEraMeta(detectors.getEra());
         fx.notifyStatus();
         paintPauseChip(fx.isRunning(), fx.isPaused());
     }
@@ -345,6 +422,7 @@ function initCshinePlus3D() {
         colorSchemeMq.removeEventListener('change', syncTheme);
         window.removeEventListener('nb:langchange', syncLabels);
         if (pauseChip) pauseChip.removeEventListener('click', onPauseClick);
+        for (const btn of eraButtons) btn.removeEventListener('click', onEraClick);
         mount.removeEventListener('keydown', onKeyDown);
         canvasEl.removeEventListener('pointerdown', onPointerDown);
         canvasEl.removeEventListener('pointercancel', onPointerCancel);

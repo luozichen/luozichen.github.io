@@ -49,25 +49,35 @@
         </header>
 
         <section class="mt-10">
-            <h2 class="nb-eyebrow nb-head-accent pb-2"
-                data-en="CSHINE+ (2030) · 3D Spectrometer Layout" data-zh="CSHINE+（2030）· 三维谱仪布局">CSHINE+ (2030) · 3D Spectrometer Layout</h2>
+            <div class="nb-3d-head">
+                <h2 class="nb-eyebrow nb-head-accent pb-2"
+                    data-en="CSHINE / CSHINE+ · 3D Spectrometer Layout" data-zh="CSHINE / CSHINE+ · 三维谱仪布局">CSHINE / CSHINE+ · 3D Spectrometer Layout</h2>
+                <div class="nb-3d-tabs" role="tablist" aria-label="Spectrometer era configuration">
+                    <button type="button" class="nb-3d-tab" role="tab" aria-selected="false" data-cshine-era="2024"
+                        data-en="2024 · RIBLL1" data-zh="2024 · RIBLL1">2024 · RIBLL1</button>
+                    <button type="button" class="nb-3d-tab" role="tab" aria-selected="false" data-cshine-era="2027"
+                        data-en="2027 · CSHINE" data-zh="2027 · CSHINE">2027 · CSHINE</button>
+                    <button type="button" class="nb-3d-tab is-active" role="tab" aria-selected="true" data-cshine-era="2030"
+                        data-en="2030 · CSHINE+" data-zh="2030 · CSHINE+">2030 · CSHINE+</button>
+                </div>
+            </div>
             <figure class="nb-3d-frame">
-                <figcaption class="nb-3d-cap"
-                    data-en="Interactive 3D geometry of the upgraded CSHINE+ spectrometer (three 20-unit curved neutron walls, 12 dual-layer SSDTs, forward 3-ring RCC, 4×4 CsI(Tl) γ calorimeter with 3-sided veto and shielding, and near-beam multiplicity array)."
-                    data-zh="CSHINE+ 升级版全谱仪交互式三维布局（外围三组 20 单元弧形中子墙、12 套双层 SSDT、前角三环 RCC、4×4 CsI(Tl) γ 电磁量能器及三面反符合/屏蔽层与近束流多重度阵列）。">
-                    Interactive 3D geometry of the upgraded CSHINE+ spectrometer (three 20-unit curved neutron walls, 12 dual-layer SSDTs, forward 3-ring RCC, 4×4 CsI(Tl) γ calorimeter with 3-sided veto and shielding, and near-beam multiplicity array).
+                <figcaption id="cshine3dCap" class="nb-3d-cap"
+                    data-en="CSHINE+ (2030) layout matching CSHINEROOT v2030_plus: 3×20 neutron walls (15 + 10 + 10 cm), 12 SSDTs, full 4×4 CsI(Tl) γ array (16) with 3-sided veto and rear Pb, 4 T0 + 4 multiplicity units, and forward 3-ring RCC."
+                    data-zh="CSHINE+（2030）布局（与 CSHINEROOT v2030_plus 一致）：3 组 20 单元中子墙（15+10+10 cm）、12 套 SSDT、完整 4×4 CsI(Tl) γ 阵列（16 块）配三面反符合与后铅块、4 T0 + 4 多重度与前角三环 RCC。">
+                    CSHINE+ (2030) layout matching CSHINEROOT v2030_plus: 3×20 neutron walls (15 + 10 + 10 cm), 12 SSDTs, full 4×4 CsI(Tl) γ array (16) with 3-sided veto and rear Pb, 4 T0 + 4 multiplicity units, and forward 3-ring RCC.
                 </figcaption>
-                <div id="cshine3dMount" class="nb-3d-stage" tabindex="0" aria-label="Interactive 3D CSHINE+ Spectrometer Layout: click to fire an event, drag to orbit">
+                <div id="cshine3dMount" class="nb-3d-stage" tabindex="0" aria-label="Interactive 3D CSHINE Spectrometer Layout: click to fire an event, drag to orbit">
                     <button type="button" id="cshinePauseChip" class="nb-3d-chip" hidden
                         aria-pressed="false" aria-label="Pause event" title="Pause event">⏸</button>
                     <div class="nb-3d-hint" data-en="Click to fire · Drag to orbit · Scroll to zoom" data-zh="点击发射 · 拖拽旋转 · 滚轮缩放">Click to fire · Drag to orbit · Scroll to zoom</div>
                 </div>
                 <div class="nb-3d-legend">
-                    <span class="nb-3d-leg-item"><span class="nb-3d-dot" style="background:#e2e8f0;border:1px solid #64748b;"></span><span data-en="Neutron Array (3×20)" data-zh="中子阵列 (3×20)">Neutron Array (3×20)</span></span>
-                    <span class="nb-3d-leg-item"><span class="nb-3d-dot" style="background:#ec4899;"></span><span data-en="SSDT Telescopes (12)" data-zh="SSDT 硅条望远镜 (12)">SSDT Telescopes (12)</span></span>
-                    <span class="nb-3d-leg-item"><span class="nb-3d-dot" style="background:#1d4ed8;"></span><span data-en="Forward RCC (3-Ring)" data-zh="前角 RCC (三环)">Forward RCC (3-Ring)</span></span>
-                    <span class="nb-3d-leg-item"><span class="nb-3d-dot" style="background:#06b6d4;"></span><span data-en="Near-Beam Mult (4)" data-zh="近束流多重度 (4)">Near-Beam Mult (4)</span></span>
-                    <span class="nb-3d-leg-item"><span class="nb-3d-dot" style="background:#94a3b8;"></span><span data-en="4×4 CsI(Tl) γ EMC + Veto" data-zh="4×4 CsI(Tl) γ 量能器 + 反符合">4×4 CsI(Tl) γ EMC + Veto</span></span>
+                    <span class="nb-3d-leg-item"><span class="nb-3d-dot" style="background:#e2e8f0;border:1px solid #64748b;"></span><span id="cshineLegNeutron" data-en="Neutron Walls (3×20 · 15+10+10 cm)" data-zh="中子墙 (3×20 · 15+10+10 cm)">Neutron Walls (3×20 · 15+10+10 cm)</span></span>
+                    <span class="nb-3d-leg-item"><span class="nb-3d-dot" style="background:#ec4899;"></span><span id="cshineLegSsd" data-en="SSDT (12)" data-zh="SSDT 望远镜 (12)">SSDT (12)</span></span>
+                    <span class="nb-3d-leg-item" id="cshineLegRccItem"><span class="nb-3d-dot" style="background:#1d4ed8;"></span><span data-en="Forward RCC (3-Ring)" data-zh="前角 RCC (三环)">Forward RCC (3-Ring)</span></span>
+                    <span class="nb-3d-leg-item"><span class="nb-3d-dot" style="background:#06b6d4;"></span><span data-en="Multi (4) + T0 (4)" data-zh="多重度 (4) + T0 (4)">Multi (4) + T0 (4)</span></span>
+                    <span class="nb-3d-leg-item"><span class="nb-3d-dot" style="background:#fb923c;"></span><span id="cshineLegGamma" data-en="4×4 CsI(Tl) γ (16) + 3 Veto" data-zh="4×4 CsI(Tl) γ (16) + 3 反符合">4×4 CsI(Tl) γ (16) + 3 Veto</span></span>
                     <span class="nb-3d-readout" id="cshineEventReadout"><strong>Event:</strong> Ready · click to fire</span>
                 </div>
             </figure>
