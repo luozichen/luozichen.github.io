@@ -54,19 +54,19 @@ function initCshinePlus3D() {
             hasRcc: false
         },
         '2027': {
-            capEn: 'CSHINE 2027 layout matching CSHINEROOT v2027: 2×20 neutron walls (15 cm + 10 cm), 12 SSDTs, 15 CsI(Tl) γ crystals (corner missing) with 3-sided veto and Al/Pb shielding, and 4 T0 + 4 multiplicity units.',
-            capZh: 'CSHINE 2027 布局（与 CSHINEROOT v2027 一致）：2 组 20 单元中子墙（15 cm + 10 cm）、12 套 SSDT、15 块 CsI(Tl) γ 阵列（缺一角）配三面反符合与铝/铅屏蔽、以及 4 T0 + 4 多重度单元。',
+            capEn: 'CSHINE 2027 layout matching CSHINEROOT v2027: 2×20 neutron walls (15 cm + 10 cm), 12 SSDTs, full 4×4 CsI(Tl) γ array (16) with 3-sided veto and rear Pb, and 4 T0 + 4 multiplicity units.',
+            capZh: 'CSHINE 2027 布局（与 CSHINEROOT v2027 一致）：2 组 20 单元中子墙（15 cm + 10 cm）、12 套 SSDT、完整 4×4 CsI(Tl) γ 阵列（16 块）配三面反符合与后铅块、以及 4 T0 + 4 多重度单元。',
             neuEn: 'Neutron Walls (2×20 · 15+10 cm)',
             neuZh: '中子墙 (2×20 · 15+10 cm)',
             ssdEn: 'SSDT (12)',
             ssdZh: 'SSDT 望远镜 (12)',
-            gamEn: 'CsI(Tl) γ (15) + 3 Veto',
-            gamZh: 'CsI(Tl) γ (15) + 3 反符合',
+            gamEn: '4×4 CsI(Tl) γ (16) + 3 Veto',
+            gamZh: '4×4 CsI(Tl) γ (16) + 3 反符合',
             hasRcc: false
         },
         '2030': {
-            capEn: 'CSHINE+ (2030) layout matching CSHINEROOT v2030_plus: 3×20 neutron walls (15 + 10 + 10 cm), 12 SSDTs, full 4×4 CsI(Tl) γ array (16) with 3-sided veto and rear Pb, 4 T0 + 4 multiplicity units, and forward 3-ring RCC.',
-            capZh: 'CSHINE+（2030）布局（与 CSHINEROOT v2030_plus 一致）：3 组 20 单元中子墙（15+10+10 cm）、12 套 SSDT、完整 4×4 CsI(Tl) γ 阵列（16 块）配三面反符合与后铅块、4 T0 + 4 多重度与前角三环 RCC。',
+            capEn: 'CSHINE+ (2030) baseline matching CSHINEROOT v2030_plus: 3×20 neutron walls (15 + 10 + 10 cm), 12 SSDTs, 4×4 CsI(Tl) γ array (16; planned expansion toward 2×5×5) with 3-sided veto and rear Pb, 4 T0 + 4 multiplicity, and forward 3-ring RCC.',
+            capZh: 'CSHINE+（2030）基准布局（与 CSHINEROOT v2030_plus 一致）：3 组 20 单元中子墙（15+10+10 cm）、12 套 SSDT、4×4 CsI(Tl) γ 阵列（16 块，远期拟拓展至 2×5×5）配三面反符合与后铅块、4 T0 + 4 多重度与前角三环 RCC。',
             neuEn: 'Neutron Walls (3×20 · 15+10+10 cm)',
             neuZh: '中子墙 (3×20 · 15+10+10 cm)',
             ssdEn: 'SSDT (12)',

@@ -1,7 +1,7 @@
 /* Detector geometry builder and instanced hit-highlight manager for CSHINE (2024 / 2027 / 2030+).
    Mirrors CSHINEROOT's versioned eras in geometry/create_cshine_geo.C at 1 scene unit = 10 cm:
      - 2024: 8 SSDT, 1x20 Neutron wall (15 cm), 15 CsI(Tl) + 3 veto + Al/Pb, 4 T0 + 4 Multi
-     - 2027: 12 SSDT, 2x20 Neutron walls (15 + 10 cm), 15 CsI(Tl) + 3 veto + Al/Pb, 4 T0 + 4 Multi
+     - 2027: 12 SSDT, 2x20 Neutron walls (15 + 10 cm), 16 CsI(Tl) + 3 veto + Pb, 4 T0 + 4 Multi
      - 2030: 12 SSDT, 3x20 Neutron walls (15 + 10 + 10 cm), 16 CsI(Tl) + 3 veto + Pb, 4 T0 + 4 Multi + 3-ring RCC
    Switches eras in-place without recreating the WebGL context or resetting the camera. */
 import * as THREE from 'three';
@@ -25,9 +25,9 @@ const ERA_SPECS = {
             { name: 'Left-Fwd Wall (15 cm)', azCenter: 38, azStep: 10.5, depth: 1.5 },
             { name: 'Right-Fwd Wall (10 cm)', azCenter: -38, azStep: 10.5, depth: 1.0 }
         ],
-        gammaSkipCorner: true,
-        gammaSymmetricVeto: false,
-        gammaFrontShield: true,
+        gammaSkipCorner: false,
+        gammaSymmetricVeto: true,
+        gammaFrontShield: false,
         hasRcc: false
     },
     '2030': {
@@ -662,7 +662,7 @@ export function buildDetectors(root, initialEra = '2030') {
 
             // 3 PVT plastic-scintillator veto paddles (5 cm thick x 25 cm deep; bottom open)
             if (spec.gammaSymmetricVeto) {
-                const vetoTopGeo = new THREE.BoxGeometry(3.88, 0.5, 2.5);
+                const vetoTopGeo = new THREE.BoxGeometry(3.87, 0.5, 2.5);
                 const vetoSideGeo = new THREE.BoxGeometry(0.5, 2.83, 2.5);
                 const vTop = addMesh(emcGroup, vetoTopGeo, emcVetoMat, 'light');
                 vTop.position.set(0, 1.685, 0);
