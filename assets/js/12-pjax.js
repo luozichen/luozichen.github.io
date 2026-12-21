@@ -52,15 +52,23 @@
     }
 
     function syncRailNav(doc) {
-        var curLinks = document.querySelectorAll('#nb-rail nav a.nb-rail-item');
-        var newLinks = doc.querySelectorAll('#nb-rail nav a.nb-rail-item');
-        if (!curLinks.length || curLinks.length !== newLinks.length) return;
-        for (var i = 0; i < curLinks.length; i++) {
-            var href = newLinks[i].getAttribute('href');
-            if (href !== null) curLinks[i].setAttribute('href', href);
-            var ariaCur = newLinks[i].getAttribute('aria-current');
-            if (ariaCur) curLinks[i].setAttribute('aria-current', ariaCur);
-            else curLinks[i].removeAttribute('aria-current');
+        var curLinks = document.querySelectorAll('#nb-rail nav a[href]');
+        var newLinks = doc.querySelectorAll('#nb-rail nav a[href]');
+        if (curLinks.length && curLinks.length === newLinks.length) {
+            for (var i = 0; i < curLinks.length; i++) {
+                var href = newLinks[i].getAttribute('href');
+                if (href !== null) curLinks[i].setAttribute('href', href);
+                var ariaCur = newLinks[i].getAttribute('aria-current');
+                if (ariaCur) curLinks[i].setAttribute('aria-current', ariaCur);
+                else curLinks[i].removeAttribute('aria-current');
+            }
+        }
+        var curTrees = document.querySelectorAll('#nb-rail nav .nb-rail-tree');
+        var newTrees = doc.querySelectorAll('#nb-rail nav .nb-rail-tree');
+        if (curTrees.length && curTrees.length === newTrees.length) {
+            for (var j = 0; j < curTrees.length; j++) {
+                curTrees[j].classList.toggle('is-active', newTrees[j].classList.contains('is-active'));
+            }
         }
     }
 

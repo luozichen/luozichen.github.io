@@ -29,15 +29,11 @@
     }
 
     function getAssetBase() {
-        var link = document.querySelector('link[href*="assets/site.css"]');
-        if (link) {
-            try {
-                var cssUrl = new URL(link.getAttribute('href'), location.href);
-                return {
-                    indexUrl: new URL('search-index.json', cssUrl).href,
-                    siteRoot: new URL('../', cssUrl).href
-                };
-            } catch (e) { /* fall through */ }
+        if (window.nb && window.nb.SITE_ROOT) {
+            return {
+                indexUrl: new URL('assets/search-index.json', window.nb.SITE_ROOT).href,
+                siteRoot: window.nb.SITE_ROOT
+            };
         }
         return {
             indexUrl: new URL('/assets/search-index.json', location.origin).href,

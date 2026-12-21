@@ -44,9 +44,13 @@
     var scrollTick = false;
     var resizeTimer = 0;
 
+    function getSiteRoot() {
+        return (window.nb && window.nb.SITE_ROOT) || (location.origin + '/');
+    }
+
     function getCachedPdfBuf(filename) {
         if (pdfBufCache[filename]) return Promise.resolve(pdfBufCache[filename]);
-        return fetch('articles/' + encodeURIComponent(filename)).then(function (response) {
+        return fetch(new URL('articles/' + encodeURIComponent(filename), getSiteRoot()).href).then(function (response) {
             if (!response.ok) throw new Error('HTTP error ' + response.status);
             return response.arrayBuffer();
         }).then(function (buf) {

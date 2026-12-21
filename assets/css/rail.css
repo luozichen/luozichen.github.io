@@ -343,6 +343,98 @@
     text-transform: none;
   }
 
+  /* Inline collapsible folder tree for grouped sections (Study, Journal) */
+  .nb-rail-tree {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nb-rail-chev {
+    width: 13px;
+    height: 13px;
+    margin-left: auto;
+    margin-right: 10px;
+    flex-shrink: 0;
+    opacity: 0.5;
+    transform: rotate(90deg);
+    transition: transform 0.18s ease, opacity 0.16s ease;
+  }
+
+  .nb-rail-tree.is-active > .nb-rail-item:not([aria-current="page"]) {
+    color: rgb(var(--accent));
+  }
+
+  .nb-rail-sub-wrap {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+  }
+
+  .nb-rail-sub-list {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin: 2px 0 4px 19px;
+    padding-left: 10px;
+    border-left: 1px solid rgb(var(--border));
+  }
+
+  .nb-rail-sub {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 31px;
+    padding: 0 10px 0 8px;
+    border-radius: 6px;
+    color: rgb(var(--muted));
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .nb-rail-sub:hover {
+    color: rgb(var(--fg));
+    background-color: rgb(var(--fg) / 0.06);
+  }
+
+  .nb-rail-sub[aria-current="page"] {
+    color: rgb(var(--accent));
+    background-color: rgb(var(--accent) / 0.1);
+    font-weight: 600;
+  }
+
+  .nb-rail-sub-ico {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.85;
+  }
+
+  .nb-rail-sub-ico svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+
+  .nb-rail-sub-lbl {
+    position: relative;
+    top: 0.08em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  html[lang="zh"] .nb-rail-sub-lbl[data-zh] {
+    top: 0;
+  }
+
   .nb-bar .util {
     margin-top: auto;
     display: flex;
@@ -469,6 +561,33 @@
       transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .nb-bar .nb-rail-chev {
+      opacity: 0;
+      transform: rotate(0deg);
+      pointer-events: none;
+    }
+
+    .nb-bar .nb-rail-sub-wrap {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    html:not(.nb-rail-open) .nb-rail-tree.is-active > .nb-rail-item:not([aria-current="page"]) {
+      background-color: rgb(var(--accent) / 0.1);
+    }
+
+    html:not(.nb-rail-open) .nb-rail-tree.is-active > .nb-rail-item:not([aria-current="page"])::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 2.5px;
+      border-radius: 2px;
+      background-color: rgb(var(--accent));
+    }
+
     html.nb-rail-open .nb-bar {
       width: 212px;
       background-color: rgb(var(--bg) / 0.97);
@@ -481,6 +600,25 @@
       pointer-events: auto;
     }
 
+    html.nb-rail-open .nb-bar .nb-rail-chev {
+      opacity: 0.5;
+    }
+
+    html.nb-rail-open .nb-rail-tree:hover .nb-rail-sub-wrap,
+    html.nb-rail-open .nb-rail-tree:focus-within .nb-rail-sub-wrap,
+    html.nb-rail-open .nb-rail-tree.is-active .nb-rail-sub-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    html.nb-rail-open .nb-rail-tree:hover .nb-rail-chev,
+    html.nb-rail-open .nb-rail-tree:focus-within .nb-rail-chev,
+    html.nb-rail-open .nb-rail-tree.is-active .nb-rail-chev {
+      transform: rotate(90deg);
+      opacity: 0.85;
+    }
+
     html.is-presenting .nb-bar {
       transform: translateX(-100%);
       pointer-events: none;
@@ -488,7 +626,9 @@
     }
 
     html.nb-rail-instant .nb-bar,
-    html.nb-rail-instant .nb-bar .nb-rail-lbl {
+    html.nb-rail-instant .nb-bar .nb-rail-lbl,
+    html.nb-rail-instant .nb-bar .nb-rail-sub-wrap,
+    html.nb-rail-instant .nb-bar .nb-rail-chev {
       transition: none !important;
     }
   }

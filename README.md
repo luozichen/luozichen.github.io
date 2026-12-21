@@ -8,23 +8,23 @@
 
 ## How to edit the site
 
-**Rule of thumb:** edit the source files under `content/`, `assets/css/`, `assets/js/`, or `data/feed.json`, and do not hand-edit generated files (`research/cshine.html`, `research/index.html`, `running.html`, `notes.html`, `ml.html`, `feed.html`, `assets/site.js`, `assets/site.css`, `sitemap.xml`).
+**Rule of thumb:** edit the source files under `content/`, `assets/css/`, `assets/js/`, or `data/feed.json`, and do not hand-edit generated files (`study/**`, `journal/**`, `running.html`, `assets/site.js`, `assets/site.css`, `sitemap.xml`).
 
 ### 1. Edit an existing CSHINE module (e.g. `N405`, `GG8020`, `V785`)
 
 1. Open its Markdown file in `content/cshine/sections/` (for example, `content/cshine/sections/n405.md`).
-2. Delete `coming_soon: true` from the frontmatter at the top (this also automatically upgrades its card on `research/index.html`).
+2. Delete `coming_soon: true` from the frontmatter at the top (this also automatically upgrades its card on `study/research/index.html`).
 3. Write your notes in plain Markdown:
    - Inline math `$Q = CV$` and display math `$$V(t) = V_0 e^{-t/\tau}$$` are rendered automatically with KaTeX.
    - Subheadings (`###` / `####`), `**bold**`, `*italic*`, `` `code` ``, `==green specifications==`, numbered or bullet lists, and `> callout quotes` all work.
-   - Optional frontmatter fields `toc_desc_en` and `toc_desc_zh` add a short label after the module name in the left-hand menu; `hub_title_*` and `hub_desc_*` customize its card on `research/index.html`.
+   - Optional frontmatter fields `toc_desc_en` and `toc_desc_zh` add a short label after the module name in the left-hand menu; `hub_title_*` and `hub_desc_*` customize its card on `study/research/index.html`.
    - For bilingual notes, put `<!-- en -->` above the English text and `<!-- zh -->` above the Chinese text. English-only or partially translated files still build cleanly.
    - To insert an animated deep-dive figure from `content/cshine/figures/`, put `{{figure:name}}` on its own line (e.g. `{{figure:cf8000-cfd}}`).
 
 ### 2. Add a new CSHINE module (e.g. `N568E`)
 
 1. Create a new file `content/cshine/sections/n568e.md` using `content/cshine/sections/cf8000.md` as an example.
-2. Add `"n568e.md"` to `"sections"` under Part 2 in `content/cshine/order.json` (both TOCs and the `research/index.html` hub update automatically).
+2. Add `"n568e.md"` to `"sections"` under Part 2 in `content/cshine/order.json` (both TOCs and the `study/research/index.html` hub update automatically).
 
 ### 3. Edit other pages
 
@@ -37,7 +37,7 @@
 | Running PBs, race results, photos, goals | `content/running.json` |
 | Notes page PDF list | `content/notes.json` |
 | Feed entries | `data/feed.json` (+ `content/feed.template.html`) |
-| Shared `<head>`, nav rail & footer (all 7 pages) | `content/partials/{head-common,nav,footer}.html` |
+| Shared `<head>`, nav rail & footer (all 10 pages) | `content/partials/{head-common,nav,footer}.html` |
 | Home page | `index.html` |
 | Shared JavaScript modules | `assets/js/*.js` |
 | Styles | `assets/css/{tokens,prose,rail,footer,panel,components,diagrams}.css` |

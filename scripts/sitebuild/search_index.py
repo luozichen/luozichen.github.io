@@ -94,33 +94,53 @@ def build_search_index() -> None:
         ),
         _item(
             "page",
-            "research/index.html",
-            "research/index.zh.html",
+            "study/index.html",
+            "study/index.zh.html",
+            "Study",
+            "学习",
+            "Study directory: experimental nuclear physics research (CSHINE), physics notes, and ML.",
+            "学习目录：实验核物理科研（CSHINE）、物理笔记与机器学习。",
+            "study directory research notes ml",
+        ),
+        _item(
+            "page",
+            "study/research/index.html",
+            "study/research/index.zh.html",
             "Research: CSHINE & CSHINE+",
             "科研：CSHINE 与 CSHINE+",
             "Compact Spectrometer for Heavy Ion Experiment (THU ENPG, RIBLL Lanzhou) and 3D CSHINE+ viewer.",
             "重离子实验紧凑型谱仪（清华大学实验核物理组，兰州 RIBLL）与 CSHINE+ 三维谱仪视图。",
-            "research physics cshine spectrometer 3d",
+            "study research physics cshine spectrometer 3d",
         ),
         _item(
             "page",
-            "research/cshine.html",
-            "research/cshine.zh.html",
+            "study/research/cshine.html",
+            "study/research/cshine.zh.html",
             "CSHINE Neutron Detector Notes",
             "CSHINE 中子探测器笔记",
             "Working notes on plastic scintillator units, PMTs, NIM/VME electronics, and readout.",
             "CSHINE 中子探测器阵列塑料闪烁体单元、光电倍增管与信号处理电子学工作笔记。",
-            "cshine neutron detector scintillator pmt electronics",
+            "study cshine neutron detector scintillator pmt electronics",
         ),
         _item(
             "page",
-            "notes.html",
-            "notes.zh.html",
+            "study/notes.html",
+            "study/notes.zh.html",
             "Physics Notes & Write-ups",
             "物理学习笔记与专题文章",
             "Undergraduate study notes, derivations, 'What is...?' series, and course essays.",
             "清华大学物理系本科学习笔记、推导、“什么是……？”系列与课程结项作业。",
-            "notes pdf study archive physics",
+            "study notes pdf archive physics",
+        ),
+        _item(
+            "page",
+            "study/ml.html",
+            "study/ml.zh.html",
+            "ML & LLM Architectures",
+            "机器学习与大模型架构",
+            "Notes on Transformer components, modern LLM architectures, and NeonBench.",
+            "大语言模型架构笔记：原始 Transformer 组件、前沿演进与 NeonBench。",
+            "study ml llm transformer architecture neonbench",
         ),
         _item(
             "page",
@@ -134,23 +154,33 @@ def build_search_index() -> None:
         ),
         _item(
             "page",
-            "ml.html",
-            "ml.zh.html",
-            "ML & LLM Architectures",
-            "机器学习与大模型架构",
-            "Notes on Transformer components, modern LLM architectures, and NeonBench.",
-            "大语言模型架构笔记：原始 Transformer 组件、前沿演进与 NeonBench。",
-            "ml llm transformer architecture neonbench",
+            "journal/index.html",
+            "journal/index.zh.html",
+            "Journal",
+            "日志",
+            "Journal directory: short reverse-chronological feed updates and longer blog posts.",
+            "日志目录：随手动态记录与更长的博客文章。",
+            "journal directory feed blog",
         ),
         _item(
             "page",
-            "feed.html",
-            "feed.zh.html",
+            "journal/feed.html",
+            "journal/feed.zh.html",
             "Feed",
             "动态",
             "Short updates and moments from the lab, races, talks, and travel.",
             "实验室、比赛、学术报告与旅行的随手记录。",
-            "feed posts updates moments timeline",
+            "journal feed posts updates moments timeline",
+        ),
+        _item(
+            "page",
+            "journal/blog.html",
+            "journal/blog.zh.html",
+            "Blog",
+            "博客",
+            "Long-form essays and write-ups (coming soon).",
+            "长文与随笔（敬请期待）。",
+            "journal blog essays writing",
         ),
     ]
 
@@ -205,8 +235,8 @@ def build_search_index() -> None:
         items.append(
             _item(
                 "note",
-                "notes.html",
-                "notes.zh.html",
+                "study/notes.html",
+                "study/notes.zh.html",
                 entry.get("title_en", ""),
                 entry.get("title_zh", ""),
                 _clean_text(entry.get("desc_en", "")),
@@ -218,8 +248,8 @@ def build_search_index() -> None:
         items.append(
             _item(
                 "note",
-                "notes.html",
-                "notes.zh.html",
+                "study/notes.html",
+                "study/notes.zh.html",
                 entry.get("title_en", ""),
                 entry.get("title_zh", ""),
                 _clean_text(entry.get("desc_en", "")),
@@ -234,8 +264,8 @@ def build_search_index() -> None:
         sec_en = sec.get("title_en", "")
         sec_zh = sec.get("title_zh", "")
         for card in sec.get("items", []):
-            href = card.get("href") or "ml.html"
-            href_zh = "ml.zh.html" if href == "ml.html" else href
+            href = card.get("href") or "study/ml.html"
+            href_zh = "study/ml.zh.html" if href == "study/ml.html" else href
             items.append(
                 _item(
                     "ml",
@@ -292,8 +322,8 @@ def build_search_index() -> None:
         items.append(
             _item(
                 "feed",
-                f"feed.html{frag}",
-                f"feed.zh.html{frag}",
+                f"journal/feed.html{frag}",
+                f"journal/feed.zh.html{frag}",
                 te,
                 tz,
                 en,

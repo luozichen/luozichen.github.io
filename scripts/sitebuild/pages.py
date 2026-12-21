@@ -349,7 +349,18 @@ def build_research_index() -> None:
     )
     out = re.sub(r"\{\{\s*diagram\s*:\s*([A-Za-z0-9_-]+)\s*\}\}", repl_diagram, out)
     out = apply_partials(out)
-    dest = REPO / "research/index.html"
+    dest = REPO / "study/research/index.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(out, encoding="utf-8")
+    print(f"Built {dest.relative_to(REPO)} ({len(out.splitlines())} lines)")
+
+
+def build_static_page(template_name: str, output_rel: str) -> None:
+    """Build a static template page with shared partials applied."""
+    tpl = (CONTENT / template_name).read_text(encoding="utf-8")
+    out = apply_partials(tpl)
+    dest = REPO / output_rel
+    dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, encoding="utf-8")
     print(f"Built {dest.relative_to(REPO)} ({len(out.splitlines())} lines)")
 
@@ -410,7 +421,8 @@ def build_notes() -> None:
     out = out.replace("{{WHAT_IS_CARDS}}", indent_block("\n\n".join(what_is_blocks), 20).lstrip())
     out = out.replace("{{WRITEUP_CARDS}}", indent_block("\n\n".join(writeup_blocks), 20).lstrip())
     out = apply_partials(out)
-    dest = REPO / "notes.html"
+    dest = REPO / "study/notes.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, encoding="utf-8")
     print(f"Built {dest.relative_to(REPO)} ({len(out.splitlines())} lines)")
 
@@ -534,7 +546,8 @@ def build_ml() -> None:
         indent_block("\n\n".join(section_blocks), 12).lstrip(),
     )
     out = apply_partials(out)
-    dest = REPO / "ml.html"
+    dest = REPO / "study/ml.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, encoding="utf-8")
     print(f"Built {dest.relative_to(REPO)} ({len(out.splitlines())} lines)")
 
@@ -616,7 +629,7 @@ def _is_safe_href(url: str) -> bool:
     return bool(_SAFE_REL_HREF_RE.match(u))
 
 
-def _render_inline_md(text: str) -> str:
+def _render_inline_md(text: str, prefix: str = "") -> str:
     """Render lightweight inline Markdown (links, bold, italic, code) with strict URL allow-listing."""
     out: list[str] = []
     pos = 0
@@ -626,8 +639,16 @@ def _render_inline_md(text: str) -> str:
         if m.group(1) is not None and m.group(2) is not None:
             label, href = m.group(1), m.group(2)
             if _is_safe_href(href):
-                ext = ' target="_blank" rel="noopener noreferrer"' if href.startswith(("http://", "https://")) else ""
-                out.append(f'<a href="{attr_escape(href)}" class="nb-feed-link"{ext}>{html.escape(label)}</a>')
+                if href.startswith(("http://", "https://")):
+                    resolved_href = href
+                    ext = ' target="_blank" rel="noopener noreferrer"'
+                elif href.startswith("#"):
+                    resolved_href = href
+                    ext = ""
+                else:
+                    resolved_href = prefix + href.lstrip("/")
+                    ext = ""
+                out.append(f'<a href="{attr_escape(resolved_href)}" class="nb-feed-link"{ext}>{html.escape(label)}</a>')
             else:
                 out.append(html.escape(m.group(0)))
         elif m.group(3) is not None:
@@ -830,7 +851,7 @@ def build_feed_page() -> None:
                 parts.append(f'    <h3 class="nb-post-title">{html.escape(t_en)}</h3>')
 
             content = post.get("content") or {}
-            body_en = _render_inline_md(str(content.get("en") or content.get("zh") or ""))
+            body_en = _render_inline_md(str(content.get("en") or content.get("zh") or ""), prefix="../")
             parts.append(f'    <p class="nb-post-body">{body_en}</p>')
 
             imgs = _post_images(post)
@@ -839,14 +860,14 @@ def build_feed_page() -> None:
                 parts.append(
                     '    <div class="nb-post-media">'
                     f'<button type="button" class="nb-post-img-btn" onclick="openImageModal(\'{js_str_escape(src)}\', this)" aria-label="Zoom image">'
-                    f'<img src="{attr_escape(src)}" alt="Post attachment" loading="lazy">'
+                    f'<img src="../{attr_escape(src)}" alt="Post attachment" loading="lazy">'
                     "</button></div>"
                 )
             elif len(imgs) > 1:
                 grid_cls = "nb-post-gallery is-2" if len(imgs) == 2 else "nb-post-gallery is-3"
                 btns = "".join(
                     f'<button type="button" class="nb-post-img-btn" onclick="openImageModal(\'{js_str_escape(src)}\', this)" aria-label="Zoom image">'
-                    f'<img src="{attr_escape(src)}" alt="Post attachment" loading="lazy"></button>'
+                    f'<img src="../{attr_escape(src)}" alt="Post attachment" loading="lazy"></button>'
                     for src in imgs
                 )
                 parts.append(f'    <div class="{grid_cls}">{btns}</div>')
@@ -882,7 +903,8 @@ def build_feed_page() -> None:
         .replace("{{FEED_POSTS}}", indent_block("\n\n".join(year_blocks), 16).lstrip())
     )
     out = apply_partials(out)
-    dest = REPO / "feed.html"
+    dest = REPO / "journal/feed.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, encoding="utf-8")
     print(f"Built {dest.relative_to(REPO)} ({len(dated)} posts, {len(out.splitlines())} lines)")
     _sync_index_feed_preview(dated)
@@ -901,7 +923,7 @@ def build_feed() -> None:
     dated.sort(key=lambda pair: pair[0], reverse=True)
 
     feed_url = f"{SITE_ORIGIN}/feed.xml"
-    feed_page_url = f"{SITE_ORIGIN}/feed.html"
+    feed_page_url = f"{SITE_ORIGIN}/journal/feed.html"
     last_build = format_datetime(dated[0][0]) if dated else format_datetime(datetime.now(timezone.utc))
 
     lines = [

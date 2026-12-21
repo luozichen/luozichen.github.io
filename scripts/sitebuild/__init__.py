@@ -18,6 +18,7 @@ from .pages import (
     build_research_index,
     build_running,
     build_sitemap,
+    build_static_page,
 )
 from .search_index import build_search_index
 from .validate import validate_site
@@ -28,11 +29,14 @@ def build_all() -> int:
 
     for notebook_dir, output_rel in NOTEBOOKS:
         build_notebook(notebook_dir, output_rel)
+    build_static_page("study.template.html", "study/index.html")
     build_research_index()
     build_notes()
-    build_running()
     build_ml()
+    build_running()
+    build_static_page("journal.template.html", "journal/index.html")
     build_feed_page()
+    build_static_page("blog.template.html", "journal/blog.html")
     sync_in_place_partials()
     build_zh_mirrors()
     build_sitemap()

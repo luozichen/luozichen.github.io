@@ -4,42 +4,60 @@
     <loc>https://luozichen.github.io/</loc>
   </url>
   <url>
-    <loc>https://luozichen.github.io/research/</loc>
+    <loc>https://luozichen.github.io/study/</loc>
   </url>
   <url>
-    <loc>https://luozichen.github.io/research/cshine.html</loc>
+    <loc>https://luozichen.github.io/study/research/</loc>
   </url>
   <url>
-    <loc>https://luozichen.github.io/notes.html</loc>
+    <loc>https://luozichen.github.io/study/research/cshine.html</loc>
+  </url>
+  <url>
+    <loc>https://luozichen.github.io/study/notes.html</loc>
+  </url>
+  <url>
+    <loc>https://luozichen.github.io/study/ml.html</loc>
   </url>
   <url>
     <loc>https://luozichen.github.io/running.html</loc>
   </url>
   <url>
-    <loc>https://luozichen.github.io/ml.html</loc>
+    <loc>https://luozichen.github.io/journal/</loc>
   </url>
   <url>
-    <loc>https://luozichen.github.io/feed.html</loc>
+    <loc>https://luozichen.github.io/journal/feed.html</loc>
+  </url>
+  <url>
+    <loc>https://luozichen.github.io/journal/blog.html</loc>
   </url>
   <url>
     <loc>https://luozichen.github.io/index.zh.html</loc>
   </url>
   <url>
-    <loc>https://luozichen.github.io/research/index.zh.html</loc>
+    <loc>https://luozichen.github.io/study/index.zh.html</loc>
   </url>
   <url>
-    <loc>https://luozichen.github.io/research/cshine.zh.html</loc>
+    <loc>https://luozichen.github.io/study/research/index.zh.html</loc>
   </url>
   <url>
-    <loc>https://luozichen.github.io/notes.zh.html</loc>
+    <loc>https://luozichen.github.io/study/research/cshine.zh.html</loc>
+  </url>
+  <url>
+    <loc>https://luozichen.github.io/study/notes.zh.html</loc>
+  </url>
+  <url>
+    <loc>https://luozichen.github.io/study/ml.zh.html</loc>
   </url>
   <url>
     <loc>https://luozichen.github.io/running.zh.html</loc>
   </url>
   <url>
-    <loc>https://luozichen.github.io/ml.zh.html</loc>
+    <loc>https://luozichen.github.io/journal/index.zh.html</loc>
   </url>
   <url>
-    <loc>https://luozichen.github.io/feed.zh.html</loc>
+    <loc>https://luozichen.github.io/journal/feed.zh.html</loc>
+  </url>
+  <url>
+    <loc>https://luozichen.github.io/journal/blog.zh.html</loc>
   </url>
 </urlset>

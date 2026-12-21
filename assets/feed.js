@@ -103,6 +103,18 @@ function createCommentSvg() {
     return svg;
 }
 
+function getFeedSiteRoot() {
+    return (window.nb && window.nb.SITE_ROOT) || (location.origin + '/');
+}
+
+function resolveSiteUrl(relPath) {
+    try {
+        return new URL(relPath, getFeedSiteRoot()).href;
+    } catch (e) {
+        return relPath;
+    }
+}
+
 function isSafeHref(url) {
     if (typeof url !== 'string') return false;
     const u = url.trim();
@@ -126,12 +138,16 @@ function appendInlineMarkdown(parent, text) {
             const href = m[2];
             if (isSafeHref(href)) {
                 const a = document.createElement('a');
-                a.href = href;
-                a.className = 'nb-feed-link';
                 if (/^https?:\/\//i.test(href)) {
+                    a.href = href;
                     a.target = '_blank';
                     a.rel = 'noopener noreferrer';
+                } else if (href.startsWith('#')) {
+                    a.href = href;
+                } else {
+                    a.href = resolveSiteUrl(href);
                 }
+                a.className = 'nb-feed-link';
                 a.textContent = label;
                 parent.appendChild(a);
             } else {
@@ -727,7 +743,7 @@ function saveCachedLivePosts(posts) {
 // data/feed.json plus whatever the live API has, newest first. Shared by the
 // feed timeline and the two-post preview on the home page.
 async function fetchAllPosts() {
-    const staticPromise = fetch('data/feed.json').then(r => {
+    const staticPromise = fetch(resolveSiteUrl('data/feed.json')).then(r => {
         if (!r.ok) throw new Error('Failed to fetch posts');
         return r.json();
     });
@@ -922,7 +938,7 @@ function buildPostCard(post, lang) {
         imgBtn.className = 'nb-post-img-btn';
         imgBtn.setAttribute('aria-label', lang === 'zh' ? '放大查看图片' : 'Zoom image');
         const img = document.createElement('img');
-        img.src = imgs[0];
+        img.src = resolveSiteUrl(imgs[0]);
         img.alt = 'Post attachment';
         img.loading = 'lazy';
         imgBtn.addEventListener('click', () => openImageModal(imgs[0], imgBtn));
@@ -938,7 +954,7 @@ function buildPostCard(post, lang) {
             imgBtn.className = 'nb-post-img-btn';
             imgBtn.setAttribute('aria-label', lang === 'zh' ? '放大查看图片' : 'Zoom image');
             const img = document.createElement('img');
-            img.src = src;
+            img.src = resolveSiteUrl(src);
             img.alt = 'Post attachment';
             img.loading = 'lazy';
             imgBtn.addEventListener('click', () => openImageModal(src, imgBtn));
@@ -1195,7 +1211,7 @@ function openImageModal(src, triggerEl) {
     const modal = document.getElementById('image-modal');
     const img = document.getElementById('modal-img');
     const closeBtn = document.getElementById('modal-close');
-    img.src = src;
+    img.src = resolveSiteUrl(src);
     modal.classList.remove('hidden');
     modal.classList.add('flex');
     setTimeout(() => {

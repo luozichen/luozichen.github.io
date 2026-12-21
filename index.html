@@ -91,8 +91,8 @@
       }]
     }
     </script>
-    <link rel="stylesheet" href="assets/site.css?v=f1b50923">
-    <script src="assets/site.js?v=f8cf7192" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=8660da33">
+    <script src="assets/site.js?v=e2771f71" defer></script>
     <script type="importmap">
     {
       "imports": {
@@ -147,26 +147,52 @@
                     <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6.5h-5V21h-5a1 1 0 0 1-1-1v-9.5z"/></svg></span>
                     <span class="nb-rail-lbl" data-en="Home" data-zh="主页">Home</span>
                 </a>
-                <a class="nb-rail-item" href="research/index.html">
-                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="24" rx="19" ry="7.8"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(-60 24 24)"/><circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none"/></svg></span>
-                    <span class="nb-rail-lbl" data-en="Research" data-zh="科研">Research</span>
-                </a>
-                <a class="nb-rail-item" href="notes.html">
-                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12 C20 10 12 10 7 12 V37 C12 35 20 35 24 37"/><path d="M24 12 C28 10 36 10 41 12 V37 C36 35 28 35 24 37"/><line x1="24" y1="12" x2="24" y2="37"/></svg></span>
-                    <span class="nb-rail-lbl" data-en="Notes" data-zh="笔记">Notes</span>
-                </a>
+                <div class="nb-rail-tree" data-rail-tree="study">
+                    <a class="nb-rail-item" href="study/index.html">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                        <span class="nb-rail-lbl" data-en="Study" data-zh="学习">Study</span>
+                        <svg class="nb-rail-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+                    </a>
+                    <div class="nb-rail-sub-wrap">
+                        <div class="nb-rail-sub-list">
+                            <a class="nb-rail-sub" href="study/research/index.html">
+                                <span class="nb-rail-sub-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="24" rx="19" ry="7.8"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(-60 24 24)"/><circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none"/></svg></span>
+                                <span class="nb-rail-sub-lbl" data-en="Research" data-zh="科研">Research</span>
+                            </a>
+                            <a class="nb-rail-sub" href="study/notes.html">
+                                <span class="nb-rail-sub-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12 C20 10 12 10 7 12 V37 C12 35 20 35 24 37"/><path d="M24 12 C28 10 36 10 41 12 V37 C36 35 28 35 24 37"/><line x1="24" y1="12" x2="24" y2="37"/></svg></span>
+                                <span class="nb-rail-sub-lbl" data-en="Physics Notes" data-zh="物理笔记">Physics Notes</span>
+                            </a>
+                            <a class="nb-rail-sub" href="study/ml.html">
+                                <span class="nb-rail-sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-opacity="0.65" stroke-width="1.2"><line x1="5" y1="7" x2="12" y2="5"/><line x1="5" y1="7" x2="12" y2="12"/><line x1="5" y1="7" x2="12" y2="19"/><line x1="5" y1="17" x2="12" y2="5"/><line x1="5" y1="17" x2="12" y2="12"/><line x1="5" y1="17" x2="12" y2="19"/><line x1="12" y1="5" x2="19" y2="8"/><line x1="12" y1="5" x2="19" y2="16"/><line x1="12" y1="12" x2="19" y2="8"/><line x1="12" y1="12" x2="19" y2="16"/><line x1="12" y1="19" x2="19" y2="8"/><line x1="12" y1="19" x2="19" y2="16"/></g><circle cx="5" cy="7" r="1.8" fill="rgb(var(--bg))"/><circle cx="5" cy="17" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="5" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="12" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="19" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="8" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="16" r="1.8" fill="rgb(var(--bg))"/></svg></span>
+                                <span class="nb-rail-sub-lbl" data-en="ML" data-zh="机器学习">ML</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
                 <a class="nb-rail-item" href="running.html">
                     <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="9.5" r="4.2" fill="currentColor" stroke="none"/><path d="M23.9 15.1 Q27.2 14.3 29.1 17.9 L23.2 27.7 Q20.4 28.8 18.8 25.3 Z" fill="currentColor" stroke="none"/><path d="M24.8 16.2 L18.2 17.5 L13.5 22.5" stroke-width="4.2"/><path d="M27.6 17.8 L32.5 21.8 L38 19.8" stroke-width="4.2"/><path d="M22.4 26.8 L30.2 29.2 L33.6 39.2" stroke-width="4.6"/><path d="M19.8 26 L16 33.2 L8.8 35.4" stroke-width="4.6"/></svg></span>
                     <span class="nb-rail-lbl" data-en="Running" data-zh="跑步">Running</span>
                 </a>
-                <a class="nb-rail-item" href="ml.html">
-                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-opacity="0.65" stroke-width="1.2"><line x1="5" y1="7" x2="12" y2="5"/><line x1="5" y1="7" x2="12" y2="12"/><line x1="5" y1="7" x2="12" y2="19"/><line x1="5" y1="17" x2="12" y2="5"/><line x1="5" y1="17" x2="12" y2="12"/><line x1="5" y1="17" x2="12" y2="19"/><line x1="12" y1="5" x2="19" y2="8"/><line x1="12" y1="5" x2="19" y2="16"/><line x1="12" y1="12" x2="19" y2="8"/><line x1="12" y1="12" x2="19" y2="16"/><line x1="12" y1="19" x2="19" y2="8"/><line x1="12" y1="19" x2="19" y2="16"/></g><circle cx="5" cy="7" r="1.8" fill="rgb(var(--bg))"/><circle cx="5" cy="17" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="5" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="12" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="19" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="8" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="16" r="1.8" fill="rgb(var(--bg))"/></svg></span>
-                    <span class="nb-rail-lbl" data-en="ML" data-zh="机器学习">ML</span>
-                </a>
-                <a class="nb-rail-item" href="feed.html">
-                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 11 L37 21 L32 26 L22 16 Z"/><path d="M22 16 L14 22 L11 37 L26 34 L32 26"/><line x1="11" y1="37" x2="20.6" y2="27.4"/><circle cx="22" cy="26" r="2.2"/><line x1="10" y1="41" x2="38" y2="41"/></svg></span>
-                    <span class="nb-rail-lbl" data-en="Feed" data-zh="动态">Feed</span>
-                </a>
+                <div class="nb-rail-tree" data-rail-tree="journal">
+                    <a class="nb-rail-item" href="journal/index.html">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 11 L37 21 L32 26 L22 16 Z"/><path d="M22 16 L14 22 L11 37 L26 34 L32 26"/><line x1="11" y1="37" x2="20.6" y2="27.4"/><circle cx="22" cy="26" r="2.2"/><line x1="10" y1="41" x2="38" y2="41"/></svg></span>
+                        <span class="nb-rail-lbl" data-en="Journal" data-zh="日志">Journal</span>
+                        <svg class="nb-rail-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+                    </a>
+                    <div class="nb-rail-sub-wrap">
+                        <div class="nb-rail-sub-list">
+                            <a class="nb-rail-sub" href="journal/feed.html">
+                                <span class="nb-rail-sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+                                <span class="nb-rail-sub-lbl" data-en="Feed" data-zh="动态">Feed</span>
+                            </a>
+                            <a class="nb-rail-sub" href="journal/blog.html">
+                                <span class="nb-rail-sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>
+                                <span class="nb-rail-sub-lbl" data-en="Blog" data-zh="博客">Blog</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </nav>
             <div class="util">
                 <div class="nb-rail-group">
@@ -267,7 +293,7 @@
             </figure>
         </div>
 
-        <a class="nb-row nb-reveal" href="research/index.html">
+        <a class="nb-row nb-reveal" href="study/research/index.html">
             <div class="nb-row-head pt-1">
                 <div class="nb-eyebrow" data-en="Research" data-zh="科研">Research</div>
                 <svg class="nb-row-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -291,9 +317,9 @@
             <span class="nb-row-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="nb-row nb-reveal" href="notes.html">
+        <a class="nb-row nb-reveal" href="study/notes.html">
             <div class="nb-row-head pt-1">
-                <div class="nb-eyebrow" data-en="Notes" data-zh="笔记">Notes</div>
+                <div class="nb-eyebrow" data-en="Physics Notes" data-zh="物理笔记">Physics Notes</div>
                 <svg class="nb-row-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M24 12 C20 10 12 10 7 12 V37 C12 35 20 35 24 37"/>
                     <path d="M24 12 C28 10 36 10 41 12 V37 C36 35 28 35 24 37"/>
@@ -340,7 +366,7 @@
             <span class="nb-row-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="nb-row nb-reveal" href="ml.html">
+        <a class="nb-row nb-reveal" href="study/ml.html">
             <div class="nb-row-head pt-1">
                 <div class="nb-eyebrow" data-en="ML" data-zh="机器学习">ML</div>
                 <svg class="nb-row-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -391,7 +417,7 @@
             <span class="nb-row-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="nb-row nb-reveal" href="feed.html">
+        <a class="nb-row nb-reveal" href="journal/feed.html">
             <div class="nb-row-head pt-1">
                 <div class="nb-eyebrow" data-en="Feed" data-zh="动态">Feed</div>
                 <svg class="nb-row-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -454,7 +480,7 @@
     <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
 
     <script src="assets/grid-warp.js" defer></script>
-    <script src="assets/feed.js?v=e48b7e9c" defer></script>
+    <script src="assets/feed.js?v=41e4483b" defer></script>
 </body>
 
 </html>

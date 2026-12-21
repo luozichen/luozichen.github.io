@@ -13,6 +13,7 @@ from .config import (
     IN_PLACE_PAGES,
     JS_SRC_DIR,
     NAV_KEYS,
+    NAV_TREES,
     PARTIALS_DIR,
     REPO,
 )
@@ -89,6 +90,8 @@ def render_nav(active: str, prefix: str = "") -> str:
     out = tpl.replace("{{PREFIX}}", prefix)
     for key in NAV_KEYS:
         out = out.replace(f"{{{{ACTIVE_{key.upper()}}}}}", ACTIVE_ATTR if key == active else "")
+    for tree, members in NAV_TREES.items():
+        out = out.replace(f"{{{{TREE_{tree.upper()}}}}}", " is-active" if active in members else "")
     return out
 
 

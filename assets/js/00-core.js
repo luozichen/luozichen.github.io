@@ -1,6 +1,16 @@
 /* Shared frontend utilities exposed on window.nb for site and page modules. */
 (function () {
     var API_BASE = 'https://luozichen.pythonanywhere.com';
+    var SITE_ROOT = (function () {
+        var link = document.querySelector('link[href*="assets/site.css"]');
+        if (link) {
+            try {
+                var cssUrl = new URL(link.getAttribute('href'), location.href);
+                return new URL('../', cssUrl).href;
+            } catch (e) { /* fall through */ }
+        }
+        return location.origin + '/';
+    })();
 
     function isZh() {
         return document.documentElement.lang === 'zh';
@@ -27,6 +37,7 @@
 
     window.nb = {
         API_BASE: API_BASE,
+        SITE_ROOT: SITE_ROOT,
         isZh: isZh,
         lang: lang,
         fetchWithTimeout: fetchWithTimeout,

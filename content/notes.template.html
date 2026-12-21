@@ -5,18 +5,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Physics study notes, 'What is' series, and essays by Zichen Luo.">
-    <link rel="canonical" href="https://luozichen.github.io/notes.html">
-    <title>Zichen Luo | Notes</title>
+    <link rel="canonical" href="https://luozichen.github.io/study/notes.html">
+    <title>Zichen Luo | Physics Notes</title>
 
-    {{HEAD_COMMON}}
+    {{HEAD_COMMON:../}}
 </head>
 
 <body class="bg-background text-foreground font-sans min-h-screen">
 
     <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
-        {{NAV:notes}}
+        {{NAV:notes:../}}
 
         <main class="flex-1 pt-10 pb-12">
+
+            <nav class="nb-crumb" aria-label="Breadcrumb">
+                <a href="../index.html">~</a>
+                <span class="nb-crumb-sep" aria-hidden="true">/</span>
+                <a href="index.html" data-en="study" data-zh="学习">study</a>
+                <span class="nb-crumb-sep" aria-hidden="true">/</span>
+                <span class="nb-crumb-cur" data-en="physics notes" data-zh="物理笔记">physics notes</span>
+            </nav>
 
             <!-- Page Masthead -->
             <div class="max-w-[52rem]">
@@ -59,8 +67,8 @@
 
     <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
 
-    <script src="assets/notes.js" defer></script>
-    <script src="assets/grid-warp.js" defer></script>
+    <script src="../assets/notes.js" defer></script>
+    <script src="../assets/grid-warp.js" defer></script>
 </body>
 
 </html>

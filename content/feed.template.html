@@ -5,19 +5,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Short updates and moments from Zichen Luo: lab life, races, and travel.">
-    <link rel="canonical" href="https://luozichen.github.io/feed.html">
+    <link rel="canonical" href="https://luozichen.github.io/journal/feed.html">
     <title>Zichen Luo | Feed</title>
-    <link rel="preload" href="data/feed.json" as="fetch" crossorigin>
+    <link rel="preload" href="../data/feed.json" as="fetch" crossorigin>
 
-    {{HEAD_COMMON}}
+    {{HEAD_COMMON:../}}
 </head>
 
 <body class="bg-background text-foreground font-sans min-h-screen">
 
     <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
-        {{NAV:feed}}
+        {{NAV:feed:../}}
 
         <main class="flex-1 pt-10 pb-12">
+
+            <nav class="nb-crumb" aria-label="Breadcrumb">
+                <a href="../index.html">~</a>
+                <span class="nb-crumb-sep" aria-hidden="true">/</span>
+                <a href="index.html" data-en="journal" data-zh="日志">journal</a>
+                <span class="nb-crumb-sep" aria-hidden="true">/</span>
+                <span class="nb-crumb-cur" data-en="feed" data-zh="动态">feed</span>
+            </nav>
 
             <!-- Masthead -->
             <div class="max-w-[50rem]">
@@ -55,8 +63,8 @@
         <img id="modal-img" alt="Fullscreen preview" onclick="event.stopPropagation()" class="max-w-[90%] max-h-[90%] object-contain rounded border border-border shadow-2xl cursor-default">
     </div>
 
-    <script src="assets/feed.js?v={{FEED_VER}}" defer></script>
-    <script src="assets/grid-warp.js" defer></script>
+    <script src="../assets/feed.js?v={{FEED_VER}}" defer></script>
+    <script src="../assets/grid-warp.js" defer></script>
 </body>
 
 </html>

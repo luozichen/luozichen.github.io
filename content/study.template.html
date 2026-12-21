@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study directory for Zichen Luo: experimental nuclear physics research (CSHINE), physics study notes, and machine learning / LLM architecture notes.">
+    <link rel="canonical" href="https://luozichen.github.io/study/">
+    <title>Zichen Luo | Study</title>
+
+    {{HEAD_COMMON:../}}
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        {{NAV:study:../}}
+
+        <main class="flex-1 pt-10 pb-12">
+
+            <nav class="nb-crumb" aria-label="Breadcrumb">
+                <a href="../index.html">~</a>
+                <span class="nb-crumb-sep" aria-hidden="true">/</span>
+                <span class="nb-crumb-cur" data-en="study" data-zh="学习">study</span>
+            </nav>
+
+            <header class="max-w-[50rem]">
+                <div class="nb-eyebrow" data-en="Directory" data-zh="目录">Directory</div>
+                <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
+                    data-en="Study" data-zh="学习">Study</h1>
+                <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
+                   data-en="Lab notes, physics derivations, and machine learning experiments, organized by topic."
+                   data-zh="实验笔记、物理推导与机器学习记录，按主题归类。">
+                    Lab notes, physics derivations, and machine learning experiments, organized by topic.
+                </p>
+            </header>
+
+            <section class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4" aria-label="Study sections">
+                <a href="research/index.html" class="nb-card is-amber flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h2 class="text-[1.2rem] font-bold" data-en="Research" data-zh="科研">Research</h2>
+                            <span class="nb-card-arrow text-[14px] text-muted" aria-hidden="true">→</span>
+                        </div>
+                        <p class="mt-2 text-[1.02rem] leading-[1.65] text-muted"
+                           data-en="CSHINE heavy-ion spectrometer at RIBLL in Lanzhou, the CSHINE+ 3D layout, and working notes on the neutron detector array."
+                           data-zh="位于兰州 RIBLL 的 CSHINE 重离子谱仪、CSHINE+ 三维布局与中子探测器阵列工作笔记。">
+                            CSHINE heavy-ion spectrometer at RIBLL in Lanzhou, the CSHINE+ 3D layout, and working notes on the neutron detector array.
+                        </p>
+                    </div>
+                    <div class="nb-meta" data-en="CSHINE · THU ENPG" data-zh="CSHINE · 清华实验核物理组">CSHINE · THU ENPG</div>
+                </a>
+
+                <a href="notes.html" class="nb-card is-blue flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h2 class="text-[1.2rem] font-bold" data-en="Physics Notes" data-zh="物理笔记">Physics Notes</h2>
+                            <span class="nb-card-arrow text-[14px] text-muted" aria-hidden="true">→</span>
+                        </div>
+                        <p class="mt-2 text-[1.02rem] leading-[1.65] text-muted"
+                           data-en="Undergraduate study notes, derivations, the &quot;What is ...?&quot; series, and course write-ups."
+                           data-zh="本科阶段整理的物理学习笔记、数学推导、“什么是……？”系列与课程结项作业。">
+                            Undergraduate study notes, derivations, the "What is ...?" series, and course write-ups.
+                        </p>
+                    </div>
+                    <div class="nb-meta" data-en="PDF Archive" data-zh="PDF 归档">PDF Archive</div>
+                </a>
+
+                <a href="ml.html" class="nb-card is-indigo flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h2 class="text-[1.2rem] font-bold" data-en="ML" data-zh="机器学习">ML</h2>
+                            <span class="nb-card-arrow text-[14px] text-muted" aria-hidden="true">→</span>
+                        </div>
+                        <p class="mt-2 text-[1.02rem] leading-[1.65] text-muted"
+                           data-en="Notes on LLM architectures from vanilla Transformers to frontier designs, plus NeonBench ablations."
+                           data-zh="从原始 Transformer 到前沿设计的大语言模型架构笔记，以及 NeonBench 消融实验。">
+                            Notes on LLM architectures from vanilla Transformers to frontier designs, plus NeonBench ablations.
+                        </p>
+                    </div>
+                    <div class="nb-meta" data-en="LLMs · NeonBench" data-zh="大语言模型 · NeonBench">LLMs · NeonBench</div>
+                </a>
+            </section>
+
+        </main>
+
+        {{FOOTER:mt-auto}}
+    </div>
+
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+    <script src="../assets/grid-warp.js" defer></script>
+</body>
+
+</html>

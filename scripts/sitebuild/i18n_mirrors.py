@@ -104,7 +104,7 @@ def _with_social_meta(text: str, rel: str, canonical: str, lang: str) -> str:
     """Inject or refresh Open Graph and Twitter card metadata right after <title>."""
     text = _OG_BLOCK_RE.sub("", text)
     title, desc = _extract_title_desc(text)
-    og_type = "article" if rel == "research/cshine.html" else "website"
+    og_type = "article" if rel == "study/research/cshine.html" else "website"
     og_locale = "zh_CN" if lang == "zh" else "en_US"
     og_image = f"{SITE_ORIGIN}/images/og-card.png"
     og_alt = (

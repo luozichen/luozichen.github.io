@@ -9,12 +9,11 @@
 module.exports = {
   content: [
     "./*.html",
-    "./notes/**/*.html",
-    "./research/**/*.html",
-    "./ml/**/*.html",
+    "./study/**/*.html",
+    "./journal/**/*.html",
     "./content/**/*.html",
     "./content/**/*.json",
-    "./scripts/*.py",
+    "./scripts/**/*.py",
     "./assets/*.js",
     "./assets/js/*.js",
     "./data/*.json",

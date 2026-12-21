@@ -2,15 +2,15 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Zichen Luo | Feed</title>
-    <link>https://luozichen.github.io/feed.html</link>
+    <link>https://luozichen.github.io/journal/feed.html</link>
     <atom:link href="https://luozichen.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Updates and moments from Zichen Luo: experimental nuclear physics at Tsinghua, running, ML experiments, and travel.</description>
     <language>en</language>
     <lastBuildDate>Sat, 27 Jun 2026 02:00:00 +0000</lastBuildDate>
     <item>
       <title>Graduated from Tsinghua</title>
-      <link>https://luozichen.github.io/feed.html#post-26</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-26</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-26</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-26</guid>
       <pubDate>Sat, 27 Jun 2026 02:00:00 +0000</pubDate>
       <category>Physics</category>
       <description>Today I graduated
@@ -19,8 +19,8 @@
     </item>
     <item>
       <title>Finalizing the drafts of my bachelor's thesis today. Correcting formatting issues…</title>
-      <link>https://luozichen.github.io/feed.html#post-25</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-25</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-25</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-25</guid>
       <pubDate>Thu, 28 May 2026 10:45:00 +0000</pubDate>
       <category>Physics</category>
       <description>Finalizing the drafts of my bachelor's thesis today. Correcting formatting issues here and there, and also started preparing for the defense.
@@ -29,8 +29,8 @@
     </item>
     <item>
       <title>Meeting Barry Barish</title>
-      <link>https://luozichen.github.io/feed.html#post-22</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-22</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-22</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-22</guid>
       <pubDate>Thu, 16 Apr 2026 07:30:00 +0000</pubDate>
       <category>Physics</category>
       <description>Today I met Barry Barish (Nobel laureate, who spearheaded the LIGO project) in the physics department building. He gave a talk about gravitational wave detection, and after the lecture I came down to ask questions. My supervisor took this photo.
@@ -39,8 +39,8 @@
     </item>
     <item>
       <title>I often see Wang Wenjie around campus, jogging or in the gym. Today, I decided to…</title>
-      <link>https://luozichen.github.io/feed.html#post-21</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-21</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-21</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-21</guid>
       <pubDate>Tue, 14 Apr 2026 10:00:00 +0000</pubDate>
       <category>Running</category>
       <description>I often see Wang Wenjie around campus, jogging or in the gym. Today, I decided to ask for a photo with him along with some of my friends from the running team. Our running team has always admired Wang Wenjie. Hoping he breaks more records soon!
@@ -49,8 +49,8 @@
     </item>
     <item>
       <title>4th Place at the Tsinghua Campus Marathon</title>
-      <link>https://luozichen.github.io/feed.html#post-20</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-20</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-20</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-20</guid>
       <pubDate>Sat, 11 Apr 2026 03:30:00 +0000</pubDate>
       <category>Running</category>
       <description>Incredibly proud to finish in 4th place at the 2026 Tsinghua Campus Marathon today! I struggled with severe side stitches during the middle stages of the race and couldn't hit my target pace, but fought hard until the end to secure 4th. Standing on the podium next to these phenomenal runners is a moment I'll never forget. Tsinghua's running community is unmatched!
@@ -59,8 +59,8 @@
     </item>
     <item>
       <title>Introducing NeonBench</title>
-      <link>https://luozichen.github.io/feed.html#post-neonbench-intro-2026</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-neonbench-intro-2026</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-neonbench-intro-2026</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-neonbench-intro-2026</guid>
       <pubDate>Tue, 24 Feb 2026 14:00:00 +0000</pubDate>
       <category>Machine Learning</category>
       <category>Theory</category>
@@ -70,8 +70,8 @@
     </item>
     <item>
       <title>A bit of a setback in the lab today: one of the key detectors broke down, and to…</title>
-      <link>https://luozichen.github.io/feed.html#post-detector-breakdown-2026</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-detector-breakdown-2026</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-detector-breakdown-2026</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-detector-breakdown-2026</guid>
       <pubDate>Tue, 10 Feb 2026 11:00:00 +0000</pubDate>
       <category>Physics</category>
       <category>Machine Learning</category>
@@ -81,8 +81,8 @@
     </item>
     <item>
       <title>Decided to stay in Beijing for the winter break to focus on my undergraduate…</title>
-      <link>https://luozichen.github.io/feed.html#post-thesis-detectors-2026</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-thesis-detectors-2026</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-thesis-detectors-2026</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-thesis-detectors-2026</guid>
       <pubDate>Tue, 03 Feb 2026 10:00:00 +0000</pubDate>
       <category>Physics</category>
       <description>Decided to stay in Beijing for the winter break to focus on my undergraduate thesis. Looking forward to a highly productive winter break! I have just designed and fully assembled 4 physics detectors in the lab, and will be doing experiments soon. Exciting times ahead!
@@ -91,8 +91,8 @@
     </item>
     <item>
       <title>Completed the 2025 Tsinghua Winter Minimarathon (5k) today! Extremely excited to…</title>
-      <link>https://luozichen.github.io/feed.html#post-8</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-8</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-8</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-8</guid>
       <pubDate>Sun, 30 Nov 2025 09:00:00 +0000</pubDate>
       <category>Running</category>
       <description>Completed the 2025 Tsinghua Winter Minimarathon (5k) today! Extremely excited to finish in 5th place overall. All those cold winter training sessions are paying off, and my pacing felt strong from start to finish, and the kick at the end was solid. Sub-17:30 target is drawing closer!
@@ -101,8 +101,8 @@
     </item>
     <item>
       <title>Completed the 2025 Changsha Half Marathon today, my debut HM! Thrilled to cross the…</title>
-      <link>https://luozichen.github.io/feed.html#post-changsha-2025</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-changsha-2025</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-changsha-2025</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-changsha-2025</guid>
       <pubDate>Sun, 26 Oct 2025 08:00:00 +0000</pubDate>
       <category>Running</category>
       <description>Completed the 2025 Changsha Half Marathon today, my debut HM! Thrilled to cross the finish line in an official time of 1:27:04. The atmosphere along the Xiang River was absolutely electric, and my pacing felt incredibly locked in from start to finish. Breaking 1:30 in my very first half marathon is a huge boost for my training!
@@ -111,8 +111,8 @@
     </item>
     <item>
       <title>Celebrating the 76th National Day today by running 76 laps around the Zijing…</title>
-      <link>https://luozichen.github.io/feed.html#post-19</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-19</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-19</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-19</guid>
       <pubDate>Wed, 01 Oct 2025 00:30:00 +0000</pubDate>
       <category>Running</category>
       <description>Celebrating the 76th National Day today by running 76 laps around the Zijing Playground track with the Tsinghua Running Association! It was a fantastic test of mental grit and consistent pacing. Happy National Day!
@@ -121,8 +121,8 @@
     </item>
     <item>
       <title>Final day in Japan. Leaving Saitama Wakoshi and heading back to Tokyo Haneda…</title>
-      <link>https://luozichen.github.io/feed.html#post-18</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-18</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-18</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-18</guid>
       <pubDate>Fri, 29 Aug 2025 06:00:00 +0000</pubDate>
       <category>Physics</category>
       <description>Final day in Japan. Leaving Saitama Wakoshi and heading back to Tokyo Haneda Airport today. This world-class research immersion has been an absolutely wonderful experience. Grateful for all the brilliant minds I met, the physics discussions, and the hospitality. Heading home with fresh motivation!
@@ -131,8 +131,8 @@
     </item>
     <item>
       <title>Outstanding Poster Award at RIKEN</title>
-      <link>https://luozichen.github.io/feed.html#post-17</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-17</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-17</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-17</guid>
       <pubDate>Thu, 28 Aug 2025 08:00:00 +0000</pubDate>
       <category>Physics</category>
       <description>Unbelievable news today: I received the Outstanding Poster Award at the conference! Truly humbled and thrilled to have my work on deuteron polarimeter simulations recognized among so many exceptional presentations. This wraps up an unforgettable trip to RIKEN.
@@ -141,8 +141,8 @@
     </item>
     <item>
       <title>Gave my conference poster presentation today! There were over 15 poster…</title>
-      <link>https://luozichen.github.io/feed.html#post-16</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-16</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-16</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-16</guid>
       <pubDate>Wed, 27 Aug 2025 08:30:00 +0000</pubDate>
       <category>Physics</category>
       <description>Gave my conference poster presentation today! There were over 15 poster presentations, and the discussions with doctoral researchers and staff scientists were incredibly engaging and rigorous. Also, celebrating my 18th birthday today in Saitama. Could not have asked for a better way to turn 18!
@@ -151,8 +151,8 @@
     </item>
     <item>
       <title>First official day at the RIKEN campus. There are a lot of brilliant doctoral and…</title>
-      <link>https://luozichen.github.io/feed.html#post-15</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-15</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-15</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-15</guid>
       <pubDate>Sat, 23 Aug 2025 09:00:00 +0000</pubDate>
       <category>Physics</category>
       <description>First official day at the RIKEN campus. There are a lot of brilliant doctoral and post-graduate researchers here, and I'm one of the only two undergraduate attendees. The welcome ceremony was incredibly warm, the lab tours were fascinating, and the local sushi tonight was absolutely delicious!
@@ -161,8 +161,8 @@
     </item>
     <item>
       <title>Just arrived in Japan, landing at Tokyo Haneda Airport! Settling into Saitama…</title>
-      <link>https://luozichen.github.io/feed.html#post-14</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-14</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-14</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-14</guid>
       <pubDate>Fri, 22 Aug 2025 08:30:00 +0000</pubDate>
       <category>Physics</category>
       <description>Just arrived in Japan, landing at Tokyo Haneda Airport! Settling into Saitama Wakoshi now for my 7-day academic exchange trip. Exploring the neighborhood tonight before heading to the RIKEN campus tomorrow morning. Looking forward to an intense week of physics!
@@ -171,8 +171,8 @@
     </item>
     <item>
       <title>Finished finalising my research poster layout today and just got it printed out…</title>
-      <link>https://luozichen.github.io/feed.html#post-13</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-13</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-13</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-13</guid>
       <pubDate>Tue, 05 Aug 2025 08:00:00 +0000</pubDate>
       <category>Physics</category>
       <description>Finished finalising my research poster layout today and just got it printed out! It's going to be a very busy next few weeks preparing for the presentation, rehearsing the talk, and packing. Looking forward immensely to the upcoming trip to Japan and exchanging ideas with researchers at RIKEN!
@@ -181,19 +181,19 @@
     </item>
     <item>
       <title>Just completed a detailed derivation of the canonical quantization of a complex…</title>
-      <link>https://luozichen.github.io/feed.html#post-12</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-12</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-12</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-12</guid>
       <pubDate>Fri, 01 Aug 2025 06:00:00 +0000</pubDate>
       <category>Theory</category>
       <category>Physics</category>
-      <description>Just completed a detailed derivation of the canonical quantization of a complex scalar Klein-Gordon field. From the global U(1) Noether symmetry, we show the emergence of conserved charges representing particles and antiparticles, and extend the model to SU(2) and SU(N) non-abelian internal symmetries. The monograph is live in the Notes section.
+      <description>Just completed a detailed derivation of the canonical quantization of a complex scalar Klein-Gordon field. From the global U(1) Noether symmetry, we show the emergence of conserved charges representing particles and antiparticles, and extend the model to SU(2) and SU(N) non-abelian internal symmetries. The monograph is live in the Physics Notes section.
 
-刚刚完成了复标量克莱因-戈尔登场正则量子化的详细推导。通过全局 U(1) 诺特对称性，推导出粒子与反粒子守恒电荷的产生，并将该模型进一步拓展到了 SU(2) 与 SU(N) 非阿贝尔内部对称性。专论已在 Notes 页面上线。</description>
+刚刚完成了复标量克莱因-戈尔登场正则量子化的详细推导。通过全局 U(1) 诺特对称性，推导出粒子与反粒子守恒电荷的产生，并将该模型进一步拓展到了 SU(2) 与 SU(N) 非阿贝尔内部对称性。专论已在 Physics Notes 页面上线。</description>
     </item>
     <item>
       <title>Just uploaded my final report on Polarised Deuteron Breakup! I was introduced to…</title>
-      <link>https://luozichen.github.io/feed.html#post-11</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-11</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-11</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-11</guid>
       <pubDate>Fri, 18 Jul 2025 07:45:00 +0000</pubDate>
       <category>Theory</category>
       <category>Physics</category>
@@ -203,19 +203,19 @@
     </item>
     <item>
       <title>Completed a short monograph deriving classical electrodynamics directly from the…</title>
-      <link>https://luozichen.github.io/feed.html#post-10</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-10</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-10</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-10</guid>
       <pubDate>Tue, 15 Jul 2025 03:20:00 +0000</pubDate>
       <category>Theory</category>
       <category>Physics</category>
-      <description>Completed a short monograph deriving classical electrodynamics directly from the relativistic action principle. It covers Lagrangian densities, variational derivations of Maxwell's equations in vacuum, gauge symmetries, and Noether conservation currents for energy-momentum. Read it on the Notes page!
+      <description>Completed a short monograph deriving classical electrodynamics directly from the relativistic action principle. It covers Lagrangian densities, variational derivations of Maxwell's equations in vacuum, gauge symmetries, and Noether conservation currents for energy-momentum. Read it on the Physics Notes page!
 
-完成了一篇从相对论性作用量原理直接推导经典电动力学方程的微专题笔记。内容涵盖拉格朗日密度、真空麦克斯韦方程组的变分推导、规范对称性以及通过诺特定理导出的电磁能量动量守恒流。已在笔记页面更新！</description>
+完成了一篇从相对论性作用量原理直接推导经典电动力学方程的微专题笔记。内容涵盖拉格朗日密度、真空麦克斯韦方程组的变分推导、规范对称性以及通过诺特定理导出的电磁能量动量守恒流。已在物理笔记页面更新！</description>
     </item>
     <item>
       <title>Participated in the Tsinghua 114th Anniversary campus run today! The goal of the…</title>
-      <link>https://luozichen.github.io/feed.html#post-9</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-9</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-9</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-9</guid>
       <pubDate>Sat, 26 Apr 2025 00:30:00 +0000</pubDate>
       <category>Running</category>
       <description>Participated in the Tsinghua 114th Anniversary campus run today! The goal of the event was to run 114 laps around the historic West Stadium track. Managed to complete as many laps as I could, though I had to take a few hydration breaks in between. The atmosphere was incredibly festive!
@@ -224,8 +224,8 @@
     </item>
     <item>
       <title>Completed the 2025 Tsinghua Campus Marathon (10k) this morning! Finished in 9th…</title>
-      <link>https://luozichen.github.io/feed.html#post-6</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-6</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-6</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-6</guid>
       <pubDate>Sun, 20 Apr 2025 08:00:00 +0000</pubDate>
       <category>Running</category>
       <description>Completed the 2025 Tsinghua Campus Marathon (10k) this morning! Finished in 9th place overall with strong pacing throughout the road course. Breaking into the top 10 at Tsinghua's premier running event is a huge milestone for my training logs. Onwards and upwards!
@@ -234,8 +234,8 @@
     </item>
     <item>
       <title>Submitted my review paper on Neutrino Mass and Flavor Oscillations today. It…</title>
-      <link>https://luozichen.github.io/feed.html#post-7</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-7</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-7</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-7</guid>
       <pubDate>Sat, 12 Apr 2025 08:00:00 +0000</pubDate>
       <category>Theory</category>
       <category>Physics</category>
@@ -245,8 +245,8 @@
     </item>
     <item>
       <title>Just finished deriving the statistical mechanics of a quantum harmonic oscillator…</title>
-      <link>https://luozichen.github.io/feed.html#post-5</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-5</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-5</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-5</guid>
       <pubDate>Tue, 04 Mar 2025 01:15:00 +0000</pubDate>
       <category>Theory</category>
       <category>Physics</category>
@@ -256,8 +256,8 @@
     </item>
     <item>
       <title>Best Christmas gift ever! Officially entered the Tsinghua Middle- and Long-Distance…</title>
-      <link>https://luozichen.github.io/feed.html#post-4</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-4</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-4</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-4</guid>
       <pubDate>Wed, 25 Dec 2024 08:00:00 +0000</pubDate>
       <category>Running</category>
       <description>Best Christmas gift ever! Officially entered the Tsinghua Middle- and Long-Distance Athletics Team (Team Two) today after meeting three strict B-standards. My recorded test times: 5k in 18:24, 3k in 10:41, and 1.5k in 4:50. Thrilled to start training rigorously with some of the best runners on campus!
@@ -266,8 +266,8 @@
     </item>
     <item>
       <title>Completed the 2024 Tsinghua Winter Minimarathon (5k) today! Super excited to finish…</title>
-      <link>https://luozichen.github.io/feed.html#post-minimarathon-2024</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-minimarathon-2024</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-minimarathon-2024</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-minimarathon-2024</guid>
       <pubDate>Sun, 01 Dec 2024 09:00:00 +0000</pubDate>
       <category>Running</category>
       <description>Completed the 2024 Tsinghua Winter Minimarathon (5k) today! Super excited to finish in 23rd place overall. My endurance is improving steadily since I began structured runs, and my leg strength felt solid during the final kilometer. Sub-18:00 feels achievable soon!
@@ -276,8 +276,8 @@
     </item>
     <item>
       <title>Written a brief overview on Black Hole Thermodynamics today. Investigating the four…</title>
-      <link>https://luozichen.github.io/feed.html#post-3</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-3</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-3</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-3</guid>
       <pubDate>Mon, 28 Oct 2024 06:30:00 +0000</pubDate>
       <category>Theory</category>
       <category>Physics</category>
@@ -287,8 +287,8 @@
     </item>
     <item>
       <title>Ran 75 laps around the East Playground track (30.0 km) with the Tsinghua Running…</title>
-      <link>https://luozichen.github.io/feed.html#post-2</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-2</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-2</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-2</guid>
       <pubDate>Tue, 01 Oct 2024 00:30:00 +0000</pubDate>
       <category>Running</category>
       <description>Ran 75 laps around the East Playground track (30.0 km) with the Tsinghua Running Association this morning to celebrate the 75th National Day! Truly a phenomenal group effort and an amazing test of physical limits. A perfect way to spend National Day morning!
@@ -297,8 +297,8 @@
     </item>
     <item>
       <title>Leaving Singapore today. Had an absolutely wonderful experience visiting…</title>
-      <link>https://luozichen.github.io/feed.html#post-1</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-1</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-1</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-1</guid>
       <pubDate>Mon, 19 Aug 2024 09:00:00 +0000</pubDate>
       <category>Physics</category>
       <description>Leaving Singapore today. Had an absolutely wonderful experience visiting world-class quantum research labs and tech hubs across the country. Next week will be packed with writing up all the detailed reports for the visited research centers, but it was worth every single second! Thank you, Singapore!
@@ -307,8 +307,8 @@
     </item>
     <item>
       <title>Just arrived in Singapore with my Tsinghua classmates! Over the next week, we will…</title>
-      <link>https://luozichen.github.io/feed.html#post-singapore-1</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-singapore-1</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-singapore-1</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-singapore-1</guid>
       <pubDate>Mon, 12 Aug 2024 05:00:00 +0000</pubDate>
       <category>Physics</category>
       <description>Just arrived in Singapore with my Tsinghua classmates! Over the next week, we will be visiting A*STAR, the National University of Singapore (specifically the Centre for Quantum Technologies - CQT), Nanyang Technological University, Huawei's research facilities, and others. Looking forward to it immensely. It's my first time visiting another country in Asia!
@@ -317,8 +317,8 @@
     </item>
     <item>
       <title>Completed my term paper on the comparison between Canonical Operator Quantization…</title>
-      <link>https://luozichen.github.io/feed.html#post-quantization</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-quantization</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-quantization</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-quantization</guid>
       <pubDate>Wed, 15 May 2024 02:00:00 +0000</pubDate>
       <category>Theory</category>
       <category>Physics</category>
@@ -328,8 +328,8 @@
     </item>
     <item>
       <title>Ran around the West Stadium track today for the Tsinghua 113th Anniversary campus…</title>
-      <link>https://luozichen.github.io/feed.html#post-anniversary-113</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-anniversary-113</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-anniversary-113</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-anniversary-113</guid>
       <pubDate>Sat, 27 Apr 2024 00:30:00 +0000</pubDate>
       <category>Running</category>
       <description>Ran around the West Stadium track today for the Tsinghua 113th Anniversary campus run! The goal was to run 113 laps to celebrate the university's history. I ran as much as I possibly could, though I had to take breaks and walk in between laps. Exhausting but extremely rewarding experience with the Running Association!
@@ -338,8 +338,8 @@
     </item>
     <item>
       <title>Finished the 2024 Tsinghua Campus Marathon (10k) today! Placed 82nd overall in the…</title>
-      <link>https://luozichen.github.io/feed.html#post-marathon-2024</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-marathon-2024</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-marathon-2024</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-marathon-2024</guid>
       <pubDate>Sat, 13 Apr 2024 02:00:00 +0000</pubDate>
       <category>Running</category>
       <description>Finished the 2024 Tsinghua Campus Marathon (10k) today! Placed 82nd overall in the field. It was a tough, undulating road course, and I felt the fatigue in the later stages, but pushing through to cross the line was a fantastic learning experience. Lots of lessons for my training journals!
@@ -348,8 +348,8 @@
     </item>
     <item>
       <title>Completed the 2023 Tsinghua Minimarathon (5k) this morning! Finished in 966th place…</title>
-      <link>https://luozichen.github.io/feed.html#post-minimarathon-2023</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-minimarathon-2023</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-minimarathon-2023</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-minimarathon-2023</guid>
       <pubDate>Sun, 16 Apr 2023 09:00:00 +0000</pubDate>
       <category>Running</category>
       <description>Completed the 2023 Tsinghua Minimarathon (5k) this morning! Finished in 966th place overall. I had to walk multiple times in the middle and struggled to catch my breath in the final kilometer. This is a clear wake-up call: Tsinghua's PE running requirements are tough, and I need to start building actual cardiovascular fitness. My running journey starts here!
@@ -358,8 +358,8 @@
     </item>
     <item>
       <title>Hello world. Great to be born!</title>
-      <link>https://luozichen.github.io/feed.html#post-born-2007</link>
-      <guid isPermaLink="true">https://luozichen.github.io/feed.html#post-born-2007</guid>
+      <link>https://luozichen.github.io/journal/feed.html#post-born-2007</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/feed.html#post-born-2007</guid>
       <pubDate>Mon, 27 Aug 2007 10:00:00 +0000</pubDate>
       <description>Hello world. Great to be born!
 

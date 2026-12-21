@@ -97,8 +97,8 @@
       "zh": "开源 NeonBench"
     },
     "content": {
-      "en": "Introducing [NeonBench](ml.html), my new playground for LLM architecture and intent-state analysis! What started as a pivot when my lab detectors broke down has evolved into a fully fledged benchmarking project. I'm building it to study representations in tight parameter environments. Excited to share the initial code repository today!",
-      "zh": "正式介绍 [NeonBench](ml.html)——我研究大语言模型架构与意图状态分析的全新游乐场！这原本是实验室探测器故障后的无奈转型，如今已演变成一个初具规模的基准测试项目。我构建它的目的是在受限的参数环境下探索表征特性。非常高兴今天能开源最初的代码仓库！"
+      "en": "Introducing [NeonBench](study/ml.html), my new playground for LLM architecture and intent-state analysis! What started as a pivot when my lab detectors broke down has evolved into a fully fledged benchmarking project. I'm building it to study representations in tight parameter environments. Excited to share the initial code repository today!",
+      "zh": "正式介绍 [NeonBench](study/ml.html)——我研究大语言模型架构与意图状态分析的全新游乐场！这原本是实验室探测器故障后的无奈转型，如今已演变成一个初具规模的基准测试项目。我构建它的目的是在受限的参数环境下探索表征特性。非常高兴今天能开源最初的代码仓库！"
     },
     "category": ["Machine Learning", "Theory"],
     "tags": ["NeonBench", "LLM", "DeepLearning", "Beijing", "OpenSource"],
@@ -266,8 +266,8 @@
     "id": "post-12",
     "date": "2025-08-01T06:00:00Z",
     "content": {
-      "en": "Just completed a detailed derivation of the canonical quantization of a complex scalar Klein-Gordon field. From the global U(1) Noether symmetry, we show the emergence of conserved charges representing particles and antiparticles, and extend the model to SU(2) and SU(N) non-abelian internal symmetries. The monograph is live in the [Notes](notes.html) section.",
-      "zh": "刚刚完成了复标量克莱因-戈尔登场正则量子化的详细推导。通过全局 U(1) 诺特对称性，推导出粒子与反粒子守恒电荷的产生，并将该模型进一步拓展到了 SU(2) 与 SU(N) 非阿贝尔内部对称性。专论已在 [Notes](notes.html) 页面上线。"
+      "en": "Just completed a detailed derivation of the canonical quantization of a complex scalar Klein-Gordon field. From the global U(1) Noether symmetry, we show the emergence of conserved charges representing particles and antiparticles, and extend the model to SU(2) and SU(N) non-abelian internal symmetries. The monograph is live in the [Physics Notes](study/notes.html) section.",
+      "zh": "刚刚完成了复标量克莱因-戈尔登场正则量子化的详细推导。通过全局 U(1) 诺特对称性，推导出粒子与反粒子守恒电荷的产生，并将该模型进一步拓展到了 SU(2) 与 SU(N) 非阿贝尔内部对称性。专论已在 [Physics Notes](study/notes.html) 页面上线。"
     },
     "category": ["Theory", "Physics"],
     "tags": ["QFT", "Symmetry", "PhysicsNotes"],
@@ -296,8 +296,8 @@
     "id": "post-10",
     "date": "2025-07-15T03:20:00Z",
     "content": {
-      "en": "Completed a short monograph deriving classical electrodynamics directly from the relativistic action principle. It covers Lagrangian densities, variational derivations of Maxwell's equations in vacuum, gauge symmetries, and Noether conservation currents for energy-momentum. Read it on the [Notes](notes.html) page!",
-      "zh": "完成了一篇从相对论性作用量原理直接推导经典电动力学方程的微专题笔记。内容涵盖拉格朗日密度、真空麦克斯韦方程组的变分推导、规范对称性以及通过诺特定理导出的电磁能量动量守恒流。已在[笔记页面](notes.html)更新！"
+      "en": "Completed a short monograph deriving classical electrodynamics directly from the relativistic action principle. It covers Lagrangian densities, variational derivations of Maxwell's equations in vacuum, gauge symmetries, and Noether conservation currents for energy-momentum. Read it on the [Physics Notes](study/notes.html) page!",
+      "zh": "完成了一篇从相对论性作用量原理直接推导经典电动力学方程的微专题笔记。内容涵盖拉格朗日密度、真空麦克斯韦方程组的变分推导、规范对称性以及通过诺特定理导出的电磁能量动量守恒流。已在[物理笔记页面](study/notes.html)更新！"
     },
     "category": ["Theory", "Physics"],
     "tags": ["Electrodynamics", "ActionPrinciple", "NoetherTheorem"],

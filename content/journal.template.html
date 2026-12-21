@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Journal directory for Zichen Luo: short reverse-chronological feed updates and longer blog posts.">
+    <link rel="canonical" href="https://luozichen.github.io/journal/">
+    <title>Zichen Luo | Journal</title>
+
+    {{HEAD_COMMON:../}}
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        {{NAV:journal:../}}
+
+        <main class="flex-1 pt-10 pb-12">
+
+            <nav class="nb-crumb" aria-label="Breadcrumb">
+                <a href="../index.html">~</a>
+                <span class="nb-crumb-sep" aria-hidden="true">/</span>
+                <span class="nb-crumb-cur" data-en="journal" data-zh="日志">journal</span>
+            </nav>
+
+            <header class="max-w-[50rem]">
+                <div class="nb-eyebrow" data-en="Directory" data-zh="目录">Directory</div>
+                <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
+                    data-en="Journal" data-zh="日志">Journal</h1>
+                <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
+                   data-en="Short moments in reverse chronological order, alongside longer essays."
+                   data-zh="按时间倒序排列的随手动态，以及更长的文章与随笔。">
+                    Short moments in reverse chronological order, alongside longer essays.
+                </p>
+            </header>
+
+            <section class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-[46rem]" aria-label="Journal sections">
+                <a href="feed.html" class="nb-card flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h2 class="text-[1.2rem] font-bold" data-en="Feed" data-zh="动态">Feed</h2>
+                            <span class="nb-card-arrow text-[14px] text-muted" aria-hidden="true">→</span>
+                        </div>
+                        <p class="mt-2 text-[1.02rem] leading-[1.65] text-muted"
+                           data-en="Short updates from the lab, races, talks, and trips, kept in reverse chronological order."
+                           data-zh="实验室、比赛、学术报告与旅途里的零散记录，按时间倒序整理。">
+                            Short updates from the lab, races, talks, and trips, kept in reverse chronological order.
+                        </p>
+                    </div>
+                    <div class="nb-meta" data-en="Short updates" data-zh="随手记录">Short updates</div>
+                </a>
+
+                <a href="blog.html" class="nb-card flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h2 class="text-[1.2rem] font-bold" data-en="Blog" data-zh="博客">Blog</h2>
+                            <span class="nb-card-arrow text-[14px] text-muted" aria-hidden="true">→</span>
+                        </div>
+                        <p class="mt-2 text-[1.02rem] leading-[1.65] text-muted"
+                           data-en="Longer essays and write-ups on physics, software, running, and whatever else is worth slowing down for."
+                           data-zh="关于物理、工具、跑步与日常思考的长文和随笔。">
+                            Longer essays and write-ups on physics, software, running, and whatever else is worth slowing down for.
+                        </p>
+                    </div>
+                    <div class="nb-meta" data-en="Coming soon" data-zh="敬请期待">Coming soon</div>
+                </a>
+            </section>
+
+        </main>
+
+        {{FOOTER:mt-auto}}
+    </div>
+
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+    <script src="../assets/grid-warp.js" defer></script>
+</body>
+
+</html>
