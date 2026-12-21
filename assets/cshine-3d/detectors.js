@@ -358,7 +358,9 @@ export function buildDetectors(root) {
         });
     }
 
-    // 7. Left-Wing 4x4 Gamma EM Calorimeter (16 faces + 16 rear PMTs both instanced)
+    // 7. Left-Wing 4x4 CsI(Tl) Gamma EM Calorimeter (7x7x25 cm^3 crystals, 16 faces + 16 rear PMTs,
+    //    3 PVT veto paddles on top/left/right, front windowed Al shield, rear 10 cm Pb backing)
+    //    Scale: 1 scene unit = 10 cm (local +Z faces target, -Z faces rear)
     const emcGroup = new THREE.Group();
     const emcAz = THREE.MathUtils.degToRad(108);
     const R_EMC = 10.6;
@@ -373,16 +375,76 @@ export function buildDetectors(root) {
         roughness: 0.42,
         metalness: 0.38
     });
-    addMesh(emcGroup, new THREE.BoxGeometry(3.4, 3.4, 3.6), emcHousingMat, 'dark');
-    const barGeo = new THREE.BoxGeometry(0.18, 0.22, 3.85);
-    const barL = addMesh(emcGroup, barGeo, nFrameMat, 'dark');
-    barL.position.set(-1.35, 1.85, 0);
-    const barR = addMesh(emcGroup, barGeo, nFrameMat, 'dark');
-    barR.position.set(1.35, 1.85, 0);
+    const emcVetoMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf87171,
+        emissive: 0xdc2626,
+        emissiveIntensity: 0.1,
+        transparent: true,
+        opacity: 0.42,
+        roughness: 0.2,
+        metalness: 0.08,
+        depthWrite: false
+    });
+    const emcShieldMat = new THREE.MeshStandardMaterial({
+        color: 0xdbeafe,
+        roughness: 0.38,
+        metalness: 0.62
+    });
+    const emcWinMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe2e8f0,
+        transparent: true,
+        opacity: 0.15,
+        roughness: 0.16,
+        metalness: 0.35,
+        depthWrite: false
+    });
+    const emcPbMat = new THREE.MeshStandardMaterial({
+        color: 0x334155,
+        roughness: 0.62,
+        metalness: 0.68
+    });
+
+    // 4x4 CsI(Tl) crystal housing: 28.3 x 28.3 x 25.0 cm^3 -> 2.86 x 2.86 x 2.50 units
+    addMesh(emcGroup, new THREE.BoxGeometry(2.86, 2.86, 2.5), emcHousingMat, 'dark');
+
+    // 3 PVT plastic-scintillator anti-coincidence veto paddles (5 cm thick x 25 cm deep; bottom open)
+    const vetoTopGeo = new THREE.BoxGeometry(3.4, 0.5, 2.5);
+    const vetoSideGeo = new THREE.BoxGeometry(0.5, 2.1, 2.5);
+    const vTop = addMesh(emcGroup, vetoTopGeo, emcVetoMat, 'light');
+    vTop.position.set(0.355, 1.7, 0);
+    const vRight = addMesh(emcGroup, vetoSideGeo, emcVetoMat, 'light');
+    vRight.position.set(1.7, -0.355, 0);
+    const vLeft = addMesh(emcGroup, vetoSideGeo, emcVetoMat, 'light');
+    vLeft.position.set(-1.7, -0.61, 0);
+
+    // Front Al collimator shield (40x40x1.5 cm^3) with recessed 21x21 cm^2 thin (1 mm) window
+    const shieldShape = new THREE.Shape();
+    shieldShape.moveTo(-2.0, -2.0);
+    shieldShape.lineTo(2.0, -2.0);
+    shieldShape.lineTo(2.0, 2.0);
+    shieldShape.lineTo(-2.0, 2.0);
+    shieldShape.closePath();
+    const shieldHole = new THREE.Path();
+    shieldHole.moveTo(-1.05, -1.05);
+    shieldHole.lineTo(-1.05, 1.05);
+    shieldHole.lineTo(1.05, 1.05);
+    shieldHole.lineTo(1.05, -1.05);
+    shieldHole.closePath();
+    shieldShape.holes.push(shieldHole);
+    const shieldGeo = new THREE.ExtrudeGeometry(shieldShape, { depth: 0.15, bevelEnabled: false });
+    const frontShield = addMesh(emcGroup, shieldGeo, emcShieldMat, 'dark');
+    frontShield.position.set(0, 0, 1.36);
+    const frontWin = addMesh(emcGroup, new THREE.BoxGeometry(2.1, 2.1, 0.025), emcWinMat, null);
+    frontWin.position.set(0, 0, 1.38);
+
+    // Rear 10 cm Pb backing block (28.3x28.3x10 cm^3) behind PMTs
+    const rearPb = addMesh(emcGroup, new THREE.BoxGeometry(2.86, 2.86, 1.0), emcPbMat, 'dark');
+    rearPb.position.set(0, 0, -2.65);
+
     root.add(emcGroup);
 
     const emcCells = [];
-    const emcPmtGeo = new THREE.CylinderGeometry(0.26, 0.26, 0.85, 12);
+    const emcPmtGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.82, 12);
     const emcFaceGeo = new THREE.BoxGeometry(0.68, 0.68, 0.12);
     const emcFaceMat = new THREE.MeshStandardMaterial({
         color: 0x60a5fa,
@@ -396,12 +458,12 @@ export function buildDetectors(root) {
     const emcCellMeta = [];
     for (let r = 0; r < 4; r++) {
         for (let c = 0; c < 4; c++) {
-            const px = (c - 1.5) * 0.76;
-            const py = (r - 1.5) * 0.76;
-            emcPmtMatrices.push(composeChildMatrix(emcGroup.matrix, px, py, -2.2, Math.PI / 2, 0, 0));
-            const faceMat4 = composeChildMatrix(emcGroup.matrix, px, py, 1.84);
+            const px = (c - 1.5) * 0.71;
+            const py = (r - 1.5) * 0.71;
+            emcPmtMatrices.push(composeChildMatrix(emcGroup.matrix, px, py, -1.68, Math.PI / 2, 0, 0));
+            const faceMat4 = composeChildMatrix(emcGroup.matrix, px, py, 1.26);
             emcFaceMatrices.push(faceMat4);
-            const worldPos = new THREE.Vector3(px, py, 1.84).applyMatrix4(emcGroup.matrix);
+            const worldPos = new THREE.Vector3(px, py, 1.26).applyMatrix4(emcGroup.matrix);
             emcCellMeta.push({ pos: worldPos, row: r, col: c });
         }
     }
