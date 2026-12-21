@@ -45,7 +45,7 @@ def _snapshot_sources() -> dict[str, tuple[int, int]]:
         CSS_SRC_DIR,
         JS_SRC_DIR,
         ASSETS_DIR / "input.css",
-        REPO / "blog" / "posts.json",
+        REPO / "data" / "feed.json",
         REPO / "tailwind.config.js",
         *(REPO / p for p in IN_PLACE_PAGES),
     ]

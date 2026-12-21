@@ -22,7 +22,7 @@ cd ~/github/luozichen/luozichen.github.io
 `~/tools/tw` is `tailwindcss-linux-x64` v3.4.17 (download it again from
 github.com/tailwindlabs/tailwindcss/releases if the WSL install is lost).
 
-Tailwind scans `*.html`, `notes/**`, `research/**`, `assets/*.js` and `blog/*.json` for
+Tailwind scans `*.html`, `notes/**`, `research/**`, `assets/*.js` and `data/*.json` for
 class names, so **rebuild after adding a class that is not already used somewhere**.
 Class names built by string concatenation at runtime are not detected — write them out
 in full in the template.

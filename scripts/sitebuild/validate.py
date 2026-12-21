@@ -49,7 +49,7 @@ def validate_site() -> list[str]:
                 if not target.exists():
                     errors.append(f"ml.json broken href: {href}")
 
-    posts_data = json.loads((REPO / "blog/posts.json").read_text(encoding="utf-8"))
+    posts_data = json.loads((REPO / "data/feed.json").read_text(encoding="utf-8"))
     for post in posts_data:
         imgs = []
         if post.get("image"):
@@ -60,7 +60,7 @@ def validate_site() -> list[str]:
             if isinstance(img, str) and img and not img.startswith(("http://", "https://")):
                 p = REPO / img.lstrip("/")
                 if not p.is_file():
-                    errors.append(f"blog/posts.json ({post.get('id')}) missing image: {img}")
+                    errors.append(f"data/feed.json ({post.get('id')}) missing image: {img}")
 
     # 2. Parse all built HTML pages for IDs, SVG duplicate IDs, links, and unresolved placeholders
     page_ids: dict[str, set[str]] = {}

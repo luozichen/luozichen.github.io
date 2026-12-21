@@ -1,4 +1,4 @@
-/* Shared layout column, hero, cards, tables, microblog, KaTeX, and transitions */
+/* Shared layout column, hero, cards, tables, feed, KaTeX, and transitions */
 
 @layer components {
   .nb-hero {

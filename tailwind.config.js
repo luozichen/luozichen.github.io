@@ -17,7 +17,7 @@ module.exports = {
     "./scripts/*.py",
     "./assets/*.js",
     "./assets/js/*.js",
-    "./blog/*.json",
+    "./data/*.json",
   ],
   theme: {
     extend: {

@@ -730,8 +730,8 @@ def _sync_index_feed_preview(dated_posts: list[tuple[datetime, dict[str, Any]]])
 
 
 def build_feed_page() -> None:
-    """Build feed.html from content/feed.template.html + blog/posts.json (pre-rendered for SEO & instant paint)."""
-    posts_path = REPO / "blog" / "posts.json"
+    """Build feed.html from content/feed.template.html + data/feed.json (pre-rendered for SEO & instant paint)."""
+    posts_path = REPO / "data" / "feed.json"
     posts = json.loads(posts_path.read_text(encoding="utf-8"))
     dated: list[tuple[datetime, dict[str, Any]]] = []
     for p in posts:
@@ -764,7 +764,7 @@ def build_feed_page() -> None:
             f"</button>"
         )
 
-    # Feed entries are English-only by his call: the zh fields stay in blog/posts.json but
+    # Feed entries are English-only by his call: the zh fields stay in data/feed.json but
     # are never rendered here, and no post-derived string carries data-zh, so switching to
     # 中文 leaves the feed in English. Do not add a translation back to these strings
     # (data-lang-block="en" would also be hidden while lang is zh - see components.css).
@@ -889,8 +889,8 @@ def build_feed_page() -> None:
 
 
 def build_feed() -> None:
-    """Generate RSS 2.0 feed (feed.xml) from blog/posts.json."""
-    posts_path = REPO / "blog" / "posts.json"
+    """Generate RSS 2.0 feed (feed.xml) from data/feed.json."""
+    posts_path = REPO / "data" / "feed.json"
     posts = json.loads(posts_path.read_text(encoding="utf-8"))
     dated: list[tuple[datetime, dict[str, Any]]] = []
     for p in posts:
@@ -901,7 +901,7 @@ def build_feed() -> None:
     dated.sort(key=lambda pair: pair[0], reverse=True)
 
     feed_url = f"{SITE_ORIGIN}/feed.xml"
-    blog_url = f"{SITE_ORIGIN}/feed.html"
+    feed_page_url = f"{SITE_ORIGIN}/feed.html"
     last_build = format_datetime(dated[0][0]) if dated else format_datetime(datetime.now(timezone.utc))
 
     lines = [
@@ -909,7 +909,7 @@ def build_feed() -> None:
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
         "  <channel>",
         "    <title>Zichen Luo | Feed</title>",
-        f"    <link>{blog_url}</link>",
+        f"    <link>{feed_page_url}</link>",
         f'    <atom:link href="{feed_url}" rel="self" type="application/rss+xml"/>',
         "    <description>Updates and moments from Zichen Luo: experimental nuclear physics at Tsinghua, running, ML experiments, and travel.</description>",
         "    <language>en</language>",
@@ -924,7 +924,7 @@ def build_feed() -> None:
         zh = _strip_inline_md(str(content.get("zh") or "")).strip()
         t_en = str(title_obj.get("en") or "").strip() if isinstance(title_obj, dict) else ""
         title = t_en or _rss_title(en or zh or pid or "Update")
-        link = f"{blog_url}#{pid}" if pid else blog_url
+        link = f"{feed_page_url}#{pid}" if pid else feed_page_url
         desc_parts = [p for p in (en, zh) if p]
         desc = "\n\n".join(desc_parts)
         cats = post.get("category") or []

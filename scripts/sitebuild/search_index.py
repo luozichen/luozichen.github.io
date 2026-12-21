@@ -80,7 +80,7 @@ def _item(
 
 
 def build_search_index() -> None:
-    """Emit assets/search-index.json covering pages, notebooks, notes, blog, ML, and running."""
+    """Emit assets/search-index.json covering pages, notebooks, notes, feed, ML, and running."""
     items: list[dict[str, str]] = [
         _item(
             "page",
@@ -150,7 +150,7 @@ def build_search_index() -> None:
             "动态",
             "Short updates and moments from the lab, races, talks, and travel.",
             "实验室、比赛、学术报告与旅行的随手记录。",
-            "feed posts blog microblog updates moments timeline",
+            "feed posts updates moments timeline",
         ),
     ]
 
@@ -270,7 +270,7 @@ def build_search_index() -> None:
         )
 
     # 5. Feed posts
-    posts_data = json.loads((REPO / "blog" / "posts.json").read_text(encoding="utf-8"))
+    posts_data = json.loads((REPO / "data" / "feed.json").read_text(encoding="utf-8"))
     posts_sorted = sorted(posts_data, key=lambda p: str(p.get("date", "")), reverse=True)
     for post in posts_sorted:
         pid = str(post.get("id", "")).strip()

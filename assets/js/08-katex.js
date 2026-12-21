@@ -1,6 +1,6 @@
 /* Site-wide LaTeX math rendering via KaTeX (loaded on demand when math is present).
    Supports $$...$$, \[...\], $...$, and \(...\) across static pages, bilingual swaps,
-   and dynamically rendered blog posts via window.nbRenderMath(rootEl). */
+   and dynamically rendered feed posts via window.nbRenderMath(rootEl). */
 (function () {
     var KATEX_CSS = 'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css';
     var KATEX_CSS_SRI = 'sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG';

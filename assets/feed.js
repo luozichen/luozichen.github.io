@@ -724,10 +724,10 @@ function saveCachedLivePosts(posts) {
     } catch (e) { /* private mode */ }
 }
 
-// blog/posts.json plus whatever the live API has, newest first. Shared by the
+// data/feed.json plus whatever the live API has, newest first. Shared by the
 // feed timeline and the two-post preview on the home page.
 async function fetchAllPosts() {
-    const staticPromise = fetch('blog/posts.json').then(r => {
+    const staticPromise = fetch('data/feed.json').then(r => {
         if (!r.ok) throw new Error('Failed to fetch posts');
         return r.json();
     });
@@ -1275,6 +1275,5 @@ window.nbInitFeedPreview = function () {
     loadFeedPreview(previewMount);
 };
 
-window.nbInitBlog = window.nbInitFeed;
 window.nbInitFeed();
 window.nbInitFeedPreview();

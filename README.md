@@ -8,7 +8,7 @@
 
 ## How to edit the site
 
-**Rule of thumb:** edit the source files under `content/`, `assets/css/`, `assets/js/`, or `blog/posts.json`, and do not hand-edit generated files (`research/cshine.html`, `research/index.html`, `running.html`, `notes.html`, `ml.html`, `feed.html`, `assets/site.js`, `assets/site.css`, `sitemap.xml`).
+**Rule of thumb:** edit the source files under `content/`, `assets/css/`, `assets/js/`, or `data/feed.json`, and do not hand-edit generated files (`research/cshine.html`, `research/index.html`, `running.html`, `notes.html`, `ml.html`, `feed.html`, `assets/site.js`, `assets/site.css`, `sitemap.xml`).
 
 ### 1. Edit an existing CSHINE module (e.g. `N405`, `GG8020`, `V785`)
 
@@ -36,7 +36,7 @@
 | ML / LLM architectures hub cards | `content/ml.json` |
 | Running PBs, race results, photos, goals | `content/running.json` |
 | Notes page PDF list | `content/notes.json` |
-| Feed entries | `blog/posts.json` (+ `content/feed.template.html`) |
+| Feed entries | `data/feed.json` (+ `content/feed.template.html`) |
 | Shared `<head>`, nav rail & footer (all 7 pages) | `content/partials/{head-common,nav,footer}.html` |
 | Home page | `index.html` |
 | Shared JavaScript modules | `assets/js/*.js` |
