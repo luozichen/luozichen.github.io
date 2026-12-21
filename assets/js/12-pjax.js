@@ -106,7 +106,7 @@
     }
 
     function runPageScripts(doc, targetUrl) {
-        // 1. Feed (feed.html)
+        // 1. Feed (feed.html) and home page feed preview (index.html)
         if (document.getElementById('timeline')) {
             if (typeof window.nbInitFeed === 'function') {
                 window.nbInitFeed();
@@ -114,6 +114,15 @@
                 var feedTag = doc.querySelector('script[src*="feed.js"]');
                 if (feedTag) {
                     loadExternalScriptOnce(new URL(feedTag.getAttribute('src'), targetUrl).href, false);
+                }
+            }
+        } else if (document.querySelector('.nb-feed-preview')) {
+            if (typeof window.nbInitFeedPreview === 'function') {
+                window.nbInitFeedPreview();
+            } else {
+                var previewFeedTag = doc.querySelector('script[src*="feed.js"]');
+                if (previewFeedTag) {
+                    loadExternalScriptOnce(new URL(previewFeedTag.getAttribute('src'), targetUrl).href, false);
                 }
             }
         }

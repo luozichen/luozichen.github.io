@@ -1,6 +1,7 @@
 /* Feed timeline, filtering, inline Markdown, likes, comments, and lightbox for feed.html */
 const FEED_API_BASE = (window.nb && window.nb.API_BASE) || 'https://luozichen.pythonanywhere.com';
-const FEED_API_TIMEOUT_MS = 12000;
+const FEED_API_TIMEOUT_MS = 20000;
+const LIVE_POSTS_CACHE_KEY = 'nb_live_posts_cache';
 let allPosts = [];
 let activeCategory = 'All';
 let activeTag = null;
@@ -708,6 +709,21 @@ function getLocalYear(date, tz) {
     return date.getUTCFullYear();
 }
 
+function readCachedLivePosts() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(LIVE_POSTS_CACHE_KEY) || '[]');
+        return Array.isArray(raw) ? raw.filter(p => p && typeof p === 'object' && typeof p.date === 'string') : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function saveCachedLivePosts(posts) {
+    try {
+        localStorage.setItem(LIVE_POSTS_CACHE_KEY, JSON.stringify(Array.isArray(posts) ? posts.slice(0, 50) : []));
+    } catch (e) { /* private mode */ }
+}
+
 // blog/posts.json plus whatever the live API has, newest first. Shared by the
 // feed timeline and the two-post preview on the home page.
 async function fetchAllPosts() {
@@ -717,17 +733,26 @@ async function fetchAllPosts() {
     });
     const livePromise = fetchFeedJson(FEED_API_BASE + '/api/posts', { method: 'GET' })
         .then(r => (r.ok ? r.json() : null))
-        .then(d => (d && Array.isArray(d.posts) ? d.posts : []))
-        .catch(() => []);
+        .then(d => (d && Array.isArray(d.posts) ? { ok: true, posts: d.posts } : { ok: false, posts: [] }))
+        .catch(() => ({ ok: false, posts: [] }));
 
-    const [staticPosts, livePosts] = await Promise.all([staticPromise, livePromise]);
-    return mergeAndSortPosts(staticPosts, livePosts);
+    const [staticPosts, liveRes] = await Promise.all([staticPromise, livePromise]);
+    let livePosts = liveRes.posts;
+    if (liveRes.ok) {
+        saveCachedLivePosts(livePosts);
+    } else {
+        livePosts = readCachedLivePosts();
+    }
+    const merged = mergeAndSortPosts(staticPosts, livePosts);
+    allPosts = merged;
+    return merged;
 }
 
 // Load posts from static JSON and merge any live API posts
 async function loadFeed() {
     try {
         allPosts = await fetchAllPosts();
+        if (!document.getElementById('timeline')) return;
         updateFilterCounts();
         renderTimeline();
         if (window.location.hash) {
@@ -771,22 +796,27 @@ function previewText(post) {
     return plain.length > 110 ? plain.slice(0, 109).trimEnd() + '…' : plain;
 }
 
+function renderFeedPreview(mount, posts) {
+    if (!mount || !mount.isConnected || !Array.isArray(posts) || !posts.length) return;
+    const items = posts.slice(0, 2).map(post => {
+        const item = document.createElement('div');
+        item.className = 'nb-feed-preview-item';
+        const dateEl = document.createElement('span');
+        dateEl.className = 'nb-feed-preview-date';
+        dateEl.textContent = previewDateString(new Date(post.date), post.timezone);
+        const textEl = document.createElement('span');
+        textEl.className = 'nb-feed-preview-text';
+        textEl.textContent = previewText(post);
+        item.append(dateEl, textEl);
+        return item;
+    });
+    if (items.length) mount.replaceChildren(...items);
+}
+
 async function loadFeedPreview(mount) {
     try {
         const posts = await fetchAllPosts();
-        const items = posts.slice(0, 2).map(post => {
-            const item = document.createElement('div');
-            item.className = 'nb-feed-preview-item';
-            const dateEl = document.createElement('span');
-            dateEl.className = 'nb-feed-preview-date';
-            dateEl.textContent = previewDateString(new Date(post.date), post.timezone);
-            const textEl = document.createElement('span');
-            textEl.className = 'nb-feed-preview-text';
-            textEl.textContent = previewText(post);
-            item.append(dateEl, textEl);
-            return item;
-        });
-        if (items.length) mount.replaceChildren(...items);
+        renderFeedPreview(mount, posts);
     } catch (error) {
         /* the pre-rendered preview stays if the fetch fails */
     }
@@ -1211,6 +1241,7 @@ window.addEventListener('nb:langchange', () => {
 
 window.addEventListener('nb:private-action', () => {
     if (document.getElementById('timeline')) loadFeed();
+    if (document.querySelector('.nb-feed-preview')) window.nbInitFeedPreview();
 });
 
 window.nbInitFeed = function () {
@@ -1223,18 +1254,27 @@ window.nbInitFeed = function () {
         if (window.location.hash) {
             requestAnimationFrame(() => focusHashPost(false));
         }
-    } else {
-        loadFeed();
     }
+    loadFeed();
     loadPostLikes();
     loadPostCommentCounts();
 };
 
+window.nbInitFeedPreview = function () {
+    if (document.getElementById('timeline')) return;
+    const previewMount = document.querySelector('.nb-feed-preview');
+    if (!previewMount) return;
+    if (allPosts.length > 0) {
+        renderFeedPreview(previewMount, allPosts);
+    } else {
+        const cachedLive = readCachedLivePosts();
+        if (cachedLive.length >= 2) {
+            renderFeedPreview(previewMount, mergeAndSortPosts([], cachedLive));
+        }
+    }
+    loadFeedPreview(previewMount);
+};
+
 window.nbInitBlog = window.nbInitFeed;
 window.nbInitFeed();
-
-// The home page has no timeline, only the two-post preview.
-if (!document.getElementById('timeline')) {
-    const previewMount = document.querySelector('.nb-feed-preview');
-    if (previewMount) loadFeedPreview(previewMount);
-}
+window.nbInitFeedPreview();

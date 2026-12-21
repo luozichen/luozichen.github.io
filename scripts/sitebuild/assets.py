@@ -172,6 +172,12 @@ def sync_in_place_partials() -> None:
                              ("{{JS_VER}}", _ASSET_VERSIONS["js"]),
                              ("{{DIAG_VER}}", _ASSET_VERSIONS["diagrams"])):
             updated = updated.replace(token, value)
+        if _ASSET_VERSIONS["feed"]:
+            updated = re.sub(
+                r'assets/feed\.js(?:\?v=[0-9a-f]+)?',
+                f'assets/feed.js?v={_ASSET_VERSIONS["feed"]}',
+                updated,
+            )
 
         if updated != raw:
             path.write_text(updated, encoding="utf-8")
