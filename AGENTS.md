@@ -19,7 +19,7 @@ Edit the **source files** below, then run `python3 scripts/build.py` (or push to
 | Physics Notes page PDF list & viewer | `content/notes.json`, `content/notes.template.html`, `assets/notes.js` | `study/notes.html` |
 | Running PBs, race results, photos, goals | `content/running.json` (+ `content/running.template.html`) | `running.html` |
 | Shared `<head>`, nav rail & footer (all 10 pages) | `content/partials/{head-common,nav,footer}.html` | Synced across all 10 pages by `scripts/build.py` |
-| Feed entries & layout | `data/feed.json` (+ `content/feed.template.html`, `assets/feed.js`) | `journal/feed.html`, `feed.xml` |
+| Feed entries & layout | `data/feed.json` (+ `content/feed.template.html`, `assets/feed/*.js`) | `journal/feed.html`, `assets/feed.js`, `feed.xml` |
 | Home page | `index.html` (head/nav/footer & feed preview synced via comment markers) | — |
 | 3D CSHINE+ spectrometer viewer | `assets/cshine-3d.js`, `assets/cshine-3d/{detectors,fx}.js` | Loaded on `study/research/index.html` |
 | Shared site JavaScript | `assets/js/*.js` (`00-core.js` … `13-search.js`) | `assets/site.js` (concatenated by `scripts/build.py`) |

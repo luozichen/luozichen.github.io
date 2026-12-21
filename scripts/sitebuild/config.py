@@ -9,6 +9,7 @@ CONTENT = REPO / "content"
 PARTIALS_DIR = CONTENT / "partials"
 ASSETS_DIR = REPO / "assets"
 JS_SRC_DIR = ASSETS_DIR / "js"
+FEED_JS_SRC_DIR = ASSETS_DIR / "feed"
 CSS_SRC_DIR = ASSETS_DIR / "css"
 
 SITE_ORIGIN = "https://luozichen.github.io"

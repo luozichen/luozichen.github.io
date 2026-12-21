@@ -36,7 +36,7 @@
 | ML / LLM architectures hub cards | `content/ml.json` |
 | Running PBs, race results, photos, goals | `content/running.json` |
 | Notes page PDF list | `content/notes.json` |
-| Feed entries | `data/feed.json` (+ `content/feed.template.html`) |
+| Feed entries & scripts | `data/feed.json`, `content/feed.template.html`, `assets/feed/*.js` |
 | Shared `<head>`, nav rail & footer (all 10 pages) | `content/partials/{head-common,nav,footer}.html` |
 | Home page | `index.html` |
 | Shared JavaScript modules | `assets/js/*.js` |

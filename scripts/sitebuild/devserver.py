@@ -12,7 +12,7 @@ import threading
 import time
 from typing import Callable
 
-from .config import ASSETS_DIR, CONTENT, CSS_SRC_DIR, IN_PLACE_PAGES, JS_SRC_DIR, REPO
+from .config import ASSETS_DIR, CONTENT, CSS_SRC_DIR, FEED_JS_SRC_DIR, IN_PLACE_PAGES, JS_SRC_DIR, REPO
 
 
 def _find_tailwind_cli() -> str | None:
@@ -44,6 +44,7 @@ def _snapshot_sources() -> dict[str, tuple[int, int]]:
         CONTENT,
         CSS_SRC_DIR,
         JS_SRC_DIR,
+        FEED_JS_SRC_DIR,
         ASSETS_DIR / "input.css",
         REPO / "data" / "feed.json",
         REPO / "tailwind.config.js",
