@@ -37,6 +37,7 @@ def build_all() -> int:
     build_static_page("journal.template.html", "journal/index.html")
     build_feed_page()
     build_static_page("blog.template.html", "journal/blog.html")
+    build_static_page("404.template.html", "404.html")
     sync_in_place_partials()
     build_zh_mirrors()
     build_sitemap()

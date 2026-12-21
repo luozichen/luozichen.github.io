@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Page not found on Zichen Luo's website.">
+    <meta name="robots" content="noindex">
+    <title>404 | Zichen Luo</title>
+
+    {{HEAD_COMMON:/}}
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        {{NAV:none:/}}
+
+        <main class="flex-1 pt-10 pb-12">
+
+            <nav class="nb-crumb" aria-label="Breadcrumb">
+                <a href="/index.html">~</a>
+                <span class="nb-crumb-sep" aria-hidden="true">/</span>
+                <span class="nb-crumb-cur">404</span>
+            </nav>
+
+            <section class="max-w-[44rem] mt-6">
+                <div class="nb-eyebrow" data-en="404 · Not Found" data-zh="404 · 页面不存在">404 · Not Found</div>
+                <h1 class="mt-2 text-[1.8rem] font-bold leading-[1.25]" style="text-wrap: balance"
+                    data-en="This page may have moved." data-zh="这个页面可能已经移动了。">This page may have moved.</h1>
+                <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
+                   data-en="The site was recently reorganized into Study (Research, Physics Notes, ML) and Journal (Feed, Blog), so older links may point to a previous path."
+                   data-zh="网站近期重新整理了目录结构，分为学习（科研、物理笔记、机器学习）与日志（动态、博客），旧链接可能已失效。">
+                    The site was recently reorganized into Study (Research, Physics Notes, ML) and Journal (Feed, Blog), so older links may point to a previous path.
+                </p>
+
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                    <a href="/index.html" class="nb-btn-primary"
+                       data-en="Back to homepage (luozichen.github.io) →"
+                       data-zh="返回主页 (luozichen.github.io) →">Back to homepage (luozichen.github.io) →</a>
+                </div>
+
+                <div class="mt-10 pt-6 border-t border-border">
+                    <div class="nb-eyebrow" data-en="Quick Links" data-zh="常用入口">Quick Links</div>
+                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <a href="/study/index.html" class="nb-card flex items-baseline justify-between gap-2">
+                            <span class="font-bold" data-en="Study" data-zh="学习">Study</span>
+                            <span class="nb-card-arrow text-[14px] text-muted" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/running.html" class="nb-card flex items-baseline justify-between gap-2">
+                            <span class="font-bold" data-en="Running" data-zh="跑步">Running</span>
+                            <span class="nb-card-arrow text-[14px] text-muted" aria-hidden="true">→</span>
+                        </a>
+                        <a href="/journal/index.html" class="nb-card flex items-baseline justify-between gap-2">
+                            <span class="font-bold" data-en="Journal" data-zh="日志">Journal</span>
+                            <span class="nb-card-arrow text-[14px] text-muted" aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        {{FOOTER:mt-auto}}
+    </div>
+
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+    <script src="/assets/grid-warp.js" defer></script>
+</body>
+
+</html>
