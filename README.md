@@ -40,7 +40,7 @@
 | Shared `<head>`, nav rail & footer (all 10 pages) | `content/partials/{head-common,nav,footer}.html` |
 | Home page | `index.html` |
 | Shared JavaScript modules | `assets/js/*.js` |
-| Styles | `assets/css/{tokens,prose,rail,footer,panel,components,diagrams}.css` |
+| Styles | `assets/css/*.css` (`tokens`, `prose`, `rail`, `footer`, `panel`, `search`, `pdf-viewer`, `home`, `components`, `feed`, `cshine-3d`, `diagrams`) |
 
 ### 4. Build & deploy
 

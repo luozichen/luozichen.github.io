@@ -333,14 +333,8 @@
     text-overflow: ellipsis;
   }
 
-  .nb-rail-lbl-cjk,
   html[lang="zh"] .nb-rail-lbl[data-zh] {
     top: 0;
-  }
-
-  .nb-rail-lbl-cjk {
-    letter-spacing: 0;
-    text-transform: none;
   }
 
   /* Inline collapsible folder tree for grouped sections (Study, Journal) */

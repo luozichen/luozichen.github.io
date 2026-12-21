@@ -23,7 +23,7 @@ Edit the **source files** below, then run `python3 scripts/build.py` (or push to
 | Home page | `index.html` (head/nav/footer & feed preview synced via comment markers) | — |
 | 3D CSHINE+ spectrometer viewer | `assets/cshine-3d.js`, `assets/cshine-3d/{detectors,fx}.js` | Loaded on `study/research/index.html` |
 | Shared site JavaScript | `assets/js/*.js` (`00-core.js` … `13-search.js`) | `assets/site.js` (concatenated by `scripts/build.py`) |
-| Shared styles | `assets/css/{tokens,prose,rail,footer,panel,components}.css` (imported by `assets/input.css`) | `assets/site.css` |
+| Shared styles | `assets/css/*.css` (`tokens`, `prose`, `rail`, `footer`, `panel`, `search`, `pdf-viewer`, `home`, `components`, `feed`, `cshine-3d`, imported by `assets/input.css`) | `assets/site.css` |
 | Research diagram styles | `assets/css/diagrams.css` | `assets/diagrams.css` (loaded only on `study/research/*`) |
 | Build pipeline & sitemap config | `scripts/sitebuild/*.py` (`scripts/build.py` CLI entry) | `sitemap.xml` + generated pages |
 

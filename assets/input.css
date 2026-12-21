@@ -5,7 +5,10 @@
 @import "./css/panel.css";
 @import "./css/search.css";
 @import "./css/pdf-viewer.css";
+@import "./css/home.css";
 @import "./css/components.css";
+@import "./css/feed.css";
+@import "./css/cshine-3d.css";
 
 @tailwind base;
 @tailwind components;

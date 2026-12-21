@@ -1,0 +1,186 @@
+/* Research hub hero badges and interactive 3D CSHINE+ spectrometer viewer */
+
+@layer components {
+  /* Research hub hero: big CSHINE title + timeline badges */
+  .nb-hub-title {
+    font-size: 2.45rem;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .nb-hub-year {
+    font-weight: 400;
+    color: rgb(var(--muted));
+  }
+
+  .nb-hub-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.7rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 999px;
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: rgb(var(--fg) / 0.85);
+    background-color: rgb(var(--surface));
+  }
+
+  .nb-hub-badge.is-next {
+    border-color: rgb(var(--accent) / 0.55);
+    color: rgb(var(--accent));
+    background-color: rgb(var(--accent) / 0.07);
+  }
+
+  /* Interactive 3D spectrometer viewer (Research hub) */
+  .nb-3d-frame {
+    margin-top: 0.9rem;
+    border: 1px solid rgb(var(--border));
+    border-left: 3px solid rgb(var(--accent));
+    border-radius: 6px;
+    background-color: rgb(var(--surface));
+    overflow: hidden;
+  }
+
+  .nb-3d-stage {
+    position: relative;
+    width: 100%;
+    /* 21:9 keeps the full column width but trades 25% of the height, so the
+       viewer no longer swallows a laptop screen */
+    aspect-ratio: 21 / 9;
+    max-height: 60vh;
+    min-height: 320px;
+    cursor: grab;
+    overflow: hidden;
+  }
+
+  .nb-3d-stage:active {
+    cursor: grabbing;
+  }
+
+  .nb-3d-stage:focus-visible {
+    outline: 2px solid rgb(var(--accent) / 0.55);
+    outline-offset: -3px;
+  }
+
+  .nb-3d-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .nb-3d-chip {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.75rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    border: 1px solid rgb(var(--border));
+    border-radius: 50%;
+    background-color: rgb(var(--bg) / 0.9);
+    color: rgb(var(--fg) / 0.88);
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .nb-3d-chip[hidden] {
+    display: none;
+  }
+
+  .nb-3d-chip:hover,
+  .nb-3d-chip[aria-pressed="true"] {
+    border-color: rgb(var(--accent) / 0.55);
+    color: rgb(var(--accent));
+  }
+
+  .nb-3d-hint {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.6rem;
+    z-index: 2;
+    pointer-events: none;
+    padding: 0.22rem 0.55rem;
+    border-radius: 4px;
+    border: 1px solid rgb(var(--border));
+    background-color: rgb(var(--bg) / 0.9);
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    color: rgb(var(--muted));
+  }
+
+  .nb-3d-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 1.05rem;
+    padding: 0.6rem 0.9rem;
+    border-top: 1px solid rgb(var(--border));
+    background-color: rgb(var(--bg));
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: rgb(var(--muted));
+  }
+
+  .nb-3d-readout {
+    margin-left: auto;
+    color: rgb(var(--fg) / 0.78);
+  }
+
+  .nb-3d-leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.36rem;
+  }
+
+  .nb-3d-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    flex: none;
+  }
+
+  .nb-3d-cap {
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid rgb(var(--border));
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: rgb(var(--muted));
+  }
+
+  .nb-3d-fallback {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: 1.5rem;
+    text-align: center;
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: rgb(var(--muted));
+  }
+
+  @media (max-width: 640px) {
+    .nb-hub-title { font-size: 2rem; }
+    .nb-3d-stage { aspect-ratio: 1 / 1; }
+    .nb-3d-hint { display: none; }
+    /* one key per row reads better than a grid: labels are too wide to split */
+    .nb-3d-legend {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+      padding: 0.55rem 0.75rem;
+    }
+    .nb-3d-readout {
+      margin-left: 0;
+    }
+  }
+
+}
