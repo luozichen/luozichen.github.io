@@ -12,7 +12,8 @@ Edit the **source files** below, then run `python3 scripts/build.py` (or push to
 | CSHINE section order / TOC / placeholders | `content/cshine/order.json` | `study/research/cshine.html`, `study/research/index.html` |
 | Research overview SVGs (shared by hub + notes) | `content/cshine/diagrams/*.svg` | `study/research/index.html`, `study/research/cshine.html` |
 | CSHINE mid-prose animated/tabbed figures | `content/cshine/figures/*.html` | `study/research/cshine.html` |
-| Study / Journal / Blog hubs | `content/{study,journal,blog}.template.html` | `study/index.html`, `journal/index.html`, `journal/blog.html` |
+| Study / Journal hubs | `content/{study,journal}.template.html` | `study/index.html`, `journal/index.html` |
+| Blog index & long-form posts | `content/blog/posts/*.md` (+ `content/blog/{index,post}.template.html`) | `journal/blog.html`, `journal/blog/<slug>.html` |
 | Research hub layout | `content/research-index.template.html` | `study/research/index.html` |
 | ML / LLM architectures hub cards | `content/ml.json` (+ `content/ml.template.html`) | `study/ml.html` |
 | Physics Notes page PDF list & viewer | `content/notes.json`, `content/notes.template.html`, `assets/notes.js` | `study/notes.html` |

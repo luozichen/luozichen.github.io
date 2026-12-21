@@ -9,6 +9,7 @@ import re
 import urllib.parse
 from html.parser import HTMLParser
 
+from .blog import blog_page_rels, blog_zh_meta
 from .config import REPO, SITE_HTML_PAGES, SITE_ORIGIN, ZH_META
 from .html_utils import attr_escape, page_url, zh_rel
 
@@ -104,7 +105,7 @@ def _with_social_meta(text: str, rel: str, canonical: str, lang: str) -> str:
     """Inject or refresh Open Graph and Twitter card metadata right after <title>."""
     text = _OG_BLOCK_RE.sub("", text)
     title, desc = _extract_title_desc(text)
-    og_type = "article" if rel == "study/research/cshine.html" else "website"
+    og_type = "article" if (rel == "study/research/cshine.html" or rel.startswith("journal/blog/")) else "website"
     og_locale = "zh_CN" if lang == "zh" else "en_US"
     og_image = f"{SITE_ORIGIN}/images/og-card.png"
     og_alt = (
@@ -139,6 +140,11 @@ def _with_social_meta(text: str, rel: str, canonical: str, lang: str) -> str:
 def build_zh_mirrors() -> None:
     """Emit `<page>.zh.html` with Chinese pre-rendered, and cross-link both versions via hreflang."""
     pages = list(SITE_HTML_PAGES)
+    for rel in blog_page_rels():
+        if rel not in pages:
+            pages.append(rel)
+    zh_meta = dict(ZH_META)
+    zh_meta.update(blog_zh_meta())
     page_set = set(pages)
     for rel in pages:
         src = REPO / rel
@@ -153,8 +159,8 @@ def build_zh_mirrors() -> None:
         out = prerender_zh(updated_en)
         out = _with_hreflang(out, rel, zh_canonical)
         out = re.sub(r'<html lang="en"', '<html lang="zh" data-page-lang="zh"', out, count=1)
-        if rel in ZH_META:
-            title, desc = ZH_META[rel]
+        if rel in zh_meta:
+            title, desc = zh_meta[rel]
             out = re.sub(r"<title>[\s\S]*?</title>", f"<title>{html.escape(title)}</title>", out, count=1)
             out = re.sub(
                 r'(<meta name="description"\s+content=")[^"]*(")',

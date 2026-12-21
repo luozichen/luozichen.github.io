@@ -6,6 +6,7 @@ import argparse
 import sys
 
 from .assets import refresh_asset_versions, sync_in_place_partials
+from .blog import blog_page_rels, build_blog
 from .config import NOTEBOOKS, SITE_HTML_PAGES
 from .devserver import watch_and_serve
 from .i18n_mirrors import build_zh_mirrors
@@ -36,7 +37,7 @@ def build_all() -> int:
     build_running()
     build_static_page("journal.template.html", "journal/index.html")
     build_feed_page()
-    build_static_page("blog.template.html", "journal/blog.html")
+    build_blog()
     build_static_page("404.template.html", "404.html")
     sync_in_place_partials()
     build_zh_mirrors()
@@ -50,7 +51,8 @@ def build_all() -> int:
         for err in errors:
             print(f"  - {err}", file=sys.stderr)
         return 1
-    print(f"Validation OK ({len(SITE_HTML_PAGES)} pages + {len(SITE_HTML_PAGES)} Chinese mirrors checked)")
+    total_pages = len(SITE_HTML_PAGES) + len(blog_page_rels())
+    print(f"Validation OK ({total_pages} pages + {total_pages} Chinese mirrors checked)")
     return 0
 
 
@@ -68,7 +70,8 @@ def main(argv: list[str] | None = None) -> int:
             for err in errors:
                 print(f"  - {err}", file=sys.stderr)
             return 1
-        print(f"Validation OK ({len(SITE_HTML_PAGES)} pages + {len(SITE_HTML_PAGES)} Chinese mirrors checked)")
+        total_pages = len(SITE_HTML_PAGES) + len(blog_page_rels())
+        print(f"Validation OK ({total_pages} pages + {total_pages} Chinese mirrors checked)")
         return 0
 
     if args.watch:

@@ -6,6 +6,7 @@ import json
 import re
 from typing import Any
 
+from .blog import load_blog_posts
 from .config import ASSETS_DIR, CONTENT, NOTEBOOKS, REPO
 from .markdown import parse_frontmatter
 
@@ -178,9 +179,9 @@ def build_search_index() -> None:
             "journal/blog.zh.html",
             "Blog",
             "博客",
-            "Long-form essays and write-ups (coming soon).",
-            "长文与随笔（敬请期待）。",
-            "journal blog essays writing",
+            "Long-form essays, field journals, and multi-part write-ups.",
+            "长文、出差纪行与随笔。",
+            "journal blog essays writing field journal",
         ),
     ]
 
@@ -331,6 +332,37 @@ def build_search_index() -> None:
                 tag_str,
             )
         )
+
+    # 6. Blog posts & sections
+    for post in load_blog_posts():
+        zh_out = _default_zh_url(post.output_rel)
+        tag_str = " ".join([post.date, post.date_display_en] + list(post.tags))
+        items.append(
+            _item(
+                "blog",
+                post.output_rel,
+                zh_out,
+                post.title_en,
+                post.title_zh,
+                post.summary_en or post.subtitle_en,
+                post.summary_zh or post.subtitle_zh,
+                tag_str,
+            )
+        )
+        for sec in post.sections:
+            se, sz = _split_bilingual_md(sec.body)
+            items.append(
+                _item(
+                    "blog",
+                    f"{post.output_rel}#{sec.sec_id}",
+                    f"{zh_out}#{sec.sec_id}",
+                    f"{sec.title_en} · {post.title_en}",
+                    f"{sec.title_zh} · {post.title_zh}",
+                    se,
+                    sz,
+                    f"{sec.eyebrow_en} {sec.eyebrow_zh} {tag_str}".strip(),
+                )
+            )
 
     dest = ASSETS_DIR / "search-index.json"
     payload = json.dumps(items, ensure_ascii=False, separators=(",", ":"))

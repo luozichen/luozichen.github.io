@@ -16,6 +16,7 @@ except ImportError:  # pragma: no cover
     ZoneInfo = None  # type: ignore[assignment]
 
 from .assets import apply_partials
+from .blog import blog_page_rels
 from .config import CONTENT, NOTEBOOKS, REPO, SITE_HTML_PAGES, SITE_ORIGIN, SITEMAP_URLS
 from .html_utils import (
     attr_escape,
@@ -554,11 +555,18 @@ def build_ml() -> None:
 
 def build_sitemap() -> None:
     urls = list(SITEMAP_URLS)
+    all_pages = list(SITE_HTML_PAGES)
     for _, output_rel in NOTEBOOKS:
         url_path = "/" + output_rel.lstrip("/")
         if url_path not in urls:
             urls.append(url_path)
-    for rel in SITE_HTML_PAGES:
+    for rel in blog_page_rels():
+        if rel not in all_pages:
+            all_pages.append(rel)
+        url_path = "/" + rel.lstrip("/")
+        if url_path not in urls:
+            urls.append(url_path)
+    for rel in all_pages:
         zh_path = page_url(zh_rel(rel))[len(SITE_ORIGIN):]
         if zh_path not in urls:
             urls.append(zh_path)

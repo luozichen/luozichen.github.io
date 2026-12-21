@@ -7,14 +7,15 @@ import json
 import re
 import urllib.parse
 
+from .blog import blog_page_rels
 from .config import CONTENT, NOTEBOOKS, REPO, SITE_HTML_PAGES
 from .html_utils import zh_rel
 
 _UNRESOLVED_TOKEN_RE = re.compile(
     r"\{\{\s*(?:HEAD_COMMON|NAV|FOOTER|MOBILE_TOC|SIDEBAR_TOC|SECTIONS_BODY|"
-    r"CSHINE_HUB_SECTIONS|ML_SECTIONS|FEED_FILTERS|FEED_POSTS|WHAT_IS_CARDS|WRITEUP_CARDS|"
-    r"RUNNING_[A-Z]+|PREFIX|CSS_VER|DIAG_VER|JS_VER|FEED_VER|ACTIVE_[A-Z]+|TREE_[A-Z]+|MARGIN|"
-    r"diagram\s*:|figure\s*:)[^{}]*\}\}"
+    r"CSHINE_HUB_SECTIONS|ML_SECTIONS|FEED_FILTERS|FEED_POSTS|BLOG_POSTS|POST_[A-Z_]+|"
+    r"WHAT_IS_CARDS|WRITEUP_CARDS|RUNNING_[A-Z]+|PREFIX|CSS_VER|DIAG_VER|JS_VER|FEED_VER|"
+    r"ACTIVE_[A-Z]+|TREE_[A-Z]+|MARGIN|diagram\s*:|figure\s*:)[^{}]*\}\}"
 )
 
 
@@ -70,6 +71,9 @@ def validate_site() -> list[str]:
     for _, output_rel in NOTEBOOKS:
         if output_rel not in pages_to_check:
             pages_to_check.append(output_rel)
+    for rel in blog_page_rels():
+        if rel not in pages_to_check:
+            pages_to_check.append(rel)
     pages_to_check += [zh_rel(rel) for rel in list(pages_to_check)]
 
     for rel in pages_to_check:

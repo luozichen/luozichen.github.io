@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{POST_DESC}}">
+    <link rel="canonical" href="https://luozichen.github.io/journal/blog/{{POST_SLUG}}.html">
+    <title>Zichen Luo | Blog | {{POST_TITLE_RAW}}</title>
+
+    {{HEAD_COMMON:../../}}
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        {{NAV:blog:../../}}
+
+        <div class="flex-1 pt-10 pb-12">
+
+            <nav class="nb-crumb" aria-label="Breadcrumb">
+                <a href="../../index.html">~</a>
+                <span class="nb-crumb-sep" aria-hidden="true">/</span>
+                <a href="../index.html" data-en="journal" data-zh="日志">journal</a>
+                <span class="nb-crumb-sep" aria-hidden="true">/</span>
+                <a href="../blog.html" data-en="blog" data-zh="博客">blog</a>
+                <span class="nb-crumb-sep" aria-hidden="true">/</span>
+                <span class="nb-crumb-cur">{{POST_SLUG}}</span>
+            </nav>
+
+            <header class="max-w-[54rem]">
+                <h1 class="text-[clamp(1.7rem,3vw,2.25rem)] font-bold leading-[1.2] text-foreground font-serif"
+                    data-en="{{POST_TITLE_EN}}" data-zh="{{POST_TITLE_ZH}}">{{POST_TITLE_RAW}}</h1>
+                {{POST_SUBTITLE_HTML}}
+                <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[12px] font-mono text-muted border-t border-border pt-3">
+                    <span data-en="Zichen Luo" data-zh="罗子辰">Zichen Luo</span>
+                    <span class="text-muted/40">|</span>
+                    <span data-en="{{POST_DATE_EN}}" data-zh="{{POST_DATE_ZH}}">{{POST_DATE_TEXT}}</span>
+                    {{POST_TAGS_HTML}}
+                </div>
+            </header>
+
+            <details class="nb-toc-mobile lg:hidden mt-6 max-w-[40rem]">
+                <summary data-en="Sections" data-zh="目录">Sections</summary>
+                <div class="nb-toc">
+                    {{MOBILE_TOC}}
+                </div>
+            </details>
+
+            <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-x-12 gap-y-8 items-start mt-10">
+
+                <aside class="hidden lg:block lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto">
+                    <a href="../blog.html" class="nb-back" data-en="&#8592; All posts" data-zh="&#8592; 全部文章">&#8592; All posts</a>
+                    <div class="nb-toc mt-4">
+                        <div class="text-[13px] uppercase tracking-[0.14em] text-foreground mb-1" data-en="Sections" data-zh="目录">Sections</div>
+                        {{SIDEBAR_TOC}}
+                    </div>
+                </aside>
+
+                <main class="nb-prose min-w-0 max-w-[46rem]">
+                    {{POST_BODY}}
+
+                    <div class="mt-14 pt-6 border-t border-border flex flex-wrap items-center justify-between gap-3 text-[12.5px] font-mono">
+                        <a href="../blog.html" class="nb-link" data-en="&#8592; All posts" data-zh="&#8592; 全部文章">&#8592; All posts</a>
+                        <a href="#top" class="text-muted hover:text-primary" data-en="Back to top" data-zh="回到顶部">Back to top</a>
+                    </div>
+                </main>
+
+            </div>
+        </div>
+
+        {{FOOTER:mt-auto}}
+    </div>
+
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+    <script src="../../assets/grid-warp.js" defer></script>
+</body>
+
+</html>

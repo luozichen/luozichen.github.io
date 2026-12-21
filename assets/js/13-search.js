@@ -16,6 +16,7 @@
         cshine: { en: 'CSHINE', zh: 'CSHINE' },
         note: { en: 'Note', zh: '笔记' },
         feed: { en: 'Feed', zh: '动态' },
+        blog: { en: 'Blog', zh: '博客' },
         ml: { en: 'ML', zh: '机器学习' },
         running: { en: 'Running', zh: '跑步' }
     };
