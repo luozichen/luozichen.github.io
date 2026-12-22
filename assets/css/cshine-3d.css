@@ -189,6 +189,10 @@
     gap: 0.36rem;
   }
 
+  .nb-3d-leg-item[hidden] {
+    display: none;
+  }
+
   .nb-3d-dot {
     width: 9px;
     height: 9px;

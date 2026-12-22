@@ -705,11 +705,15 @@ export function createCollisionFX(root, detectors, callbacks) {
         activeBeams.length = 0;
         for (let i = 0; i < particles.length; i++) releaseRing(particles[i].ringSlot);
         particles.length = 0;
+        for (let i = 0; i < ringPool.length; i++) releaseRing(ringPool[i]);
         activeUnitGlows.clear();
         for (let i = 0; i < fireballPool.length; i++) {
-            fireballPool[i].inUse = false;
-            fireballPool[i].mesh.visible = false;
-            fireballPool[i].mat.opacity = 0;
+            const fb = fireballPool[i];
+            fb.inUse = false;
+            fb.coreMesh.visible = false;
+            fb.coreMat.opacity = 0;
+            fb.shockMesh.visible = false;
+            fb.shockMat.opacity = 0;
         }
         projCoreInst.count = 0;
         projGlowInst.count = 0;
