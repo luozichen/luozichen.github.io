@@ -329,13 +329,13 @@ export function createCollisionFX(root, detectors, callbacks) {
             if (usedN.has(idx)) continue;
             usedN.add(idx);
             const nu = detectors.neutronUnits[idx];
-            spawnParticle(nu.pos.x, nu.pos.y, nu.pos.z, 0x10b981, 4.8 + Math.random() * 4.6, 'neutron', { unit: nu, base: 0, hold: 0.92, peak: 1.7, hitColor: 0x34d399 }, impactTime);
+            spawnParticle(nu.pos.x, nu.pos.y, nu.pos.z, 0x10b981, 8.2 + Math.random() * 5.2, 'neutron', { unit: nu, base: 0, hold: 0.92, peak: 1.7, hitColor: 0x34d399 }, impactTime);
             spawnedPrimary++;
         }
 
         if (spawnedPrimary === 0) {
             const nu = detectors.neutronUnits[Math.floor(Math.random() * detectors.neutronUnits.length)];
-            spawnParticle(nu.pos.x, nu.pos.y, nu.pos.z, 0x10b981, 6.5 + Math.random() * 2.5, 'neutron', { unit: nu, base: 0, hold: 0.92, peak: 1.7, hitColor: 0x34d399 }, impactTime);
+            spawnParticle(nu.pos.x, nu.pos.y, nu.pos.z, 0x10b981, 9.5 + Math.random() * 3.0, 'neutron', { unit: nu, base: 0, hold: 0.92, peak: 1.7, hitColor: 0x34d399 }, impactTime);
         }
 
         // Throttle decorative sparks under heavy multi-click load so primary tracks stay smooth

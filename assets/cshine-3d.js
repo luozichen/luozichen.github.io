@@ -43,10 +43,10 @@ function initCshinePlus3D() {
 
     const ERA_META = {
         '2024': {
-            capEn: 'CSHINE 2024 (RIBLL1) layout matching CSHINEROOT v2024: 1×20 neutron wall (15 cm), 8 SSDTs, 15 CsI(Tl) γ crystals (corner missing) with 3-sided veto and Al/Pb shielding, and 4 T0 + 4 multiplicity units.',
-            capZh: 'CSHINE 2024（RIBLL1）布局（与 CSHINEROOT v2024 一致）：1 组 20 单元 15 cm 中子墙、8 套 SSDT、15 块 CsI(Tl) γ 阵列（缺一角）配三面反符合与铝/铅屏蔽、以及 4 T0 + 4 多重度单元。',
-            neuEn: 'Neutron Wall (1×20 · 15 cm)',
-            neuZh: '中子墙 (1×20 · 15 cm)',
+            capEn: 'CSHINE 2024 (RIBLL1) published setup matching CSHINEROOT v2024: 1.5 m LSC chamber, 1×20 neutron wall at 2.2 m (15 cm, NIMA 1070 Table 2), 8 SSDTs (1-6 beam-right + 7/8 at 90°/-70°), 15 CsI(Tl) γ crystals at 115 cm (-110°) with 3 veto paddles and Al/Pb shielding, 4 BaF₂ T0 (18 cm), and forward 2×(4×8) CsI multiplicity.',
+            capZh: 'CSHINE 2024（RIBLL1）真实实验布局（与 CSHINEROOT v2024 一致）：1.5 m 大散射靶室、2.2 m 处 1×20 单元 15 cm 中子墙（NIMA 1070 表 2）、8 套 SSDT（1-6 束流右侧 + 7/8 位于 90°/-70°）、115 cm (-110°) 处 15 块 CsI(Tl) γ 阵列配三面反符合与铝/铅屏蔽、4 单元 BaF₂ T0（18 cm）及前角 2×(4×8) 小 CsI 多重度阵列。',
+            neuEn: 'Neutron Wall (1×20 · 15 cm · 2.2 m)',
+            neuZh: '中子墙 (1×20 · 15 cm · 2.2 m)',
             ssdEn: 'SSDT (8)',
             ssdZh: 'SSDT 望远镜 (8)',
             gamEn: 'CsI(Tl) γ (15) + 3 Veto',
@@ -54,10 +54,10 @@ function initCshinePlus3D() {
             hasRcc: false
         },
         '2027': {
-            capEn: 'CSHINE 2027 layout matching CSHINEROOT v2027: 2×20 neutron walls (15 cm + 10 cm), 12 SSDTs, full 4×4 CsI(Tl) γ array (16) with 3-sided veto and rear Pb, and 4 T0 + 4 multiplicity units.',
-            capZh: 'CSHINE 2027 布局（与 CSHINEROOT v2027 一致）：2 组 20 单元中子墙（15 cm + 10 cm）、12 套 SSDT、完整 4×4 CsI(Tl) γ 阵列（16 块）配三面反符合与后铅块、以及 4 T0 + 4 多重度单元。',
-            neuEn: 'Neutron Walls (2×20 · 15+10 cm)',
-            neuZh: '中子墙 (2×20 · 15+10 cm)',
+            capEn: 'CSHINE 2027 upgrade extrapolated from 2024 (CSHINEROOT v2027): 1.5 m LSC, 2×20 neutron walls at 2.2 m (15 cm + 10 cm), 12 symmetric SSDTs, full 4×4 CsI(Tl) γ array (16) at 115 cm with symmetric 3-sided veto, 4 BaF₂ T0, and forward 2×(4×8) CsI multiplicity.',
+            capZh: 'CSHINE 2027 升级布局（基于 2024 外推，与 CSHINEROOT v2027 一致）：1.5 m 靶室、2.2 m 处 2×20 中子墙（15 cm + 10 cm）、12 套对称 SSDT、115 cm 处完整 4×4 CsI(Tl) γ 阵列（16 块）配对称三面反符合、4 单元 BaF₂ T0 及前角 2×(4×8) 小 CsI 多重度阵列。',
+            neuEn: 'Neutron Walls (2×20 · 15+10 cm · 2.2 m)',
+            neuZh: '中子墙 (2×20 · 15+10 cm · 2.2 m)',
             ssdEn: 'SSDT (12)',
             ssdZh: 'SSDT 望远镜 (12)',
             gamEn: '4×4 CsI(Tl) γ (16) + 3 Veto',
@@ -65,10 +65,10 @@ function initCshinePlus3D() {
             hasRcc: false
         },
         '2030': {
-            capEn: 'CSHINE+ (2030) baseline matching CSHINEROOT v2030_plus: 3×20 neutron walls (15 + 10 + 10 cm), 12 SSDTs, 4×4 CsI(Tl) γ array (16; planned expansion toward 2×5×5) with 3-sided veto and rear Pb, 4 T0 + 4 multiplicity, and forward 3-ring RCC.',
-            capZh: 'CSHINE+（2030）基准布局（与 CSHINEROOT v2030_plus 一致）：3 组 20 单元中子墙（15+10+10 cm）、12 套 SSDT、4×4 CsI(Tl) γ 阵列（16 块，远期拟拓展至 2×5×5）配三面反符合与后铅块、4 T0 + 4 多重度与前角三环 RCC。',
-            neuEn: 'Neutron Walls (3×20 · 15+10+10 cm)',
-            neuZh: '中子墙 (3×20 · 15+10+10 cm)',
+            capEn: 'CSHINE+ (2030) baseline extrapolated from 2024 (CSHINEROOT v2030_plus): 1.5 m LSC, 3×20 neutron walls at 2.2 m (15 + 10 + 10 cm), 12 SSDTs, 4×4 CsI(Tl) γ array (16; planned expansion toward 2×5×5) with 3-sided veto, 4 BaF₂ T0, forward CsI multiplicity, and 3-ring RCC.',
+            capZh: 'CSHINE+（2030）基准布局（基于 2024 外推，与 CSHINEROOT v2030_plus 一致）：1.5 m 靶室、2.2 m 处 3×20 中子墙（15+10+10 cm）、12 套 SSDT、4×4 CsI(Tl) γ 阵列（16 块，远期拟拓展至 2×5×5）配三面反符合、4 单元 BaF₂ T0、前角小 CsI 多重度阵列与三环 RCC。',
+            neuEn: 'Neutron Walls (3×20 · 15+10+10 cm · 2.2 m)',
+            neuZh: '中子墙 (3×20 · 15+10+10 cm · 2.2 m)',
             ssdEn: 'SSDT (12)',
             ssdZh: 'SSDT 望远镜 (12)',
             gamEn: '4×4 CsI(Tl) γ (16) + 3 Veto',
@@ -151,14 +151,14 @@ function initCshinePlus3D() {
     const initW = Math.max(mount.clientWidth || 640, 1);
     const initH = Math.max(mount.clientHeight || 420, 1);
     const camera = new THREE.PerspectiveCamera(38, initW / initH, 0.1, 260);
-    const defaultTarget = new THREE.Vector3(-0.6, 0.2, -0.4);
-    const defaultCamDir = new THREE.Vector3(-4.9, 19.3, -26.3).normalize();
-    const FIT_WIDTH = 31;
+    const defaultTarget = new THREE.Vector3(-1.2, 0.4, 5.2);
+    const defaultCamDir = new THREE.Vector3(-6.0, 24.0, -32.0).normalize();
+    const FIT_WIDTH = 52;
 
     function fitCamDistance(aspect) {
         const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
         const d = FIT_WIDTH / (2 * Math.tan(halfFov) * Math.max(aspect, 0.1));
-        return Math.min(Math.max(d, 22), 42);
+        return Math.min(Math.max(d, 36), 68);
     }
 
     let userMovedCamera = false;
@@ -176,8 +176,8 @@ function initCshinePlus3D() {
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.copy(defaultTarget);
     controls.enableDamping = false;
-    controls.minDistance = 8;
-    controls.maxDistance = 60;
+    controls.minDistance = 10;
+    controls.maxDistance = 95;
     controls.update();
 
     // Lighting
@@ -202,8 +202,8 @@ function initCshinePlus3D() {
             else grid.material.dispose();
         }
         const dark = isDarkTheme();
-        grid = new THREE.GridHelper(36, 36, dark ? 0x3b3632 : 0xd6d3d1, dark ? 0x2a2623 : 0xe7e5e4);
-        grid.position.y = -4.25;
+        grid = new THREE.GridHelper(60, 40, dark ? 0x3b3632 : 0xd6d3d1, dark ? 0x2a2623 : 0xe7e5e4);
+        grid.position.y = -4.2;
         grid.material.transparent = true;
         grid.material.opacity = dark ? 0.52 : 0.65;
         scene.add(grid);
