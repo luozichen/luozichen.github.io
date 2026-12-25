@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import html
+import json
 import os
 import pathlib
 import re
 import urllib.parse
 from html.parser import HTMLParser
 
-from .blog import blog_page_rels, blog_zh_meta
+from .blog import BlogPost, blog_page_rels, blog_zh_meta, load_blog_posts
 from .config import REPO, SITE_HTML_PAGES, SITE_ORIGIN, ZH_META
 from .html_utils import attr_escape, page_url, zh_rel
 
@@ -20,7 +21,8 @@ _VOID_TAGS = frozenset(
 _HREFLANG_RE = re.compile(r'[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n')
 _OG_BLOCK_RE = re.compile(
     r'(?:[ \t]*<!-- Open Graph & Social Share Preview -->\n)?'
-    r'(?:[ \t]*<meta (?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\n)+'
+    r'(?:[ \t]*<meta (?:property="(?:og|article):[^"]*"|name="twitter:[^"]*")[^>]*>\n)+'
+    r'(?:[ \t]*<script type="application/ld\+json" data-seo-ld="1">[\s\S]*?</script>\n)?'
 )
 
 
@@ -101,11 +103,72 @@ def _extract_title_desc(text: str) -> tuple[str, str]:
     return title, desc
 
 
-def _with_social_meta(text: str, rel: str, canonical: str, lang: str) -> str:
-    """Inject or refresh Open Graph and Twitter card metadata right after <title>."""
+def _build_json_ld(
+    rel: str,
+    canonical: str,
+    lang: str,
+    title: str,
+    desc: str,
+    og_image: str,
+    post: BlogPost | None,
+) -> dict[str, object] | None:
+    if rel == "index.html":
+        return None
+    author = {
+        "@type": "Person",
+        "name": "罗子辰" if lang == "zh" else "Zichen Luo",
+        "url": f"{SITE_ORIGIN}/",
+    }
+    in_lang = "zh-CN" if lang == "zh" else "en"
+    if post is not None:
+        ld: dict[str, object] = {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": post.title_zh if lang == "zh" else post.title_en,
+            "description": desc,
+            "url": canonical,
+            "inLanguage": in_lang,
+            "author": author,
+            "image": og_image,
+        }
+        if post.date:
+            ld["datePublished"] = post.date
+        if post.tags:
+            ld["keywords"] = list(post.tags)
+        return ld
+    if rel == "study/research/cshine.html":
+        return {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            "headline": title,
+            "description": desc,
+            "url": canonical,
+            "inLanguage": in_lang,
+            "author": author,
+            "image": og_image,
+        }
+    return {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": title,
+        "description": desc,
+        "url": canonical,
+        "inLanguage": in_lang,
+        "isPartOf": {"@type": "WebSite", "name": "Zichen Luo (罗子辰)", "url": f"{SITE_ORIGIN}/"},
+    }
+
+
+def _with_social_meta(
+    text: str,
+    rel: str,
+    canonical: str,
+    lang: str,
+    post: BlogPost | None = None,
+) -> str:
+    """Inject or refresh Open Graph, Twitter card, and JSON-LD metadata right after <title>."""
     text = _OG_BLOCK_RE.sub("", text)
     title, desc = _extract_title_desc(text)
-    og_type = "article" if (rel == "study/research/cshine.html" or rel.startswith("journal/blog/")) else "website"
+    og_type = "article" if (rel == "study/research/cshine.html" or post is not None) else "website"
     og_locale = "zh_CN" if lang == "zh" else "en_US"
     og_image = f"{SITE_ORIGIN}/images/og-card.png"
     og_alt = (
@@ -117,6 +180,22 @@ def _with_social_meta(text: str, rel: str, canonical: str, lang: str) -> str:
     if not m:
         return text
     ind = m.group(1)
+    article_lines = ""
+    if post is not None:
+        parts = []
+        if post.date:
+            parts.append(f'{ind}<meta property="article:published_time" content="{attr_escape(post.date)}">\n')
+        parts.append(f'{ind}<meta property="article:author" content="Zichen Luo">\n')
+        for tag in post.tags:
+            parts.append(f'{ind}<meta property="article:tag" content="{attr_escape(tag)}">\n')
+        article_lines = "".join(parts)
+
+    ld_obj = _build_json_ld(rel, canonical, lang, title, desc, og_image, post)
+    ld_line = ""
+    if ld_obj is not None:
+        ld_json = json.dumps(ld_obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        ld_line = f'{ind}<script type="application/ld+json" data-seo-ld="1">{ld_json}</script>\n'
+
     block = (
         f'{ind}<meta property="og:site_name" content="Zichen Luo (罗子辰)">\n'
         f'{ind}<meta property="og:type" content="{og_type}">\n'
@@ -128,17 +207,20 @@ def _with_social_meta(text: str, rel: str, canonical: str, lang: str) -> str:
         f'{ind}<meta property="og:image:width" content="1200">\n'
         f'{ind}<meta property="og:image:height" content="630">\n'
         f'{ind}<meta property="og:image:alt" content="{attr_escape(og_alt)}">\n'
+        f'{article_lines}'
         f'{ind}<meta name="twitter:card" content="summary_large_image">\n'
         f'{ind}<meta name="twitter:site" content="@luozhangzichen">\n'
         f'{ind}<meta name="twitter:title" content="{attr_escape(title)}">\n'
         f'{ind}<meta name="twitter:description" content="{attr_escape(desc)}">\n'
         f'{ind}<meta name="twitter:image" content="{og_image}">\n'
+        f'{ld_line}'
     )
     return text[: m.end()] + block + text[m.end():]
 
 
 def build_zh_mirrors() -> None:
     """Emit `<page>.zh.html` with Chinese pre-rendered, and cross-link both versions via hreflang."""
+    blog_by_rel = {p.output_rel: p for p in load_blog_posts()}
     pages = list(SITE_HTML_PAGES)
     for rel in blog_page_rels():
         if rel not in pages:
@@ -148,10 +230,11 @@ def build_zh_mirrors() -> None:
     page_set = set(pages)
     for rel in pages:
         src = REPO / rel
+        post = blog_by_rel.get(rel)
         en_text = src.read_text(encoding="utf-8")
         en_canonical = page_url(rel)
         updated_en = _with_hreflang(en_text, rel, en_canonical)
-        updated_en = _with_social_meta(updated_en, rel, en_canonical, "en")
+        updated_en = _with_social_meta(updated_en, rel, en_canonical, "en", post)
         if updated_en != en_text:
             src.write_text(updated_en, encoding="utf-8")
 
@@ -168,7 +251,7 @@ def build_zh_mirrors() -> None:
                 out,
                 count=1,
             )
-        out = _with_social_meta(out, rel, zh_canonical, "zh")
+        out = _with_social_meta(out, rel, zh_canonical, "zh", post)
 
         # Point links to other site pages at their Chinese mirrors (scripts left untouched).
         page_dir = src.parent
