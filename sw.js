@@ -40,7 +40,20 @@ self.addEventListener('fetch', function (event) {
             if (res && res.ok && res.type === 'basic') {
                 var copy = res.clone();
                 caches.open(CACHE_NAME).then(function (cache) {
-                    cache.put(req, copy);
+                    var putDone = cache.put(req, copy);
+                    if (url.searchParams.has('v')) {
+                        cache.keys().then(function (keys) {
+                            keys.forEach(function (k) {
+                                try {
+                                    var ku = new URL(k.url);
+                                    if (ku.pathname === url.pathname && ku.search !== url.search) {
+                                        cache.delete(k);
+                                    }
+                                } catch (e) {}
+                            });
+                        }).catch(function () {});
+                    }
+                    return putDone;
                 }).catch(function () {});
             }
             return res;
