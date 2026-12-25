@@ -63,6 +63,20 @@ def validate_site() -> list[str]:
                 if not p.is_file():
                     errors.append(f"data/feed.json ({post.get('id')}) missing image: {img}")
 
+    manifest_path = REPO / "manifest.webmanifest"
+    manifest_raw = ""
+    if manifest_path.is_file():
+        manifest_raw = manifest_path.read_text(encoding="utf-8")
+        manifest_data = json.loads(manifest_raw)
+        for icon in manifest_data.get("icons", []):
+            src = icon.get("src", "")
+            if src and not src.startswith(("http://", "https://")):
+                p = REPO / src.lstrip("/")
+                if not p.is_file():
+                    errors.append(f"manifest.webmanifest missing icon: {src}")
+    else:
+        errors.append("Missing manifest.webmanifest")
+
     # 2. Parse all built HTML pages for IDs, SVG duplicate IDs, links, and unresolved placeholders
     page_ids: dict[str, set[str]] = {}
     page_contents: dict[str, str] = {}
@@ -75,6 +89,8 @@ def validate_site() -> list[str]:
         if rel not in pages_to_check:
             pages_to_check.append(rel)
     pages_to_check += [zh_rel(rel) for rel in list(pages_to_check)]
+    if "404.html" not in pages_to_check:
+        pages_to_check.append("404.html")
 
     for rel in pages_to_check:
         path = REPO / rel
@@ -135,5 +151,28 @@ def validate_site() -> list[str]:
                     target_rel = ""
                 if target_rel in page_ids and parsed.fragment not in page_ids[target_rel]:
                     errors.append(f'{rel}: broken anchor href="{url}" (no id="{parsed.fragment}" in {target_rel})')
+
+    # 4. Check for orphaned images in images/ and orphaned notebook diagrams
+    ref_corpus = "\n".join(
+        [manifest_raw, (REPO / "data/feed.json").read_text(encoding="utf-8"), *page_contents.values()]
+    )
+    images_dir = REPO / "images"
+    if images_dir.is_dir():
+        for img_path in sorted(images_dir.iterdir()):
+            if img_path.is_file() and img_path.name not in ref_corpus:
+                errors.append(f"Orphaned image (unreferenced): images/{img_path.name}")
+
+    for notebook_dir, _ in NOTEBOOKS:
+        diag_dir = notebook_dir / "diagrams"
+        if not diag_dir.is_dir():
+            continue
+        nb_corpus = "\n".join(
+            p.read_text(encoding="utf-8", errors="ignore")
+            for p in notebook_dir.rglob("*")
+            if p.is_file() and p.parent != diag_dir
+        )
+        for svg_path in sorted(diag_dir.glob("*.svg")):
+            if svg_path.stem not in nb_corpus:
+                errors.append(f"Orphaned diagram (unreferenced): {svg_path.relative_to(REPO)}")
 
     return errors
