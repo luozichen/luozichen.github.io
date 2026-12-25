@@ -103,15 +103,16 @@
                 return;
             }
             var x = e.clientX;
+            var isOpen = root.classList.contains('nb-rail-open');
             if (x <= RAIL_EDGE_X) {
-                scheduleOpen(0);
+                if (!isOpen) scheduleOpen(0);
             } else if (x <= PROXIMITY_OPEN_X) {
-                scheduleOpen(55);
+                if (!isOpen) scheduleOpen(55);
             } else if (x > RAIL_EXPANDED_X) {
-                if (!hasKeyboardFocus()) {
+                if (isOpen && !hasKeyboardFocus()) {
                     window.closeRail();
                 }
-            } else if (!root.classList.contains('nb-rail-open') && openTimer) {
+            } else if (!isOpen && openTimer) {
                 // Moved out of approach zone before open delay elapsed
                 clearTimeout(openTimer);
                 openTimer = 0;
