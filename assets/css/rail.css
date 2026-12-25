@@ -166,16 +166,15 @@
     overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: none;
-    background-color: rgb(var(--bg) / 0.96);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    contain: layout style;
+    background-color: rgb(var(--bg) / 0.97);
     border-right: 1px solid rgb(var(--border));
     font-size: 0.74rem;
     letter-spacing: 0.09em;
     text-transform: uppercase;
     color: rgb(var(--muted));
     transform: translateX(-100%);
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background-color 0.2s ease;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
   }
 
   .nb-bar::-webkit-scrollbar { display: none; }
@@ -542,10 +541,24 @@
 
     .nb-bar {
       z-index: 40;
-      width: 54px;
+      width: 212px;
       padding: 12px 7px;
-      background-color: rgb(var(--bg) / 0.9);
+      background-color: rgb(var(--bg) / 0.95);
+      border-right: 0;
       transform: translateX(0);
+      clip-path: inset(0 158px 0 0);
+      transition: clip-path 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+
+    /* Composited moving right border so clip-path reveals/hides with zero layout reflow */
+    .nb-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-right: 1px solid rgb(var(--border));
+      pointer-events: none;
+      transform: translateX(-158px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
     }
 
     .nb-bar .nb-rail-lbl {
@@ -583,9 +596,14 @@
     }
 
     html.nb-rail-open .nb-bar {
-      width: 212px;
-      background-color: rgb(var(--bg) / 0.97);
-      box-shadow: 14px 0 34px -20px rgb(var(--fg) / 0.34);
+      clip-path: inset(0 0 0 0);
+      background-color: rgb(var(--bg) / 0.98);
+      box-shadow: none;
+    }
+
+    html.nb-rail-open .nb-bar::after {
+      transform: translateX(0);
+      border-right-color: rgb(var(--fg) / 0.14);
     }
 
     html.nb-rail-open .nb-bar .nb-rail-lbl {
@@ -620,9 +638,10 @@
     }
 
     html.nb-rail-instant .nb-bar,
+    html.nb-rail-instant .nb-bar::after,
     html.nb-rail-instant .nb-bar .nb-rail-lbl,
     html.nb-rail-instant .nb-bar .nb-rail-sub-wrap,
-    html.nb-rail-instant .nb-bar .nb-rail-chev {
+    html.nb-rail-instant .nb-rail-chev {
       transition: none !important;
     }
   }
