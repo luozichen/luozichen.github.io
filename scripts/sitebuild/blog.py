@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime, timezone
+from email.utils import format_datetime
 import html
 import pathlib
 import re
 from typing import Any
+from xml.sax.saxutils import escape as xml_escape
 
 from .assets import apply_partials
-from .config import CONTENT, REPO
+from .config import CONTENT, REPO, SITE_ORIGIN
 from .html_utils import attr_escape, indent_block
 from .markdown import parse_frontmatter, render_body
 
@@ -294,3 +297,58 @@ def build_blog() -> list[BlogPost]:
         print(f"Built {dest.relative_to(REPO)} ({len(post.sections)} section(s), {len(post_out.splitlines())} lines)")
 
     return posts
+
+
+def _parse_blog_dt(raw: str) -> datetime:
+    dt = datetime.fromisoformat(raw.strip().replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
+
+
+def build_blog_rss(posts: list[BlogPost] | None = None) -> None:
+    """Generate RSS 2.0 feed (blog.xml) from content/blog/posts/*.md, parallel to feed.xml."""
+    if posts is None:
+        posts = load_blog_posts()
+    dated: list[tuple[datetime, BlogPost]] = []
+    for p in posts:
+        try:
+            dated.append((_parse_blog_dt(p.date), p))
+        except ValueError:
+            continue
+    dated.sort(key=lambda pair: pair[0], reverse=True)
+
+    rss_url = f"{SITE_ORIGIN}/blog.xml"
+    blog_page_url = f"{SITE_ORIGIN}/journal/blog.html"
+    last_build = format_datetime(dated[0][0]) if dated else format_datetime(datetime.now(timezone.utc))
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+        "  <channel>",
+        "    <title>Zichen Luo | Blog</title>",
+        f"    <link>{blog_page_url}</link>",
+        f'    <atom:link href="{rss_url}" rel="self" type="application/rss+xml"/>',
+        "    <description>Long-form essays and field notes from Zichen Luo: experimental nuclear physics at Tsinghua, beam-time diaries, running, and ML.</description>",
+        "    <language>en</language>",
+        f"    <lastBuildDate>{last_build}</lastBuildDate>",
+    ]
+
+    for dt, post in dated:
+        link = f"{SITE_ORIGIN}/{post.output_rel}"
+        desc_parts = [p for p in (post.summary_en or post.subtitle_en, post.summary_zh or post.subtitle_zh) if p]
+        desc = "\n\n".join(desc_parts) or post.title_en
+        lines.append("    <item>")
+        lines.append(f"      <title>{xml_escape(post.title_en)}</title>")
+        lines.append(f"      <link>{xml_escape(link)}</link>")
+        lines.append(f'      <guid isPermaLink="true">{xml_escape(link)}</guid>')
+        lines.append(f"      <pubDate>{format_datetime(dt)}</pubDate>")
+        for tag in post.tags:
+            lines.append(f"      <category>{xml_escape(tag)}</category>")
+        lines.append(f"      <description>{xml_escape(desc)}</description>")
+        lines.append("    </item>")
+
+    lines.extend(["  </channel>", "</rss>"])
+    dest = REPO / "blog.xml"
+    dest.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Built blog.xml ({len(dated)} items)")

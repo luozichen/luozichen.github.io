@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Zichen Luo | Blog</title>
+    <link>https://luozichen.github.io/journal/blog.html</link>
+    <atom:link href="https://luozichen.github.io/blog.xml" rel="self" type="application/rss+xml"/>
+    <description>Long-form essays and field notes from Zichen Luo: experimental nuclear physics at Tsinghua, beam-time diaries, running, and ML.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>First time at Lanzhou (2026.12.16 ~ 2026.12.19)</title>
+      <link>https://luozichen.github.io/journal/blog/first-time-at-lanzhou.html</link>
+      <guid isPermaLink="true">https://luozichen.github.io/journal/blog/first-time-at-lanzhou.html</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>CSHINE</category>
+      <category>Lanzhou</category>
+      <category>NuclearPhysics</category>
+      <description>Three days at IMP CAS in Lanzhou ahead of CSHINE's May 2027 beam time: VME crates, vacuum chambers, wrestling with noise, kneeling on cold concrete watching V785 LEDs until 23:00, and snow.
+
+CSHINE 2027 年 5 月束流前第一次去兰州近物所的三天记录：VME 机箱、真空腔室、排查噪声、晚上十一点前跪在水泥地上看 V785 指示灯，还有下雪。</description>
+    </item>
+  </channel>
+</rss>

@@ -6,7 +6,7 @@ import argparse
 import sys
 
 from .assets import refresh_asset_versions, sync_in_place_partials
-from .blog import blog_page_rels, build_blog
+from .blog import blog_page_rels, build_blog, build_blog_rss
 from .config import NOTEBOOKS, SITE_HTML_PAGES
 from .devserver import watch_and_serve
 from .feed import build_feed, build_feed_page
@@ -41,6 +41,7 @@ def build_all() -> int:
     build_zh_mirrors()
     build_sitemap()
     build_feed()
+    build_blog_rss()
     build_search_index()
 
     errors = validate_site()
