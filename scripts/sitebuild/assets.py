@@ -20,7 +20,14 @@ from .config import (
 )
 from .html_utils import indent_block
 
-_ASSET_VERSIONS: dict[str, str] = {"css": "", "diagrams": "", "js": ""}
+_ASSET_VERSIONS: dict[str, str] = {
+    "css": "",
+    "diagrams": "",
+    "js": "",
+    "feed": "",
+    "cshine3d": "",
+    "notes": "",
+}
 
 
 def _short_hash(paths: list[pathlib.Path]) -> str:
@@ -71,6 +78,22 @@ def compute_panel_js_version() -> str:
     return _short_hash([panel]) if panel.is_file() else ""
 
 
+def compute_cshine3d_js_version() -> str:
+    sources: list[pathlib.Path] = []
+    entry = ASSETS_DIR / "cshine-3d.js"
+    if entry.is_file():
+        sources.append(entry)
+    sub_dir = ASSETS_DIR / "cshine-3d"
+    if sub_dir.is_dir():
+        sources.extend(sorted(sub_dir.glob("*.js")))
+    return _short_hash(sources) if sources else ""
+
+
+def compute_notes_js_version() -> str:
+    notes = ASSETS_DIR / "notes.js"
+    return _short_hash([notes]) if notes.is_file() else ""
+
+
 def build_site_js() -> str:
     """Concatenate ordered assets/js/*.js modules into assets/site.js and return its short hash."""
     parts = sorted(JS_SRC_DIR.glob("*.js"))
@@ -92,6 +115,8 @@ def refresh_asset_versions() -> None:
     _ASSET_VERSIONS["diagrams"] = compute_diagrams_css_version()
     _ASSET_VERSIONS["feed"] = build_feed_js()
     _ASSET_VERSIONS["js"] = build_site_js()
+    _ASSET_VERSIONS["cshine3d"] = compute_cshine3d_js_version()
+    _ASSET_VERSIONS["notes"] = compute_notes_js_version()
 
 
 def render_head_common(prefix: str = "") -> str:
@@ -137,6 +162,8 @@ def apply_partials(text: str) -> str:
     text = re.sub(r"\{\{FOOTER(?::([^}]*))?\}\}", repl_footer, text)
     text = text.replace("{{DIAG_VER}}", _ASSET_VERSIONS["diagrams"])
     text = text.replace("{{FEED_VER}}", _ASSET_VERSIONS["feed"])
+    text = text.replace("{{CSHINE3D_VER}}", _ASSET_VERSIONS["cshine3d"])
+    text = text.replace("{{NOTES_VER}}", _ASSET_VERSIONS["notes"])
     return text
 
 
