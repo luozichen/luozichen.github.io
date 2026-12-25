@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import pathlib
 import re
+from typing import Callable
 
 from .config import (
     ACTIVE_ATTR,
@@ -119,13 +120,26 @@ def refresh_asset_versions() -> None:
     _ASSET_VERSIONS["notes"] = compute_notes_js_version()
 
 
+_VERSION_TOKENS: tuple[tuple[str, str], ...] = (
+    ("{{CSS_VER}}", "css"),
+    ("{{DIAG_VER}}", "diagrams"),
+    ("{{JS_VER}}", "js"),
+    ("{{FEED_VER}}", "feed"),
+    ("{{CSHINE3D_VER}}", "cshine3d"),
+    ("{{NOTES_VER}}", "notes"),
+)
+
+
+def _replace_version_tokens(text: str) -> str:
+    for token, key in _VERSION_TOKENS:
+        if token in text:
+            text = text.replace(token, _ASSET_VERSIONS[key])
+    return text
+
+
 def render_head_common(prefix: str = "") -> str:
     tpl = (PARTIALS_DIR / "head-common.html").read_text(encoding="utf-8").strip()
-    return (
-        tpl.replace("{{PREFIX}}", prefix)
-        .replace("{{CSS_VER}}", _ASSET_VERSIONS["css"])
-        .replace("{{JS_VER}}", _ASSET_VERSIONS["js"])
-    )
+    return _replace_version_tokens(tpl.replace("{{PREFIX}}", prefix))
 
 
 def render_nav(active: str, prefix: str = "") -> str:
@@ -144,27 +158,37 @@ def render_footer(margin: str = "mt-auto") -> str:
 
 
 def apply_partials(text: str) -> str:
-    def repl_head(m: re.Match[str]) -> str:
-        prefix = m.group(1) or ""
-        return indent_block(render_head_common(prefix), 4).lstrip()
+    text = re.sub(
+        r"\{\{HEAD_COMMON(?::([^}]*))?\}\}",
+        lambda m: indent_block(render_head_common(m.group(1) or ""), 4).lstrip(),
+        text,
+    )
+    text = re.sub(
+        r"\{\{NAV:([a-z]+)(?::([^}]*))?\}\}",
+        lambda m: indent_block(render_nav(m.group(1), m.group(2) or ""), 8).lstrip(),
+        text,
+    )
+    text = re.sub(
+        r"\{\{FOOTER(?::([^}]*))?\}\}",
+        lambda m: indent_block(render_footer(m.group(1) or "mt-auto"), 8).lstrip(),
+        text,
+    )
+    return _replace_version_tokens(text)
 
-    def repl_nav(m: re.Match[str]) -> str:
-        active = m.group(1)
-        prefix = m.group(2) or ""
-        return indent_block(render_nav(active, prefix), 8).lstrip()
 
-    def repl_footer(m: re.Match[str]) -> str:
-        margin = m.group(1) or "mt-auto"
-        return indent_block(render_footer(margin), 8).lstrip()
+def _sync_marker_block(
+    text: str,
+    pattern: str,
+    open_tag_fn: Callable[[re.Match[str]], str],
+    render_fn: Callable[[re.Match[str]], str],
+    close_tag: str,
+) -> str:
+    def repl(m: re.Match[str]) -> str:
+        indent = m.group(1)
+        rendered = indent_block(render_fn(m), len(indent))
+        return f"{indent}{open_tag_fn(m)}\n{rendered}\n{indent}{close_tag}"
 
-    text = re.sub(r"\{\{HEAD_COMMON(?::([^}]*))?\}\}", repl_head, text)
-    text = re.sub(r"\{\{NAV:([a-z]+)(?::([^}]*))?\}\}", repl_nav, text)
-    text = re.sub(r"\{\{FOOTER(?::([^}]*))?\}\}", repl_footer, text)
-    text = text.replace("{{DIAG_VER}}", _ASSET_VERSIONS["diagrams"])
-    text = text.replace("{{FEED_VER}}", _ASSET_VERSIONS["feed"])
-    text = text.replace("{{CSHINE3D_VER}}", _ASSET_VERSIONS["cshine3d"])
-    text = text.replace("{{NOTES_VER}}", _ASSET_VERSIONS["notes"])
-    return text
+    return re.sub(pattern, repl, text, flags=re.MULTILINE)
 
 
 def sync_in_place_partials() -> None:
@@ -173,53 +197,30 @@ def sync_in_place_partials() -> None:
         path = REPO / rel
         raw = path.read_text(encoding="utf-8")
 
-        def repl_head(m: re.Match[str]) -> str:
-            indent = m.group(1)
-            prefix = m.group(2) or ""
-            rendered = indent_block(render_head_common(prefix), len(indent))
-            tag = "<!-- @head-common" + (f":{prefix}" if prefix else "") + " -->"
-            return f"{indent}{tag}\n{rendered}\n{indent}<!-- /@head-common -->"
-
-        def repl_nav(m: re.Match[str]) -> str:
-            indent = m.group(1)
-            active = m.group(2)
-            prefix = m.group(3) or ""
-            rendered = indent_block(render_nav(active, prefix), len(indent))
-            tag = f"<!-- @nav:{active}" + (f":{prefix}" if prefix else "") + " -->"
-            return f"{indent}{tag}\n{rendered}\n{indent}<!-- /@nav -->"
-
-        def repl_footer(m: re.Match[str]) -> str:
-            indent = m.group(1)
-            margin = m.group(2) or "mt-auto"
-            rendered = indent_block(render_footer(margin), len(indent))
-            tag = f"<!-- @footer:{margin} -->"
-            return f"{indent}{tag}\n{rendered}\n{indent}<!-- /@footer -->"
-
-        updated = re.sub(
-            r"(^[ \t]*)<!-- @head-common(?::([^ ]*))? -->[\s\S]*?<!-- /@head-common -->",
-            repl_head,
+        updated = _sync_marker_block(
             raw,
-            flags=re.MULTILINE,
+            r"(^[ \t]*)<!-- @head-common(?::([^ ]*))? -->[\s\S]*?<!-- /@head-common -->",
+            lambda m: "<!-- @head-common" + (f":{m.group(2)}" if m.group(2) else "") + " -->",
+            lambda m: render_head_common(m.group(2) or ""),
+            "<!-- /@head-common -->",
         )
-        updated = re.sub(
+        updated = _sync_marker_block(
+            updated,
             r"(^[ \t]*)<!-- @nav:([a-z]+)(?::([^ ]*))? -->[\s\S]*?<!-- /@nav -->",
-            repl_nav,
-            updated,
-            flags=re.MULTILINE,
+            lambda m: f"<!-- @nav:{m.group(2)}" + (f":{m.group(3)}" if m.group(3) else "") + " -->",
+            lambda m: render_nav(m.group(2), m.group(3) or ""),
+            "<!-- /@nav -->",
         )
-        updated = re.sub(
-            r"(^[ \t]*)<!-- @footer(?::([^ ]*))? -->[\s\S]*?<!-- /@footer -->",
-            repl_footer,
+        updated = _sync_marker_block(
             updated,
-            flags=re.MULTILINE,
+            r"(^[ \t]*)<!-- @footer(?::([^ ]*))? -->[\s\S]*?<!-- /@footer -->",
+            lambda m: f"<!-- @footer:{m.group(2) or 'mt-auto'} -->",
+            lambda m: render_footer(m.group(2) or "mt-auto"),
+            "<!-- /@footer -->",
         )
         # In-place pages may carry asset version tokens outside the synced blocks
         # (index.html's feed preview needs assets/feed.js, which only that page loads).
-        for token, value in (("{{FEED_VER}}", _ASSET_VERSIONS["feed"]),
-                             ("{{CSS_VER}}", _ASSET_VERSIONS["css"]),
-                             ("{{JS_VER}}", _ASSET_VERSIONS["js"]),
-                             ("{{DIAG_VER}}", _ASSET_VERSIONS["diagrams"])):
-            updated = updated.replace(token, value)
+        updated = _replace_version_tokens(updated)
         if _ASSET_VERSIONS["feed"]:
             updated = re.sub(
                 r'assets/feed\.js(?:\?v=[0-9a-f]+)?',
