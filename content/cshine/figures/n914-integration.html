@@ -1,0 +1,94 @@
+<div class="nb-fig">
+    <div class="nb-fig-head">
+        <span class="nb-fig-title" data-en="Figure · Ideal vs. leaky charge integration" data-zh="图示 · 理想积分与漏积分对比">Figure · Ideal vs. leaky charge integration</span>
+        <span class="nb-fig-cue" data-en="hover to animate" data-zh="悬停播放">hover to animate</span>
+    </div>
+    <div class="nb-dyn-tabs" role="tablist" aria-label="N914 integration mode">
+        <button type="button" class="nb-dyn-tab is-on" data-tab="ideal" role="tab" aria-selected="true" data-en="1. Ideal integration (no decay)" data-zh="1. 理想积分（无衰减）">1. Ideal integration (no decay)</button>
+        <button type="button" class="nb-dyn-tab" data-tab="leaky" role="tab" aria-selected="false" data-en="2. Leaky integration (τ = 120 µs)" data-zh="2. 漏积分（τ = 120 µs）">2. Leaky integration (τ = 120 µs)</button>
+    </div>
+
+    <div class="nb-dyn-pane is-on" data-pane="ideal">
+        <svg viewBox="0 0 460 122" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <defs>
+                <clipPath id="nb-cp-n914f-int"><rect class="nb-sweep-clip" x="55" y="10" width="387" height="106"/></clipPath>
+                <path id="nb-p-n914-int-1" d="M56 102 H99.4 L101.5 101.8 L102.7 101 L104 99.3 L109 89.3 L112.2 84.3 L113.7 82.4 L115.4 80.7 L117.2 79.2 L119 78.1 L121 77.2 L123.3 76.6 L125.8 76.1 L129 75.9 L166.9 75.7 L168.8 75.5 L170 74.8 L171.2 73.6 L176.7 65.1 L178.5 62.8 L180.4 60.8 L182.6 59 L184.8 57.7 L187.2 56.7 L189.8 55.9 L194.5 55.4 L201.7 55.2 L326.2 55.1 L327.1 54.9 L327.8 54.4 L329.2 52.4 L330.4 49.8 L335.4 37.5 L337.3 33.7 L339.3 30.4 L341.4 27.8 L343.6 25.7 L346 24.2 L348.8 23.1 L353.1 22.3 L359.6 22 H440"/>
+            </defs>
+            <foreignObject x="8" y="86" width="34" height="16" style="overflow:visible">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math" style="font-size:9px;opacity:0.85">$V(t)$</div>
+            </foreignObject>
+            <text x="44" y="105" opacity="0.45" style="font-size:7px">0</text>
+            <line x1="56" y1="102" x2="440" y2="102" stroke-width="0.75" stroke-dasharray="2.5 2.5" opacity="0.32"/>
+
+            <g class="nb-sweep-base">
+                <use href="#nb-p-n914-int-1" stroke="var(--fig-accent)" stroke-width="1.8"/>
+                <foreignObject x="116" y="60" width="52" height="16" style="overflow:visible">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-center" style="font-size:8.2px">$\propto Q_1$</div>
+                </foreignObject>
+                <foreignObject x="210" y="39" width="76" height="16" style="overflow:visible">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-center" style="font-size:8.2px">$\propto Q_1 + Q_2$</div>
+                </foreignObject>
+                <foreignObject x="342" y="7" width="104" height="16" style="overflow:visible">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-center" style="font-size:8.2px">$\propto Q_1 + Q_2 + Q_3$</div>
+                </foreignObject>
+            </g>
+
+            <g class="nb-sweep-anim nb-sweep-scope-g" clip-path="url(#nb-cp-n914f-int)">
+                <use href="#nb-p-n914-int-1" stroke="var(--fig-accent)" stroke-width="2.1"/>
+                <foreignObject x="116" y="60" width="52" height="16" style="overflow:visible">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-center" style="font-size:8.2px">$\propto Q_1$</div>
+                </foreignObject>
+                <foreignObject x="210" y="39" width="76" height="16" style="overflow:visible">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-center" style="font-size:8.2px">$\propto Q_1 + Q_2$</div>
+                </foreignObject>
+                <foreignObject x="342" y="7" width="104" height="16" style="overflow:visible">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-center" style="font-size:8.2px">$\propto Q_1 + Q_2 + Q_3$</div>
+                </foreignObject>
+            </g>
+
+            <path d="M416 112 H440 M436 109.5 L440 112 L436 114.5" stroke-width="0.95" opacity="0.55"/>
+            <foreignObject x="404" y="104" width="12" height="14" style="overflow:visible">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math" style="opacity:0.65">$t$</div>
+            </foreignObject>
+        </svg>
+        <p class="nb-dyn-note" data-en="Ideal integration $-\int_0^t I(u)\,du$ turns each pulse's area into a clean step height, but the output climbs like a staircase and never returns to zero, eventually saturating the amplifier." data-zh="理想积分 $-\int_0^t I(u)\,du$ 可以把每个脉冲的面积转换成对应的阶跃高度，但输出会像阶梯一样不断累加而不回零，最终导致放大器饱和。">Ideal integration $-\int_0^t I(u)\,du$ turns each pulse's area into a clean step height, but the output climbs like a staircase and never returns to zero, eventually saturating the amplifier.</p>
+    </div>
+
+    <div class="nb-dyn-pane" data-pane="leaky">
+        <svg viewBox="0 0 460 122" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <defs>
+                <clipPath id="nb-cp-n914f-leak"><rect class="nb-sweep-clip" x="55" y="10" width="387" height="106"/></clipPath>
+                <path id="nb-p-n914-lk-1" d="M56 102 H99.3 L100.5 101.9 L101.4 101.5 L102 100.9 L102.6 99.8 L103.8 96.2 L109 72.4 L110.7 66.2 L112.5 60.9 L114.4 56.5 L116.5 53.2 L118.6 51 L120.9 49.8 L122.4 49.6 H123.9 L125.6 50 L127.6 50.6 L131.1 52.2 L144.3 58.9 L153.4 63 L166.8 68.4 L168.1 68.7 L168.9 68.5 L170 67.4 L171.1 65.1 L176.1 49 L177.7 44.9 L179.4 41.3 L181.2 38.5 L183.1 36.4 L185 35.2 L187.2 34.7 H188.6 L190.2 35 L193.9 36.7 L213.1 48.7 L220.5 52.9 L228.1 56.9 L240.8 62.8 L254.2 68.3 L262.3 71.2 L270.7 73.9 L288.2 78.9 L307.5 83.3 L319.2 85.6 L326 86.7 L326.8 86.4 L327.6 85.6 L328.3 84.1 L329 81.6 L330.3 75.3 L335 49.2 L336.9 41 L339 34.3 L341.1 29.4 L342.2 27.6 L343.4 26.1 L344.6 25 L345.9 24.3 L347.2 24 L348.7 24.1 L351 24.8 L353.6 26.2 L367.9 36.8 L375.8 42.3 L385.5 48.4 L395.5 54 L405.9 59.3 L416.8 64.2 L428.1 68.6 L440 72.7"/>
+            </defs>
+            <text x="10" y="96" opacity="0.82" style="font-size:8.6px">OutL</text>
+            <text x="44" y="105" opacity="0.45" style="font-size:7px">0</text>
+            <line x1="56" y1="102" x2="440" y2="102" stroke-width="0.75" stroke-dasharray="2.5 2.5" opacity="0.32"/>
+
+            <g class="nb-sweep-base">
+                <use href="#nb-p-n914-lk-1" stroke="var(--fig-accent)" stroke-width="1.8"/>
+                <foreignObject x="220" y="44" width="76" height="16" style="overflow:visible">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-center" style="font-size:8.2px">$e^{-t/\tau}\text{ decay}$</div>
+                </foreignObject>
+                <foreignObject x="352" y="24" width="72" height="16" style="overflow:visible">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-center" style="font-size:8.2px">$\tau = 120\,\mu\text{s}$</div>
+                </foreignObject>
+            </g>
+
+            <g class="nb-sweep-anim nb-sweep-scope-g" clip-path="url(#nb-cp-n914f-leak)">
+                <use href="#nb-p-n914-lk-1" stroke="var(--fig-accent)" stroke-width="2.1"/>
+                <foreignObject x="220" y="44" width="76" height="16" style="overflow:visible">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-center" style="font-size:8.2px">$e^{-t/\tau}\text{ decay}$</div>
+                </foreignObject>
+                <foreignObject x="352" y="24" width="72" height="16" style="overflow:visible">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-center" style="font-size:8.2px">$\tau = 120\,\mu\text{s}$</div>
+                </foreignObject>
+            </g>
+
+            <path d="M416 112 H440 M436 109.5 L440 112 L436 114.5" stroke-width="0.95" opacity="0.55"/>
+            <foreignObject x="404" y="104" width="12" height="14" style="overflow:visible">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math" style="opacity:0.65">$t$</div>
+            </foreignObject>
+        </svg>
+        <p class="nb-dyn-note" data-en="Leaky integration $-\int_0^t I(u)\,e^{-(t-u)/\tau}\,du$ lets each step decay back toward zero with time constant $\tau = 120\,\mu\text{s}$. Closely spaced pulses still ride on the previous tail, which a downstream shaping amplifier removes with pole-zero cancellation." data-zh="漏积分 $-\int_0^t I(u)\,e^{-(t-u)/\tau}\,du$ 让每个阶跃按时间常数 $\tau = 120\,\mu\text{s}$ 衰减回基线。间隔很近的脉冲仍会叠在前一个脉冲的尾巴上，这会在后级主放大器中通过极零相消去除。">Leaky integration $-\int_0^t I(u)\,e^{-(t-u)/\tau}\,du$ lets each step decay back toward zero with time constant $\tau = 120\,\mu\text{s}$. Closely spaced pulses still ride on the previous tail, which a downstream shaping amplifier removes with pole-zero cancellation.</p>
+    </div>
+</div>
