@@ -181,6 +181,8 @@
     border: 1px solid rgb(var(--border));
     border-radius: 6px;
     background-color: rgb(var(--bg));
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
   }
 
   .nb-sect > h3 {
@@ -201,6 +203,8 @@
     border: 1px solid rgb(var(--border));
     border-radius: 6px;
     background-color: rgb(var(--bg));
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
   }
 
   .nb-module .mh {
