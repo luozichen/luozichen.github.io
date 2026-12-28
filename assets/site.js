@@ -1468,10 +1468,12 @@
     }
 })();
 
-/* Lazy-load the panel module on first interaction to keep site.js lean. */
+/* Lazy-load the panel module on triple-click to keep site.js lean. */
 (function () {
-    var PANEL_VER = '096198c7';
+    var PANEL_VER = '5e5bec5b';
     var loading = false;
+    var clicks = 0;
+    var resetTimer = null;
 
     window.openPrivatePanel = function () {
         if (typeof window.closeRail === 'function') window.closeRail();
@@ -1492,6 +1494,19 @@
         document.head.appendChild(s);
     };
     var stub = window.openPrivatePanel;
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('[data-lock-trigger]') : null;
+        if (!btn) return;
+        clicks += 1;
+        clearTimeout(resetTimer);
+        if (clicks >= 3) {
+            clicks = 0;
+            if (typeof window.openPrivatePanel === 'function') window.openPrivatePanel();
+            return;
+        }
+        resetTimer = setTimeout(function () { clicks = 0; }, 1200);
+    });
 })();
 
 /* Register minimal PWA service worker so mobile Chrome offers "Install app". */

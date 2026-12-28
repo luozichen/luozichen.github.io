@@ -35,7 +35,7 @@
         var head = el('div', 'nb-priv-head');
         var titleWrap = el('div', 'nb-priv-title');
         titleWrap.id = 'nb-priv-title';
-        titleTextEl = el('span', '', t('Zichen only', '仅子辰'));
+        titleTextEl = el('span', '', '');
         titleWrap.appendChild(titleTextEl);
 
         actionsEl = el('div', 'nb-priv-actions');
@@ -73,7 +73,7 @@
 
     function renderHeaderActions(unlocked, title) {
         actionsEl.replaceChildren();
-        titleTextEl.textContent = title || t('Zichen only', '仅子辰');
+        titleTextEl.textContent = title || '';
 
         if (unlocked) {
             var refreshBtn = el('button', 'nb-priv-btn', t('Refresh', '刷新'));
@@ -104,9 +104,6 @@
         var form = el('form', 'nb-priv-form');
         form.setAttribute('autocomplete', 'off');
 
-        var hint = el('p', 'nb-priv-hint', t('Enter password to continue.', '请输入密码以继续。'));
-        form.appendChild(hint);
-
         var errEl = el('p', 'nb-priv-err', errorMsg || '');
         errEl.setAttribute('role', 'alert');
         if (!errorMsg) errEl.hidden = true;
@@ -115,8 +112,7 @@
         var input = el('input', 'nb-priv-input');
         input.type = 'password';
         input.required = true;
-        input.placeholder = t('Password', '密码');
-        input.setAttribute('aria-label', t('Password', '密码'));
+        input.setAttribute('aria-label', t('Key', '密钥'));
         form.appendChild(input);
 
         var submitBtn = el('button', 'nb-priv-btn is-primary', t('Unlock', '解锁'));
