@@ -732,8 +732,23 @@
         groups.forEach(function (grp) { grp.addEventListener('pointerleave', onGroupLeave); });
 
         var queued = false;
+        var clickLocked = false;
+        var clickLockTimer = null;
+
+        function clearClickLock() {
+            clickLocked = false;
+            if (clickLockTimer) { clearTimeout(clickLockTimer); clickLockTimer = null; }
+        }
+
+        function lockClickScroll() {
+            clickLocked = true;
+            if (clickLockTimer) clearTimeout(clickLockTimer);
+            clickLockTimer = setTimeout(clearClickLock, 900);
+        }
+
         function update() {
             queued = false;
+            if (clickLocked) return;
             var atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24);
             if (atBottom) {
                 setActive(items[items.length - 1].id);
@@ -750,17 +765,26 @@
         }
 
         function schedule() {
+            if (clickLocked) {
+                if (clickLockTimer) clearTimeout(clickLockTimer);
+                clickLockTimer = setTimeout(clearClickLock, 140);
+                return;
+            }
             if (queued) return;
             queued = true;
             requestAnimationFrame(update);
         }
 
         addEventListener('scroll', schedule, { passive: true });
+        addEventListener('scrollend', clearClickLock, { passive: true });
         addEventListener('resize', schedule, { passive: true });
         links.forEach(function (a) {
             a.addEventListener('click', function () {
                 var id = a.getAttribute('href').slice(1);
-                if (byId[id]) setActive(id);
+                if (byId[id]) {
+                    lockClickScroll();
+                    setActive(id);
+                }
                 if (a.classList.contains('is-sub')) {
                     setGroupOpen(a.closest('.nb-toc-group'), true);
                 }
@@ -771,7 +795,9 @@
         update();
 
         cleanup = function () {
+            clearClickLock();
             removeEventListener('scroll', schedule);
+            removeEventListener('scrollend', clearClickLock);
             removeEventListener('resize', schedule);
             toggles.forEach(function (btn) { btn.removeEventListener('click', onToggleClick); });
             groups.forEach(function (grp) { grp.removeEventListener('pointerleave', onGroupLeave); });

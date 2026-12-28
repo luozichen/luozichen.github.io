@@ -391,40 +391,43 @@
 
   .nb-toc-children li:last-child::before {
     bottom: auto;
-    height: 9px;
+    height: 13px;
   }
 
-  /* curved branch arm (starts where trunk meets the elbow so zero alpha doubling) */
+  /* horizontal branch tick going out to the right from the rail */
   .nb-toc-children li::after {
     content: "";
     position: absolute;
-    left: 9px;
-    top: 8px;
-    width: 10px;
-    height: 5px;
-    border-left: 1px solid rgb(var(--fg) / 0.16);
-    border-bottom: 1px solid rgb(var(--fg) / 0.16);
-    border-bottom-left-radius: 4px;
-    transition: border-color 0.15s ease;
+    left: 10px;
+    top: 12px;
+    width: 9px;
+    height: 1px;
+    background-color: rgb(var(--fg) / 0.16);
+    transition: background-color 0.15s ease;
   }
 
   .nb-toc-children li:hover::after {
-    border-left-color: rgb(var(--accent) / 0.45);
-    border-bottom-color: rgb(var(--accent) / 0.45);
+    background-color: rgb(var(--accent) / 0.5);
   }
 
-  /* continuous purple path from chevron down through all preceding siblings into the active item */
+  /* continuous purple rail from chevron down through preceding siblings into the active ring */
   .nb-toc-children li:has(~ li.is-active-li)::before {
     background-color: rgb(var(--accent));
     z-index: 1;
   }
 
+  .nb-toc-children li.is-active-li::before {
+    background: linear-gradient(to bottom, rgb(var(--accent)) 0 12px, rgb(var(--fg) / 0.16) 12px 100%);
+    z-index: 1;
+  }
+
+  .nb-toc-children li.is-active-li:last-child::before {
+    background: rgb(var(--accent));
+  }
+
   .nb-toc-children li.is-active-li::after,
   .nb-toc-children li:has(a.is-active)::after {
-    top: 0;
-    height: 13px;
-    border-left-color: rgb(var(--accent));
-    border-bottom-color: rgb(var(--accent));
+    background-color: rgb(var(--accent));
     z-index: 2;
   }
 
@@ -433,6 +436,34 @@
     border-left: none;
     font-size: 13.5px;
     line-height: 1.42;
+  }
+
+  /* circular node/loop on the rail for hover & active subsection */
+  .nb-toc-tree a.is-sub::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: rgb(var(--bg));
+    border: 1.5px solid rgb(var(--accent));
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .nb-toc-tree a.is-sub:hover::before {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+
+  .nb-toc-tree a.is-sub.is-active::before {
+    opacity: 1;
+    transform: scale(1);
   }
 
   @media (prefers-reduced-motion: reduce) {
