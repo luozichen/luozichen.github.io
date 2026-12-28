@@ -62,8 +62,10 @@ def split_languages(body: str) -> tuple[str, str | None]:
     return body[: zh_match.start()].strip(), (body[zh_match.end() :].strip() or None)
 
 
-def format_inline(text: str) -> str:
-    """Convert inline Markdown (**bold**, *italic*, `code`, [text](url)) without touching LaTeX."""
+def format_inline(
+    text: str, fig_refs: dict[str, tuple[str, str]] | None = None, lang: str = "en"
+) -> str:
+    """Convert inline Markdown (**bold**, *italic*, `code`, [text](url), {{ref:name}}) without touching LaTeX."""
     tokens: list[str] = []
 
     def mask(m: re.Match[str]) -> str:
@@ -77,6 +79,16 @@ def format_inline(text: str) -> str:
         return f"\x00TOK{idx}\x00"
 
     masked = _MATH_AND_CODE_RE.sub(mask, text)
+    # Cross-references: {{ref:name}} -> clickable Fig. X.Y.Z / 图 X.Y.Z
+    if fig_refs:
+        def repl_ref(m: re.Match[str]) -> str:
+            key = m.group(1)
+            if key not in fig_refs:
+                raise KeyError(f"Unknown figure reference: {{{{ref:{key}}}}}")
+            anchor_id, num = fig_refs[key]
+            label = f"图 {num}" if lang == "zh" else f"Fig. {num}"
+            return f'<a href="#{attr_escape(anchor_id)}" class="nb-link">{html.escape(label)}</a>'
+        masked = re.sub(r"\{\{\s*ref\s*:\s*([A-Za-z0-9_-]+)\s*\}\}", repl_ref, masked)
     # Links: [label](href)
     masked = re.sub(
         r"\[([^\]]+)\]\(([^)\s]+)\)",
@@ -214,11 +226,33 @@ def parse_blocks(md: str) -> list[tuple[str, Any]]:
     return blocks
 
 
+def _stamp_figure_number(fig_html: str, anchor_id: str, num: str) -> str:
+    """Attach anchor id and Fig. X.Y.Z / 图 X.Y.Z numbering to a .nb-fig block."""
+    fig_html = re.sub(
+        r'^<div class="nb-fig"',
+        f'<div class="nb-fig nb-anchor" id="{attr_escape(anchor_id)}"',
+        fig_html,
+        count=1,
+    )
+    fig_html = re.sub(r'data-en="Figure\s*·\s*', f'data-en="Fig. {num} · ', fig_html, count=1)
+    fig_html = re.sub(r'data-zh="图示\s*·\s*', f'data-zh="图 {num} · ', fig_html, count=1)
+    fig_html = re.sub(r'>Figure\s*·\s*', f'>Fig. {num} · ', fig_html, count=1)
+    return fig_html
+
+
 def render_single_block(
-    kind: str, val: Any, figures_dir: pathlib.Path, zh_val: Any | None = None
+    kind: str,
+    val: Any,
+    figures_dir: pathlib.Path,
+    zh_val: Any | None = None,
+    fig_refs: dict[str, tuple[str, str]] | None = None,
 ) -> str:
     if kind == "figure":
-        return load_figure(val, figures_dir)
+        fig_html = load_figure(val, figures_dir)
+        if fig_refs and val in fig_refs:
+            anchor_id, num = fig_refs[val]
+            fig_html = _stamp_figure_number(fig_html, anchor_id, num)
+        return fig_html
     if kind == "html":
         return val
     if kind == "math":
@@ -238,32 +272,32 @@ def render_single_block(
         ])
 
     if kind == "p":
-        en_html = format_inline(val)
+        en_html = format_inline(val, fig_refs, "en")
         if zh_val is not None:
-            zh_html = format_inline(zh_val)
+            zh_html = format_inline(zh_val, fig_refs, "zh")
             return f'<p data-en="{html_attr_raw(en_html)}" data-zh="{html_attr_raw(zh_html)}">{en_html}</p>'
         return f"<p>{en_html}</p>"
 
     if kind == "h4":
-        en_html = format_inline(val)
+        en_html = format_inline(val, fig_refs, "en")
         if zh_val is not None:
-            zh_html = format_inline(zh_val)
+            zh_html = format_inline(zh_val, fig_refs, "zh")
             return f'<h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="{html_attr_raw(en_html)}" data-zh="{html_attr_raw(zh_html)}">{en_html}</h4>'
         return f'<h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2">{en_html}</h4>'
 
     if kind == "aside":
-        en_html = format_inline(val)
+        en_html = format_inline(val, fig_refs, "en")
         if zh_val is not None:
-            zh_html = format_inline(zh_val)
+            zh_html = format_inline(zh_val, fig_refs, "zh")
             return f'<div class="nb-aside"><p data-en="{html_attr_raw(en_html)}" data-zh="{html_attr_raw(zh_html)}">{en_html}</p></div>'
         return f'<div class="nb-aside"><p>{en_html}</p></div>'
 
     if kind in ("ol", "ul"):
         lines = [f"<{kind}>"]
         for idx, item in enumerate(val):
-            en_html = format_inline(item)
+            en_html = format_inline(item, fig_refs, "en")
             if zh_val is not None:
-                zh_html = format_inline(zh_val[idx])
+                zh_html = format_inline(zh_val[idx], fig_refs, "zh")
                 lines.append(
                     f'    <li data-en="{html_attr_raw(en_html)}" data-zh="{html_attr_raw(zh_html)}">{en_html}</li>'
                 )
@@ -288,7 +322,12 @@ def blocks_compatible(en_blocks: list[tuple[str, Any]], zh_blocks: list[tuple[st
     return True
 
 
-def render_body(meta: dict[str, Any], body: str, figures_dir: pathlib.Path) -> str:
+def render_body(
+    meta: dict[str, Any],
+    body: str,
+    figures_dir: pathlib.Path,
+    fig_refs: dict[str, tuple[str, str]] | None = None,
+) -> str:
     en_text, zh_text = split_languages(body)
     if not en_text and not zh_text:
         if meta.get("coming_soon"):
@@ -297,18 +336,18 @@ def render_body(meta: dict[str, Any], body: str, figures_dir: pathlib.Path) -> s
 
     en_blocks = parse_blocks(en_text)
     if not zh_text:
-        return "\n".join(render_single_block(k, v, figures_dir) for k, v in en_blocks)
+        return "\n".join(render_single_block(k, v, figures_dir, None, fig_refs) for k, v in en_blocks)
 
     zh_blocks = parse_blocks(zh_text)
     if blocks_compatible(en_blocks, zh_blocks):
         return "\n".join(
-            render_single_block(ek, ev, figures_dir, zv)
+            render_single_block(ek, ev, figures_dir, zv, fig_refs)
             for (ek, ev), (_, zv) in zip(en_blocks, zh_blocks)
         )
 
     # Graceful fallback when EN and ZH have different block structures
-    en_rendered = "\n".join(render_single_block(k, v, figures_dir) for k, v in en_blocks)
-    zh_rendered = "\n".join(render_single_block(k, v, figures_dir) for k, v in zh_blocks)
+    en_rendered = "\n".join(render_single_block(k, v, figures_dir, None, fig_refs) for k, v in en_blocks)
+    zh_rendered = "\n".join(render_single_block(k, v, figures_dir, None, fig_refs) for k, v in zh_blocks)
     return (
         f'<div data-lang-block="en">\n{indent_block(en_rendered, 4)}\n</div>\n'
         f'<div data-lang-block="zh">\n{indent_block(zh_rendered, 4)}\n</div>'

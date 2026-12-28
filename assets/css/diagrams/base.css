@@ -85,6 +85,7 @@
 
   /* Framed schematic card inside detailed note sections (under title, before text) */
   .nb-diagram-box {
+    position: relative;
     margin: 0.85rem 0 1.05rem;
     padding: 0.9rem 1.15rem;
     border: 1px solid var(--card-blue-line);
@@ -93,6 +94,14 @@
     --diag-accent: rgb(var(--blue));
     cursor: pointer;
     transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .nb-diag-num {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    color: rgb(var(--muted) / 0.78);
+    margin-bottom: 0.3rem;
   }
 
   .nb-diagram-box:is(:hover, :focus-visible, .is-playing) {
@@ -179,10 +188,9 @@
   }
 
   .nb-fig-title {
-    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
     color: rgb(var(--muted));
   }
 

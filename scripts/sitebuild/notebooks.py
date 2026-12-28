@@ -11,7 +11,13 @@ from typing import Any
 from .assets import apply_partials
 from .config import CONTENT, REPO
 from .html_utils import attr_escape, html_attr_raw, indent_block, load_diagram, render_toc_tree
-from .markdown import parse_frontmatter, render_body
+from .markdown import parse_blocks, parse_frontmatter, render_body, split_languages
+
+
+def _chapter_tag(part: dict[str, Any], idx: int) -> str:
+    eyebrow = str(part.get("eyebrow_en", "")).strip()
+    m = re.match(r"^Chap\.?\s*(.+)$", eyebrow, re.IGNORECASE)
+    return m.group(1).strip() if m else str(idx + 1)
 
 
 def render_section(
@@ -20,6 +26,7 @@ def render_section(
     part_accent: str,
     diagrams_dir: pathlib.Path,
     figures_dir: pathlib.Path,
+    fig_refs: dict[str, tuple[str, str]] | None = None,
 ) -> str:
     sec_id = meta["id"]
     kind = meta.get("kind", "sect")
@@ -56,11 +63,20 @@ def render_section(
     if overview:
         svg = load_diagram(overview, diagrams_dir)
         box_cls = f"nb-diagram-box is-{part_accent}" if part_accent != "blue" else "nb-diagram-box"
-        parts.append(f'    <div class="{box_cls}" aria-hidden="true">')
+        card_ref = fig_refs.get(sec_id) if fig_refs else None
+        if card_ref:
+            card_anchor, card_num = card_ref
+            parts.append(f'    <div class="{box_cls} nb-anchor" id="{attr_escape(card_anchor)}">')
+            parts.append(
+                f'        <div class="nb-diag-num" data-en="Fig. {attr_escape(card_num)}" '
+                f'data-zh="图 {attr_escape(card_num)}">Fig. {html.escape(card_num)}</div>'
+            )
+        else:
+            parts.append(f'    <div class="{box_cls}">')
         parts.append(indent_block(svg, 8))
         parts.append("    </div>")
 
-    rendered_body = render_body(meta, body, figures_dir)
+    rendered_body = render_body(meta, body, figures_dir, fig_refs)
     if rendered_body:
         parts.append(indent_block(rendered_body, 4))
 
@@ -76,6 +92,34 @@ def build_notebook(notebook_dir: pathlib.Path, output_rel: str) -> None:
 
     order = json.loads((notebook_dir / "order.json").read_text(encoding="utf-8"))
     template = (notebook_dir / "template.html").read_text(encoding="utf-8")
+
+    # Pass 1: parse all sections and assign automatic Fig. <chap>.<sec>.<idx> numbers (0 = overview card)
+    parsed_parts: list[list[tuple[dict[str, Any], str]]] = []
+    fig_refs: dict[str, tuple[str, str]] = {}
+    for p_idx, part in enumerate(order["parts"]):
+        chap = _chapter_tag(part, p_idx)
+        part_sections: list[tuple[dict[str, Any], str]] = []
+        for s_idx, filename in enumerate(part["sections"], 1):
+            md_path = sections_dir / filename
+            if not md_path.is_file():
+                raise FileNotFoundError(f"Section file listed in order.json not found: {md_path}")
+            meta, body = parse_frontmatter(md_path.read_text(encoding="utf-8"))
+            part_sections.append((meta, body))
+            sec_id = meta["id"]
+            overview = meta.get("overview_diagram")
+            if overview:
+                anchor = f"fig-{sec_id}"
+                num = f"{chap}.{s_idx}.0"
+                fig_refs[sec_id] = (anchor, num)
+                if overview not in fig_refs:
+                    fig_refs[overview] = (anchor, num)
+            en_text, _ = split_languages(body)
+            fig_i = 0
+            for blk_kind, blk_val in parse_blocks(en_text):
+                if blk_kind == "figure":
+                    fig_i += 1
+                    fig_refs[blk_val] = (f"fig-{blk_val}", f"{chap}.{s_idx}.{fig_i}")
+        parsed_parts.append(part_sections)
 
     toc_groups: list[tuple[str, str, list[str]]] = []
     sections_html: list[str] = []
@@ -117,11 +161,7 @@ def build_notebook(notebook_dir: pathlib.Path, output_rel: str) -> None:
                 f'data-en="{attr_escape(intro_en)}" data-zh="{attr_escape(intro_zh)}">{html.escape(intro_en)}</p>'
             )
 
-        for filename in part["sections"]:
-            md_path = sections_dir / filename
-            if not md_path.is_file():
-                raise FileNotFoundError(f"Section file listed in order.json not found: {md_path}")
-            meta, body = parse_frontmatter(md_path.read_text(encoding="utf-8"))
+        for meta, body in parsed_parts[idx]:
             sec_id = meta["id"]
             title_en = meta["title_en"]
             title_zh = meta.get("title_zh", title_en)
@@ -144,7 +184,7 @@ def build_notebook(notebook_dir: pathlib.Path, output_rel: str) -> None:
             part_buf.append("")
             part_buf.append(
                 indent_block(
-                    render_section(meta, body, accent, diagrams_dir, figures_dir), 4
+                    render_section(meta, body, accent, diagrams_dir, figures_dir, fig_refs), 4
                 )
             )
 
