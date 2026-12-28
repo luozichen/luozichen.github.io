@@ -170,7 +170,7 @@ def _with_social_meta(
     title, desc = _extract_title_desc(text)
     og_type = "article" if (rel == "study/research/cshine.html" or post is not None) else "website"
     og_locale = "zh_CN" if lang == "zh" else "en_US"
-    og_image = f"{SITE_ORIGIN}/images/og-card.png"
+    og_image = f"{SITE_ORIGIN}/images/og-card.png?v=2"
     og_alt = (
         "罗子辰，清华大学实验核物理"
         if lang == "zh"
