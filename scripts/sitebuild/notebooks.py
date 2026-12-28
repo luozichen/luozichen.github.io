@@ -77,7 +77,7 @@ def build_notebook(notebook_dir: pathlib.Path, output_rel: str) -> None:
     order = json.loads((notebook_dir / "order.json").read_text(encoding="utf-8"))
     template = (notebook_dir / "template.html").read_text(encoding="utf-8")
 
-    toc_links: list[str] = []
+    toc_groups: list[str] = []
     sections_html: list[str] = []
 
     for idx, part in enumerate(order["parts"]):
@@ -90,11 +90,12 @@ def build_notebook(notebook_dir: pathlib.Path, output_rel: str) -> None:
             else "mt-10 nb-anchor"
         )
 
-        toc_links.append(
+        part_toc_link = (
             f'<a href="#{attr_escape(pid)}" class="is-part" '
             f'data-en="{attr_escape(part["toc_en"])}" data-zh="{attr_escape(part["toc_zh"])}">'
             f'{html.escape(part["toc_en"])}</a>'
         )
+        sub_toc_items: list[str] = []
 
         part_anchor = (
             f'<a class="nb-anchor-link" href="#{attr_escape(pid)}" data-anchor-copy '
@@ -129,16 +130,16 @@ def build_notebook(notebook_dir: pathlib.Path, output_rel: str) -> None:
             if toc_desc_en:
                 toc_en_html = f'{html.escape(title_en)} <span class="nb-toc-desc">· {html.escape(toc_desc_en)}</span>'
                 toc_zh_html = f'{html.escape(title_zh)} <span class="nb-toc-desc">· {html.escape(toc_desc_zh)}</span>'
-                toc_links.append(
-                    f'<a href="#{attr_escape(sec_id)}" class="is-sub" '
+                sub_toc_items.append(
+                    f'<li><a href="#{attr_escape(sec_id)}" class="is-sub" '
                     f'data-en="{html_attr_raw(toc_en_html)}" data-zh="{html_attr_raw(toc_zh_html)}">'
-                    f"{toc_en_html}</a>"
+                    f"{toc_en_html}</a></li>"
                 )
             else:
-                toc_links.append(
-                    f'<a href="#{attr_escape(sec_id)}" class="is-sub" '
+                sub_toc_items.append(
+                    f'<li><a href="#{attr_escape(sec_id)}" class="is-sub" '
                     f'data-en="{attr_escape(title_en)}" data-zh="{attr_escape(title_zh)}">'
-                    f"{html.escape(title_en)}</a>"
+                    f"{html.escape(title_en)}</a></li>"
                 )
             part_buf.append("")
             part_buf.append(
@@ -177,7 +178,43 @@ def build_notebook(notebook_dir: pathlib.Path, output_rel: str) -> None:
         part_buf.append("</section>")
         sections_html.append("\n".join(part_buf))
 
-    toc_html = "\n".join(toc_links)
+        if sub_toc_items:
+            open_cls = " is-open" if idx == 0 else ""
+            expanded = "true" if idx == 0 else "false"
+            toc_groups.append(
+                "\n".join([
+                    f'<div class="nb-toc-group{open_cls}" data-toc-group="{attr_escape(pid)}">',
+                    '    <div class="nb-toc-row">',
+                    f'        <button type="button" class="nb-toc-toggle" aria-expanded="{expanded}" aria-label="Toggle chapter">'
+                    '<svg viewBox="0 0 10 10" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 2 L6.8 5 L3.2 8"/></svg>'
+                    "</button>",
+                    f"        {part_toc_link}",
+                    "    </div>",
+                    '    <div class="nb-toc-panel">',
+                    '        <ul class="nb-toc-children">',
+                    indent_block("\n".join(sub_toc_items), 12),
+                    "        </ul>",
+                    "    </div>",
+                    "</div>",
+                ])
+            )
+        else:
+            toc_groups.append(
+                "\n".join([
+                    f'<div class="nb-toc-group is-leaf" data-toc-group="{attr_escape(pid)}">',
+                    '    <div class="nb-toc-row">',
+                    '        <span class="nb-toc-dot" aria-hidden="true"></span>',
+                    f"        {part_toc_link}",
+                    "    </div>",
+                    "</div>",
+                ])
+            )
+
+    toc_html = "\n".join([
+        '<div class="nb-toc-tree">',
+        indent_block("\n".join(toc_groups), 4),
+        "</div>",
+    ])
     out = template
     out = out.replace("{{MOBILE_TOC}}", indent_block(toc_html, 16).lstrip())
     out = out.replace("{{SIDEBAR_TOC}}", indent_block(toc_html, 16).lstrip())

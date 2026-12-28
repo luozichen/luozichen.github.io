@@ -21,23 +21,60 @@
         });
         if (!items.length) return;
 
+        function setGroupOpen(group, open) {
+            if (!group || group.classList.contains('is-leaf')) return;
+            group.classList.toggle('is-open', open);
+            var btn = group.querySelector(':scope > .nb-toc-row > .nb-toc-toggle');
+            if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
         var currentId = null;
+        var currentGroupId = null;
         function setActive(id) {
             if (id === currentId) return;
             if (currentId && byId[currentId]) {
                 byId[currentId].links.forEach(function (a) {
                     a.classList.remove('is-active');
                     a.removeAttribute('aria-current');
+                    var li = a.closest('li');
+                    if (li) li.classList.remove('is-active-li');
                 });
             }
             currentId = id;
+            var nextGroupId = null;
             if (currentId && byId[currentId]) {
                 byId[currentId].links.forEach(function (a) {
                     a.classList.add('is-active');
                     a.setAttribute('aria-current', 'location');
+                    var li = a.closest('li');
+                    if (li) li.classList.add('is-active-li');
+                    var grp = a.closest('.nb-toc-group');
+                    if (grp && !nextGroupId) nextGroupId = grp.getAttribute('data-toc-group');
                 });
             }
+            if (nextGroupId && nextGroupId !== currentGroupId) {
+                document.querySelectorAll('.nb-toc-group').forEach(function (grp) {
+                    var gid = grp.getAttribute('data-toc-group');
+                    var isCur = gid === nextGroupId;
+                    grp.classList.toggle('has-active', isCur);
+                    if (isCur) {
+                        setGroupOpen(grp, true);
+                    } else if (currentGroupId === null || gid === currentGroupId) {
+                        setGroupOpen(grp, false);
+                    }
+                });
+                currentGroupId = nextGroupId;
+            }
         }
+
+        var toggles = Array.prototype.slice.call(document.querySelectorAll('.nb-toc-toggle'));
+        function onToggleClick(e) {
+            var btn = e.currentTarget;
+            var grp = btn && btn.closest ? btn.closest('.nb-toc-group') : null;
+            if (!grp) return;
+            setGroupOpen(grp, !grp.classList.contains('is-open'));
+        }
+        toggles.forEach(function (btn) { btn.addEventListener('click', onToggleClick); });
 
         var queued = false;
         function update() {
@@ -78,6 +115,7 @@
         cleanup = function () {
             removeEventListener('scroll', schedule);
             removeEventListener('resize', schedule);
+            toggles.forEach(function (btn) { btn.removeEventListener('click', onToggleClick); });
         };
     }
 
