@@ -28,7 +28,18 @@ def js_str_escape(s: str) -> str:
 
 def indent_block(text: str, spaces: int) -> str:
     pad = " " * spaces
-    return "\n".join((pad + line if line.strip() else "") for line in text.strip().splitlines())
+    out: list[str] = []
+    in_pre = False
+    for line in text.strip().splitlines():
+        if in_pre:
+            out.append(line)
+        else:
+            out.append(pad + line if line.strip() else "")
+        if "<pre" in line and "</pre>" not in line:
+            in_pre = True
+        elif "</pre>" in line:
+            in_pre = False
+    return "\n".join(out)
 
 
 def load_diagram(name: str, diagrams_dir: pathlib.Path) -> str:
