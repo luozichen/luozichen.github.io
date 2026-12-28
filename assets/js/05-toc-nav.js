@@ -107,6 +107,9 @@
             a.addEventListener('click', function () {
                 var id = a.getAttribute('href').slice(1);
                 if (byId[id]) setActive(id);
+                if (a.classList.contains('is-sub')) {
+                    setGroupOpen(a.closest('.nb-toc-group'), true);
+                }
                 var details = a.closest('details.nb-toc-mobile');
                 if (details) details.open = false;
             });

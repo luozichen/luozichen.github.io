@@ -350,32 +350,27 @@
     padding-left: 1.4rem;
   }
 
-  /* vertical trunk centered beneath the 18px chevron */
-  .nb-toc-children li::before {
+  /* vertical trunk centered beneath the 18px chevron (starts where elbow curves so no alpha doubling) */
+  .nb-toc-children li:not(:last-child)::before {
     content: "";
     position: absolute;
-    left: 8.5px;
-    top: 0;
+    left: 9px;
+    top: 9px;
     bottom: 0;
     width: 1px;
-    background-color: rgb(var(--fg) / 0.15);
+    background-color: rgb(var(--fg) / 0.16);
   }
 
-  /* stop trunk at elbow on the last child */
-  .nb-toc-children li:last-child::before {
-    bottom: calc(100% - 6px);
-  }
-
-  /* rounded branch elbow */
+  /* rounded branch elbow from top: 0 down to vertical center (seamless with trunk above) */
   .nb-toc-children li::after {
     content: "";
     position: absolute;
-    left: 8.5px;
-    top: 5px;
+    left: 9px;
+    top: 0;
     width: 10px;
-    height: 9px;
-    border-left: 1px solid rgb(var(--fg) / 0.15);
-    border-bottom: 1px solid rgb(var(--fg) / 0.15);
+    height: 13px;
+    border-left: 1px solid rgb(var(--fg) / 0.16);
+    border-bottom: 1px solid rgb(var(--fg) / 0.16);
     border-bottom-left-radius: 4px;
     transition: border-color 0.15s ease;
   }
