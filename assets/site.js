@@ -348,7 +348,7 @@
 
     function glowTarget(target) {
         if (!target || !target.closest) return;
-        var box = target.closest('.nb-sect, .nb-module, .nb-post');
+        var box = target.closest('.nb-fig, .nb-diagram-box') || target.closest('.nb-sect, .nb-module, .nb-post');
         if (!box) return;
         box.classList.remove('nb-arrived');
         void box.offsetWidth;
@@ -361,7 +361,9 @@
     function smoothScrollTo(target) {
         cancelScroll();
         var startY = window.scrollY;
-        var scrollEl = (target.id !== 'top' && target.closest) ? (target.closest('.nb-sect') || target) : target;
+        var scrollEl = (target.id !== 'top' && target.closest)
+            ? (target.closest('.nb-fig, .nb-diagram-box') || target.closest('.nb-sect') || target)
+            : target;
         var scrollMargin = target.id === 'top'
             ? 0
             : (parseFloat(getComputedStyle(target).scrollMarginTop) || Math.round(Math.min(160, Math.max(76, window.innerHeight * 0.15))));
