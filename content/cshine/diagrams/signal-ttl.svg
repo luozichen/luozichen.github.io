@@ -1,0 +1,33 @@
+<svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <defs>
+                                <clipPath id="nb-cp-sig-ttl"><rect class="nb-sig-nim-clip" x="149" y="20" width="120" height="56"/></clipPath>
+                            </defs>
+                            <g transform="translate(-69 0)">
+                            <!-- Panel title & baselines -->
+                            <text x="150" y="14" style="fill:var(--diag-accent)">TTL</text>
+                            <text x="268" y="14" text-anchor="end" opacity="0.52" style="font-size:7.6px">logic</text>
+
+                            <foreignObject x="149" y="15" width="32" height="12" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-sm" style="font-size:6.6px;opacity:0.86">$+4\text{ V}$</div>
+                            </foreignObject>
+                            <line x1="150" y1="26" x2="268" y2="26" stroke="var(--diag-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
+                            <line x1="150" y1="68" x2="268" y2="68" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
+                            <foreignObject x="149" y="70" width="24" height="12" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-sm" style="font-size:6.4px;opacity:0.52">$0\text{ V}$</div>
+                            </foreignObject>
+
+                            <!-- Static resting base (dims cleanly on hover) -->
+                            <g class="nb-el-base">
+                                <path d="M150 68 H166 V26 H194 V68 H216 V26 H248 V68 H268" stroke="var(--diag-accent)" stroke-width="1.75"/>
+                            </g>
+
+                            <g class="nb-el-anim nb-sig-nim-g" clip-path="url(#nb-cp-sig-ttl)">
+                                <path d="M150 68 H166 V26 H194 V68 H216 V26 H248 V68 H268" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                            </g>
+                            <circle class="nb-sig-nring1" cx="166" cy="68" r="2.6" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+                            <circle class="nb-sig-nring2" cx="216" cy="68" r="2.6" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+
+                            <!-- Summary label -->
+                            <text x="209" y="94" text-anchor="middle" style="fill:var(--diag-accent);font-size:7.8px" opacity="0.88">voltage-mode · positive</text>
+                            </g>
+                        </svg>

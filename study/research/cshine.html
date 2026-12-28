@@ -84,8 +84,8 @@
       }]
     }
     </script>
-    <link rel="stylesheet" href="../../assets/site.css?v=56a7f6ce">
-    <script src="../../assets/site.js?v=b6f41dd9" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=22ef9d87">
+    <script src="../../assets/site.js?v=6848d05d" defer></script>
     <script type="importmap">
     {
       "imports": {
@@ -1522,19 +1522,117 @@
                                                                                 </g>
                                                     </svg>
                         </div>
-                        <p data-en="NIM (Nuclear Instrumentation Module) pulses are fast current-mode logic signals used for triggers, timing, and coincidence logic, representing a strict boolean state." data-zh="NIM（Nuclear Instrumentation Module，核仪器插件标准）脉冲是一种高速电流型逻辑信号，用于触发、定时和符合逻辑，表示严格的布尔状态。">NIM (Nuclear Instrumentation Module) pulses are fast current-mode logic signals used for triggers, timing, and coincidence logic, representing a strict boolean state.</p>
+                        <p data-en="NIM (Nuclear Instrumentation Module) pulses are fast <span class=&quot;nb-spec&quot;>current-mode</span> logic signals used for triggers, timing, and coincidence logic, representing a strict boolean state." data-zh="NIM（Nuclear Instrumentation Module，核仪器插件标准）脉冲是一种高速<span class=&quot;nb-spec&quot;>电流型</span>逻辑信号，用于触发、定时和符合逻辑，表示严格的布尔状态。">NIM (Nuclear Instrumentation Module) pulses are fast <span class="nb-spec">current-mode</span> logic signals used for triggers, timing, and coincidence logic, representing a strict boolean state.</p>
                         <p data-en="An active (true) state is defined as a current of −16 mA, while an inactive (false) state is 0 mA. Across the standard $50\,\Omega$ termination, that gives voltage levels of −800 mV (true) and 0 V (false)." data-zh="有效（true）状态定义为 −16 mA 的电流，无效（false）状态为 0 mA。在标准的 $50\,\Omega$ 端接负载下，对应的电压电平为 −800 mV（true）和 0 V（false）。">An active (true) state is defined as a current of −16 mA, while an inactive (false) state is 0 mA. Across the standard $50\,\Omega$ termination, that gives voltage levels of −800 mV (true) and 0 V (false).</p>
                         <p data-en="In practice, NIM signals are almost always carried over $50\,\Omega$ coaxial cables with LEMO connectors." data-zh="实际实验中，NIM 信号几乎都通过 $50\,\Omega$ 同轴线缆与 LEMO 接头传输。">In practice, NIM signals are almost always carried over $50\,\Omega$ coaxial cables with LEMO connectors.</p>
                     </div>
 
                     <div class="nb-sect acc-red" id="ttl-signal-card">
                         <h3 class="nb-anchor" id="ttl-signal"><span data-en="TTL Signal" data-zh="TTL 信号">TTL Signal</span><a class="nb-anchor-link" href="#ttl-signal" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h3>
-                        <p data-en="Below +0.4 V in the quiescent state, and +4 V for an output pulse." data-zh="静态时低于 +0.4 V，输出脉冲时为 +4 V。">Below +0.4 V in the quiescent state, and +4 V for an output pulse.</p>
+                        <div class="nb-diagram-box is-red" aria-hidden="true">
+                            <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                        <defs>
+                                                            <clipPath id="nb-cp-sig-ttl"><rect class="nb-sig-nim-clip" x="149" y="20" width="120" height="56"/></clipPath>
+                                                        </defs>
+                                                        <g transform="translate(-69 0)">
+                                                        <!-- Panel title & baselines -->
+                                                        <text x="150" y="14" style="fill:var(--diag-accent)">TTL</text>
+                                                        <text x="268" y="14" text-anchor="end" opacity="0.52" style="font-size:7.6px">logic</text>
+
+                                                        <foreignObject x="149" y="15" width="32" height="12" style="overflow:visible">
+                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-sm" style="font-size:6.6px;opacity:0.86">$+4\text{ V}$</div>
+                                                        </foreignObject>
+                                                        <line x1="150" y1="26" x2="268" y2="26" stroke="var(--diag-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
+                                                        <line x1="150" y1="68" x2="268" y2="68" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.28"/>
+                                                        <foreignObject x="149" y="70" width="24" height="12" style="overflow:visible">
+                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-sm" style="font-size:6.4px;opacity:0.52">$0\text{ V}$</div>
+                                                        </foreignObject>
+
+                                                        <!-- Static resting base (dims cleanly on hover) -->
+                                                        <g class="nb-el-base">
+                                                            <path d="M150 68 H166 V26 H194 V68 H216 V26 H248 V68 H268" stroke="var(--diag-accent)" stroke-width="1.75"/>
+                                                        </g>
+
+                                                        <g class="nb-el-anim nb-sig-nim-g" clip-path="url(#nb-cp-sig-ttl)">
+                                                            <path d="M150 68 H166 V26 H194 V68 H216 V26 H248 V68 H268" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                                                        </g>
+                                                        <circle class="nb-sig-nring1" cx="166" cy="68" r="2.6" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+                                                        <circle class="nb-sig-nring2" cx="216" cy="68" r="2.6" stroke="var(--diag-accent)" stroke-width="1.2" fill="none" opacity="0"/>
+
+                                                        <!-- Summary label -->
+                                                        <text x="209" y="94" text-anchor="middle" style="fill:var(--diag-accent);font-size:7.8px" opacity="0.88">voltage-mode · positive</text>
+                                                        </g>
+                                                    </svg>
+                        </div>
+                        <p data-en="TTL (Transistor-Transistor Logic) is a standard <span class=&quot;nb-spec&quot;>voltage-mode</span>, <span class=&quot;nb-spec&quot;>positive-polarity</span> digital logic signal. In the quiescent (false / LOW) state, the output sits below <code>+0.4 V</code> (accepted as LOW up to <code>+0.8 V</code>); an active (true / HIGH) pulse drives the line up to roughly <code>+4 V</code> to <code>+5 V</code> (accepted as HIGH above <code>+2.0 V</code>)." data-zh="TTL（Transistor-Transistor Logic，晶体管-晶体管逻辑）是一种常见的<span class=&quot;nb-spec&quot;>电压型</span>、<span class=&quot;nb-spec&quot;>正极性</span>数字逻辑信号。静态（false / 低电平）时输出低于 <code>+0.4 V</code>（接收端通常将 <code>+0.8 V</code> 以下判为低电平）；有效脉冲（true / 高电平）时电压跳升至约 <code>+4 V</code> 到 <code>+5 V</code>（<code>+2.0 V</code> 以上判为高电平）。">TTL (Transistor-Transistor Logic) is a standard <span class="nb-spec">voltage-mode</span>, <span class="nb-spec">positive-polarity</span> digital logic signal. In the quiescent (false / LOW) state, the output sits below <code>+0.4 V</code> (accepted as LOW up to <code>+0.8 V</code>); an active (true / HIGH) pulse drives the line up to roughly <code>+4 V</code> to <code>+5 V</code> (accepted as HIGH above <code>+2.0 V</code>).</p>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="TTL vs. NIM" data-zh="TTL 与 NIM 的区别">TTL vs. NIM</h4>
+                        <p data-en="Both carry boolean logic, but they work very differently:" data-zh="两者都表示布尔逻辑，但工作方式截然不同：">Both carry boolean logic, but they work very differently:</p>
+                        <ul>
+                            <li data-en="<strong>Voltage-mode vs. current-mode</strong>: TTL defines logic directly by <strong>voltage</strong> into a high-impedance input, whereas fast NIM is <span class=&quot;nb-spec&quot;>current-mode</span> (<code>−16 mA</code> into a required $50\,\Omega$ load, giving <code>−0.8 V</code>)." data-zh="<strong>电压型 vs. 电流型</strong>：TTL 直接靠<strong>电压</strong>传递逻辑，接收端通常为高阻输入；而快 NIM 是<span class=&quot;nb-spec&quot;>电流型</span>信号（在必须端接的 $50\,\Omega$ 负载上驱动 <code>−16 mA</code>，换算成 <code>−0.8 V</code>）。"><strong>Voltage-mode vs. current-mode</strong>: TTL defines logic directly by <strong>voltage</strong> into a high-impedance input, whereas fast NIM is <span class="nb-spec">current-mode</span> (<code>−16 mA</code> into a required $50\,\Omega$ load, giving <code>−0.8 V</code>).</li>
+                            <li data-en="<strong>Polarity and swing</strong>: TTL pulses go <strong>positive</strong> (<code>0 V</code> to <code>+4/+5 V</code>, large swing), while fast NIM goes <strong>negative</strong> (<code>0 V</code> to <code>−0.8 V</code>, small swing)." data-zh="<strong>极性与摆幅</strong>：TTL 是<strong>正向</strong>大摆幅脉冲（<code>0 V</code> 到 <code>+4/+5 V</code>），而快 NIM 是<strong>负向</strong>小摆幅脉冲（<code>0 V</code> 到 <code>−0.8 V</code>）。"><strong>Polarity and swing</strong>: TTL pulses go <strong>positive</strong> (<code>0 V</code> to <code>+4/+5 V</code>, large swing), while fast NIM goes <strong>negative</strong> (<code>0 V</code> to <code>−0.8 V</code>, small swing).</li>
+                            <li data-en="<strong>Speed</strong>: Because TTL has a larger voltage swing and saturating transistor stages, its edges (~5–15 ns) are noticeably slower than fast NIM (~1–2 ns)." data-zh="<strong>速度</strong>：由于摆幅更大且晶体管工作在饱和区，TTL 的边沿速度（约 5–15 ns）明显慢于快 NIM（约 1–2 ns）。"><strong>Speed</strong>: Because TTL has a larger voltage swing and saturating transistor stages, its edges (~5–15 ns) are noticeably slower than fast NIM (~1–2 ns).</li>
+                        </ul>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="When to use which" data-zh="各自适用场景">When to use which</h4>
+                        <ul>
+                            <li data-en="Use <strong>NIM</strong> for fast timing, triggers, and coincidence logic (e.g. CF8000, N405, TDC start/stop) where nanosecond edges and $50\,\Omega$ coaxial cables matter." data-zh="<strong>NIM</strong>：用于高速定时、触发与符合逻辑（如 CF8000、N405、TDC 起止信号），需要纳秒级边沿和严格的 $50\,\Omega$ 同轴传输。">Use <strong>NIM</strong> for fast timing, triggers, and coincidence logic (e.g. CF8000, N405, TDC start/stop) where nanosecond edges and $50\,\Omega$ coaxial cables matter.</li>
+                            <li data-en="Use <strong>TTL</strong> for slower control, status, and general-purpose digital lines such as DAQ busy/veto, scalers, microcontrollers/FPGAs, or lab instruments (for example, the auxiliary TTL output on the GG8020)." data-zh="<strong>TTL</strong>：用于速度要求不高的控制、状态与通用数字接口，如 DAQ 忙/反符合（busy/veto）信号、定标器、单片机/FPGA 以及普通实验室仪器（例如 GG8020 附带的 TTL 输出口）。">Use <strong>TTL</strong> for slower control, status, and general-purpose digital lines such as DAQ busy/veto, scalers, microcontrollers/FPGAs, or lab instruments (for example, the auxiliary TTL output on the GG8020).</li>
+                        </ul>
+                        <p data-en="Do not feed a TTL output directly into a $50\,\Omega$ fast-NIM input: a positive pulse will not trigger a negative NIM threshold, and driving <code>+5 V</code> into $50\,\Omega$ draws 100 mA." data-zh="不要把 TTL 输出直接插进 $50\,\Omega$ 的快 NIM 输入端：正向脉冲无法触发负向 NIM 阈值，而且 <code>+5 V</code> 直接灌入 $50\,\Omega$ 会产生高达 100 mA 的电流。">Do not feed a TTL output directly into a $50\,\Omega$ fast-NIM input: a positive pulse will not trigger a negative NIM threshold, and driving <code>+5 V</code> into $50\,\Omega$ draws 100 mA.</p>
                     </div>
 
                     <div class="nb-sect acc-red" id="ecl-signal-card">
                         <h3 class="nb-anchor" id="ecl-signal"><span data-en="ECL Signal" data-zh="ECL 信号">ECL Signal</span><a class="nb-anchor-link" href="#ecl-signal" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h3>
-                        <p class="text-muted italic" data-en="Notes coming soon." data-zh="笔记待补充。">Notes coming soon.</p>
+                        <div class="nb-diagram-box is-red" aria-hidden="true">
+                            <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                        <defs>
+                                                            <clipPath id="nb-cp-sig-ecl"><rect class="nb-sig-nim-clip" x="149" y="20" width="120" height="56"/></clipPath>
+                                                        </defs>
+                                                        <g transform="translate(-69 0)">
+                                                        <!-- Panel title & baselines -->
+                                                        <text x="150" y="14" style="fill:var(--diag-accent)">ECL</text>
+                                                        <text x="268" y="14" text-anchor="end" opacity="0.52" style="font-size:7.6px">differential</text>
+
+                                                        <foreignObject x="149" y="15" width="38" height="12" style="overflow:visible">
+                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-sm" style="font-size:6.4px;opacity:0.86">$-0.9\text{ V}$</div>
+                                                        </foreignObject>
+                                                        <line x1="150" y1="28" x2="268" y2="28" stroke="var(--diag-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.24"/>
+                                                        <line x1="150" y1="64" x2="268" y2="64" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.24"/>
+                                                        <foreignObject x="149" y="67" width="38" height="12" style="overflow:visible">
+                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-sm" style="font-size:6.4px;opacity:0.58">$-1.7\text{ V}$</div>
+                                                        </foreignObject>
+
+                                                        <!-- Complementary D+ (solid) and D- (dashed) -->
+                                                        <g class="nb-el-base">
+                                                            <path d="M150 64 H168 V28 H196 V64 H218 V28 H248 V64 H268" stroke="var(--diag-accent)" stroke-width="1.65"/>
+                                                            <path d="M150 28 H168 V64 H196 V28 H218 V64 H248 V28 H268" stroke="currentColor" stroke-width="1.25" stroke-dasharray="3 2" opacity="0.55"/>
+                                                        </g>
+
+                                                        <g class="nb-el-anim nb-sig-nim-g" clip-path="url(#nb-cp-sig-ecl)">
+                                                            <path d="M150 64 H168 V28 H196 V64 H218 V28 H248 V64 H268" stroke="var(--diag-accent)" stroke-width="1.9"/>
+                                                            <path d="M150 28 H168 V64 H196 V28 H218 V64 H248 V28 H268" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2" opacity="0.68"/>
+                                                        </g>
+                                                        <foreignObject x="255" y="18" width="16" height="12" style="overflow:visible">
+                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-sm" style="font-size:6.6px">$D^+$</div>
+                                                        </foreignObject>
+                                                        <foreignObject x="255" y="54" width="16" height="12" style="overflow:visible">
+                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-sm" style="font-size:6.6px;opacity:0.65">$D^-$</div>
+                                                        </foreignObject>
+
+                                                        <!-- Summary label -->
+                                                        <foreignObject x="155" y="85" width="108" height="14" style="overflow:visible">
+                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-sm is-center" style="opacity:0.9">$D^+ - D^- \approx \pm 0.8\text{ V}$</div>
+                                                        </foreignObject>
+                                                        </g>
+                                                    </svg>
+                        </div>
+                        <p data-en="ECL (Emitter-Coupled Logic) is an ultra-fast <span class=&quot;nb-spec&quot;>differential</span> logic standard widely used on high-density nuclear electronics such as multi-channel TDCs (like the V775), discriminators, and logic fan-outs." data-zh="ECL（Emitter-Coupled Logic，射极耦合逻辑）是一种超高速<span class=&quot;nb-spec&quot;>差分</span>逻辑标准，广泛用于多路 TDC（如 V775）、甄别器与逻辑扇出等高密度核电子学模块。">ECL (Emitter-Coupled Logic) is an ultra-fast <span class="nb-spec">differential</span> logic standard widely used on high-density nuclear electronics such as multi-channel TDCs (like the V775), discriminators, and logic fan-outs.</p>
+                        <p data-en="Instead of a single wire referenced to ground, each channel uses a twisted pair carrying two complementary signals ($D^+$ and $D^-$) that swing in opposite directions between roughly <span class=&quot;nb-spec&quot;><code>−0.9 V</code> (HIGH) and <code>−1.7 V</code> (LOW)</span>, giving a ~0.8 V swing across a $100\,\Omega$–$120\,\Omega$ termination resistor between the pair." data-zh="与以地为参考的单端线不同，ECL 的每一路都由一对双绞线传输两个互补信号（$D^+$ 与 $D^-$），两者反相摆动于约 <span class=&quot;nb-spec&quot;><code>−0.9 V</code>（高）与 <code>−1.7 V</code>（低）</span>之间（摆幅约 0.8 V），接收端在线对之间端接 $100\,\Omega$–$120\,\Omega$ 电阻。">Instead of a single wire referenced to ground, each channel uses a twisted pair carrying two complementary signals ($D^+$ and $D^-$) that swing in opposite directions between roughly <span class="nb-spec"><code>−0.9 V</code> (HIGH) and <code>−1.7 V</code> (LOW)</span>, giving a ~0.8 V swing across a $100\,\Omega$–$120\,\Omega$ termination resistor between the pair.</p>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Why ECL is used" data-zh="为什么使用 ECL">Why ECL is used</h4>
+                        <ul>
+                            <li data-en="<strong>Sub-nanosecond speed</strong>: Transistors in ECL are steered between states without ever saturating, giving rise times under ~1 ns (even faster than NIM)." data-zh="<strong>亚纳秒级速度</strong>：ECL 内部晶体管在状态切换时不会进入饱和区，上升时间可低于 1 ns（甚至比快 NIM 更快）。"><strong>Sub-nanosecond speed</strong>: Transistors in ECL are steered between states without ever saturating, giving rise times under ~1 ns (even faster than NIM).</li>
+                            <li data-en="<strong>High channel density and noise immunity</strong>: Because the receiver senses only the voltage difference $(D^+ - D^-)$, common-mode electromagnetic noise picked up along the cable cancels out. That allows a single 34-pin flat twisted-pair ribbon cable to carry 16 fast timing channels cleanly instead of 16 bulky LEMO coax cables." data-zh="<strong>高通道密度与强抗干扰</strong>：接收端只关心两根线的压差 $(D^+ - D^-)$，沿线缆耦合进来的共模电磁噪声会自动抵消。因此一根 34 针双绞排线就能干净地传输 16 路快定时信号，无需插满 16 根粗壮的 LEMO 同轴线。"><strong>High channel density and noise immunity</strong>: Because the receiver senses only the voltage difference $(D^+ - D^-)$, common-mode electromagnetic noise picked up along the cable cancels out. That allows a single 34-pin flat twisted-pair ribbon cable to carry 16 fast timing channels cleanly instead of 16 bulky LEMO coax cables.</li>
+                        </ul>
+                        <p data-en="Newer modules (such as the N914's <code>T_OUT#</code> header) often use <strong>LVDS</strong> (Low-Voltage Differential Signaling, ~±350 mV centered at <code>+1.2 V</code> across $100\,\Omega$) for the same high-density differential role at lower power. Although both ECL and LVDS are differential over twisted pairs, their voltage levels are not directly interchangeable without a level translator." data-zh="较新的模块（例如 N914 的 <code>T_OUT#</code> 排线接口）常改用 <strong>LVDS</strong>（低压差分信号，以 <code>+1.2 V</code> 为中心、在 $100\,\Omega$ 上摆幅约 ±350 mV）在更低功耗下实现同样的高密度差分传输。虽然 ECL 与 LVDS 都是双绞差分信号，但两者电平不同，不能不经电平转换直接互连。">Newer modules (such as the N914's <code>T_OUT#</code> header) often use <strong>LVDS</strong> (Low-Voltage Differential Signaling, ~±350 mV centered at <code>+1.2 V</code> across $100\,\Omega$) for the same high-density differential role at lower power. Although both ECL and LVDS are differential over twisted pairs, their voltage levels are not directly interchangeable without a level translator.</p>
                     </div>
                 </section>
 
@@ -2621,9 +2719,32 @@
                         <p data-en="Two front-panel LEMO connectors, <strong>MUX O</strong> and <strong>MUX F</strong>, let you monitor <code>OUT</code> and <code>FOUT</code> of whichever single channel is selected in software directly on an oscilloscope." data-zh="此外前面板还有两个 LEMO 监听口 <strong>MUX O</strong> 和 <strong>MUX F</strong>，可以把软件中当前选中的任意单个通道的 <code>OUT</code> 和 <code>FOUT</code> 直接接到示波器上观察。">Two front-panel LEMO connectors, <strong>MUX O</strong> and <strong>MUX F</strong>, let you monitor <code>OUT</code> and <code>FOUT</code> of whichever single channel is selected in software directly on an oscilloscope.</p>
                         <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Computer control" data-zh="电脑程控">Computer control</h4>
                         <p data-en="Because there are no physical knobs on the front panel, every channel is configured from a PC over USB or Ethernet (either with CAEN's control software or a plain serial terminal). Here is what the live terminal menu looks like for all 16 channels:" data-zh="前面板上没有任何实体旋钮，所有通道的参数都通过 USB 或以太网在电脑上设置（既可以用 CAEN 官方控制软件，也可以直接用串口终端）。实际连接后，16 个通道的终端配置界面长这样：">Because there are no physical knobs on the front panel, every channel is configured from a PC over USB or Ethernet (either with CAEN's control software or a plain serial terminal). Here is what the live terminal menu looks like for all 16 channels:</p>
-                        <p data-en="```text Coarse Gain  Fine Gain  Shaping Time  Out Config  Out Polarity  PZero Adj" data-zh="```text Coarse Gain  Fine Gain  Shaping Time  Out Config  Out Polarity  PZero Adj">```text Coarse Gain  Fine Gain  Shaping Time  Out Config  Out Polarity  PZero Adj</p>
-                        <p data-en="CH00    16          000        3   us         Inv          Pos         140 CH01    16          000        0.2 us         Inv          Pos         140 CH02    1           000        3   us         Inv          Pos         140 CH03    2           000        3   us         Inv          Pos         140 CH04    64          000        1   us         Inv          Pos         140 CH05    128         000        1   us         Inv          Pos         140 CH06    64          000        1   us         Inv          Pos         140 CH07    4           000        1   us         Inv          Neg         140 CH08    32          000        1   us         Inv          Pos         140 CH09    64          000        1   us         Inv          Pos         140 CH10    64          000        1   us         Inv          Pos         140 CH11    8           000        0.2 us         Dir          Pos         141 CH12    8           000        1   us         Dir          Pos         140 CH13    64          000        1   us         Inv          Pos         140 CH14    32          000        1   us         Inv          Pos         140 CH15    8           000        1   us         Dir          Pos         140" data-zh="CH00    16          000        3   us         Inv          Pos         140 CH01    16          000        0.2 us         Inv          Pos         140 CH02    1           000        3   us         Inv          Pos         140 CH03    2           000        3   us         Inv          Pos         140 CH04    64          000        1   us         Inv          Pos         140 CH05    128         000        1   us         Inv          Pos         140 CH06    64          000        1   us         Inv          Pos         140 CH07    4           000        1   us         Inv          Neg         140 CH08    32          000        1   us         Inv          Pos         140 CH09    64          000        1   us         Inv          Pos         140 CH10    64          000        1   us         Inv          Pos         140 CH11    8           000        0.2 us         Dir          Pos         141 CH12    8           000        1   us         Dir          Pos         140 CH13    64          000        1   us         Inv          Pos         140 CH14    32          000        1   us         Inv          Pos         140 CH15    8           000        1   us         Dir          Pos         140">CH00    16          000        3   us         Inv          Pos         140 CH01    16          000        0.2 us         Inv          Pos         140 CH02    1           000        3   us         Inv          Pos         140 CH03    2           000        3   us         Inv          Pos         140 CH04    64          000        1   us         Inv          Pos         140 CH05    128         000        1   us         Inv          Pos         140 CH06    64          000        1   us         Inv          Pos         140 CH07    4           000        1   us         Inv          Neg         140 CH08    32          000        1   us         Inv          Pos         140 CH09    64          000        1   us         Inv          Pos         140 CH10    64          000        1   us         Inv          Pos         140 CH11    8           000        0.2 us         Dir          Pos         141 CH12    8           000        1   us         Dir          Pos         140 CH13    64          000        1   us         Inv          Pos         140 CH14    32          000        1   us         Inv          Pos         140 CH15    8           000        1   us         Dir          Pos         140</p>
-                        <p data-en="Offset [064]   MuxOut [En ]   Group   Quit                  Last Ch: 05 ```" data-zh="Offset [064]   MuxOut [En ]   Group   Quit                  Last Ch: 05 ```">Offset [064]   MuxOut [En ]   Group   Quit                  Last Ch: 05 ```</p>
+                        <div class="nb-codebox">
+                            <div class="nb-codebox-bar">
+                                <span class="nb-codebox-lang">terminal</span>
+                                <button type="button" class="nb-codebox-copy" data-copy-code aria-label="Copy text" data-en="Copy" data-zh="复制">Copy</button>
+                            </div>
+                            <pre><code>     Coarse Gain  Fine Gain  Shaping Time  Out Config  Out Polarity  PZero Adj
+
+                         CH00    16          000        3   us         Inv          Pos         140
+                         CH01    16          000        0.2 us         Inv          Pos         140
+                         CH02    1           000        3   us         Inv          Pos         140
+                         CH03    2           000        3   us         Inv          Pos         140
+                         CH04    64          000        1   us         Inv          Pos         140
+                         CH05    128         000        1   us         Inv          Pos         140
+                         CH06    64          000        1   us         Inv          Pos         140
+                         CH07    4           000        1   us         Inv          Neg         140
+                         CH08    32          000        1   us         Inv          Pos         140
+                         CH09    64          000        1   us         Inv          Pos         140
+                         CH10    64          000        1   us         Inv          Pos         140
+                         CH11    8           000        0.2 us         Dir          Pos         141
+                         CH12    8           000        1   us         Dir          Pos         140
+                         CH13    64          000        1   us         Inv          Pos         140
+                         CH14    32          000        1   us         Inv          Pos         140
+                         CH15    8           000        1   us         Dir          Pos         140
+
+                         Offset [064]   MuxOut [En ]   Group   Quit                  Last Ch: 05</code></pre>
+                        </div>
                         <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Others" data-zh="其他">Others</h4>
                         <ul>
                             <li data-en="Gain: adjustable from 0.15 to 480 (coarse + fine)" data-zh="增益：0.15 至 480 可调（粗调 + 细调）">Gain: adjustable from 0.15 to 480 (coarse + fine)</li>
