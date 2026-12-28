@@ -424,7 +424,7 @@
   .nb-priv-textarea {
     resize: vertical;
     min-height: 4.2rem;
-    font-family: "Newsreader", "Noto Serif SC", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+    font-family: var(--font-serif);
     font-size: 0.92rem;
     line-height: 1.5;
   }

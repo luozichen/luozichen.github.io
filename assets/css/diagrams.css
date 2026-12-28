@@ -47,7 +47,7 @@
 
   .nb-diagram text,
   .nb-diagram-box text {
-    font-family: "Newsreader", "Noto Serif SC", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+    font-family: var(--font-serif);
     font-size: 9.2px;
     fill: currentColor;
     stroke: none;
@@ -207,7 +207,7 @@
   }
 
   .nb-fig svg text {
-    font-family: "Newsreader", "Noto Serif SC", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+    font-family: var(--font-serif);
     font-size: 10px;
     fill: currentColor;
     stroke: none;

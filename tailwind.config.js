@@ -22,9 +22,9 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Newsreader', '"Noto Serif SC"', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', '"Songti SC"', '"STSong"', '"Noto Serif CJK SC"', '"SimSun"', 'serif'],
-        serif: ['Newsreader', '"Noto Serif SC"', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', '"Songti SC"', '"STSong"', '"Noto Serif CJK SC"', '"SimSun"', 'serif'],
-        mono: ['"IBM Plex Mono"', '"JetBrains Mono"', '"Courier New"', 'monospace'],
+        sans: ['var(--font-serif)'],
+        serif: ['var(--font-serif)'],
+        mono: ['var(--font-mono)'],
       },
       colors: {
         background: 'rgb(var(--bg) / <alpha-value>)',

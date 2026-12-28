@@ -4,7 +4,7 @@
   /* the footer motto is a sentence, not a label: serif, no tracking, so it does
      not read as another piece of metadata next to the copyright */
   .nb-motto {
-    font-family: "Newsreader", "Noto Serif SC", Georgia, Cambria, "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+    font-family: var(--font-serif);
     font-size: 0.78rem;
     letter-spacing: 0.005em;
     color: rgb(var(--fg) / 0.78);
