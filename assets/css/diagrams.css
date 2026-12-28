@@ -47,17 +47,37 @@
 
   .nb-diagram text,
   .nb-diagram-box text {
-    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 8.5px;
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 9.2px;
     fill: currentColor;
     stroke: none;
   }
 
   .nb-svg-math {
-    font-size: 7px;
-    line-height: 1.15;
-    color: var(--diag-accent);
+    font-size: 8px;
+    line-height: 1.1;
+    color: currentColor;
     white-space: nowrap;
+  }
+
+  .nb-svg-math.is-accent {
+    color: var(--diag-accent);
+  }
+
+  .nb-fig .nb-svg-math.is-accent {
+    color: var(--fig-accent);
+  }
+
+  .nb-svg-math.is-lg {
+    font-size: 9px;
+  }
+
+  .nb-svg-math.is-sm {
+    font-size: 7.4px;
+  }
+
+  .nb-svg-math.is-center {
+    text-align: center;
   }
 
   .nb-svg-math .katex {
@@ -187,8 +207,8 @@
   }
 
   .nb-fig svg text {
-    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
-    font-size: 9.5px;
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 10px;
     fill: currentColor;
     stroke: none;
   }
