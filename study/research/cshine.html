@@ -82,7 +82,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/site.css?v=1aa2221b">
-    <script src="../../assets/site.js?v=8d3e23e0" defer></script>
+    <script src="../../assets/site.js?v=751a831e" defer></script>
     <script type="importmap">
     {
       "imports": {
@@ -95,7 +95,7 @@
       }
     }
     </script>
-    <link rel="stylesheet" href="../../assets/diagrams.css?v=b3f0f5a5" data-page-style="diagrams">
+    <link rel="stylesheet" href="../../assets/diagrams.css?v=ce9e111d" data-page-style="diagrams">
 </head>
 
 <body class="bg-background text-foreground font-sans min-h-screen">
@@ -1426,6 +1426,7 @@
                                                         </g>
                                                         <path d="M96.5 41 L101.5 44 L96.5 47" stroke="var(--diag-accent)" stroke-width="1.2"/>
                                                         <text x="12" y="34" opacity="0.8">IN</text>
+                                                        <text x="249" y="9.5" opacity="0.8">OUT</text>
                                                         <!-- Fan-in / fan-out block -->
                                                         <rect x="102" y="7" width="46" height="78" rx="4" fill="currentColor" fill-opacity="0.04" stroke-width="1.25"/>
                                                         <rect class="nb-n625-box-glow" x="102" y="7" width="46" height="78" rx="4" fill="var(--diag-accent)" fill-opacity="0.14" stroke="var(--diag-accent)" stroke-width="1.6" opacity="0"/>
@@ -1647,7 +1648,9 @@
                                                             <path d="M8.0 42.0 L12.2 42.0 L14.3 42.2 L16.4 47.3 L18.5 62.8 L20.6 74.6 L22.7 74.0 L24.8 69.5 L26.9 64.2 L29.0 59.4 L31.1 55.5 L33.2 52.5 L35.3 50.2 L37.4 48.4 L39.5 47.0 L41.6 45.9 L43.7 45.1 L45.8 44.5 L47.9 44.0 L50.1 43.6 L52.2 43.3 L54.3 43.0 L56.4 42.8 L58.5 42.6 L60.6 42.5 L62.7 42.4 L64.8 42.3 L66.9 42.3 L69.0 42.2 L71.1 42.2 L73.2 42.1 L83.7 42.1 L85.8 42.0 L90.0 42.0" stroke="var(--diag-accent)" stroke-width="1.9"/>
                                                         </g>
                                                         <text x="12" y="32" opacity="0.8">I(t)</text>
-                                                        <text x="10" y="92" style="fill:var(--diag-accent)">∫ I e<tspan dy="-3" style="font-size:6.5px">−t/τ</tspan><tspan dy="3"> dt</tspan></text>
+                                                        <foreignObject x="4" y="78" width="146" height="24" style="overflow:visible">
+                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math">$-\int_0^t I(u)\,e^{-(t-u)/\tau}\,du$</div>
+                                                        </foreignObject>
                                                         <!-- Charge integrator node -->
                                                         <path d="M96 42 H110" stroke-width="1.1" opacity="0.65"/>
                                                         <circle cx="122" cy="42" r="11" fill="currentColor" fill-opacity="0.04" stroke-width="1.2"/>
@@ -1663,10 +1666,112 @@
                                                         <text x="206" y="17" style="fill:var(--diag-accent)">OutH (×10)</text>
                                                     </svg>
                         </div>
-                        <p data-en="This module is designed to process photomultiplier signals. <span class=&quot;nb-spec&quot;>Each section has one input for the PMT signal and two outputs.</span>" data-zh="该模块专为处理 PMT 信号设计。<span class=&quot;nb-spec&quot;>每一路有一个 PMT 信号输入和两路输出。</span>">This module is designed to process photomultiplier signals. <span class="nb-spec">Each section has one input for the PMT signal and two outputs.</span></p>
-                        <p data-en="<strong>OutL</strong>: the input passes through a <span class=&quot;nb-spec&quot;>gateless charge preamplifier and integrator</span>." data-zh="<strong>OutL</strong>：输入经过<span class=&quot;nb-spec&quot;>无门控电荷灵敏前置放大与积分器</span>。"><strong>OutL</strong>: the input passes through a <span class="nb-spec">gateless charge preamplifier and integrator</span>.</p>
-                        <p data-en="<strong>OutH</strong>: the same, with the resulting signal then <span class=&quot;nb-spec&quot;>amplified by ×10 before output</span>." data-zh="<strong>OutH</strong>：与 OutL 相同，但<span class=&quot;nb-spec&quot;>输出前再放大 ×10</span>。"><strong>OutH</strong>: the same, with the resulting signal then <span class="nb-spec">amplified by ×10 before output</span>.</p>
-                        <p data-en="A PMT signal is fundamentally a current. Connecting a PMT directly to an oscilloscope converts it to a voltage through the 50 Ω impedance of the LEMO input, but that is not a good enough way to convert a current pulse into a voltage pulse for charge measurement." data-zh="PMT 信号本质上是电流。把 PMT 直接接到示波器上，是靠 LEMO 输入的 50 Ω 阻抗把它转成电压；但要用于电荷测量，这种电流脉冲转电压的方式并不够好。">A PMT signal is fundamentally a current. Connecting a PMT directly to an oscilloscope converts it to a voltage through the 50 Ω impedance of the LEMO input, but that is not a good enough way to convert a current pulse into a voltage pulse for charge measurement.</p>
+                        <p data-en="This module is designed to process photomultiplier signals. <span class=&quot;nb-spec&quot;>Each section has one input for the PMT signal and two outputs.</span>" data-zh="该模块专为处理光电倍增管（PMT）信号设计。<span class=&quot;nb-spec&quot;>每一路有一个 PMT 信号输入和两路输出。</span>">This module is designed to process photomultiplier signals. <span class="nb-spec">Each section has one input for the PMT signal and two outputs.</span></p>
+                        <p data-en="A detector signal is fundamentally a current. If you plug it straight into an oscilloscope, the 50 Ω impedance of the LEMO input converts it into a voltage pulse. However, the peak height of that raw pulse is not directly proportional to the incoming particle's energy." data-zh="探测器输出的本质是电流信号。如果直接接到示波器上，LEMO 输入端的 50 Ω 阻抗会把它转成电压脉冲，但这种原始脉冲的峰值高度并不直接正比于入射粒子的能量。">A detector signal is fundamentally a current. If you plug it straight into an oscilloscope, the 50 Ω impedance of the LEMO input converts it into a voltage pulse. However, the peak height of that raw pulse is not directly proportional to the incoming particle's energy.</p>
+                        <p data-en="Instead, the deposited energy is proportional to the total number of electrons produced by the PMT, which is the <em>area</em> (total charge) under the current pulse." data-zh="粒子在探测器中沉积的能量，真正正比于 PMT 产生的总电子数，也就是电流脉冲下方的<em>面积</em>（总电荷）。">Instead, the deposited energy is proportional to the total number of electrons produced by the PMT, which is the <em>area</em> (total charge) under the current pulse.</p>
+                        <div class="nb-fig">
+                            <div class="nb-fig-head">
+                                <span class="nb-fig-title" data-en="Figure · Raw PMT current pulses" data-zh="图示 · 原始 PMT 电流脉冲">Figure · Raw PMT current pulses</span>
+                                <span class="nb-fig-cue" data-en="hover to animate" data-zh="悬停播放">hover to animate</span>
+                            </div>
+                            <svg viewBox="0 0 460 122" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <defs>
+                                    <clipPath id="nb-cp-n914f-cur"><rect class="nb-n914f-clip" x="55" y="10" width="387" height="106"/></clipPath>
+                                </defs>
+                                <text x="10" y="31" opacity="0.82" style="font-size:8.6px">I(t)</text>
+                                <text x="44" y="31" opacity="0.45" style="font-size:7px">0</text>
+                                <line x1="56" y1="28" x2="440" y2="28" stroke-width="0.75" stroke-dasharray="2.5 2.5" opacity="0.32"/>
+
+                                <g class="nb-n914f-base">
+                                    <path d="M56.0 28.0 L59.5 28.0 L62.9 28.0 L66.6 28.0 L70.0 28.0 L73.5 28.0 L76.9 28.0 L80.4 28.0 L83.8 28.0 L87.5 28.0 L90.9 28.0 L94.4 28.0 L97.9 28.0 L101.3 35.3 L105.0 78.1 L108.4 77.6 L111.9 63.9 L115.3 51.5 L118.8 41.9 L122.2 35.3 L125.9 31.1 L129.3 29.2 L132.8 28.4 L136.3 28.1 L139.7 28.0 L143.4 28.0 L146.8 28.0 L150.3 28.0 L153.7 28.0 L157.2 28.0 L160.6 28.0 L164.3 28.0 L167.7 29.8 L171.2 60.9 L174.7 69.1 L178.1 59.1 L181.8 48.3 L185.2 40.4 L188.7 34.7 L192.1 31.1 L195.6 29.2 L199.0 28.4 L202.7 28.1 L206.1 28.0 L209.6 28.0 L213.1 28.0 L216.5 28.0 L220.2 28.0 L223.6 28.0 L227.1 28.0 L230.5 28.0 L234.0 28.0 L237.4 28.0 L241.1 28.0 L244.5 28.0 L248.0 28.0 L251.5 28.0 L254.9 28.0 L258.6 28.0 L262.0 28.0 L265.5 28.0 L268.9 28.0 L272.4 28.0 L275.8 28.0 L279.5 28.0 L282.9 28.0 L286.4 28.0 L289.9 28.0 L293.3 28.0 L297.0 28.0 L300.4 28.0 L303.9 28.0 L307.3 28.0 L310.8 28.0 L314.2 28.0 L317.9 28.0 L321.3 28.0 L324.8 28.1 L328.3 58.6 L331.7 95.9 L335.4 84.0 L338.8 66.7 L342.3 52.5 L345.7 41.9 L349.2 34.9 L352.6 30.9 L356.3 29.0 L359.7 28.3 L363.2 28.1 L366.7 28.0 L370.1 28.0 L373.8 28.0 L377.2 28.0 L380.7 28.0 L384.1 28.0 L387.6 28.0 L391.0 28.0 L394.7 28.0 L398.1 28.0 L401.6 28.0 L405.1 28.0 L408.5 28.0 L412.2 28.0 L415.6 28.0 L419.1 28.0 L422.5 28.0 L426.0 28.0 L429.4 28.0 L433.1 28.0 L436.5 28.0 L440.0 28.0 L440.0 28.0 L56.0 28.0 Z" fill="var(--fig-accent)" fill-opacity="0.18" stroke="none"/>
+                                    <path d="M56.0 28.0 L59.5 28.0 L62.9 28.0 L66.6 28.0 L70.0 28.0 L73.5 28.0 L76.9 28.0 L80.4 28.0 L83.8 28.0 L87.5 28.0 L90.9 28.0 L94.4 28.0 L97.9 28.0 L101.3 35.3 L105.0 78.1 L108.4 77.6 L111.9 63.9 L115.3 51.5 L118.8 41.9 L122.2 35.3 L125.9 31.1 L129.3 29.2 L132.8 28.4 L136.3 28.1 L139.7 28.0 L143.4 28.0 L146.8 28.0 L150.3 28.0 L153.7 28.0 L157.2 28.0 L160.6 28.0 L164.3 28.0 L167.7 29.8 L171.2 60.9 L174.7 69.1 L178.1 59.1 L181.8 48.3 L185.2 40.4 L188.7 34.7 L192.1 31.1 L195.6 29.2 L199.0 28.4 L202.7 28.1 L206.1 28.0 L209.6 28.0 L213.1 28.0 L216.5 28.0 L220.2 28.0 L223.6 28.0 L227.1 28.0 L230.5 28.0 L234.0 28.0 L237.4 28.0 L241.1 28.0 L244.5 28.0 L248.0 28.0 L251.5 28.0 L254.9 28.0 L258.6 28.0 L262.0 28.0 L265.5 28.0 L268.9 28.0 L272.4 28.0 L275.8 28.0 L279.5 28.0 L282.9 28.0 L286.4 28.0 L289.9 28.0 L293.3 28.0 L297.0 28.0 L300.4 28.0 L303.9 28.0 L307.3 28.0 L310.8 28.0 L314.2 28.0 L317.9 28.0 L321.3 28.0 L324.8 28.1 L328.3 58.6 L331.7 95.9 L335.4 84.0 L338.8 66.7 L342.3 52.5 L345.7 41.9 L349.2 34.9 L352.6 30.9 L356.3 29.0 L359.7 28.3 L363.2 28.1 L366.7 28.0 L370.1 28.0 L373.8 28.0 L377.2 28.0 L380.7 28.0 L384.1 28.0 L387.6 28.0 L391.0 28.0 L394.7 28.0 L398.1 28.0 L401.6 28.0 L405.1 28.0 L408.5 28.0 L412.2 28.0 L415.6 28.0 L419.1 28.0 L422.5 28.0 L426.0 28.0 L429.4 28.0 L433.1 28.0 L436.5 28.0 L440.0 28.0" stroke="var(--fig-accent)" stroke-width="1.75"/>
+                                    <text x="111" y="92" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.6px">Q₁</text>
+                                    <text x="179" y="83" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.6px">Q₂</text>
+                                    <text x="336" y="109" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.6px">Q₃</text>
+                                </g>
+
+                                <g class="nb-n914f-anim nb-n914f-scope-g" clip-path="url(#nb-cp-n914f-cur)">
+                                    <path d="M56.0 28.0 L59.5 28.0 L62.9 28.0 L66.6 28.0 L70.0 28.0 L73.5 28.0 L76.9 28.0 L80.4 28.0 L83.8 28.0 L87.5 28.0 L90.9 28.0 L94.4 28.0 L97.9 28.0 L101.3 35.3 L105.0 78.1 L108.4 77.6 L111.9 63.9 L115.3 51.5 L118.8 41.9 L122.2 35.3 L125.9 31.1 L129.3 29.2 L132.8 28.4 L136.3 28.1 L139.7 28.0 L143.4 28.0 L146.8 28.0 L150.3 28.0 L153.7 28.0 L157.2 28.0 L160.6 28.0 L164.3 28.0 L167.7 29.8 L171.2 60.9 L174.7 69.1 L178.1 59.1 L181.8 48.3 L185.2 40.4 L188.7 34.7 L192.1 31.1 L195.6 29.2 L199.0 28.4 L202.7 28.1 L206.1 28.0 L209.6 28.0 L213.1 28.0 L216.5 28.0 L220.2 28.0 L223.6 28.0 L227.1 28.0 L230.5 28.0 L234.0 28.0 L237.4 28.0 L241.1 28.0 L244.5 28.0 L248.0 28.0 L251.5 28.0 L254.9 28.0 L258.6 28.0 L262.0 28.0 L265.5 28.0 L268.9 28.0 L272.4 28.0 L275.8 28.0 L279.5 28.0 L282.9 28.0 L286.4 28.0 L289.9 28.0 L293.3 28.0 L297.0 28.0 L300.4 28.0 L303.9 28.0 L307.3 28.0 L310.8 28.0 L314.2 28.0 L317.9 28.0 L321.3 28.0 L324.8 28.1 L328.3 58.6 L331.7 95.9 L335.4 84.0 L338.8 66.7 L342.3 52.5 L345.7 41.9 L349.2 34.9 L352.6 30.9 L356.3 29.0 L359.7 28.3 L363.2 28.1 L366.7 28.0 L370.1 28.0 L373.8 28.0 L377.2 28.0 L380.7 28.0 L384.1 28.0 L387.6 28.0 L391.0 28.0 L394.7 28.0 L398.1 28.0 L401.6 28.0 L405.1 28.0 L408.5 28.0 L412.2 28.0 L415.6 28.0 L419.1 28.0 L422.5 28.0 L426.0 28.0 L429.4 28.0 L433.1 28.0 L436.5 28.0 L440.0 28.0 L440.0 28.0 L56.0 28.0 Z" fill="var(--fig-accent)" fill-opacity="0.34" stroke="none"/>
+                                    <path d="M56.0 28.0 L59.5 28.0 L62.9 28.0 L66.6 28.0 L70.0 28.0 L73.5 28.0 L76.9 28.0 L80.4 28.0 L83.8 28.0 L87.5 28.0 L90.9 28.0 L94.4 28.0 L97.9 28.0 L101.3 35.3 L105.0 78.1 L108.4 77.6 L111.9 63.9 L115.3 51.5 L118.8 41.9 L122.2 35.3 L125.9 31.1 L129.3 29.2 L132.8 28.4 L136.3 28.1 L139.7 28.0 L143.4 28.0 L146.8 28.0 L150.3 28.0 L153.7 28.0 L157.2 28.0 L160.6 28.0 L164.3 28.0 L167.7 29.8 L171.2 60.9 L174.7 69.1 L178.1 59.1 L181.8 48.3 L185.2 40.4 L188.7 34.7 L192.1 31.1 L195.6 29.2 L199.0 28.4 L202.7 28.1 L206.1 28.0 L209.6 28.0 L213.1 28.0 L216.5 28.0 L220.2 28.0 L223.6 28.0 L227.1 28.0 L230.5 28.0 L234.0 28.0 L237.4 28.0 L241.1 28.0 L244.5 28.0 L248.0 28.0 L251.5 28.0 L254.9 28.0 L258.6 28.0 L262.0 28.0 L265.5 28.0 L268.9 28.0 L272.4 28.0 L275.8 28.0 L279.5 28.0 L282.9 28.0 L286.4 28.0 L289.9 28.0 L293.3 28.0 L297.0 28.0 L300.4 28.0 L303.9 28.0 L307.3 28.0 L310.8 28.0 L314.2 28.0 L317.9 28.0 L321.3 28.0 L324.8 28.1 L328.3 58.6 L331.7 95.9 L335.4 84.0 L338.8 66.7 L342.3 52.5 L345.7 41.9 L349.2 34.9 L352.6 30.9 L356.3 29.0 L359.7 28.3 L363.2 28.1 L366.7 28.0 L370.1 28.0 L373.8 28.0 L377.2 28.0 L380.7 28.0 L384.1 28.0 L387.6 28.0 L391.0 28.0 L394.7 28.0 L398.1 28.0 L401.6 28.0 L405.1 28.0 L408.5 28.0 L412.2 28.0 L415.6 28.0 L419.1 28.0 L422.5 28.0 L426.0 28.0 L429.4 28.0 L433.1 28.0 L436.5 28.0 L440.0 28.0" stroke="var(--fig-accent)" stroke-width="2.05"/>
+                                    <text x="111" y="92" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.6px">Q₁</text>
+                                    <text x="179" y="83" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.6px">Q₂</text>
+                                    <text x="336" y="109" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.6px">Q₃</text>
+                                </g>
+
+                                <path d="M416 112 H440 M436 109.5 L440 112 L436 114.5" stroke-width="0.95" opacity="0.55"/>
+                                <text x="406" y="114.5" opacity="0.6" style="font-size:8px">t</text>
+                            </svg>
+                            <p class="nb-dyn-note" data-en="Three negative-going PMT current pulses (two arriving close together, a third later). Each shaded area is the total collected charge $Q = -\int I(t)\,dt$, which is proportional to the deposited energy." data-zh="三个负向 PMT 电流脉冲（前两个间隔较近，第三个稍晚到达）。阴影面积即收集到的总电荷 $Q = -\int I(t)\,dt$，与入射粒子沉积的能量成正比。">Three negative-going PMT current pulses (two arriving close together, a third later). Each shaded area is the total collected charge $Q = -\int I(t)\,dt$, which is proportional to the deposited energy.</p>
+                        </div>
+                        <p data-en="That area can be converted into a voltage height by simply integrating the current pulse." data-zh="对电流脉冲直接做积分，就能把面积转换成对应的电压高度。">That area can be converted into a voltage height by simply integrating the current pulse.</p>
+                        <div class="nb-fig">
+                            <div class="nb-fig-head">
+                                <span class="nb-fig-title" data-en="Figure · Ideal integration (no decay)" data-zh="图示 · 理想积分（无衰减）">Figure · Ideal integration (no decay)</span>
+                                <span class="nb-fig-cue" data-en="hover to animate" data-zh="悬停播放">hover to animate</span>
+                            </div>
+                            <svg viewBox="0 0 460 122" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <defs>
+                                    <clipPath id="nb-cp-n914f-int"><rect class="nb-n914f-clip" x="55" y="10" width="387" height="106"/></clipPath>
+                                </defs>
+                                <text x="10" y="96" opacity="0.82" style="font-size:8.2px">V(t)</text>
+                                <text x="44" y="105" opacity="0.45" style="font-size:7px">0</text>
+                                <line x1="56" y1="102" x2="440" y2="102" stroke-width="0.75" stroke-dasharray="2.5 2.5" opacity="0.32"/>
+
+                                <g class="nb-n914f-base">
+                                    <path d="M56.0 102.0 L59.5 102.0 L62.9 102.0 L66.6 102.0 L70.0 102.0 L73.5 102.0 L76.9 102.0 L80.4 102.0 L83.8 102.0 L87.5 102.0 L90.9 102.0 L94.4 102.0 L97.9 102.0 L101.3 101.8 L105.0 97.5 L108.4 90.5 L111.9 84.7 L115.3 80.7 L118.8 78.2 L122.2 76.8 L125.9 76.1 L129.3 75.8 L132.8 75.8 L136.3 75.7 L139.7 75.7 L143.4 75.7 L146.8 75.7 L150.3 75.7 L153.7 75.7 L157.2 75.7 L160.6 75.7 L164.3 75.7 L167.7 75.7 L171.2 73.6 L174.7 68.2 L178.1 63.3 L181.8 59.6 L185.2 57.5 L188.7 56.2 L192.1 55.6 L195.6 55.3 L199.0 55.2 L202.7 55.2 L206.1 55.1 L209.6 55.1 L213.1 55.1 L216.5 55.1 L220.2 55.1 L223.6 55.1 L227.1 55.1 L230.5 55.1 L234.0 55.1 L237.4 55.1 L241.1 55.1 L244.5 55.1 L248.0 55.1 L251.5 55.1 L254.9 55.1 L258.6 55.1 L262.0 55.1 L265.5 55.1 L268.9 55.1 L272.4 55.1 L275.8 55.1 L279.5 55.1 L282.9 55.1 L286.4 55.1 L289.9 55.1 L293.3 55.1 L297.0 55.1 L300.4 55.1 L303.9 55.1 L307.3 55.1 L310.8 55.1 L314.2 55.1 L317.9 55.1 L321.3 55.1 L324.8 55.1 L328.3 53.9 L331.7 46.5 L335.4 37.5 L338.8 31.1 L342.3 26.9 L345.7 24.4 L349.2 23.0 L352.6 22.4 L356.3 22.1 L359.7 22.0 L363.2 22.0 L366.7 22.0 L370.1 22.0 L373.8 22.0 L377.2 22.0 L380.7 22.0 L384.1 22.0 L387.6 22.0 L391.0 22.0 L394.7 22.0 L398.1 22.0 L401.6 22.0 L405.1 22.0 L408.5 22.0 L412.2 22.0 L415.6 22.0 L419.1 22.0 L422.5 22.0 L426.0 22.0 L429.4 22.0 L433.1 22.0 L436.5 22.0 L440.0 22.0" stroke="var(--fig-accent)" stroke-width="1.8"/>
+                                    <text x="142" y="70" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.4px">∝ Q₁</text>
+                                    <text x="248" y="49" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.4px">∝ Q₁ + Q₂</text>
+                                    <text x="394" y="17" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.4px">∝ Q₁ + Q₂ + Q₃</text>
+                                </g>
+
+                                <g class="nb-n914f-anim nb-n914f-scope-g" clip-path="url(#nb-cp-n914f-int)">
+                                    <path d="M56.0 102.0 L59.5 102.0 L62.9 102.0 L66.6 102.0 L70.0 102.0 L73.5 102.0 L76.9 102.0 L80.4 102.0 L83.8 102.0 L87.5 102.0 L90.9 102.0 L94.4 102.0 L97.9 102.0 L101.3 101.8 L105.0 97.5 L108.4 90.5 L111.9 84.7 L115.3 80.7 L118.8 78.2 L122.2 76.8 L125.9 76.1 L129.3 75.8 L132.8 75.8 L136.3 75.7 L139.7 75.7 L143.4 75.7 L146.8 75.7 L150.3 75.7 L153.7 75.7 L157.2 75.7 L160.6 75.7 L164.3 75.7 L167.7 75.7 L171.2 73.6 L174.7 68.2 L178.1 63.3 L181.8 59.6 L185.2 57.5 L188.7 56.2 L192.1 55.6 L195.6 55.3 L199.0 55.2 L202.7 55.2 L206.1 55.1 L209.6 55.1 L213.1 55.1 L216.5 55.1 L220.2 55.1 L223.6 55.1 L227.1 55.1 L230.5 55.1 L234.0 55.1 L237.4 55.1 L241.1 55.1 L244.5 55.1 L248.0 55.1 L251.5 55.1 L254.9 55.1 L258.6 55.1 L262.0 55.1 L265.5 55.1 L268.9 55.1 L272.4 55.1 L275.8 55.1 L279.5 55.1 L282.9 55.1 L286.4 55.1 L289.9 55.1 L293.3 55.1 L297.0 55.1 L300.4 55.1 L303.9 55.1 L307.3 55.1 L310.8 55.1 L314.2 55.1 L317.9 55.1 L321.3 55.1 L324.8 55.1 L328.3 53.9 L331.7 46.5 L335.4 37.5 L338.8 31.1 L342.3 26.9 L345.7 24.4 L349.2 23.0 L352.6 22.4 L356.3 22.1 L359.7 22.0 L363.2 22.0 L366.7 22.0 L370.1 22.0 L373.8 22.0 L377.2 22.0 L380.7 22.0 L384.1 22.0 L387.6 22.0 L391.0 22.0 L394.7 22.0 L398.1 22.0 L401.6 22.0 L405.1 22.0 L408.5 22.0 L412.2 22.0 L415.6 22.0 L419.1 22.0 L422.5 22.0 L426.0 22.0 L429.4 22.0 L433.1 22.0 L436.5 22.0 L440.0 22.0" stroke="var(--fig-accent)" stroke-width="2.1"/>
+                                    <text x="142" y="70" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.4px">∝ Q₁</text>
+                                    <text x="248" y="49" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.4px">∝ Q₁ + Q₂</text>
+                                    <text x="394" y="17" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.4px">∝ Q₁ + Q₂ + Q₃</text>
+                                </g>
+
+                                <path d="M416 112 H440 M436 109.5 L440 112 L436 114.5" stroke-width="0.95" opacity="0.55"/>
+                                <text x="406" y="114.5" opacity="0.6" style="font-size:8px">t</text>
+                            </svg>
+                            <p class="nb-dyn-note" data-en="Plain integration $-\int_0^t I(u)\,du$ turns each pulse's area into a clean step height, but the output climbs like a staircase and never returns to zero, eventually saturating the amplifier." data-zh="直接积分 $-\int_0^t I(u)\,du$ 可以把每个脉冲的面积转换成对应的阶跃高度，但输出会像阶梯一样不断累加而不回零，最终导致放大器饱和。">Plain integration $-\int_0^t I(u)\,du$ turns each pulse's area into a clean step height, but the output climbs like a staircase and never returns to zero, eventually saturating the amplifier.</p>
+                        </div>
+                        <p data-en="However, the output needs to return to baseline over time instead of climbing forever. The N914 does this via <span class=&quot;nb-spec&quot;>leaky integration</span> with a fixed time constant of <span class=&quot;nb-spec&quot;>120 µs</span>." data-zh="不过，我们还需要输出信号随时间回到基线，而不是像阶梯一样无限往上叠加。N914 通过<span class=&quot;nb-spec&quot;>漏积分（leaky integration）</span>来实现这一点，积分时间常数固定为 <span class=&quot;nb-spec&quot;>120 µs</span>。">However, the output needs to return to baseline over time instead of climbing forever. The N914 does this via <span class="nb-spec">leaky integration</span> with a fixed time constant of <span class="nb-spec">120 µs</span>.</p>
+                        <div class="nb-fig">
+                            <div class="nb-fig-head">
+                                <span class="nb-fig-title" data-en="Figure · Leaky integration (τ = 120 µs)" data-zh="图示 · 漏积分（τ = 120 µs）">Figure · Leaky integration (τ = 120 µs)</span>
+                                <span class="nb-fig-cue" data-en="hover to animate" data-zh="悬停播放">hover to animate</span>
+                            </div>
+                            <svg viewBox="0 0 460 122" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <defs>
+                                    <clipPath id="nb-cp-n914f-leak"><rect class="nb-n914f-clip" x="55" y="10" width="387" height="106"/></clipPath>
+                                </defs>
+                                <text x="10" y="96" opacity="0.82" style="font-size:8.2px">OutL</text>
+                                <text x="44" y="105" opacity="0.45" style="font-size:7px">0</text>
+                                <line x1="56" y1="102" x2="440" y2="102" stroke-width="0.75" stroke-dasharray="2.5 2.5" opacity="0.32"/>
+
+                                <g class="nb-n914f-base">
+                                    <path d="M56.0 102.0 L59.5 102.0 L62.9 102.0 L66.6 102.0 L70.0 102.0 L73.5 102.0 L76.9 102.0 L80.4 102.0 L83.8 102.0 L87.5 102.0 L90.9 102.0 L94.4 102.0 L97.9 102.0 L101.3 101.5 L105.0 91.1 L108.4 74.9 L111.9 62.5 L115.3 54.8 L118.8 50.9 L122.2 49.6 L125.9 50.0 L129.3 51.4 L132.8 53.1 L136.3 54.8 L139.7 56.6 L143.4 58.4 L146.8 60.1 L150.3 61.6 L153.7 63.2 L157.2 64.6 L160.6 66.0 L164.3 67.5 L167.7 68.7 L171.2 64.7 L174.7 53.4 L178.1 43.8 L181.8 37.7 L185.2 35.1 L188.7 34.7 L192.1 35.8 L195.6 37.7 L199.0 39.8 L202.7 42.2 L206.1 44.5 L209.6 46.6 L213.1 48.7 L216.5 50.7 L220.2 52.8 L223.6 54.6 L227.1 56.4 L230.5 58.1 L234.0 59.8 L237.4 61.4 L241.1 63.0 L244.5 64.5 L248.0 65.9 L251.5 67.2 L254.9 68.5 L258.6 69.9 L262.0 71.1 L265.5 72.2 L268.9 73.4 L272.4 74.4 L275.8 75.5 L279.5 76.5 L282.9 77.5 L286.4 78.4 L289.9 79.3 L293.3 80.2 L297.0 81.0 L300.4 81.8 L303.9 82.6 L307.3 83.3 L310.8 84.0 L314.2 84.7 L317.9 85.4 L321.3 86.0 L324.8 86.6 L328.3 84.0 L331.7 67.0 L335.4 47.3 L338.8 34.6 L342.3 27.4 L345.7 24.4 L349.2 24.2 L352.6 25.7 L356.3 28.1 L359.7 30.7 L363.2 33.4 L366.7 35.9 L370.1 38.4 L373.8 41.0 L377.2 43.3 L380.7 45.5 L384.1 47.6 L387.6 49.6 L391.0 51.6 L394.7 53.6 L398.1 55.4 L401.6 57.2 L405.1 58.9 L408.5 60.5 L412.2 62.2 L415.6 63.7 L419.1 65.1 L422.5 66.5 L426.0 67.8 L429.4 69.1 L433.1 70.4 L436.5 71.6 L440.0 72.8" stroke="var(--fig-accent)" stroke-width="1.8"/>
+                                    <text x="258" y="55" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.4px">e⁻ᵗ/τ decay</text>
+                                    <text x="386" y="34" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.4px">τ = 120 µs</text>
+                                </g>
+
+                                <g class="nb-n914f-anim nb-n914f-scope-g" clip-path="url(#nb-cp-n914f-leak)">
+                                    <path d="M56.0 102.0 L59.5 102.0 L62.9 102.0 L66.6 102.0 L70.0 102.0 L73.5 102.0 L76.9 102.0 L80.4 102.0 L83.8 102.0 L87.5 102.0 L90.9 102.0 L94.4 102.0 L97.9 102.0 L101.3 101.5 L105.0 91.1 L108.4 74.9 L111.9 62.5 L115.3 54.8 L118.8 50.9 L122.2 49.6 L125.9 50.0 L129.3 51.4 L132.8 53.1 L136.3 54.8 L139.7 56.6 L143.4 58.4 L146.8 60.1 L150.3 61.6 L153.7 63.2 L157.2 64.6 L160.6 66.0 L164.3 67.5 L167.7 68.7 L171.2 64.7 L174.7 53.4 L178.1 43.8 L181.8 37.7 L185.2 35.1 L188.7 34.7 L192.1 35.8 L195.6 37.7 L199.0 39.8 L202.7 42.2 L206.1 44.5 L209.6 46.6 L213.1 48.7 L216.5 50.7 L220.2 52.8 L223.6 54.6 L227.1 56.4 L230.5 58.1 L234.0 59.8 L237.4 61.4 L241.1 63.0 L244.5 64.5 L248.0 65.9 L251.5 67.2 L254.9 68.5 L258.6 69.9 L262.0 71.1 L265.5 72.2 L268.9 73.4 L272.4 74.4 L275.8 75.5 L279.5 76.5 L282.9 77.5 L286.4 78.4 L289.9 79.3 L293.3 80.2 L297.0 81.0 L300.4 81.8 L303.9 82.6 L307.3 83.3 L310.8 84.0 L314.2 84.7 L317.9 85.4 L321.3 86.0 L324.8 86.6 L328.3 84.0 L331.7 67.0 L335.4 47.3 L338.8 34.6 L342.3 27.4 L345.7 24.4 L349.2 24.2 L352.6 25.7 L356.3 28.1 L359.7 30.7 L363.2 33.4 L366.7 35.9 L370.1 38.4 L373.8 41.0 L377.2 43.3 L380.7 45.5 L384.1 47.6 L387.6 49.6 L391.0 51.6 L394.7 53.6 L398.1 55.4 L401.6 57.2 L405.1 58.9 L408.5 60.5 L412.2 62.2 L415.6 63.7 L419.1 65.1 L422.5 66.5 L426.0 67.8 L429.4 69.1 L433.1 70.4 L436.5 71.6 L440.0 72.8" stroke="var(--fig-accent)" stroke-width="2.1"/>
+                                    <text x="258" y="55" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.4px">e⁻ᵗ/τ decay</text>
+                                    <text x="386" y="34" text-anchor="middle" style="fill:var(--fig-accent);font-size:7.4px">τ = 120 µs</text>
+                                </g>
+
+                                <path d="M416 112 H440 M436 109.5 L440 112 L436 114.5" stroke-width="0.95" opacity="0.55"/>
+                                <text x="406" y="114.5" opacity="0.6" style="font-size:8px">t</text>
+                            </svg>
+                            <p class="nb-dyn-note" data-en="Leaky integration $-\int_0^t I(u)\,e^{-(t-u)/\tau}\,du$ lets each step decay back toward zero with time constant $\tau = 120\ \mu\text{s}$. Closely spaced pulses still ride on the previous tail, which a downstream shaping amplifier removes with pole-zero cancellation." data-zh="漏积分 $-\int_0^t I(u)\,e^{-(t-u)/\tau}\,du$ 让每个阶跃按时间常数 $\tau = 120\ \mu\text{s}$ 衰减回基线。间隔很近的脉冲仍会叠在前一个脉冲的尾巴上，这会在后级主放大器中通过极零相消去除。">Leaky integration $-\int_0^t I(u)\,e^{-(t-u)/\tau}\,du$ lets each step decay back toward zero with time constant $\tau = 120\ \mu\text{s}$. Closely spaced pulses still ride on the previous tail, which a downstream shaping amplifier removes with pole-zero cancellation.</p>
+                        </div>
+                        <p data-en="Each channel provides two outputs, <code>OutL</code> and <code>OutH</code>:" data-zh="每一路提供两路输出 <code>OutL</code> 和 <code>OutH</code>：">Each channel provides two outputs, <code>OutL</code> and <code>OutH</code>:</p>
+                        <ul>
+                            <li data-en="<strong>OutL</strong>: outputs this leaky-integrated signal directly." data-zh="<strong>OutL</strong>：直接输出这个漏积分信号。"><strong>OutL</strong>: outputs this leaky-integrated signal directly.</li>
+                            <li data-en="<strong>OutH</strong>: outputs a <span class=&quot;nb-spec&quot;>×10 amplified</span> version of <code>OutL</code>." data-zh="<strong>OutH</strong>：输出 <code>OutL</code> 再<span class=&quot;nb-spec&quot;>放大 ×10</span> 后的信号。"><strong>OutH</strong>: outputs a <span class="nb-spec">×10 amplified</span> version of <code>OutL</code>.</li>
+                        </ul>
                         <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Others" data-zh="其他">Others</h4>
                         <ul>
                             <li data-en="Sensitivity: OutL -0.83 mV/pC, OutH -8.3 mV/pC" data-zh="灵敏度：OutL -0.83 mV/pC，OutH -8.3 mV/pC">Sensitivity: OutL -0.83 mV/pC, OutH -8.3 mV/pC</li>

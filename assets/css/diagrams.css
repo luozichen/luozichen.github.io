@@ -53,6 +53,17 @@
     stroke: none;
   }
 
+  .nb-svg-math {
+    font-size: 7px;
+    line-height: 1.15;
+    color: var(--diag-accent);
+    white-space: nowrap;
+  }
+
+  .nb-svg-math .katex {
+    font-size: 1.15em;
+  }
+
   /* Framed schematic card inside detailed note sections (under title, before text) */
   .nb-diagram-box {
     margin: 0.85rem 0 1.05rem;
@@ -428,6 +439,13 @@
   .nb-fig:hover .nb-dyn-pane.is-on .nb-n405or-right     { animation: nb-n405or-right 4.6s linear infinite; }
   .nb-fig:hover .nb-dyn-pane.is-on .nb-n405or-ring2     { animation: nb-n405or-ring2 4.6s ease-out infinite; }
 
+  /* 8. N914 current pulse train, ideal integration, and leaky integration (hover-only) */
+  .nb-n914f-base { transition: opacity 0.2s ease; }
+  .nb-n914f-anim { opacity: 0; }
+  .nb-fig:hover .nb-n914f-base    { opacity: 0.18; }
+  .nb-fig:hover .nb-n914f-clip    { animation: nb-n914f-sweep 3.8s linear infinite; }
+  .nb-fig:hover .nb-n914f-scope-g { animation: nb-n914f-vis 3.8s linear infinite; }
+
   /* Pure-CSS hover animations for Research hub & detailed article schematic diagrams */
   .nb-scint-dot { opacity: 0; }
   .nb-scint-flash { opacity: 0; transform-box: fill-box; transform-origin: center; }
@@ -578,7 +596,8 @@
     .nb-fig:hover [class*="nb-sum-"],
     .nb-fig:hover [class*="nb-ps-"],
     .nb-fig:hover [class*="nb-tts-"],
-    .nb-fig:hover [class*="nb-n405"] { animation: none; }
+    .nb-fig:hover [class*="nb-n405"],
+    .nb-fig:hover [class*="nb-n914f-"] { animation: none; }
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-pmt-base,
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-el-base,
     .nb-fig:hover .nb-scm-base,
@@ -586,6 +605,7 @@
     .nb-fig:hover .nb-ps-base,
     .nb-fig:hover .nb-n405le-base,
     .nb-fig:hover .nb-n405dt-base,
+    .nb-fig:hover .nb-n914f-base,
     .nb-fig:hover .nb-dyn-pane.is-on .nb-n405lin-base,
     .nb-fig:hover .nb-dyn-pane.is-on .nb-sum-base,
     .nb-fig:hover .nb-dyn-pane.is-on .nb-tts-base { opacity: 1; }
@@ -991,3 +1011,6 @@
 @keyframes nb-n405or-left      { 0%, 15.5% { opacity: 0; } 18.5%, 90% { opacity: 0.95; } 96%, 100% { opacity: 0; } }
 @keyframes nb-n405or-right     { 0%, 51.5% { opacity: 0; } 54.5%, 90% { opacity: 0.95; } 96%, 100% { opacity: 0; } }
 @keyframes nb-n405or-ring2     { 0%, 52% { opacity: 0; transform: scale(0.5); } 55% { opacity: 0.95; transform: scale(2.1); } 64%, 100% { opacity: 0; transform: scale(2.8); } }
+
+@keyframes nb-n914f-sweep      { 0%, 4% { transform: translateX(-387px); } 80%, 100% { transform: translateX(0px); } }
+@keyframes nb-n914f-vis        { 0%, 3% { opacity: 0; } 5%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
