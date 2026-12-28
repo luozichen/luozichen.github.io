@@ -121,6 +121,19 @@ def parse_blocks(md: str) -> list[tuple[str, Any]]:
             i += 1
             continue
 
+        # Fenced code / textbox block: ```[label] ... ```
+        if stripped.startswith("```"):
+            lang = stripped[3:].strip()
+            buf = []
+            i += 1
+            while i < n and not lines[i].strip().startswith("```"):
+                buf.append(lines[i])
+                i += 1
+            if i < n:
+                i += 1
+            blocks.append(("code", (lang, "\n".join(buf))))
+            continue
+
         # Display math block: $$ ... $$
         if stripped.startswith("$$"):
             if stripped.endswith("$$") and len(stripped) > 4:
@@ -189,7 +202,7 @@ def parse_blocks(md: str) -> list[tuple[str, Any]]:
             nxt = lines[i].strip()
             if (
                 not nxt
-                or nxt.startswith(("$$", ">", "###", "####", "{{"))
+                or nxt.startswith(("$$", ">", "###", "####", "{{", "```"))
                 or re.match(r"^\d+\.\s+", nxt)
                 or re.match(r"^[-*]\s+", nxt)
             ):
@@ -210,6 +223,19 @@ def render_single_block(
         return val
     if kind == "math":
         return f'<div class="my-4">{val}</div>'
+
+    if kind == "code":
+        lang, code_text = val
+        lang_html = f'<span class="nb-codebox-lang">{html.escape(lang)}</span>' if lang else "<span></span>"
+        return "\n".join([
+            '<div class="nb-codebox">',
+            '    <div class="nb-codebox-bar">',
+            f"        {lang_html}",
+            '        <button type="button" class="nb-codebox-copy" data-copy-code aria-label="Copy text" data-en="Copy" data-zh="复制">Copy</button>',
+            "    </div>",
+            f"    <pre><code>{html.escape(code_text)}</code></pre>",
+            "</div>",
+        ])
 
     if kind == "p":
         en_html = format_inline(val)

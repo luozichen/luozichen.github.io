@@ -104,6 +104,76 @@
     color: rgb(var(--muted));
   }
 
+  /* Fenced code / terminal textbox with top-right copy button */
+  .nb-codebox {
+    margin: 1.2rem 0 1.35rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 5px;
+    background-color: rgb(var(--surface));
+    overflow: hidden;
+  }
+
+  .nb-codebox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    border-bottom: 1px solid rgb(var(--border));
+    background-color: rgb(var(--bg) / 0.55);
+  }
+
+  .nb-codebox-lang {
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+
+  .nb-codebox-copy {
+    padding: 0.16rem 0.5rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 3px;
+    background-color: rgb(var(--bg));
+    color: rgb(var(--muted));
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 11px;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .nb-codebox-copy:hover {
+    color: rgb(var(--accent));
+    border-color: rgb(var(--accent) / 0.45);
+  }
+
+  .nb-codebox-copy.is-copied {
+    color: var(--badge-emerald-fg);
+    border-color: var(--badge-emerald-line);
+    background-color: var(--badge-emerald-bg);
+  }
+
+  .nb-codebox pre {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: rgb(var(--fg) / 0.9);
+    tab-size: 4;
+  }
+
+  .nb-codebox pre code {
+    font-family: inherit;
+    font-size: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
   /* a section of a note, boxed so the eye can find the boundaries */
   .nb-sect {
     margin: 2.4rem 0;

@@ -153,6 +153,26 @@
     initTocSpy();
     window.addEventListener('nb:navigate', initTocSpy);
 
+    /* Copyable fenced code / textbox blocks */
+    document.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('button[data-copy-code]') : null;
+        if (!btn) return;
+        var box = btn.closest('.nb-codebox');
+        var code = box ? box.querySelector('pre code') : null;
+        if (!code || !navigator.clipboard || !navigator.clipboard.writeText) return;
+        navigator.clipboard.writeText(code.textContent || '').then(function () {
+            var isZh = document.documentElement.lang === 'zh';
+            btn.textContent = isZh ? '已复制' : 'Copied';
+            btn.classList.add('is-copied');
+            clearTimeout(btn._nbCopyTimer);
+            btn._nbCopyTimer = setTimeout(function () {
+                var zhNow = document.documentElement.lang === 'zh';
+                btn.textContent = zhNow ? (btn.getAttribute('data-zh') || '复制') : (btn.getAttribute('data-en') || 'Copy');
+                btn.classList.remove('is-copied');
+            }, 1500);
+        }).catch(function () { /* ignore */ });
+    });
+
     /* Copyable section heading anchors (#) */
     document.addEventListener('click', function (e) {
         var a = e.target && e.target.closest ? e.target.closest('a[data-anchor-copy]') : null;
