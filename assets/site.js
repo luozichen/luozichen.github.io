@@ -1129,7 +1129,9 @@
             acceptNode: function (node) {
                 var p = node.parentElement;
                 while (p && p !== root) {
-                    if (SKIP_TAGS[p.tagName]) return NodeFilter.FILTER_REJECT;
+                    var tag = (p.tagName || '').toUpperCase();
+                    if (tag === 'FOREIGNOBJECT') break;
+                    if (SKIP_TAGS[tag]) return NodeFilter.FILTER_REJECT;
                     p = p.parentElement;
                 }
                 return MATH_RE.test(node.nodeValue || '') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
@@ -1138,12 +1140,19 @@
         return Boolean(walker.nextNode());
     }
 
+    function renderTarget(el) {
+        if (!el || !el.isConnected) return;
+        window.renderMathInElement(el, OPTS);
+        var fos = el.querySelectorAll ? el.querySelectorAll('foreignObject') : [];
+        for (var i = 0; i < fos.length; i++) {
+            window.renderMathInElement(fos[i], OPTS);
+        }
+    }
+
     function flush() {
         if (typeof window.renderMathInElement !== 'function') return;
         var targets = pending.splice(0, pending.length);
-        targets.forEach(function (el) {
-            if (el && el.isConnected) window.renderMathInElement(el, OPTS);
-        });
+        targets.forEach(renderTarget);
     }
 
     function loadScript(src, integrity, onLoad, onError) {
@@ -1186,7 +1195,7 @@
         var target = root || document.body;
         if (!target || !hasMath(target)) return;
         if (state === 'ready' && typeof window.renderMathInElement === 'function') {
-            window.renderMathInElement(target, OPTS);
+            renderTarget(target);
             return;
         }
         if (pending.indexOf(target) === -1) pending.push(target);
