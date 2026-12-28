@@ -205,6 +205,16 @@
         window.changeLang(next);
     };
 
+    var ZH_FONT_CSS = 'https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-serif-sc/index.css';
+    function ensureZhFont() {
+        if (document.querySelector('link[data-nb-zh-font]')) return;
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = ZH_FONT_CSS;
+        link.setAttribute('data-nb-zh-font', '');
+        document.head.appendChild(link);
+    }
+
     function isSystemZh() {
         var sys = (navigator.languages && navigator.languages[0]) || navigator.language || '';
         return /^zh(?:-|$)/i.test(sys);
@@ -214,18 +224,23 @@
         var renderedLang = document.documentElement.getAttribute('data-page-lang') === 'zh' ? 'zh' : (document.documentElement.lang === 'zh' ? 'zh' : 'en');
         // Static Chinese mirrors (*.zh.html) always open in Chinese, already pre-rendered at build time.
         if (document.documentElement.getAttribute('data-page-lang') === 'zh') {
+            ensureZhFont();
             finishMatchingLang('zh');
             return;
         }
         var saved = null;
         try { saved = localStorage.getItem('preferred-lang'); } catch (e) { /* private mode */ }
         var preferred = (saved === 'zh' || saved === 'en') ? saved : (isSystemZh() ? 'zh' : 'en');
+        if (preferred === 'zh') ensureZhFont();
         if (preferred === renderedLang) {
             finishMatchingLang(preferred);
             return;
         }
         applyLang(preferred, false);
     }
+    window.addEventListener('nb:langchange', function () {
+        if (document.documentElement.lang === 'zh') ensureZhFont();
+    });
     syncSavedLang();
     if (document.prerendering) {
         document.addEventListener('prerenderingchange', syncSavedLang, { once: true });

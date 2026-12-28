@@ -69,7 +69,7 @@
    RGB channels (not hex) so Tailwind alpha modifiers work: bg-primary/5      */
 
 :root {
-  --font-serif: "Newsreader", "Noto Serif SC", Georgia, Cambria, "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  --font-serif: "Newsreader", "Noto Serif SC Variable", "Noto Serif SC", Georgia, Cambria, "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
   --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
   --bg: 250 249 245;        /* paper */
   --fg: 28 25 23;           /* ink */
