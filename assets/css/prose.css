@@ -247,9 +247,32 @@
   }
 
   .nb-toc-row {
+    position: relative;
     display: flex;
     align-items: flex-start;
     gap: 0.18rem;
+  }
+
+  /* vertical stem directly under the chevron so multi-line chapter titles stay connected */
+  .nb-toc-group:not(.is-leaf) > .nb-toc-row::after {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 19px;
+    bottom: 0;
+    width: 1px;
+    background-color: rgb(var(--fg) / 0.16);
+    opacity: 0;
+    transition: opacity 0.16s ease, background-color 0.15s ease;
+    pointer-events: none;
+  }
+
+  .nb-toc-group.is-open:not(.is-leaf) > .nb-toc-row::after {
+    opacity: 1;
+  }
+
+  .nb-toc-group:has(li.is-active-li):not(.is-leaf) > .nb-toc-row::after {
+    background-color: rgb(var(--accent));
   }
 
   .nb-toc-toggle,
@@ -336,13 +359,17 @@
     .nb-toc-group:not(.is-closing):hover > .nb-toc-row .nb-toc-toggle svg {
       transform: rotate(90deg);
     }
+
+    .nb-toc-group:not(.is-leaf):not(.is-closing):hover > .nb-toc-row::after {
+      opacity: 1;
+    }
   }
 
   .nb-toc-children {
     overflow: hidden;
     list-style: none;
     margin: 0;
-    padding: 0.06rem 0 0.22rem;
+    padding: 0 0 0.22rem;
   }
 
   .nb-toc-children li {
@@ -350,25 +377,31 @@
     padding-left: 1.4rem;
   }
 
-  /* vertical trunk centered beneath the 18px chevron (starts where elbow curves so no alpha doubling) */
-  .nb-toc-children li:not(:last-child)::before {
-    content: "";
-    position: absolute;
-    left: 9px;
-    top: 9px;
-    bottom: 0;
-    width: 1px;
-    background-color: rgb(var(--fg) / 0.16);
-  }
-
-  /* rounded branch elbow from top: 0 down to vertical center (seamless with trunk above) */
-  .nb-toc-children li::after {
+  /* continuous vertical trunk centered beneath the 18px chevron */
+  .nb-toc-children li::before {
     content: "";
     position: absolute;
     left: 9px;
     top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: rgb(var(--fg) / 0.16);
+    transition: background-color 0.15s ease;
+  }
+
+  .nb-toc-children li:last-child::before {
+    bottom: auto;
+    height: 9px;
+  }
+
+  /* curved branch arm (starts where trunk meets the elbow so zero alpha doubling) */
+  .nb-toc-children li::after {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 8px;
     width: 10px;
-    height: 13px;
+    height: 5px;
     border-left: 1px solid rgb(var(--fg) / 0.16);
     border-bottom: 1px solid rgb(var(--fg) / 0.16);
     border-bottom-left-radius: 4px;
@@ -380,10 +413,19 @@
     border-bottom-color: rgb(var(--accent) / 0.45);
   }
 
+  /* continuous purple path from chevron down through all preceding siblings into the active item */
+  .nb-toc-children li:has(~ li.is-active-li)::before {
+    background-color: rgb(var(--accent));
+    z-index: 1;
+  }
+
   .nb-toc-children li.is-active-li::after,
   .nb-toc-children li:has(a.is-active)::after {
+    top: 0;
+    height: 13px;
     border-left-color: rgb(var(--accent));
     border-bottom-color: rgb(var(--accent));
+    z-index: 2;
   }
 
   .nb-toc-tree a.is-sub {
