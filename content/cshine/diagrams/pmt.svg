@@ -7,7 +7,9 @@
                             <path class="nb-pmt-base" d="M8 32 H32" stroke="var(--diag-accent)" stroke-width="1.2"/>
                             <path class="nb-pmt-anim nb-pmt-s0" pathLength="1" d="M8 32 H32" stroke="var(--diag-accent)" stroke-width="1.4"/>
                             <path d="M28 29 L32 32 L28 35" stroke="var(--diag-accent)" stroke-width="1.2"/>
-                            <text x="8" y="23" style="fill:var(--diag-accent)">γ</text>
+                            <foreignObject x="6" y="13" width="16" height="14" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent">$\gamma$</div>
+                            </foreignObject>
                             <!-- 5 Dynodes + Anode -->
                             <path d="M71 45 Q80 51 89 43" stroke-width="1.6"/>
                             <path d="M103 20 Q112 14 121 22" stroke-width="1.6"/>
@@ -17,7 +19,9 @@
                             <line x1="238" y1="14" x2="238" y2="50" stroke-width="1.9"/>
                             <line x1="238" y1="32" x2="270" y2="32" stroke-width="1.2"/>
                             <line class="nb-pmt-anim nb-pmt-out" pathLength="1" x1="238" y1="32" x2="270" y2="32" stroke="var(--diag-accent)" stroke-width="1.8"/>
-                            <text x="256" y="25">e⁻</text>
+                            <foreignObject x="253" y="15" width="22" height="14" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math">$e^-$</div>
+                            </foreignObject>
                             <!-- Static Fibonacci cascade (dims smoothly while hover cascade plays) -->
                             <g class="nb-pmt-base" stroke="var(--diag-accent)">
                                 <line x1="40" y1="32" x2="80" y2="46" stroke-width="1.05" opacity="0.92"/>
@@ -134,10 +138,18 @@
                                 <path d="M181 77 V91 H190 M194 91 H203 V77 M190 87 V95 M194 87 V95"/>
                                 <path d="M212 77 V91 H221 M225 91 H234 V77 M221 87 V95 M225 87 V95"/>
                             </g>
-                            <text x="53" y="70" opacity="0.72">2R</text>
-                            <text x="93" y="70" opacity="0.72">R</text>
-                            <text x="125" y="70" opacity="0.72">R</text>
-                            <text x="243" y="94" opacity="0.72">C</text>
+                            <foreignObject x="51" y="61" width="20" height="14" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-sm" style="opacity:0.76">$2R$</div>
+                            </foreignObject>
+                            <foreignObject x="92" y="61" width="14" height="14" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-sm" style="opacity:0.76">$R$</div>
+                            </foreignObject>
+                            <foreignObject x="124" y="61" width="14" height="14" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-sm" style="opacity:0.76">$R$</div>
+                            </foreignObject>
+                            <foreignObject x="242" y="85" width="14" height="14" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-sm" style="opacity:0.76">$C$</div>
+                            </foreignObject>
                             <text x="8" y="80" opacity="0.78">-HV</text>
                             <text x="8" y="108" opacity="0.6" style="font-size:6.5px" data-en="* only 5 stages drawn here" data-zh="* 此处仅画出 5 级">* only 5 stages drawn here</text>
                         </svg>

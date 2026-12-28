@@ -22,15 +22,19 @@
                                 <path d="M8.0 42.0 L10.1 42.0 L12.2 42.0 L14.3 42.2 L16.4 47.3 L18.5 62.8 L20.6 74.6 L22.7 74.0 L24.8 69.5 L26.9 64.2 L29.0 59.4 L31.1 55.5 L33.2 52.5 L35.3 50.2 L37.4 48.4 L39.5 47.0 L41.6 45.9 L43.7 45.1 L45.8 44.5 L47.9 44.0 L50.1 43.6 L52.2 43.3 L54.3 43.0 L56.4 42.8 L58.5 42.6 L60.6 42.5 L62.7 42.4 L64.8 42.3 L66.9 42.3 L69.0 42.2 L71.1 42.2 L73.2 42.1 L75.3 42.1 L77.4 42.1 L79.5 42.1 L81.6 42.1 L83.7 42.1 L85.8 42.0 L87.9 42.0 L90.0 42.0 L90.0 42.0 L8.0 42.0 Z" fill="var(--diag-accent)" fill-opacity="0.58" stroke="none"/>
                                 <path d="M8.0 42.0 L12.2 42.0 L14.3 42.2 L16.4 47.3 L18.5 62.8 L20.6 74.6 L22.7 74.0 L24.8 69.5 L26.9 64.2 L29.0 59.4 L31.1 55.5 L33.2 52.5 L35.3 50.2 L37.4 48.4 L39.5 47.0 L41.6 45.9 L43.7 45.1 L45.8 44.5 L47.9 44.0 L50.1 43.6 L52.2 43.3 L54.3 43.0 L56.4 42.8 L58.5 42.6 L60.6 42.5 L62.7 42.4 L64.8 42.3 L66.9 42.3 L69.0 42.2 L71.1 42.2 L73.2 42.1 L83.7 42.1 L85.8 42.0 L90.0 42.0" stroke="var(--diag-accent)" stroke-width="1.9"/>
                             </g>
-                            <text x="12" y="32" opacity="0.8">I(t)</text>
-                            <foreignObject x="4" y="78" width="146" height="24" style="overflow:visible">
-                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math">$-\int_0^t I(u)\,e^{-(t-u)/\tau}\,du$</div>
+                            <foreignObject x="10" y="21" width="32" height="16" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math" style="opacity:0.85">$I(t)$</div>
+                            </foreignObject>
+                            <foreignObject x="2" y="75" width="152" height="27" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-lg">$-\int_0^t I(u)\,e^{-(t-u)/\tau}\,du$</div>
                             </foreignObject>
                             <!-- Charge integrator node -->
                             <path d="M96 42 H110" stroke-width="1.1" opacity="0.65"/>
                             <circle cx="122" cy="42" r="11" fill="currentColor" fill-opacity="0.04" stroke-width="1.2"/>
                             <circle class="nb-n914-int-glow" cx="122" cy="42" r="11" fill="var(--diag-accent)" fill-opacity="0.2" stroke="var(--diag-accent)" stroke-width="1.6" opacity="0"/>
-                            <text x="118.5" y="46" style="font-size:13px">∫</text>
+                            <foreignObject x="111" y="34" width="22" height="18" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-center" style="font-size:10px">$\int$</div>
+                            </foreignObject>
                             <path d="M133 42 H147 M143 39 L147 42 L143 45" stroke-width="1.1" opacity="0.65"/>
                             <!-- Animated OutL & x10 OutH leaky-integrated tail pulses -->
                             <g class="nb-el-anim nb-n914-out-g" clip-path="url(#nb-cp-n914-out)">

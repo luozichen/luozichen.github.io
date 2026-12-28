@@ -10,13 +10,17 @@
                             <path class="nb-scint-n" d="M22 52 H114" stroke-width="1.35" stroke-dasharray="4 3"/>
                             <path d="M109 49 L114 52 L109 55" stroke-width="1.2"/>
                             <circle class="nb-scint-dot" cx="22" cy="52" r="2.6" fill="currentColor" stroke="none"/>
-                            <text x="30" y="44">n</text>
+                            <foreignObject x="28" y="34" width="16" height="14" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math">$n$</div>
+                            </foreignObject>
                             <!-- Collision vertex + flash ring + recoil proton track -->
                             <circle class="nb-scint-flash" cx="118" cy="52" r="3" stroke="var(--diag-accent)" stroke-width="1.2" fill="none"/>
                             <circle cx="118" cy="52" r="2.4" fill="var(--diag-accent)" stroke="none"/>
                             <path d="M118 52 L148 62" stroke="var(--diag-accent)" stroke-width="2.2" opacity="0.2"/>
                             <path class="nb-scint-p" pathLength="1" d="M118 52 L148 62" stroke="var(--diag-accent)" stroke-width="2.2"/>
-                            <text x="126" y="72" style="fill:var(--diag-accent)">p</text>
+                            <foreignObject x="124" y="62" width="16" height="14" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent">$p$</div>
+                            </foreignObject>
                             <!-- Multiple bouncing optical photon tracks -->
                             <g stroke="var(--diag-accent)" stroke-width="1.05" opacity="0.18">
                                 <path d="M128 55 L150 26 L172 78 L192 51"/>
@@ -46,5 +50,7 @@
                                 <path class="nb-scint-exit" pathLength="1" d="M210 49 L226 49"/>
                                 <path class="nb-scint-exit" pathLength="1" d="M209 54 L224 59"/>
                             </g>
-                            <text x="234" y="52" style="fill:var(--diag-accent)">γ</text>
+                            <foreignObject x="232" y="42" width="16" height="14" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent">$\gamma$</div>
+                            </foreignObject>
                         </svg>
