@@ -1,0 +1,143 @@
+/* Ephemeral page annotation pen (sidebar dock + SVG stroke overlay) */
+
+@layer components {
+  :root {
+    --nb-ink-red: #c53030;
+    --nb-ink-accent: rgb(var(--accent));
+    --nb-ink-fg: rgb(var(--fg) / 0.88);
+  }
+
+  [data-theme="dark"] {
+    --nb-ink-red: #f87171;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --nb-ink-red: #f87171;
+    }
+  }
+
+  .nb-draw-dock {
+    margin-top: 1.5rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed rgb(var(--border));
+  }
+
+  .nb-draw-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.34rem 0.68rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 5px;
+    background-color: rgb(var(--surface) / 0.72);
+    color: rgb(var(--muted));
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .nb-draw-btn:hover {
+    color: rgb(var(--accent));
+    border-color: rgb(var(--accent) / 0.45);
+  }
+
+  .nb-draw-dock.is-open .nb-draw-btn {
+    color: rgb(var(--accent));
+    border-color: rgb(var(--accent) / 0.6);
+    background-color: rgb(var(--accent) / 0.09);
+    font-weight: 500;
+  }
+
+  .nb-draw-tools {
+    display: none;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.55rem;
+  }
+
+  .nb-draw-dock.is-open .nb-draw-tools,
+  .nb-draw-dock.has-ink .nb-draw-tools {
+    display: flex;
+  }
+
+  .nb-draw-colors {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding-right: 0.45rem;
+    border-right: 1px solid rgb(var(--border));
+  }
+
+  .nb-draw-swatch {
+    width: 13px;
+    height: 13px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    background-color: var(--sw);
+    cursor: pointer;
+    opacity: 0.62;
+    transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .nb-draw-swatch:hover {
+    opacity: 0.92;
+    transform: scale(1.12);
+  }
+
+  .nb-draw-swatch.is-on {
+    opacity: 1;
+    box-shadow: 0 0 0 2px rgb(var(--bg)), 0 0 0 3.2px var(--sw);
+  }
+
+  .nb-draw-act {
+    padding: 0.16rem 0.44rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: 4px;
+    background-color: rgb(var(--bg));
+    color: rgb(var(--muted));
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+  }
+
+  .nb-draw-act:hover:not(:disabled) {
+    color: rgb(var(--accent));
+    border-color: rgb(var(--accent) / 0.45);
+  }
+
+  .nb-draw-act:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+
+  /* Full-document SVG ink overlay */
+  .nb-draw-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 40;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .nb-draw-layer.is-active {
+    pointer-events: auto;
+    cursor: crosshair;
+  }
+
+  html.nb-drawing body {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html.nb-drawing aside {
+    z-index: 45;
+  }
+}

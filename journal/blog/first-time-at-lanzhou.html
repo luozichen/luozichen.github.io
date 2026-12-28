@@ -86,8 +86,8 @@
       }]
     }
     </script>
-    <link rel="stylesheet" href="../../assets/site.css?v=9e4941f6">
-    <script src="../../assets/site.js?v=6019c8fc" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=bda5c114">
+    <script src="../../assets/site.js?v=c491e664" defer></script>
     <script type="importmap">
     {
       "imports": {
@@ -346,6 +346,21 @@
                         </div>
                     </div>
                 </div>
+                    </div>
+                    <div class="nb-draw-dock">
+                        <button type="button" class="nb-draw-btn" data-draw-toggle aria-pressed="false" title="Toggle margin pen (Esc to exit)">
+                            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5l2 2-7.5 7.5-3 .8.8-3 7.7-7.3z"/></svg>
+                            <span data-draw-label>Draw</span>
+                        </button>
+                        <div class="nb-draw-tools">
+                            <div class="nb-draw-colors" role="group" aria-label="Pen ink color">
+                                <button type="button" class="nb-draw-swatch is-on" data-draw-color="var(--nb-ink-red)" style="--sw:var(--nb-ink-red)" aria-label="Red ink"></button>
+                                <button type="button" class="nb-draw-swatch" data-draw-color="var(--nb-ink-accent)" style="--sw:var(--nb-ink-accent)" aria-label="Purple ink"></button>
+                                <button type="button" class="nb-draw-swatch" data-draw-color="var(--nb-ink-fg)" style="--sw:var(--nb-ink-fg)" aria-label="Ink"></button>
+                            </div>
+                            <button type="button" class="nb-draw-act" data-draw-undo disabled data-en="Undo" data-zh="撤销">Undo</button>
+                            <button type="button" class="nb-draw-act" data-draw-clear disabled data-en="Clear" data-zh="清空">Clear</button>
+                        </div>
                     </div>
                 </aside>
 
