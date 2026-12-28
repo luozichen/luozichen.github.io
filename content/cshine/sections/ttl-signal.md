@@ -10,7 +10,9 @@ overview_diagram: signal-ttl
 ---
 
 <!-- en -->
-TTL (Transistor-Transistor Logic) is a standard ==voltage-mode==, ==positive-polarity== digital logic signal. In the quiescent (false / LOW) state, the output sits below `+0.4 V` (accepted as LOW up to `+0.8 V`); an active (true / HIGH) pulse drives the line up to roughly `+4 V` to `+5 V` (accepted as HIGH above `+2.0 V`).
+TTL (Transistor-Transistor Logic) pulses are ==voltage-mode==, ==positive-polarity== digital logic signals.
+
+The quiescent (false / LOW) state is around ==0 to +0.4 V== (accepted as LOW up to +0.8 V), and the active (true / HIGH) state is roughly ==+4 V to +5 V== (accepted as HIGH above +2.0 V).
 
 ### TTL vs. NIM
 
@@ -28,7 +30,9 @@ Both carry boolean logic, but they work very differently:
 Do not feed a TTL output directly into a $50\,\Omega$ fast-NIM input: a positive pulse will not trigger a negative NIM threshold, and driving `+5 V` into $50\,\Omega$ draws 100 mA.
 
 <!-- zh -->
-TTL（Transistor-Transistor Logic，晶体管-晶体管逻辑）是一种常见的==电压型==、==正极性==数字逻辑信号。静态（false / 低电平）时输出低于 `+0.4 V`（接收端通常将 `+0.8 V` 以下判为低电平）；有效脉冲（true / 高电平）时电压跳升至约 `+4 V` 到 `+5 V`（`+2.0 V` 以上判为高电平）。
+TTL（Transistor-Transistor Logic，晶体管-晶体管逻辑）脉冲是一种==电压型==、==正极性==数字逻辑信号。
+
+静态（false / 低电平）约为 ==0 至 +0.4 V==（接收端通常将 +0.8 V 以下判为低电平），有效（true / 高电平）约为 ==+4 V 至 +5 V==（+2.0 V 以上判为高电平）。
 
 ### TTL 与 NIM 的区别
 
