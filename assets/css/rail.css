@@ -167,14 +167,14 @@
     overflow-y: auto;
     scrollbar-width: none;
     contain: layout style;
-    background-color: rgb(var(--bg) / 0.97);
+    background-color: rgb(var(--bg));
     border-right: 1px solid rgb(var(--border));
     font-size: 0.74rem;
     letter-spacing: 0.09em;
     text-transform: uppercase;
     color: rgb(var(--muted));
     transform: translateX(-100%);
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .nb-bar::-webkit-scrollbar { display: none; }
@@ -543,11 +543,10 @@
       z-index: 40;
       width: 212px;
       padding: 12px 7px;
-      background-color: rgb(var(--bg) / 0.95);
       border-right: 0;
       transform: translateX(0);
       clip-path: inset(0 158px 0 0);
-      transition: clip-path 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+      transition: clip-path 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Composited moving right border so clip-path reveals/hides with zero layout reflow */
@@ -597,7 +596,6 @@
 
     html.nb-rail-open .nb-bar {
       clip-path: inset(0 0 0 0);
-      background-color: rgb(var(--bg) / 0.98);
       box-shadow: none;
     }
 
