@@ -1,0 +1,38 @@
+<svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <defs>
+                                <clipPath id="nb-cp-n568e-in"><rect class="nb-n568e-in-clip" x="7" y="0" width="87" height="102"/></clipPath>
+                                <clipPath id="nb-cp-n568e-out"><rect class="nb-n568e-out-clip" x="155" y="0" width="117" height="102"/></clipPath>
+                            </defs>
+                            <line x1="8" y1="80" x2="92" y2="80" stroke-width="0.85" stroke-dasharray="2 2" opacity="0.35"/>
+                            <line x1="156" y1="80" x2="270" y2="80" stroke-width="0.85" stroke-dasharray="2 2" opacity="0.35"/>
+                            <!-- Static resting base -->
+                            <g class="nb-el-base">
+                                <path d="M8.0 80.0 L10.1 80.0 L12.2 80.0 L14.3 80.0 L16.4 80.0 L18.5 80.0 L20.6 69.9 L22.7 52.6 L24.8 43.0 L26.9 37.8 L29.0 35.3 L31.1 34.4 L33.2 34.5 L35.3 35.0 L37.4 35.9 L39.5 37.0 L41.6 38.1 L43.7 39.2 L45.8 40.4 L47.9 41.6 L50.0 42.7 L52.1 43.8 L54.2 44.9 L56.3 46.0 L58.4 47.0 L60.5 48.0 L62.6 48.9 L64.7 49.9 L66.8 50.8 L68.9 51.7 L71.0 52.5 L73.1 53.3 L75.2 54.1 L77.3 54.9 L79.4 55.7 L81.5 56.4 L83.6 57.1 L85.7 57.8 L87.8 58.5 L89.9 59.1 L92.0 59.8" stroke="var(--diag-accent)" stroke-width="1.5"/>
+                                <path d="M156.0 80.0 L158.8 80.0 L161.7 80.0 L164.6 80.0 L167.4 80.0 L170.2 79.4 L173.1 77.5 L175.9 73.7 L178.8 68.0 L181.7 61.0 L184.5 53.2 L187.3 45.4 L190.2 38.3 L193.1 32.2 L195.9 27.4 L198.8 24.2 L201.6 22.4 L204.4 22.0 L207.3 22.8 L210.2 24.7 L213.0 27.3 L215.8 30.5 L218.7 34.1 L221.6 37.9 L224.4 41.8 L227.2 45.7 L230.1 49.4 L232.9 52.9 L235.8 56.2 L238.6 59.2 L241.5 62.0 L244.4 64.5 L247.2 66.7 L250.1 68.6 L252.9 70.3 L255.8 71.8 L258.6 73.1 L261.4 74.2 L264.3 75.1 L267.1 75.9 L270.0 76.6" stroke="var(--diag-accent)" stroke-width="1.75"/>
+                            </g>
+                            <!-- Animated preamp tail pulse IN -->
+                            <g class="nb-el-anim nb-n568e-in-g" clip-path="url(#nb-cp-n568e-in)">
+                                <path d="M8.0 80.0 L10.1 80.0 L12.2 80.0 L14.3 80.0 L16.4 80.0 L18.5 80.0 L20.6 69.9 L22.7 52.6 L24.8 43.0 L26.9 37.8 L29.0 35.3 L31.1 34.4 L33.2 34.5 L35.3 35.0 L37.4 35.9 L39.5 37.0 L41.6 38.1 L43.7 39.2 L45.8 40.4 L47.9 41.6 L50.0 42.7 L52.1 43.8 L54.2 44.9 L56.3 46.0 L58.4 47.0 L60.5 48.0 L62.6 48.9 L64.7 49.9 L66.8 50.8 L68.9 51.7 L71.0 52.5 L73.1 53.3 L75.2 54.1 L77.3 54.9 L79.4 55.7 L81.5 56.4 L83.6 57.1 L85.7 57.8 L87.8 58.5 L89.9 59.1 L92.0 59.8" stroke="var(--diag-accent)" stroke-width="1.7"/>
+                            </g>
+                            <text x="10" y="25" opacity="0.8">IN</text>
+                            <foreignObject x="16" y="83" width="66" height="16" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-sm is-center" style="opacity:0.74">$e^{-t/\tau}$ tail</div>
+                            </foreignObject>
+                            <!-- P/Z + CR-(RC)^n shaper block -->
+                            <path d="M95 52 H103" stroke-width="1.1" opacity="0.65"/>
+                            <rect x="103" y="28" width="44" height="48" rx="4" fill="currentColor" fill-opacity="0.04" stroke-width="1.2"/>
+                            <rect class="nb-n568e-box-glow" x="103" y="28" width="44" height="48" rx="4" fill="var(--diag-accent)" fill-opacity="0.16" stroke="var(--diag-accent)" stroke-width="1.6" opacity="0"/>
+                            <text x="125" y="47" text-anchor="middle" style="font-size:8.6px">P/Z</text>
+                            <foreignObject x="103" y="54" width="44" height="15" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-sm is-center" style="font-size:6.8px;opacity:0.78">$\text{CR}\text{--}\text{RC}^n$</div>
+                            </foreignObject>
+                            <path d="M147 52 H155 M151.5 49.5 L155 52 L151.5 54.5" stroke-width="1.1" opacity="0.65"/>
+                            <!-- Animated semi-Gaussian OUT -->
+                            <g class="nb-el-anim nb-n568e-out-g" clip-path="url(#nb-cp-n568e-out)">
+                                <path d="M156.0 80.0 L158.8 80.0 L161.7 80.0 L164.6 80.0 L167.4 80.0 L170.2 79.4 L173.1 77.5 L175.9 73.7 L178.8 68.0 L181.7 61.0 L184.5 53.2 L187.3 45.4 L190.2 38.3 L193.1 32.2 L195.9 27.4 L198.8 24.2 L201.6 22.4 L204.4 22.0 L207.3 22.8 L210.2 24.7 L213.0 27.3 L215.8 30.5 L218.7 34.1 L221.6 37.9 L224.4 41.8 L227.2 45.7 L230.1 49.4 L232.9 52.9 L235.8 56.2 L238.6 59.2 L241.5 62.0 L244.4 64.5 L247.2 66.7 L250.1 68.6 L252.9 70.3 L255.8 71.8 L258.6 73.1 L261.4 74.2 L264.3 75.1 L267.1 75.9 L270.0 76.6" stroke="var(--diag-accent)" stroke-width="1.95"/>
+                            </g>
+                            <text x="234" y="21" style="fill:var(--diag-accent)">OUT</text>
+                            <foreignObject x="160" y="83" width="108" height="16" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-sm is-center">semi-Gaussian ($\tau_s$)</div>
+                            </foreignObject>
+                        </svg>

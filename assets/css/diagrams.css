@@ -547,6 +547,12 @@
   :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n914-out-clip { animation: nb-n914-out 2.8s linear infinite; }
   :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n914-out-g { animation: nb-n914-out-vis 2.8s linear infinite; }
 
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n568e-in-clip { animation: nb-n568e-in 2.6s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n568e-in-g { animation: nb-el-fade-in 2.6s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n568e-box-glow { animation: nb-n568e-box 2.6s ease-out infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n568e-out-clip { animation: nb-n568e-out 2.6s linear infinite; }
+  :is(.nb-card, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n568e-out-g { animation: nb-n568e-out-vis 2.6s linear infinite; }
+
   :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n405-sweep-clip { animation: nb-n405-sweep 2.8s linear infinite; }
   :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n405-sweep-g { animation: nb-n405-vis 2.8s linear infinite; }
   :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-n405-vdrop-clip { animation: nb-n405-vdrop 2.8s ease-out infinite; }
@@ -607,6 +613,7 @@
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-n625-"],
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-cf-"],
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-n914-"],
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-n568e-"],
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-n405-"],
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-v785-"],
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-gg-"],
@@ -827,6 +834,25 @@
 @keyframes nb-n914-out-vis {
   0%, 35% { opacity: 0; }
   37%, 90%{ opacity: 1; }
+  97%,100%{ opacity: 0; }
+}
+
+@keyframes nb-n568e-in {
+  0%      { transform: translateX(-87px); }
+  36%,100%{ transform: translateX(0px); }
+}
+@keyframes nb-n568e-box {
+  0%, 30% { opacity: 0; }
+  40%, 56%{ opacity: 0.92; }
+  70%,100%{ opacity: 0; }
+}
+@keyframes nb-n568e-out {
+  0%, 38% { transform: translateX(-117px); }
+  84%,100%{ transform: translateX(0px); }
+}
+@keyframes nb-n568e-out-vis {
+  0%, 37% { opacity: 0; }
+  39%, 90%{ opacity: 1; }
   97%,100%{ opacity: 0; }
 }
 
