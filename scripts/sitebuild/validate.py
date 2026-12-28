@@ -164,15 +164,19 @@ def validate_site() -> list[str]:
 
     for notebook_dir, _ in NOTEBOOKS:
         diag_dir = notebook_dir / "diagrams"
-        if not diag_dir.is_dir():
-            continue
+        fig_dir = notebook_dir / "figures"
         nb_corpus = "\n".join(
             p.read_text(encoding="utf-8", errors="ignore")
             for p in notebook_dir.rglob("*")
-            if p.is_file() and p.parent != diag_dir
+            if p.is_file() and p.parent not in (diag_dir, fig_dir)
         )
-        for svg_path in sorted(diag_dir.glob("*.svg")):
-            if svg_path.stem not in nb_corpus:
-                errors.append(f"Orphaned diagram (unreferenced): {svg_path.relative_to(REPO)}")
+        if diag_dir.is_dir():
+            for svg_path in sorted(diag_dir.glob("*.svg")):
+                if svg_path.stem not in nb_corpus:
+                    errors.append(f"Orphaned diagram (unreferenced): {svg_path.relative_to(REPO)}")
+        if fig_dir.is_dir():
+            for fig_path in sorted(fig_dir.glob("*.html")):
+                if fig_path.stem not in nb_corpus:
+                    errors.append(f"Orphaned figure (unreferenced): {fig_path.relative_to(REPO)}")
 
     return errors
