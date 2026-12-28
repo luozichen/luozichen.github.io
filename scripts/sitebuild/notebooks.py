@@ -179,13 +179,11 @@ def build_notebook(notebook_dir: pathlib.Path, output_rel: str) -> None:
         sections_html.append("\n".join(part_buf))
 
         if sub_toc_items:
-            open_cls = " is-open" if idx == 0 else ""
-            expanded = "true" if idx == 0 else "false"
             toc_groups.append(
                 "\n".join([
-                    f'<div class="nb-toc-group{open_cls}" data-toc-group="{attr_escape(pid)}">',
+                    f'<div class="nb-toc-group" data-toc-group="{attr_escape(pid)}">',
                     '    <div class="nb-toc-row">',
-                    f'        <button type="button" class="nb-toc-toggle" aria-expanded="{expanded}" aria-label="Toggle chapter">'
+                    '        <button type="button" class="nb-toc-toggle" aria-expanded="false" aria-label="Toggle chapter">'
                     '<svg viewBox="0 0 10 10" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 2 L6.8 5 L3.2 8"/></svg>'
                     "</button>",
                     f"        {part_toc_link}",

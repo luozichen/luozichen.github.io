@@ -24,6 +24,7 @@
         function setGroupOpen(group, open) {
             if (!group || group.classList.contains('is-leaf')) return;
             group.classList.toggle('is-open', open);
+            if (open) group.classList.remove('is-closing');
             var btn = group.querySelector(':scope > .nb-toc-row > .nb-toc-toggle');
             if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
@@ -54,27 +55,27 @@
             }
             if (nextGroupId && nextGroupId !== currentGroupId) {
                 document.querySelectorAll('.nb-toc-group').forEach(function (grp) {
-                    var gid = grp.getAttribute('data-toc-group');
-                    var isCur = gid === nextGroupId;
-                    grp.classList.toggle('has-active', isCur);
-                    if (isCur) {
-                        setGroupOpen(grp, true);
-                    } else if (currentGroupId === null || gid === currentGroupId) {
-                        setGroupOpen(grp, false);
-                    }
+                    grp.classList.toggle('has-active', grp.getAttribute('data-toc-group') === nextGroupId);
                 });
                 currentGroupId = nextGroupId;
             }
         }
 
         var toggles = Array.prototype.slice.call(document.querySelectorAll('.nb-toc-toggle'));
+        var groups = Array.prototype.slice.call(document.querySelectorAll('.nb-toc-group'));
         function onToggleClick(e) {
             var btn = e.currentTarget;
             var grp = btn && btn.closest ? btn.closest('.nb-toc-group') : null;
             if (!grp) return;
-            setGroupOpen(grp, !grp.classList.contains('is-open'));
+            var willOpen = !grp.classList.contains('is-open');
+            setGroupOpen(grp, willOpen);
+            if (!willOpen) grp.classList.add('is-closing');
+        }
+        function onGroupLeave(e) {
+            e.currentTarget.classList.remove('is-closing');
         }
         toggles.forEach(function (btn) { btn.addEventListener('click', onToggleClick); });
+        groups.forEach(function (grp) { grp.addEventListener('pointerleave', onGroupLeave); });
 
         var queued = false;
         function update() {
@@ -116,6 +117,7 @@
             removeEventListener('scroll', schedule);
             removeEventListener('resize', schedule);
             toggles.forEach(function (btn) { btn.removeEventListener('click', onToggleClick); });
+            groups.forEach(function (grp) { grp.removeEventListener('pointerleave', onGroupLeave); });
         };
     }
 

@@ -327,6 +327,17 @@
     opacity: 1;
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    .nb-toc-group:not(.is-closing):hover > .nb-toc-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .nb-toc-group:not(.is-closing):hover > .nb-toc-row .nb-toc-toggle svg {
+      transform: rotate(90deg);
+    }
+  }
+
   .nb-toc-children {
     overflow: hidden;
     list-style: none;
