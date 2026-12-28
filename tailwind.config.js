@@ -22,8 +22,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Newsreader', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', '"PingFang SC"', '"Microsoft YaHei"', 'serif'],
-        serif: ['Newsreader', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', '"PingFang SC"', '"Microsoft YaHei"', 'serif'],
+        sans: ['Newsreader', '"Noto Serif SC"', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', '"Songti SC"', '"STSong"', '"Noto Serif CJK SC"', '"SimSun"', 'serif'],
+        serif: ['Newsreader', '"Noto Serif SC"', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', '"Songti SC"', '"STSong"', '"Noto Serif CJK SC"', '"SimSun"', 'serif'],
         mono: ['"IBM Plex Mono"', '"JetBrains Mono"', '"Courier New"', 'monospace'],
       },
       colors: {
