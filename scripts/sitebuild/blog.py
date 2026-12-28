@@ -13,7 +13,7 @@ from xml.sax.saxutils import escape as xml_escape
 
 from .assets import apply_partials
 from .config import CONTENT, REPO, SITE_ORIGIN
-from .html_utils import attr_escape, indent_block
+from .html_utils import attr_escape, indent_block, render_toc_tree
 from .markdown import parse_frontmatter, render_body
 
 BLOG_DIR = CONTENT / "blog"
@@ -210,16 +210,17 @@ def _render_blog_index_cards(posts: list[BlogPost]) -> str:
 
 def _render_blog_post_page(post: BlogPost, template: str) -> str:
     figures_dir = BLOG_DIR / "figures"
-    toc_links: list[str] = []
+    toc_groups: list[tuple[str, str, list[str]]] = []
     sections_html: list[str] = []
 
     if post.sections:
         for idx, sec in enumerate(post.sections):
-            toc_links.append(
+            part_link = (
                 f'<a href="#{attr_escape(sec.sec_id)}" class="is-part" '
                 f'data-en="{attr_escape(sec.toc_en)}" data-zh="{attr_escape(sec.toc_zh)}">'
                 f"{html.escape(sec.toc_en)}</a>"
             )
+            toc_groups.append((sec.sec_id, part_link, []))
             anchor = (
                 f'<a class="nb-anchor-link" href="#{attr_escape(sec.sec_id)}" data-anchor-copy '
                 f'aria-label="Copy link to section" title="Copy link to section">#</a>'
@@ -246,7 +247,7 @@ def _render_blog_post_page(post: BlogPost, template: str) -> str:
         if rendered:
             sections_html.append(rendered)
 
-    toc_html = "\n".join(toc_links)
+    toc_html = render_toc_tree(toc_groups) if toc_groups else ""
     tags_html = "".join(f'<span class="nb-badge">#{html.escape(tg)}</span>' for tg in post.tags)
 
     subtitle_html = ""
