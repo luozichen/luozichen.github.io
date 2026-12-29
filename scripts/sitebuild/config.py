@@ -16,7 +16,7 @@ SITE_ORIGIN = "https://luozichen.github.io"
 NAV_KEYS = ("home", "study", "research", "notes", "ml", "running", "journal", "feed", "blog")
 NAV_TREES: dict[str, tuple[str, ...]] = {
     "study": ("study", "research", "notes", "ml"),
-    "journal": ("journal", "feed", "blog"),
+    "journal": ("journal", "blog", "feed"),
 }
 ACTIVE_ATTR = ' aria-current="page"'
 
@@ -85,7 +85,7 @@ ZH_META: dict[str, tuple[str, str]] = {
     "running.html": ("罗子辰 | 跑步", "罗子辰的跑步成绩、比赛记录与训练日志。"),
     "journal/index.html": (
         "罗子辰 | 日志目录",
-        "罗子辰的日志目录：实验室、比赛与旅行的随手动态，以及更长的博客文章。",
+        "罗子辰的日志目录：更长的博客文章，以及实验室、比赛与旅行的随手动态。",
     ),
     "journal/feed.html": ("罗子辰 | 动态", "罗子辰的个人动态：实验室、比赛与旅行的随手记录。"),
     "journal/blog.html": ("罗子辰 | 博客", "罗子辰的长文与随笔。"),
