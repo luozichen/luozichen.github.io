@@ -52,6 +52,7 @@
     var frameTimes = [], quality = 'high';
     var visibleRects = [];              // CSS-px rects [x, y, w, h] not occluded by .nb-wrap
     var hasVisible = true;
+    var modalOpen = false;
     var renderer = null;
 
     /* Continue the drift across page loads: without this the lattice restarts at the
@@ -576,7 +577,7 @@
 
     function frame(now) {
         raf = 0;
-        if (!hasVisible || document.hidden) return;
+        if (!hasVisible || document.hidden || modalOpen) return;
 
         var active = isActivelyWarping(now);
         if (!active && lastDraw && (now - lastDraw) < IDLE_FRAME_MS) {
@@ -617,7 +618,7 @@
     }
 
     function kick() {
-        if (!raf && hasVisible && !document.hidden) {
+        if (!raf && hasVisible && !document.hidden && !modalOpen) {
             lastT = 0;
             lastDraw = 0;
             raf = requestAnimationFrame(frame);
@@ -625,7 +626,7 @@
     }
 
     function onMove(e) {
-        if (e.pointerType === 'touch') return;
+        if (e.pointerType === 'touch' || modalOpen) return;
         pointerIn = true;
         tx = e.clientX;
         ty = e.clientY;
@@ -636,7 +637,7 @@
     }
 
     function onDown(e) {
-        if (e.pointerType === 'touch' || e.button !== 0) return;
+        if (e.pointerType === 'touch' || e.button !== 0 || modalOpen) return;
         if (e.target && e.target.closest && e.target.closest('a, button, input, textarea, select, summary, label, [role="button"]')) return;
         pointerIn = true;
         pressing = true;
@@ -741,6 +742,42 @@
         .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     var scheme = matchMedia('(prefers-color-scheme: dark)');
     if (scheme.addEventListener) scheme.addEventListener('change', refreshTheme);
+
+    /* Pause the grid while a full-screen blurred modal backdrop is open so the
+       compositor can cache the backdrop blur instead of re-blurring 30-60 fps. */
+    var MODAL_SEL = '.nb-search-backdrop, .nb-fb-backdrop, .nb-pdf-overlay, .nb-priv-backdrop';
+    var MODAL_OPEN_SEL = '.nb-search-backdrop.is-open, .nb-fb-backdrop.is-open, .nb-pdf-overlay.is-open, .nb-priv-backdrop.is-open';
+    var watchedModals = new WeakSet();
+
+    function syncModalState() {
+        var open = !!document.querySelector(MODAL_OPEN_SEL);
+        if (open === modalOpen) return;
+        modalOpen = open;
+        if (modalOpen) {
+            pressing = false;
+            bgDrag = false;
+            if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        } else {
+            kick();
+        }
+    }
+
+    var modalAttrObs = new MutationObserver(syncModalState);
+    function watchModalNode(node) {
+        if (!node || node.nodeType !== 1 || !node.matches || !node.matches(MODAL_SEL)) return;
+        if (watchedModals.has(node)) return;
+        watchedModals.add(node);
+        modalAttrObs.observe(node, { attributes: true, attributeFilter: ['class'] });
+    }
+    document.querySelectorAll(MODAL_SEL).forEach(watchModalNode);
+    new MutationObserver(function (records) {
+        for (var i = 0; i < records.length; i++) {
+            var added = records[i].addedNodes;
+            for (var j = 0; j < added.length; j++) watchModalNode(added[j]);
+        }
+        syncModalState();
+    }).observe(document.body, { childList: true });
+    syncModalState();
 
     kick();
 })();
