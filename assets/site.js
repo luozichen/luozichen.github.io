@@ -2642,11 +2642,24 @@
             }
         }
 
-        function onToggle() { setActive(!active); }
+        function triggerGlow(el) {
+            if (!el) return;
+            el.classList.remove('nb-draw-glow');
+            void el.offsetWidth;
+            el.classList.add('nb-draw-glow');
+        }
+
+        function onToggle() {
+            setActive(!active);
+            triggerGlow(toggleBtn);
+        }
         function onModeClick(e) {
-            var next = e.currentTarget.getAttribute('data-draw-mode');
+            var btn = e.currentTarget;
+            var next = btn.getAttribute('data-draw-mode');
             setMode(next);
             if (!active) setActive(true);
+            triggerGlow(btn);
+            triggerGlow(toggleBtn);
         }
         function onColorClick(e) {
             var btn = e.currentTarget;
