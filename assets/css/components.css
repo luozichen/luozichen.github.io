@@ -435,7 +435,7 @@
   .nb-table tbody tr:hover { background-color: rgb(var(--stone-100) / 0.6); }
 
   .nb-table .num {
-    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-family: var(--font-serif);
     font-variant-numeric: tabular-nums;
   }
 
