@@ -2278,12 +2278,90 @@
     });
 })();
 
-/* Ephemeral margin/page annotation pen for notebooks & blog posts.
-   Zero DOM overhead until activated; strokes scroll with the page as crisp SVG paths
-   and vanish cleanly on refresh or navigation. */
+/* Persistent per-page notebook annotation pen & highlighter.
+   Zero DOM overhead until activated or saved strokes exist for the page;
+   strokes scroll with the page as crisp SVG paths and persist in localStorage per page. */
 (function () {
     var SVG_NS = 'http://www.w3.org/2000/svg';
+    var STORAGE_PREFIX = 'nb-draw:v1:';
+    var MAX_STROKES = 200;
+    var PEN_PALETTE = [
+        { color: 'var(--nb-ink-red)', label: 'Red ink' },
+        { color: 'var(--nb-ink-accent)', label: 'Purple ink' },
+        { color: 'var(--nb-ink-fg)', label: 'Ink' }
+    ];
+    var HL_PALETTE = [
+        { color: 'var(--nb-hl-yellow)', label: 'Yellow highlighter' },
+        { color: 'var(--nb-hl-green)', label: 'Green highlighter' },
+        { color: 'var(--nb-hl-pink)', label: 'Pink highlighter' }
+    ];
     var cleanup = null;
+
+    function pageStorageKey() {
+        var path = (location.pathname || '/').replace(/\.zh\.html$/, '.html');
+        return STORAGE_PREFIX + path;
+    }
+
+    function readSavedStrokes() {
+        try {
+            var raw = localStorage.getItem(pageStorageKey());
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function writeSavedStrokes(list) {
+        try {
+            var key = pageStorageKey();
+            if (!list.length) {
+                localStorage.removeItem(key);
+                return;
+            }
+            var trimmed = list.length > MAX_STROKES ? list.slice(list.length - MAX_STROKES) : list;
+            localStorage.setItem(key, JSON.stringify(trimmed));
+        } catch (e) {
+            /* ignore quota or private-mode storage errors */
+        }
+    }
+
+    function pointsToPath(list) {
+        if (!list.length) return '';
+        if (list.length === 1) {
+            var p = list[0];
+            return 'M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' L' + (p[0] + 0.1).toFixed(1) + ' ' + p[1].toFixed(1);
+        }
+        var d = 'M' + list[0][0].toFixed(1) + ' ' + list[0][1].toFixed(1);
+        for (var i = 1; i < list.length - 1; i++) {
+            var mx = (list[i][0] + list[i + 1][0]) * 0.5;
+            var my = (list[i][1] + list[i + 1][1]) * 0.5;
+            d += ' Q' + list[i][0].toFixed(1) + ' ' + list[i][1].toFixed(1) + ' ' + mx.toFixed(1) + ' ' + my.toFixed(1);
+        }
+        var last = list[list.length - 1];
+        d += ' L' + last[0].toFixed(1) + ' ' + last[1].toFixed(1);
+        return d;
+    }
+
+    function createPathEl(rec) {
+        var el = document.createElementNS(SVG_NS, 'path');
+        var isHl = rec.m === 'hl';
+        el.setAttribute('fill', 'none');
+        el.setAttribute('stroke', rec.c);
+        el.setAttribute('stroke-width', String(rec.w || (isHl ? 15 : 2.2)));
+        el.setAttribute('stroke-linecap', isHl ? 'butt' : 'round');
+        el.setAttribute('stroke-linejoin', 'round');
+        if (isHl) el.setAttribute('class', 'nb-draw-hl');
+        el.setAttribute('d', pointsToPath(rec.p));
+        return el;
+    }
+
+    function isEditableTarget(target) {
+        if (!target) return false;
+        var tag = target.tagName;
+        return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
+    }
 
     function initDraw() {
         if (cleanup) { cleanup(); cleanup = null; }
@@ -2294,14 +2372,22 @@
         var undoBtn = dock.querySelector('[data-draw-undo]');
         var clearBtn = dock.querySelector('[data-draw-clear]');
         var colorBtns = Array.prototype.slice.call(dock.querySelectorAll('[data-draw-color]'));
+        var modeBtns = Array.prototype.slice.call(dock.querySelectorAll('[data-draw-mode]'));
         if (!toggleBtn) return;
 
         var active = false;
         var drawing = false;
-        var ink = 'var(--nb-ink-red)';
+        var activePointerId = null;
+        var stylusSeen = false;
+        var mode = 'pen';
+        var inkByMode = {
+            pen: PEN_PALETTE[0].color,
+            hl: HL_PALETTE[0].color
+        };
         var layer = null;
-        var strokes = [];
-        var pts = [];
+        var strokes = [];      // [{ el, rec }]
+        var redoStack = [];    // [rec]
+        var currentRec = null;
         var currentPath = null;
         var ro = null;
 
@@ -2330,6 +2416,28 @@
             return layer;
         }
 
+        function syncPalette() {
+            var pal = mode === 'hl' ? HL_PALETTE : PEN_PALETTE;
+            var cur = inkByMode[mode];
+            colorBtns.forEach(function (b, idx) {
+                var item = pal[idx];
+                if (!item) return;
+                b.setAttribute('data-draw-color', item.color);
+                b.style.setProperty('--sw', item.color);
+                b.setAttribute('aria-label', item.label);
+                b.classList.toggle('is-on', item.color === cur);
+            });
+            modeBtns.forEach(function (b) {
+                var on = b.getAttribute('data-draw-mode') === mode;
+                b.classList.toggle('is-on', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+        }
+
+        function persist() {
+            writeSavedStrokes(strokes.map(function (s) { return s.rec; }));
+        }
+
         function updateControls() {
             var hasStrokes = strokes.length > 0;
             if (undoBtn) undoBtn.disabled = !hasStrokes;
@@ -2340,108 +2448,184 @@
             var lbl = toggleBtn.querySelector('[data-draw-label]');
             if (lbl) {
                 var isZh = document.documentElement.lang === 'zh';
-                lbl.textContent = active
-                    ? (isZh ? '绘图中' : 'Drawing')
-                    : (isZh ? '画笔' : 'Draw');
+                if (active) {
+                    lbl.textContent = mode === 'hl'
+                        ? (isZh ? '荧光笔' : 'Highlight')
+                        : (isZh ? '绘图中' : 'Drawing');
+                } else {
+                    lbl.textContent = isZh ? '画笔' : 'Draw';
+                }
             }
+        }
+
+        function setMode(nextMode) {
+            if (nextMode !== 'pen' && nextMode !== 'hl') return;
+            mode = nextMode;
+            syncPalette();
+            updateControls();
         }
 
         function setActive(next) {
             active = Boolean(next);
             if (active) ensureLayer();
             document.documentElement.classList.toggle('nb-drawing', active);
-            if (layer) layer.classList.toggle('is-active', active);
+            if (layer) {
+                layer.classList.toggle('is-active', active);
+                layer.classList.toggle('is-pen-only', active && stylusSeen);
+            }
             updateControls();
-        }
-
-        function pointsToPath(list) {
-            if (!list.length) return '';
-            if (list.length === 1) {
-                var p = list[0];
-                return 'M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' L' + (p[0] + 0.1).toFixed(1) + ' ' + p[1].toFixed(1);
-            }
-            var d = 'M' + list[0][0].toFixed(1) + ' ' + list[0][1].toFixed(1);
-            for (var i = 1; i < list.length - 1; i++) {
-                var mx = (list[i][0] + list[i + 1][0]) * 0.5;
-                var my = (list[i][1] + list[i + 1][1]) * 0.5;
-                d += ' Q' + list[i][0].toFixed(1) + ' ' + list[i][1].toFixed(1) + ' ' + mx.toFixed(1) + ' ' + my.toFixed(1);
-            }
-            var last = list[list.length - 1];
-            d += ' L' + last[0].toFixed(1) + ' ' + last[1].toFixed(1);
-            return d;
         }
 
         function undo() {
             if (!strokes.length) return;
-            var el = strokes.pop();
-            if (el && el.parentNode) el.parentNode.removeChild(el);
+            var item = strokes.pop();
+            if (item && item.el && item.el.parentNode) item.el.parentNode.removeChild(item.el);
+            if (item && item.rec) redoStack.push(item.rec);
+            persist();
+            updateControls();
+        }
+
+        function redo() {
+            if (!redoStack.length) return;
+            ensureLayer();
+            var rec = redoStack.pop();
+            var el = createPathEl(rec);
+            layer.appendChild(el);
+            strokes.push({ el: el, rec: rec });
+            persist();
             updateControls();
         }
 
         function clearAll() {
             while (strokes.length) {
-                var el = strokes.pop();
-                if (el && el.parentNode) el.parentNode.removeChild(el);
+                var item = strokes.pop();
+                if (item && item.el && item.el.parentNode) item.el.parentNode.removeChild(item.el);
             }
+            redoStack = [];
+            persist();
+            updateControls();
+        }
+
+        function restoreSaved() {
+            var saved = readSavedStrokes();
+            if (!saved.length) return;
+            ensureLayer();
+            saved.forEach(function (rec) {
+                if (!rec || !Array.isArray(rec.p) || !rec.p.length || typeof rec.c !== 'string') return;
+                var el = createPathEl(rec);
+                layer.appendChild(el);
+                strokes.push({ el: el, rec: rec });
+            });
             updateControls();
         }
 
         function onPointerDown(e) {
-            if (!active || e.button !== 0) return;
+            if (!active) return;
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
             if (e.target && e.target.closest && e.target.closest('.nb-draw-dock')) return;
+
+            /* Stylus ergonomics: once a stylus is detected, ignore palm/finger touches so fingers scroll naturally. */
+            if (e.pointerType === 'pen') {
+                if (!stylusSeen) {
+                    stylusSeen = true;
+                    if (layer) layer.classList.add('is-pen-only');
+                }
+            } else if (e.pointerType === 'touch' && stylusSeen) {
+                return;
+            }
+
             ensureLayer();
             syncLayerSize();
             drawing = true;
-            pts = [[e.pageX, e.pageY]];
-            currentPath = document.createElementNS(SVG_NS, 'path');
-            currentPath.setAttribute('fill', 'none');
-            currentPath.setAttribute('stroke', ink);
-            currentPath.setAttribute('stroke-width', '2.2');
-            currentPath.setAttribute('stroke-linecap', 'round');
-            currentPath.setAttribute('stroke-linejoin', 'round');
-            currentPath.setAttribute('d', pointsToPath(pts));
+            activePointerId = e.pointerId;
+            redoStack = [];
+
+            var isHl = mode === 'hl';
+            var width = isHl ? 15 : 2.2;
+            if (!isHl && e.pointerType === 'pen' && typeof e.pressure === 'number' && e.pressure > 0 && e.pressure !== 0.5) {
+                width = Number((1.4 + e.pressure * 2.0).toFixed(2));
+            }
+            currentRec = {
+                m: mode,
+                c: inkByMode[mode],
+                w: width,
+                p: [[Math.round(e.pageX * 10) / 10, Math.round(e.pageY * 10) / 10]]
+            };
+            currentPath = createPathEl(currentRec);
             layer.appendChild(currentPath);
-            strokes.push(currentPath);
+            strokes.push({ el: currentPath, rec: currentRec });
             updateControls();
         }
 
         function onPointerMove(e) {
-            if (!drawing || !currentPath) return;
+            if (!drawing || !currentPath || !currentRec) return;
+            if (activePointerId !== null && e.pointerId !== activePointerId) return;
+            var pts = currentRec.p;
             var prev = pts[pts.length - 1];
-            var dx = e.pageX - prev[0];
-            var dy = e.pageY - prev[1];
+            var x = Math.round(e.pageX * 10) / 10;
+            var y = Math.round(e.pageY * 10) / 10;
+            var dx = x - prev[0];
+            var dy = y - prev[1];
             if (dx * dx + dy * dy < 4) return;
-            pts.push([e.pageX, e.pageY]);
+            pts.push([x, y]);
             currentPath.setAttribute('d', pointsToPath(pts));
         }
 
-        function onPointerUp() {
+        function onPointerUp(e) {
             if (!drawing) return;
+            if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
             drawing = false;
+            activePointerId = null;
             currentPath = null;
-            pts = [];
+            currentRec = null;
+            persist();
         }
 
         function onKeyDown(e) {
+            if (isEditableTarget(e.target)) return;
+            var key = (e.key || '').toLowerCase();
             if (!active) return;
-            if (e.key === 'Escape') {
+
+            if (key === 'escape') {
                 setActive(false);
-            } else if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
+            } else if ((e.ctrlKey || e.metaKey) && key === 'z') {
                 e.preventDefault();
-                undo();
+                if (e.shiftKey) redo();
+                else undo();
+            } else if ((e.ctrlKey || e.metaKey) && key === 'y') {
+                e.preventDefault();
+                redo();
+            } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+                if (key === 'p') {
+                    e.preventDefault();
+                    setMode('pen');
+                } else if (key === 'h') {
+                    e.preventDefault();
+                    setMode('hl');
+                } else if (key === '1' || key === '2' || key === '3') {
+                    var idx = parseInt(key, 10) - 1;
+                    if (colorBtns[idx]) colorBtns[idx].click();
+                }
             }
         }
 
         function onToggle() { setActive(!active); }
+        function onModeClick(e) {
+            var next = e.currentTarget.getAttribute('data-draw-mode');
+            setMode(next);
+            if (!active) setActive(true);
+        }
         function onColorClick(e) {
             var btn = e.currentTarget;
-            ink = btn.getAttribute('data-draw-color') || ink;
-            colorBtns.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+            var c = btn.getAttribute('data-draw-color');
+            if (c) inkByMode[mode] = c;
+            syncPalette();
         }
 
         toggleBtn.addEventListener('click', onToggle);
         if (undoBtn) undoBtn.addEventListener('click', undo);
         if (clearBtn) clearBtn.addEventListener('click', clearAll);
+        modeBtns.forEach(function (b) { b.addEventListener('click', onModeClick); });
         colorBtns.forEach(function (b) { b.addEventListener('click', onColorClick); });
         window.addEventListener('pointerdown', onPointerDown);
         window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -2450,6 +2634,9 @@
         window.addEventListener('keydown', onKeyDown);
         window.addEventListener('resize', syncLayerSize, { passive: true });
         window.addEventListener('nb:langchange', updateControls);
+
+        syncPalette();
+        restoreSaved();
         updateControls();
 
         cleanup = function () {
@@ -2457,6 +2644,7 @@
             toggleBtn.removeEventListener('click', onToggle);
             if (undoBtn) undoBtn.removeEventListener('click', undo);
             if (clearBtn) clearBtn.removeEventListener('click', clearAll);
+            modeBtns.forEach(function (b) { b.removeEventListener('click', onModeClick); });
             colorBtns.forEach(function (b) { b.removeEventListener('click', onColorClick); });
             window.removeEventListener('pointerdown', onPointerDown);
             window.removeEventListener('pointermove', onPointerMove);
@@ -2469,6 +2657,7 @@
             if (layer && layer.parentNode) layer.parentNode.removeChild(layer);
             layer = null;
             strokes = [];
+            redoStack = [];
         };
     }
 

@@ -1,19 +1,28 @@
-/* Ephemeral page annotation pen (sidebar dock + SVG stroke overlay) */
+/* Per-page notebook annotation pen & highlighter (sidebar dock + SVG stroke overlay) */
 
 @layer components {
   :root {
     --nb-ink-red: #c53030;
     --nb-ink-accent: rgb(var(--accent));
     --nb-ink-fg: rgb(var(--fg) / 0.88);
+    --nb-hl-yellow: #facc15;
+    --nb-hl-green: #4ade80;
+    --nb-hl-pink: #f472b6;
   }
 
   [data-theme="dark"] {
     --nb-ink-red: #f87171;
+    --nb-hl-yellow: #eab308;
+    --nb-hl-green: #22c55e;
+    --nb-hl-pink: #ec4899;
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --nb-ink-red: #f87171;
+      --nb-hl-yellow: #eab308;
+      --nb-hl-green: #22c55e;
+      --nb-hl-pink: #ec4899;
     }
   }
 
@@ -21,6 +30,13 @@
     margin-top: 1.5rem;
     padding-top: 0.85rem;
     border-top: 1px dashed rgb(var(--border));
+  }
+
+  .nb-draw-head {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
   }
 
   .nb-draw-btn {
@@ -51,9 +67,49 @@
     font-weight: 500;
   }
 
+  .nb-draw-modes {
+    display: none;
+    align-items: center;
+    padding: 2px;
+    border: 1px solid rgb(var(--border));
+    border-radius: 5px;
+    background-color: rgb(var(--surface) / 0.6);
+    gap: 2px;
+  }
+
+  .nb-draw-dock.is-open .nb-draw-modes {
+    display: inline-flex;
+  }
+
+  .nb-draw-mode {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 3.5px;
+    background: transparent;
+    color: rgb(var(--muted));
+    cursor: pointer;
+    transition: color 0.14s ease, background-color 0.14s ease;
+  }
+
+  .nb-draw-mode:hover {
+    color: rgb(var(--fg));
+  }
+
+  .nb-draw-mode.is-on {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--accent));
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  }
+
   .nb-draw-tools {
     display: none;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.45rem;
     margin-top: 0.55rem;
   }
@@ -66,7 +122,7 @@
   .nb-draw-colors {
     display: inline-flex;
     align-items: center;
-    gap: 0.32rem;
+    gap: 0.34rem;
     padding-right: 0.45rem;
     border-right: 1px solid rgb(var(--border));
   }
@@ -130,6 +186,28 @@
   .nb-draw-layer.is-active {
     pointer-events: auto;
     cursor: crosshair;
+    touch-action: none;
+  }
+
+  .nb-draw-layer.is-active.is-pen-only {
+    touch-action: pan-y;
+  }
+
+  .nb-draw-hl {
+    mix-blend-mode: multiply;
+    opacity: 0.36;
+  }
+
+  [data-theme="dark"] .nb-draw-hl {
+    mix-blend-mode: screen;
+    opacity: 0.28;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .nb-draw-hl {
+      mix-blend-mode: screen;
+      opacity: 0.28;
+    }
   }
 
   html.nb-drawing body {
