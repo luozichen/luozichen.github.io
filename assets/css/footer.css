@@ -27,9 +27,7 @@
     padding: 0.28rem;
     border-radius: 13px;
     border: 1px solid rgb(var(--border));
-    background-color: rgb(var(--bg) / 0.88);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background-color: rgb(var(--bg));
     box-shadow: 0 8px 22px -14px rgb(var(--fg) / 0.34);
   }
 

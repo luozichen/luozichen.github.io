@@ -66,9 +66,7 @@
     padding: 0;
     border-radius: 9999px;
     border: 1px solid rgb(var(--border));
-    background-color: rgb(var(--bg) / 0.88);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background-color: rgb(var(--bg));
     box-shadow: 0 6px 18px -12px rgb(var(--fg) / 0.34);
     color: rgb(var(--muted));
     display: inline-flex;
