@@ -98,7 +98,6 @@
         var active = false;
         var drawing = false;
         var activePointerId = null;
-        var stylusSeen = false;
         var mode = 'pen';
         var inkByMode = {
             pen: PEN_PALETTE[0].color,
@@ -191,7 +190,6 @@
             document.documentElement.classList.toggle('nb-drawing', active);
             if (layer) {
                 layer.classList.toggle('is-active', active);
-                layer.classList.toggle('is-pen-only', active && stylusSeen);
             }
             updateControls();
         }
@@ -244,21 +242,13 @@
             if (e.pointerType === 'mouse' && e.button !== 0) return;
             if (e.target && e.target.closest && e.target.closest('.nb-draw-dock')) return;
 
-            /* Stylus ergonomics: once a stylus is detected, ignore palm/finger touches so fingers scroll naturally. */
-            if (e.pointerType === 'pen') {
-                if (!stylusSeen) {
-                    stylusSeen = true;
-                    if (layer) layer.classList.add('is-pen-only');
-                }
-            } else if (e.pointerType === 'touch' && stylusSeen) {
-                return;
-            }
-
+            e.preventDefault();
             ensureLayer();
             syncLayerSize();
             drawing = true;
             activePointerId = e.pointerId;
             redoStack = [];
+            try { layer.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
 
             var isHl = mode === 'hl';
             var width = isHl ? 15 : 2.2;
@@ -280,6 +270,7 @@
         function onPointerMove(e) {
             if (!drawing || !currentPath || !currentRec) return;
             if (activePointerId !== null && e.pointerId !== activePointerId) return;
+            if (e.cancelable) e.preventDefault();
             var pts = currentRec.p;
             var prev = pts[pts.length - 1];
             var x = Math.round(e.pageX * 10) / 10;
@@ -294,11 +285,20 @@
         function onPointerUp(e) {
             if (!drawing) return;
             if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
+            if (layer && activePointerId !== null) {
+                try { layer.releasePointerCapture(activePointerId); } catch (err) { /* ignore */ }
+            }
             drawing = false;
             activePointerId = null;
             currentPath = null;
             currentRec = null;
             persist();
+        }
+
+        function onTouchBlock(e) {
+            if (!active) return;
+            if (e.target && e.target.closest && e.target.closest('.nb-draw-dock')) return;
+            if (e.cancelable) e.preventDefault();
         }
 
         function onKeyDown(e) {
@@ -347,10 +347,12 @@
         if (clearBtn) clearBtn.addEventListener('click', clearAll);
         modeBtns.forEach(function (b) { b.addEventListener('click', onModeClick); });
         colorBtns.forEach(function (b) { b.addEventListener('click', onColorClick); });
-        window.addEventListener('pointerdown', onPointerDown);
-        window.addEventListener('pointermove', onPointerMove, { passive: true });
+        window.addEventListener('pointerdown', onPointerDown, { passive: false });
+        window.addEventListener('pointermove', onPointerMove, { passive: false });
         window.addEventListener('pointerup', onPointerUp);
         window.addEventListener('pointercancel', onPointerUp);
+        window.addEventListener('touchstart', onTouchBlock, { passive: false });
+        window.addEventListener('touchmove', onTouchBlock, { passive: false });
         window.addEventListener('keydown', onKeyDown);
         window.addEventListener('resize', syncLayerSize, { passive: true });
         window.addEventListener('nb:langchange', updateControls);
@@ -370,6 +372,8 @@
             window.removeEventListener('pointermove', onPointerMove);
             window.removeEventListener('pointerup', onPointerUp);
             window.removeEventListener('pointercancel', onPointerUp);
+            window.removeEventListener('touchstart', onTouchBlock);
+            window.removeEventListener('touchmove', onTouchBlock);
             window.removeEventListener('keydown', onKeyDown);
             window.removeEventListener('resize', syncLayerSize);
             window.removeEventListener('nb:langchange', updateControls);

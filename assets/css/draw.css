@@ -189,10 +189,6 @@
     touch-action: none;
   }
 
-  .nb-draw-layer.is-active.is-pen-only {
-    touch-action: pan-y;
-  }
-
   .nb-draw-hl {
     mix-blend-mode: multiply;
     opacity: 0.36;
@@ -210,9 +206,12 @@
     }
   }
 
+  html.nb-drawing,
   html.nb-drawing body {
     user-select: none;
     -webkit-user-select: none;
+    touch-action: none;
+    overscroll-behavior: none;
   }
 
   html.nb-drawing aside {
