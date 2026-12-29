@@ -57,11 +57,17 @@ def build_notes() -> None:
     writeup_blocks: list[str] = []
     for item in data.get("writeups", []):
         fn = js_str_escape(item["file"])
+        title_en_html = html.escape(item["title_en"])
+        title_zh_html = html.escape(item["title_zh"])
+        if item.get("note_en"):
+            title_en_html += f" <span class='nb-danger'>{html.escape(item['note_en'])}</span>"
+        if item.get("note_zh"):
+            title_zh_html += f" <span class='nb-danger'>{html.escape(item['note_zh'])}</span>"
         card = "\n".join([
             f'<a href="#" onclick="viewPaper(\'{fn}\', this); return false;" class="nb-card flex flex-col justify-between gap-2">',
             "    <div>",
             '        <div class="flex items-baseline justify-between gap-3">',
-            f'            <h3 class="text-[1.16rem] font-bold" data-en="{attr_escape(item["title_en"])}" data-zh="{attr_escape(item["title_zh"])}">{html.escape(item["title_en"])}</h3>',
+            f'            <h3 class="text-[1.16rem] font-bold" data-en="{attr_escape(title_en_html)}" data-zh="{attr_escape(title_zh_html)}">{title_en_html}</h3>',
             f'            <span class="nb-meta" data-en="{attr_escape(item["date_en"])}" data-zh="{attr_escape(item["date_zh"])}">{html.escape(item["date_en"])}</span>',
             "        </div>",
             f'        <p class="mt-1.5 text-[1.04rem] leading-[1.6] text-muted" data-en="{attr_escape(item["desc_en"])}" data-zh="{attr_escape(item["desc_zh"])}">{html.escape(item["desc_en"])}</p>',

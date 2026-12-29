@@ -1487,7 +1487,7 @@
     }
 })();
 
-/* Lazy-load the panel module on triple-click to keep site.js lean. */
+/* Lazy-load the panel module on quad-click to keep site.js lean. */
 (function () {
     var PANEL_VER = '5e5bec5b';
     var loading = false;
@@ -1519,7 +1519,7 @@
         if (!btn) return;
         clicks += 1;
         clearTimeout(resetTimer);
-        if (clicks >= 3) {
+        if (clicks >= 4) {
             clicks = 0;
             if (typeof window.openPrivatePanel === 'function') window.openPrivatePanel();
             return;

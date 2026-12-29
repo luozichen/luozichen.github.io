@@ -35,8 +35,10 @@
     },
     {
       "file": "A_Brief_Overview_of_Black_Hole_Thermodynamics (2).dat",
-      "title_en": "Black Hole Thermodynamics (contains errors)",
-      "title_zh": "黑洞热力学简述（含错误）",
+      "title_en": "Black Hole Thermodynamics",
+      "note_en": "(contains errors)",
+      "title_zh": "黑洞热力学简述",
+      "note_zh": "（含错误）",
       "date_en": "Autumn 2024",
       "date_zh": "2024年秋季",
       "desc_en": "A brief survey of the four laws of black hole mechanics, Bekenstein–Hawking entropy, and Hawking radiation.",

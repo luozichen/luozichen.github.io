@@ -78,6 +78,8 @@
   }
 
   /* small mono label above a heading */
+  .nb-danger { color: rgb(var(--danger)); }
+
   .nb-eyebrow {
     font-size: 13.5px;
     letter-spacing: 0.12em;
