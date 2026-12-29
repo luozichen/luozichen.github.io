@@ -253,11 +253,25 @@
         }
 
         activeIdx = 0;
+        if (renderResults._pulseTimer) {
+            clearTimeout(renderResults._pulseTimer);
+            renderResults._pulseTimer = 0;
+        }
         if (!results.length) {
             var empty = document.createElement('li');
             empty.className = 'nb-search-empty';
             empty.textContent = zh ? '没有找到匹配内容' : 'No matching results';
             listEl.replaceChildren(empty);
+            if (trimmed.length >= 2 && window.nb && typeof window.nb.pulse === 'function') {
+                renderResults._sent = renderResults._sent || Object.create(null);
+                var qKey = trimmed.toLowerCase();
+                if (!renderResults._sent[qKey]) {
+                    renderResults._pulseTimer = setTimeout(function () {
+                        renderResults._sent[qKey] = true;
+                        window.nb.pulse('search_empty', trimmed);
+                    }, 900);
+                }
+            }
             if (countEl) countEl.textContent = zh ? '0 条结果' : '0 results';
             return;
         }

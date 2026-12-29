@@ -599,6 +599,9 @@
     async function viewPaper(filename, triggerEl) {
         if (!isSafeArticleFilename(filename)) return;
         if (triggerEl && triggerEl.dataset.loading === '1') return;
+        if (window.nb && typeof window.nb.pulse === 'function') {
+            window.nb.pulse('pdf_open', filename.replace(/\.dat$/i, '.pdf'));
+        }
 
         var errEl = document.getElementById('paper-error');
         if (errEl) {

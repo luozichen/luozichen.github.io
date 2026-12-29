@@ -99,6 +99,25 @@
             .catch(function () { /* analytics offline */ });
     }
 
+    function sendPulse(kind, target) {
+        if (!kind || !target) return;
+        var cleanTarget = String(target).trim().slice(0, 160);
+        if (!cleanTarget) return;
+        try {
+            fetch(API_BASE + '/api/pulse', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                keepalive: true,
+                body: JSON.stringify({
+                    kind: String(kind),
+                    target: cleanTarget,
+                    page: window.location.pathname.replace(/^\/+/, '') || 'index.html'
+                })
+            }).catch(function () { /* pulse offline */ });
+        } catch (e) { /* ignore */ }
+    }
+    window.nb.pulse = sendPulse;
+
     if (document.prerendering) {
         document.addEventListener('prerenderingchange', sendHello, { once: true });
     } else {
