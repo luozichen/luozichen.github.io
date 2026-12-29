@@ -27,6 +27,8 @@
   }
 
   .nb-draw-dock {
+    display: flex;
+    flex-direction: column-reverse;
     margin-top: auto;
     padding-top: 0.9rem;
     padding-bottom: 0.25rem;
@@ -143,7 +145,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 0.48rem;
-    margin-top: 0.55rem;
+    margin-bottom: 0.55rem;
   }
 
   .nb-draw-dock.is-open .nb-draw-tools,
