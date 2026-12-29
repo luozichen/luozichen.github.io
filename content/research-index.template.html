@@ -27,17 +27,18 @@
             <span class="nb-crumb-cur">research</span>
         </nav>
 
-        <header class="max-w-[54rem]">
+        <header>
             <div class="nb-eyebrow">
                 <a href="https://haojie-thu.github.io/enpg-website/" target="_blank" rel="noopener" class="nb-link"
                    data-en="THU ENPG · Experimental Nuclear Physics Group, Tsinghua University ↗"
                    data-zh="THU ENPG · 清华大学实验核物理组 ↗">THU ENPG · Experimental Nuclear Physics Group, Tsinghua University ↗</a>
             </div>
-            <h1 class="nb-hub-title mt-3" style="text-wrap: balance"><span data-en="Compact Spectrometer for Heavy IoN Experiment" data-zh="重离子实验紧凑型谱仪">Compact Spectrometer for Heavy IoN Experiment</span> <span class="nb-hub-year">(CSHINE 2027)</span></h1>
-            <p class="mt-4 text-[1.12rem] text-muted leading-relaxed"
-               data-en="CSHINE is the heavy-ion spectrometer built by the Experimental Nuclear Physics Group (ENPG) at Tsinghua University, running at RIBLL in Lanzhou. The idea is simple: smash heavy ions into a target, then surround the collision with detectors that catch the light particles flying out, so we can study how nucleons pair up at short range inside the nucleus."
-               data-zh="CSHINE 是清华大学实验核物理组（ENPG）研制的重离子谱仪，运行于兰州 RIBLL 装置。思路很简单：用重离子轰击靶，再用一圈探测器把碰撞中飞出的轻粒子接住，借此研究原子核内部核子之间的短程关联。">
-                CSHINE is the heavy-ion spectrometer built by the Experimental Nuclear Physics Group (ENPG) at Tsinghua University, running at RIBLL in Lanzhou. The idea is simple: smash heavy ions into a target, then surround the collision with detectors that catch the light particles flying out, so we can study how nucleons pair up at short range inside the nucleus.
+            <h1 class="nb-hub-title mt-3" data-en="Compact Spectrometer for Heavy IoN Experiment" data-zh="重离子实验紧凑型谱仪">Compact Spectrometer for Heavy IoN Experiment</h1>
+            <p class="mt-1.5 text-[1.2rem] font-medium text-muted leading-snug">CSHINE (2027)</p>
+            <p class="mt-4 max-w-[54rem] text-[1.12rem] text-muted leading-relaxed"
+               data-en="CSHINE is the heavy-ion spectrometer built by the Experimental Nuclear Physics Group (ENPG) at Tsinghua University, running at the Radioactive Ion Beam Line in Lanzhou (RIBLL). Heavy ions collide at intermediate (Fermi-regime) energies and the resulting fragments are tracked across its detector subsystems. Measurements from these subsystems are combined to reconstruct each collision event and probe physics such as the nuclear equation of state and short-range correlations."
+               data-zh="CSHINE 是清华大学实验核物理组（ENPG）研制的重离子谱仪，运行于兰州放射性束流线（RIBLL）。重离子在中能（费米能区）发生碰撞，产生的反应碎片由各探测器子系统协同追踪；通过综合不同子系统的测量数据重建碰撞事例，进而研究核物质状态方程与核子短程关联等物理问题。">
+                CSHINE is the heavy-ion spectrometer built by the Experimental Nuclear Physics Group (ENPG) at Tsinghua University, running at the Radioactive Ion Beam Line in Lanzhou (RIBLL). Heavy ions collide at intermediate (Fermi-regime) energies and the resulting fragments are tracked across its detector subsystems. Measurements from these subsystems are combined to reconstruct each collision event and probe physics such as the nuclear equation of state and short-range correlations.
             </p>
             <div class="mt-5 flex flex-wrap items-center gap-3">
                 <a href="cshine.html" class="nb-btn-primary"
@@ -78,7 +79,7 @@
                     <span class="nb-3d-leg-item" id="cshineLegRccItem"><span class="nb-3d-dot" style="background:#1d4ed8;"></span><span data-en="Forward RCC (3-Ring)" data-zh="前角 RCC (三环)">Forward RCC (3-Ring)</span></span>
                     <span class="nb-3d-leg-item"><span class="nb-3d-dot" style="background:#06b6d4;"></span><span data-en="CsI Multi (2×32) + BaF₂ T0 (4)" data-zh="小 CsI 多重度 (2×32) + BaF₂ T0 (4)">CsI Multi (2×32) + BaF₂ T0 (4)</span></span>
                     <span class="nb-3d-leg-item"><span class="nb-3d-dot" style="background:#fb923c;"></span><span id="cshineLegGamma" data-en="4×4 CsI(Tl) γ (16) + 3 Veto" data-zh="4×4 CsI(Tl) γ (16) + 3 反符合">4×4 CsI(Tl) γ (16) + 3 Veto</span></span>
-                    <span class="nb-3d-readout" id="cshineEventReadout"><strong>Event:</strong> Ready · click to fire</span>
+                    <span class="nb-3d-readout" id="cshineEventReadout" hidden></span>
                 </div>
             </figure>
         </section>
@@ -93,9 +94,9 @@
                 In the CSHINE experiment, neutron energy and time of flight are reconstructed from data recorded by the neutron detector array. As Si Dawei et al. (2024) note, “Plastic scintillators have been extensively used in fast neutron measurement due to its high neutron detection efficiency and short light decay time.”
             </p>
             <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
-               data-en="Here are the concepts behind building a scintillator detector from the ground up, including fundamentals, cabling, NIM/VME electronics, and more."
-               data-zh="下面整理了从零搭建塑料闪烁体探测器涉及的核心概念，包括基础原理、线缆连接、NIM/VME 电子学等内容。">
-                Here are the concepts behind building a scintillator detector from the ground up, including fundamentals, cabling, NIM/VME electronics, and more.
+               data-en="The notebook explains in detail the concepts behind building a scintillator detector from the ground up, including fundamentals, cabling, NIM/VME electronics, and more."
+               data-zh="笔记详细梳理了从零搭建塑料闪烁体探测器涉及的核心概念，包括基础原理、线缆连接、NIM/VME 电子学等内容。">
+                The notebook explains in detail the concepts behind building a scintillator detector from the ground up, including fundamentals, cabling, NIM/VME electronics, and more.
             </p>
         </section>
 

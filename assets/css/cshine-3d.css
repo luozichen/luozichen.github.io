@@ -3,9 +3,9 @@
 @layer components {
   /* Research hub hero: big CSHINE title + timeline badges */
   .nb-hub-title {
-    font-size: 2.45rem;
+    font-size: clamp(1.75rem, 2.75vw, 2.35rem);
     font-weight: 500;
-    line-height: 1.1;
+    line-height: 1.15;
     letter-spacing: -0.02em;
   }
 

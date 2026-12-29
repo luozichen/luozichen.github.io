@@ -196,7 +196,7 @@ export function createCollisionFX(root, detectors, callbacks) {
     function notifyStatus() {
         const zh = isZhLang();
         if (lastStatus.kind === 'ready') {
-            onStatusChange(zh ? '事件：' : 'Event:', zh ? '就绪 · 点击场景发射' : 'Ready · click to fire');
+            onStatusChange('', '');
         } else if (lastStatus.kind === 'beam') {
             onStatusChange(zh ? '演化阶段：' : 'Stage:', zh ? '重离子束团入射 → 靶心' : 'Heavy-Ion Beam Incoming → Target');
         } else if (lastStatus.events > 1) {

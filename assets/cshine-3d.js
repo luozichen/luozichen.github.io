@@ -118,6 +118,11 @@ function initCshinePlus3D() {
         const key = label + '\0' + detail;
         if (key === lastReadoutKey) return;
         lastReadoutKey = key;
+        if (!label && !detail) {
+            readoutEl.hidden = true;
+            return;
+        }
+        readoutEl.hidden = false;
         if (!readoutStrong || !readoutStrong.isConnected) {
             readoutStrong = document.createElement('strong');
             readoutDetail = document.createTextNode('');
