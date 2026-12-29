@@ -13,7 +13,7 @@ FEED_JS_SRC_DIR = ASSETS_DIR / "feed"
 CSS_SRC_DIR = ASSETS_DIR / "css"
 
 SITE_ORIGIN = "https://luozichen.github.io"
-NAV_KEYS = ("home", "study", "research", "notes", "ml", "running", "journal", "feed", "blog")
+NAV_KEYS = ("home", "study", "research", "notes", "ml", "journal", "blog", "feed", "running")
 NAV_TREES: dict[str, tuple[str, ...]] = {
     "study": ("study", "research", "notes", "ml"),
     "journal": ("journal", "blog", "feed"),
