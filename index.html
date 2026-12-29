@@ -28,21 +28,60 @@
     <meta name="twitter:description" content="The personal website of Zichen Luo, a postgraduate student in experimental nuclear physics at Tsinghua University.">
     <meta name="twitter:image" content="https://luozichen.github.io/images/og-card.png?v=2">
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Zichen Luo (罗子辰)",
-      "url": "https://luozichen.github.io/"
-    }
-    </script>
-
     <!-- @head-common -->
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="alternate" type="application/rss+xml" title="Zichen Luo | Feed" href="feed.xml">
     <link rel="alternate" type="application/rss+xml" title="Zichen Luo | Blog" href="blog.xml">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://luozichen.github.io/#website",
+          "name": "Zichen Luo (罗子辰)",
+          "url": "https://luozichen.github.io/",
+          "inLanguage": ["en", "zh"],
+          "author": { "@id": "https://luozichen.github.io/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://luozichen.github.io/#person",
+          "name": "Zichen Luo",
+          "alternateName": ["罗子辰", "Luo Zichen"],
+          "url": "https://luozichen.github.io/",
+          "image": "https://luozichen.github.io/images/og-card.png?v=2",
+          "description": "Postgraduate student in experimental nuclear physics at Tsinghua University (Experimental Nuclear Physics Group, CSHINE).",
+          "jobTitle": "Postgraduate Student in Experimental Nuclear Physics",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "Tsinghua University",
+            "department": "Department of Physics",
+            "url": "https://www.tsinghua.edu.cn/"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Tsinghua University",
+            "url": "https://www.tsinghua.edu.cn/"
+          },
+          "knowsAbout": [
+            "Experimental Nuclear Physics",
+            "CSHINE",
+            "Plastic Scintillator Detectors",
+            "Nuclear Instrumentation",
+            "Machine Learning"
+          ],
+          "sameAs": [
+            "https://github.com/luozichen",
+            "https://x.com/luozhangzichen",
+            "https://www.xiaohongshu.com/user/profile/68308c8e000000000a03c72a"
+          ]
+        }
+      ]
+    }
+    </script>
     <meta name="theme-color" content="#faf9f5">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
