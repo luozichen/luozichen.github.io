@@ -197,14 +197,20 @@
     }
 
     void main() {
-        vec2 p = unwarp(vPos);
-
-        /* Screen-space Jacobian magnitude converts unwarped grid distances to
-           framebuffer pixels so every line holds an exact 1 CSS px width across bends. */
-        vec2 pxStep = vec2(
-            max(length(vec2(dFdx(p.x), dFdy(p.x))), 1e-4),
-            max(length(vec2(dFdx(p.y), dFdy(p.y))), 1e-4)
-        );
+        vec2 p;
+        vec2 pxStep;
+        if (abs(uStrength) < 0.001) {
+            p = vPos;
+            pxStep = vec2(1.0 / uDpr);
+        } else {
+            p = unwarp(vPos);
+            /* Screen-space Jacobian magnitude converts unwarped grid distances to
+               framebuffer pixels so every line holds an exact 1 CSS px width across bends. */
+            pxStep = vec2(
+                max(length(vec2(dFdx(p.x), dFdy(p.x))), 1e-4),
+                max(length(vec2(dFdx(p.y), dFdy(p.y))), 1e-4)
+            );
+        }
         float halfW = 0.5 * uDpr;
 
         vec2 g = (p - uOffset + 0.5) / 24.0;
@@ -239,6 +245,7 @@
         try {
             gl = cv.getContext('webgl2', {
                 alpha: false, antialias: false, depth: false, stencil: false,
+                failIfMajorPerformanceCaveat: true,
                 powerPreference: 'low-power', preserveDrawingBuffer: false
             });
         } catch (e) { return null; }
@@ -253,6 +260,7 @@
 
         function uploadThemeUniforms() {
             if (contextLost || gl.isContextLost()) return;
+            gl.clearColor(colours.bg[0], colours.bg[1], colours.bg[2], 1);
             gl.uniform3fv(U.uBg, colours.bg);
             gl.uniform3fv(U.uStrongInk, colours.strong.rgb);
             gl.uniform1f(U.uStrongAlpha, colours.strong.alpha);
@@ -341,7 +349,6 @@
                 if (contextLost || gl.isContextLost() || !hasVisible) return;
 
                 gl.disable(gl.SCISSOR_TEST);
-                gl.clearColor(colours.bg[0], colours.bg[1], colours.bg[2], 1);
                 gl.clear(gl.COLOR_BUFFER_BIT);
 
                 gl.uniform2f(U.uOffset, ((ox % 48) + 48) % 48, ((oy % 48) + 48) % 48);
@@ -447,6 +454,8 @@
             }
         }
 
+        var bgDirty = true;
+
         return {
             canvas: cv,
             kind: 'canvas2d',
@@ -454,6 +463,7 @@
                 colours.bg = 'rgb(' + cssVar('--bg') + ')';
                 colours.strong = cssVar('--grid-strong');
                 colours.faint = cssVar('--grid-line');
+                bgDirty = true;
             },
             resize: function () {
                 var nextW = Math.round(W * dpr);
@@ -463,6 +473,7 @@
                     cv.height = nextH;
                     flat = null;
                 }
+                bgDirty = true;
             },
             draw: function () {
                 if (!hasVisible) return;
@@ -471,13 +482,17 @@
 
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 ctx.fillStyle = colours.bg;
-                ctx.fillRect(0, 0, W, H);
+                if (bgDirty) {
+                    ctx.fillRect(0, 0, W, H);
+                    bgDirty = false;
+                }
                 ctx.lineWidth = 1;
 
                 ctx.save();
                 ctx.beginPath();
                 for (var rIdx = 0; rIdx < visibleRects.length; rIdx++) {
                     var rc = visibleRects[rIdx];
+                    ctx.fillRect(rc[0], rc[1], rc[2], rc[3]);
                     ctx.rect(rc[0], rc[1], rc[2], rc[3]);
                 }
                 ctx.clip();
