@@ -367,26 +367,44 @@
         var scrollMargin = target.id === 'top'
             ? 0
             : (parseFloat(getComputedStyle(target).scrollMarginTop) || Math.round(Math.min(160, Math.max(76, window.innerHeight * 0.15))));
-        var rawY = scrollEl.getBoundingClientRect().top + startY - scrollMargin;
-        var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        var targetY = Math.max(0, Math.min(maxY, Math.round(rawY)));
-        var delta = targetY - startY;
-        if (Math.abs(delta) < 1) {
+
+        function getTargetY() {
+            var rawY = scrollEl.getBoundingClientRect().top + window.scrollY - scrollMargin;
+            var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            return Math.max(0, Math.min(maxY, Math.round(rawY)));
+        }
+
+        var initialTargetY = getTargetY();
+        var initialDelta = initialTargetY - startY;
+        if (Math.abs(initialDelta) < 1) {
             glowTarget(target);
             return;
         }
 
-        var duration = Math.max(360, Math.min(780, 260 + Math.sqrt(Math.abs(delta)) * 11));
+        var duration = Math.max(360, Math.min(780, 260 + Math.sqrt(Math.abs(initialDelta)) * 11));
         var startT = performance.now();
+        var settleTries = 0;
 
-        function step(now) {
-            var p = Math.min(1, (now - startT) / duration);
-            window.scrollTo(0, startY + delta * easeInOutCubic(p));
-            if (p < 1) {
-                animRaf = requestAnimationFrame(step);
+        function settle() {
+            var finalY = getTargetY();
+            if (Math.abs(finalY - window.scrollY) > 2 && settleTries < 5) {
+                settleTries += 1;
+                window.scrollTo(0, finalY);
+                animRaf = requestAnimationFrame(settle);
             } else {
                 animRaf = 0;
                 glowTarget(target);
+            }
+        }
+
+        function step(now) {
+            var p = Math.min(1, (now - startT) / duration);
+            var curTargetY = getTargetY();
+            window.scrollTo(0, startY + (curTargetY - startY) * easeInOutCubic(p));
+            if (p < 1) {
+                animRaf = requestAnimationFrame(step);
+            } else {
+                animRaf = requestAnimationFrame(settle);
             }
         }
         animRaf = requestAnimationFrame(step);
