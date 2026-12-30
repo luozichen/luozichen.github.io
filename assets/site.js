@@ -450,6 +450,137 @@
     });
 })();
 
+/* Live Landau-sampled 10-bin histogram recorder for the V785 overview diagram. */
+(function () {
+    var REST_COUNTS = [2, 9, 21, 25, 17, 11, 7, 4, 2, 2];
+    var LANDAU_CDF = [0.02, 0.11, 0.32, 0.57, 0.74, 0.85, 0.92, 0.96, 0.98, 1.0];
+    var MAX_EVENTS = 100;
+    var STEP_MS = 140;
+    var MAX_H = 60;
+    var BASE_Y = 84;
+    var PULSE_Y0 = 66;
+    var PULSE_XS = [20, 27, 29.5, 32, 34.5, 37, 39.5, 42, 44.5, 47, 49.5, 52, 54.5, 57, 59.5, 62, 64.5, 67, 69.5, 72, 74.5, 77, 79.5, 82, 84.5, 87, 89.5, 92, 94.5, 97, 99.5, 102, 104.5, 107, 109.5, 112];
+    var PULSE_U = PULSE_XS.map(function (x) {
+        if (x <= 27) return 0;
+        var r = (x - 27) / 17.5;
+        return r * r * r * Math.exp(3 * (1 - r));
+    });
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    var states = new WeakMap();
+
+    function buildPulsePath(amp) {
+        var parts = new Array(PULSE_XS.length);
+        for (var i = 0; i < PULSE_XS.length; i++) {
+            var y = PULSE_Y0 - amp * PULSE_U[i];
+            parts[i] = (i === 0 ? 'M' : 'L') + PULSE_XS[i].toFixed(1) + ' ' + y.toFixed(1);
+        }
+        return parts.join(' ');
+    }
+
+    function sampleLandauBin() {
+        var u = Math.random();
+        for (var i = 0; i < LANDAU_CDF.length; i++) {
+            if (u <= LANDAU_CDF[i]) return i;
+        }
+        return 9;
+    }
+
+    function renderSvg(svg, counts, total, activeBin, amp) {
+        var bins = svg.querySelectorAll('.nb-v785-bin');
+        var maxC = 8;
+        for (var i = 0; i < counts.length; i++) {
+            if (counts[i] > maxC) maxC = counts[i];
+        }
+        for (var b = 0; b < bins.length; b++) {
+            var c = counts[b] || 0;
+            var h = c > 0 ? Math.max(2.2, (c / maxC) * MAX_H) : 0;
+            var rect = bins[b];
+            rect.setAttribute('y', (BASE_Y - h).toFixed(1));
+            rect.setAttribute('height', h.toFixed(1));
+            rect.setAttribute('fill-opacity', b === activeBin ? '0.68' : '0.28');
+            rect.setAttribute('stroke-width', b === activeBin ? '1.25' : '0.9');
+        }
+        var pulse = svg.querySelector('.nb-v785-live-pulse');
+        var bar = svg.querySelector('.nb-v785-live-bar');
+        var dot = svg.querySelector('.nb-v785-live-dot');
+        var lbl = svg.querySelector('.nb-v785-count');
+        if (pulse && amp != null) pulse.setAttribute('d', buildPulsePath(amp));
+        if (bar && amp != null) bar.setAttribute('y2', (PULSE_Y0 - amp).toFixed(1));
+        if (dot && amp != null) dot.setAttribute('cy', (PULSE_Y0 - amp).toFixed(1));
+        if (lbl) lbl.textContent = total == null ? 'Landau' : ('N=' + total);
+    }
+
+    function getHost(el) {
+        return el && el.closest ? el.closest('.nb-card, .nb-diagram-box') : null;
+    }
+
+    function start(host) {
+        if (reducedMotion && reducedMotion.matches) return;
+        var svg = host.querySelector('svg.nb-v785-svg');
+        if (!svg) return;
+        var st = states.get(host);
+        if (st && st.running) return;
+        st = { running: true, counts: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], total: 0, timer: null };
+        states.set(host, st);
+        renderSvg(svg, st.counts, 0, -1, 0);
+
+        function tick() {
+            if (!st.running || !document.contains(svg)) {
+                stop(host, false);
+                return;
+            }
+            if (st.total >= MAX_EVENTS) {
+                st.timer = null;
+                return;
+            }
+            var bin = sampleLandauBin();
+            st.counts[bin] += 1;
+            st.total += 1;
+            var frac = (bin + 0.15 + Math.random() * 0.7) / 10;
+            var amp = 7 + frac * 41;
+            renderSvg(svg, st.counts, st.total, bin, amp);
+            if (st.total < MAX_EVENTS) {
+                st.timer = window.setTimeout(tick, STEP_MS);
+            } else {
+                st.timer = null;
+            }
+        }
+        st.timer = window.setTimeout(tick, 70);
+    }
+
+    function stop(host, restore) {
+        var st = states.get(host);
+        if (st) {
+            st.running = false;
+            if (st.timer) window.clearTimeout(st.timer);
+            st.timer = null;
+        }
+        if (restore) {
+            var svg = host.querySelector('svg.nb-v785-svg');
+            if (svg) renderSvg(svg, REST_COUNTS, null, 3, 21.9);
+        }
+    }
+
+    document.addEventListener('pointerenter', function (e) {
+        var host = getHost(e.target);
+        if (host && host.querySelector('svg.nb-v785-svg')) start(host);
+    }, true);
+
+    document.addEventListener('pointerleave', function (e) {
+        var host = getHost(e.target);
+        if (!host || !host.querySelector('svg.nb-v785-svg')) return;
+        if (e.relatedTarget && host.contains(e.relatedTarget)) return;
+        if (!host.classList.contains('is-playing')) stop(host, true);
+    }, true);
+
+    document.addEventListener('click', function (e) {
+        var box = e.target && e.target.closest ? e.target.closest('.nb-diagram-box') : null;
+        if (!box || !box.querySelector('svg.nb-v785-svg')) return;
+        if (box.classList.contains('is-playing')) start(box);
+        else stop(box, true);
+    });
+})();
+
 /* Auto-collapsing left icon rail (desktop fine-pointer proximity hover) and
    tap-triggered slide-over drawer (mobile/touch), plus back-to-top chip. */
 (function () {

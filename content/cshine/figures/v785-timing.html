@@ -7,7 +7,7 @@
         <defs>
             <clipPath id="nb-cp-v785-timing"><rect class="nb-sweep-clip" x="63" y="8" width="387" height="146"/></clipPath>
             <path id="nb-p-v785-in" d="M64.0 42.0 L98.0 42.0 L102.0 41.5 L106.0 38.9 L110.0 34.6 L114.0 29.5 L118.0 24.4 L122.0 20.3 L126.0 17.3 L130.0 15.5 L134.0 15.0 L138.0 15.5 L142.0 16.7 L146.0 18.5 L150.0 20.6 L154.0 22.8 L158.0 25.1 L162.0 27.3 L166.0 29.4 L170.0 31.2 L174.0 32.9 L178.0 34.4 L182.0 35.7 L186.0 36.8 L190.0 37.8 L194.0 38.6 L198.0 39.2 L202.0 39.7 L206.0 40.2 L210.0 40.6 L214.0 40.9 L218.0 41.1 L222.0 41.3 L226.0 41.4 L230.0 41.6 L234.0 41.7 L238.0 41.7 L440.0 42.0"/>
-            <path id="nb-p-v785-gate" d="M64 70 H88 V54 H182 V70 H440"/>
+            <path id="nb-p-v785-gate" d="M64 54 H88 V70 H182 V54 H440"/>
             <path id="nb-p-v785-hold" d="M64.0 104.0 L98.0 104.0 L101.0 103.8 L104.0 102.6 L107.0 100.3 L110.0 97.2 L113.0 93.6 L116.0 90.0 L119.0 86.7 L122.0 83.9 L125.0 81.7 L128.0 80.1 L131.0 79.3 L134.0 79.0 L374.0 79.0 L377.0 88.1 L380.0 93.8 L383.0 97.5 L386.0 99.9 L389.0 101.4 L392.0 102.3 L395.0 102.9 L398.0 103.3 L401.0 103.6 L404.0 103.7 L440.0 104.0"/>
             <path id="nb-p-v785-busy" d="M64 132 H88 V116 H404 V132 H440"/>
         </defs>
@@ -20,7 +20,7 @@
 
         <!-- Baselines -->
         <line x1="64" y1="42" x2="440" y2="42" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.28"/>
-        <line x1="64" y1="70" x2="440" y2="70" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+        <line x1="64" y1="54" x2="440" y2="54" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
         <line x1="64" y1="104" x2="440" y2="104" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.28"/>
         <line x1="64" y1="132" x2="440" y2="132" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
 
@@ -61,5 +61,5 @@
         <text x="389" y="148" text-anchor="middle" opacity="0.62" style="font-size:7.2px">clear</text>
         <text x="254" y="75" opacity="0.6" style="font-size:7.3px;fill:var(--fig-accent)">held on C1</text>
     </svg>
-    <p class="nb-dyn-note" data-en="While the square GATE pulse is open, the internal capacitor $C_1$ tracks the rising positive input and latches the highest peak. After GATE ends, the board waits ~600 ns to settle, digitizes all channels (~5.7 µs for 32 ch), and discharges $C_1$ (~600 ns clear) before releasing BUSY." data-zh="在方形 GATE 门宽打开期间，内部电容 $C_1$ 跟随正极性输入脉冲上升并锁存窗口内的最高峰值。GATE 结束后，模块经过约 600 ns 的稳定时间，对所有通道完成 12 位数字化（32 路约 5.7 µs），最后用约 600 ns 快速放电清零（clear）并释放 BUSY。">While the square GATE pulse is open, the internal capacitor $C_1$ tracks the rising positive input and latches the highest peak. After GATE ends, the board waits ~600 ns to settle, digitizes all channels (~5.7 µs for 32 ch), and discharges $C_1$ (~600 ns clear) before releasing BUSY.</p>
+    <p class="nb-dyn-note" data-en="While the negative NIM GATE pulse is active, the internal capacitor $C_1$ tracks the rising positive input and latches the highest peak. After GATE returns to 0 V, the board waits ~600 ns to settle, digitizes all channels (~5.7 µs for 32 ch), and discharges $C_1$ (~600 ns clear) before releasing BUSY." data-zh="在负逻辑 NIM 门信号 GATE 有效期间，内部电容 $C_1$ 跟随正极性输入脉冲上升并锁存窗口内的最高峰值。GATE 回到 0 V 后，模块经过约 600 ns 的稳定时间，对所有通道完成 12 位数字化（32 路约 5.7 µs），最后用约 600 ns 快速放电清零（clear）并释放 BUSY。">While the negative NIM GATE pulse is active, the internal capacitor $C_1$ tracks the rising positive input and latches the highest peak. After GATE returns to 0 V, the board waits ~600 ns to settle, digitizes all channels (~5.7 µs for 32 ch), and discharges $C_1$ (~600 ns clear) before releasing BUSY.</p>
 </div>
