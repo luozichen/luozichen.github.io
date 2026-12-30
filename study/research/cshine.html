@@ -3017,20 +3017,27 @@
                     <div class="nb-module nb-anchor acc-amber" id="v785">
                         <div class="mh">
                             <span class="mn">V785<a class="nb-anchor-link" href="#v785" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
-                            <span class="mf" data-en="Peak-sensing ADC" data-zh="峰值敏感 ADC">Peak-sensing ADC</span>
+                            <span class="mf" data-en="32/16-channel peak-sensing VME ADC" data-zh="32/16 路峰值敏感 VME ADC">32/16-channel peak-sensing VME ADC</span>
                         </div>
                         <div class="nb-diagram-box is-amber nb-anchor" id="fig-v785">
                             <div class="nb-diag-num" data-en="Fig. 3b.1.0" data-zh="图 3b.1.0">Fig. 3b.1.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                                                        <!-- Left axes: -V (down) vs t (top baseline) -->
-                                                        <path d="M18 20 V90 M15.5 86 L18 90 L20.5 86" stroke-width="0.95" opacity="0.65"/>
-                                                        <path d="M18 20 H114 M110 17.5 L114 20 L110 22.5" stroke-width="0.95" opacity="0.65"/>
-                                                        <foreignObject x="1" y="83" width="18" height="14" style="overflow:visible">
-                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math" style="opacity:0.8">$-V$</div>
+                                                        <!-- Left axes: +V (up) vs t (baseline y=66) -->
+                                                        <path d="M18 66 V12 M15.5 16 L18 12 L20.5 16" stroke-width="0.95" opacity="0.65"/>
+                                                        <path d="M18 66 H115 M111 63.5 L115 66 L111 68.5" stroke-width="0.95" opacity="0.65"/>
+                                                        <foreignObject x="0" y="6" width="18" height="14" style="overflow:visible">
+                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math" style="opacity:0.8">$+V$</div>
                                                         </foreignObject>
-                                                        <foreignObject x="106" y="4" width="12" height="14" style="overflow:visible">
+                                                        <foreignObject x="108" y="67" width="12" height="14" style="overflow:visible">
                                                             <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math" style="opacity:0.75">$t$</div>
                                                         </foreignObject>
+                                                        <!-- Shaded GATE window covering the peak -->
+                                                        <rect x="24" y="16" width="40" height="50" rx="1.5" fill="var(--diag-accent)" fill-opacity="0.09" stroke="none"/>
+                                                        <line x1="24" y1="16" x2="24" y2="79" stroke="var(--diag-accent)" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.45"/>
+                                                        <line x1="64" y1="16" x2="64" y2="79" stroke="var(--diag-accent)" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.45"/>
+                                                        <!-- Square GATE pulse underneath -->
+                                                        <text x="1" y="90" opacity="0.72" style="font-size:6.5px;fill:var(--diag-accent)">GATE</text>
+                                                        <path d="M18 91 H24 V79 H64 V91 H112" stroke="var(--diag-accent)" stroke-width="1.3" opacity="0.88"/>
                                                         <!-- Middle arrow -->
                                                         <path d="M120 52 H144 M140 49 L144 52 L140 55" stroke-width="1.05" opacity="0.58"/>
                                                         <text x="122" y="45" opacity="0.7" style="font-size:7.5px">peak</text>
@@ -3047,21 +3054,21 @@
                                                         <text x="216" y="34" opacity="0.65" style="font-size:7.5px">Landau</text>
                                                         <!-- Static resting base -->
                                                         <g class="nb-el-base">
-                                                            <path d="M20.0 20.0 L26.0 20.0 L28.3 22.7 L30.7 31.6 L33.0 43.9 L35.3 56.0 L37.7 65.9 L40.0 72.6 L42.3 76.1 L44.7 76.7 L47.0 74.9 L49.3 71.6 L51.7 67.2 L54.0 62.2 L56.3 57.1 L58.7 52.1 L61.0 47.4 L63.3 43.2 L65.7 39.4 L68.0 36.0 L70.3 33.2 L72.7 30.8 L75.0 28.7 L77.3 27.0 L79.7 25.6 L82.0 24.5 L84.3 23.6 L86.7 22.8 L89.0 22.2 L91.3 21.7 L93.7 21.4 L96.0 21.1 L98.3 20.8 L100.7 20.6 L103.0 20.5 L105.3 20.4 L107.7 20.3 L110.0 20.2" stroke="currentColor" stroke-width="1" stroke-dasharray="2.5 2" opacity="0.4"/>
-                                                            <path d="M20.0 20.0 L26.0 20.0 L28.3 21.3 L30.7 25.6 L33.0 31.4 L35.3 37.2 L37.7 41.9 L40.0 45.1 L42.3 46.7 L44.7 47.0 L47.0 46.2 L49.3 44.6 L51.7 42.5 L54.0 40.1 L56.3 37.7 L58.7 35.3 L61.0 33.1 L63.3 31.0 L65.7 29.2 L68.0 27.6 L70.3 26.3 L72.7 25.1 L75.0 24.2 L77.3 23.3 L79.7 22.7 L82.0 22.1 L84.3 21.7 L86.7 21.3 L89.0 21.1 L91.3 20.8 L93.7 20.6 L96.0 20.5 L98.3 20.4 L100.7 20.3 L103.0 20.2 L105.3 20.2 L107.7 20.1 L110.0 20.1" stroke="currentColor" stroke-width="1.4"/>
-                                                            <line x1="44" y1="20" x2="44" y2="47" stroke="var(--diag-accent)" stroke-width="1.9"/>
-                                                            <circle cx="44" cy="47" r="2.2" fill="var(--diag-accent)" stroke="none"/>
+                                                            <path d="M20.0 66.0 L27.0 66.0 L29.5 64.4 L32.0 57.4 L34.5 46.8 L37.0 36.1 L39.5 27.5 L42.0 22.1 L44.5 20.0 L47.0 20.8 L49.5 23.6 L52.0 27.6 L54.5 32.3 L57.0 37.2 L59.5 41.8 L62.0 46.1 L64.5 49.9 L67.0 53.1 L69.5 55.8 L72.0 58.0 L74.5 59.8 L77.0 61.2 L79.5 62.4 L82.0 63.2 L84.5 63.9 L87.0 64.4 L89.5 64.8 L92.0 65.1 L94.5 65.4 L97.0 65.5 L99.5 65.7 L102.0 65.8 L104.5 65.8 L107.0 65.9 L109.5 65.9 L112.0 65.9" stroke="currentColor" stroke-width="1" stroke-dasharray="2.5 2" opacity="0.4"/>
+                                                            <path d="M20.0 66.0 L27.0 66.0 L29.5 65.2 L32.0 61.9 L34.5 56.9 L37.0 51.7 L39.5 47.6 L42.0 45.1 L44.5 44.1 L47.0 44.4 L49.5 45.8 L52.0 47.7 L54.5 49.9 L57.0 52.3 L59.5 54.5 L62.0 56.5 L64.5 58.3 L67.0 59.8 L69.5 61.1 L72.0 62.2 L74.5 63.0 L77.0 63.7 L79.5 64.3 L82.0 64.7 L84.5 65.0 L87.0 65.3 L89.5 65.4 L92.0 65.6 L94.5 65.7 L97.0 65.8 L99.5 65.8 L102.0 65.9 L104.5 65.9 L107.0 65.9 L109.5 66.0 L112.0 66.0" stroke="currentColor" stroke-width="1.4"/>
+                                                            <line x1="44.5" y1="66" x2="44.5" y2="44.1" stroke="var(--diag-accent)" stroke-width="1.9"/>
+                                                            <circle cx="44.5" cy="44.1" r="2.2" fill="var(--diag-accent)" stroke="none"/>
                                                             <line x1="154" y1="84" x2="196.6" y2="84" stroke="var(--diag-accent)" stroke-width="2.2"/>
                                                             <line x1="196.6" y1="84" x2="196.6" y2="22" stroke="var(--diag-accent)" stroke-width="0.9" stroke-dasharray="2.5 2" opacity="0.65"/>
                                                             <circle cx="196.6" cy="22" r="2.4" fill="var(--diag-accent)" stroke="none"/>
                                                         </g>
                                                         <!-- Pulse 1: Medium A (v=0.35) -->
                                                         <g class="nb-v785-p1">
-                                                            <path class="nb-el-anim nb-v785-pulse" d="M20.0 20.0 L26.0 20.0 L28.3 21.1 L30.7 24.7 L33.0 29.7 L35.3 34.6 L37.7 38.7 L40.0 41.4 L42.3 42.8 L44.7 43.1 L47.0 42.4 L49.3 41.0 L51.7 39.2 L54.0 37.2 L56.3 35.1 L58.7 33.1 L61.0 31.2 L63.3 29.4 L65.7 27.9 L68.0 26.5 L70.3 25.4 L72.7 24.4 L75.0 23.5 L77.3 22.9 L79.7 22.3 L82.0 21.8 L84.3 21.4 L86.7 21.1 L89.0 20.9 L91.3 20.7 L93.7 20.6 L96.0 20.4 L98.3 20.3 L100.7 20.3 L103.0 20.2 L105.3 20.2 L107.7 20.1 L110.0 20.1" stroke="currentColor" stroke-width="1.55"/>
-                                                            <line class="nb-v785-meas" pathLength="1" x1="44" y1="20" x2="44" y2="43.1" stroke="var(--diag-accent)" stroke-width="2.1"/>
+                                                            <path class="nb-el-anim nb-v785-pulse" d="M20.0 66.0 L27.0 66.0 L29.5 65.3 L32.0 62.5 L34.5 58.2 L37.0 53.8 L39.5 50.3 L42.0 48.1 L44.5 47.3 L47.0 47.6 L49.5 48.7 L52.0 50.4 L54.5 52.3 L57.0 54.3 L59.5 56.2 L62.0 57.9 L64.5 59.4 L67.0 60.7 L69.5 61.8 L72.0 62.7 L74.5 63.5 L77.0 64.1 L79.5 64.5 L82.0 64.9 L84.5 65.2 L87.0 65.4 L89.5 65.5 L92.0 65.7 L94.5 65.7 L97.0 65.8 L99.5 65.9 L102.0 65.9 L104.5 65.9 L107.0 65.9 L109.5 66.0 L112.0 66.0" stroke="currentColor" stroke-width="1.55"/>
+                                                            <line class="nb-v785-meas" pathLength="1" x1="44.5" y1="66" x2="44.5" y2="47.3" stroke="var(--diag-accent)" stroke-width="2.1"/>
                                                             <line class="nb-v785-meas" pathLength="1" x1="154" y1="84" x2="190.4" y2="84" stroke="var(--diag-accent)" stroke-width="2.4"/>
                                                             <g class="nb-el-anim nb-v785-hit">
-                                                                <circle cx="44" cy="43.1" r="2.3" fill="var(--diag-accent)" stroke="none"/>
+                                                                <circle cx="44.5" cy="47.3" r="2.3" fill="var(--diag-accent)" stroke="none"/>
                                                                 <circle cx="190.4" cy="84" r="2.1" fill="var(--diag-accent)" stroke="none"/>
                                                                 <line x1="190.4" y1="84" x2="190.4" y2="27.9" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.72"/>
                                                                 <circle cx="190.4" cy="27.9" r="2.6" fill="var(--diag-accent)" stroke="none"/>
@@ -3070,11 +3077,11 @@
                                                         </g>
                                                         <!-- Pulse 2: Medium B (v=0.41, Landau MPV) -->
                                                         <g class="nb-v785-p2">
-                                                            <path class="nb-el-anim nb-v785-pulse" d="M20.0 20.0 L26.0 20.0 L28.3 21.3 L30.7 25.6 L33.0 31.4 L35.3 37.2 L37.7 41.9 L40.0 45.1 L42.3 46.7 L44.7 47.0 L47.0 46.2 L49.3 44.6 L51.7 42.5 L54.0 40.1 L56.3 37.7 L58.7 35.3 L61.0 33.1 L63.3 31.0 L65.7 29.2 L68.0 27.6 L70.3 26.3 L72.7 25.1 L75.0 24.2 L77.3 23.3 L79.7 22.7 L82.0 22.1 L84.3 21.7 L86.7 21.3 L89.0 21.1 L91.3 20.8 L93.7 20.6 L96.0 20.5 L98.3 20.4 L100.7 20.3 L103.0 20.2 L105.3 20.2 L107.7 20.1 L110.0 20.1" stroke="currentColor" stroke-width="1.55"/>
-                                                            <line class="nb-v785-meas" pathLength="1" x1="44" y1="20" x2="44" y2="47.1" stroke="var(--diag-accent)" stroke-width="2.1"/>
+                                                            <path class="nb-el-anim nb-v785-pulse" d="M20.0 66.0 L27.0 66.0 L29.5 65.2 L32.0 61.9 L34.5 56.9 L37.0 51.7 L39.5 47.6 L42.0 45.1 L44.5 44.1 L47.0 44.4 L49.5 45.8 L52.0 47.7 L54.5 49.9 L57.0 52.3 L59.5 54.5 L62.0 56.5 L64.5 58.3 L67.0 59.8 L69.5 61.1 L72.0 62.2 L74.5 63.0 L77.0 63.7 L79.5 64.3 L82.0 64.7 L84.5 65.0 L87.0 65.3 L89.5 65.4 L92.0 65.6 L94.5 65.7 L97.0 65.8 L99.5 65.8 L102.0 65.9 L104.5 65.9 L107.0 65.9 L109.5 66.0 L112.0 66.0" stroke="currentColor" stroke-width="1.55"/>
+                                                            <line class="nb-v785-meas" pathLength="1" x1="44.5" y1="66" x2="44.5" y2="44.1" stroke="var(--diag-accent)" stroke-width="2.1"/>
                                                             <line class="nb-v785-meas" pathLength="1" x1="154" y1="84" x2="196.6" y2="84" stroke="var(--diag-accent)" stroke-width="2.4"/>
                                                             <g class="nb-el-anim nb-v785-hit">
-                                                                <circle cx="44" cy="47.1" r="2.3" fill="var(--diag-accent)" stroke="none"/>
+                                                                <circle cx="44.5" cy="44.1" r="2.3" fill="var(--diag-accent)" stroke="none"/>
                                                                 <circle cx="196.6" cy="84" r="2.1" fill="var(--diag-accent)" stroke="none"/>
                                                                 <line x1="196.6" y1="84" x2="196.6" y2="22.0" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.72"/>
                                                                 <circle cx="196.6" cy="22.0" r="2.6" fill="var(--diag-accent)" stroke="none"/>
@@ -3083,11 +3090,11 @@
                                                         </g>
                                                         <!-- Pulse 3: Medium C (v=0.48) -->
                                                         <g class="nb-v785-p3">
-                                                            <path class="nb-el-anim nb-v785-pulse" d="M20.0 20.0 L26.0 20.0 L28.3 21.5 L30.7 26.5 L33.0 33.3 L35.3 40.1 L37.7 45.6 L40.0 49.4 L42.3 51.3 L44.7 51.6 L47.0 50.7 L49.3 48.8 L51.7 46.3 L54.0 43.6 L56.3 40.7 L58.7 37.9 L61.0 35.3 L63.3 32.9 L65.7 30.8 L68.0 29.0 L70.3 27.4 L72.7 26.0 L75.0 24.9 L77.3 23.9 L79.7 23.1 L82.0 22.5 L84.3 22.0 L86.7 21.6 L89.0 21.2 L91.3 21.0 L93.7 20.8 L96.0 20.6 L98.3 20.5 L100.7 20.4 L103.0 20.3 L105.3 20.2 L107.7 20.2 L110.0 20.1" stroke="currentColor" stroke-width="1.55"/>
-                                                            <line class="nb-v785-meas" pathLength="1" x1="44" y1="20" x2="44" y2="51.7" stroke="var(--diag-accent)" stroke-width="2.1"/>
+                                                            <path class="nb-el-anim nb-v785-pulse" d="M20.0 66.0 L27.0 66.0 L29.5 65.1 L32.0 61.2 L34.5 55.3 L37.0 49.3 L39.5 44.5 L42.0 41.5 L44.5 40.4 L47.0 40.8 L49.5 42.3 L52.0 44.6 L54.5 47.2 L57.0 49.9 L59.5 52.5 L62.0 54.9 L64.5 57.0 L67.0 58.8 L69.5 60.3 L72.0 61.5 L74.5 62.5 L77.0 63.3 L79.5 64.0 L82.0 64.5 L84.5 64.8 L87.0 65.1 L89.5 65.4 L92.0 65.5 L94.5 65.6 L97.0 65.7 L99.5 65.8 L102.0 65.9 L104.5 65.9 L107.0 65.9 L109.5 65.9 L112.0 66.0" stroke="currentColor" stroke-width="1.55"/>
+                                                            <line class="nb-v785-meas" pathLength="1" x1="44.5" y1="66" x2="44.5" y2="40.4" stroke="var(--diag-accent)" stroke-width="2.1"/>
                                                             <line class="nb-v785-meas" pathLength="1" x1="154" y1="84" x2="203.9" y2="84" stroke="var(--diag-accent)" stroke-width="2.4"/>
                                                             <g class="nb-el-anim nb-v785-hit">
-                                                                <circle cx="44" cy="51.7" r="2.3" fill="var(--diag-accent)" stroke="none"/>
+                                                                <circle cx="44.5" cy="40.4" r="2.3" fill="var(--diag-accent)" stroke="none"/>
                                                                 <circle cx="203.9" cy="84" r="2.1" fill="var(--diag-accent)" stroke="none"/>
                                                                 <line x1="203.9" y1="84" x2="203.9" y2="27.3" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.72"/>
                                                                 <circle cx="203.9" cy="27.3" r="2.6" fill="var(--diag-accent)" stroke="none"/>
@@ -3096,11 +3103,11 @@
                                                         </g>
                                                         <!-- Pulse 4: Large tail event (v=0.86) -->
                                                         <g class="nb-v785-p4">
-                                                            <path class="nb-el-anim nb-v785-pulse" d="M20.0 20.0 L26.0 20.0 L28.3 22.7 L30.7 31.6 L33.0 43.9 L35.3 56.0 L37.7 65.9 L40.0 72.6 L42.3 76.1 L44.7 76.7 L47.0 74.9 L49.3 71.6 L51.7 67.2 L54.0 62.2 L56.3 57.1 L58.7 52.1 L61.0 47.4 L63.3 43.2 L65.7 39.4 L68.0 36.0 L70.3 33.2 L72.7 30.8 L75.0 28.7 L77.3 27.0 L79.7 25.6 L82.0 24.5 L84.3 23.6 L86.7 22.8 L89.0 22.2 L91.3 21.7 L93.7 21.4 L96.0 21.1 L98.3 20.8 L100.7 20.6 L103.0 20.5 L105.3 20.4 L107.7 20.3 L110.0 20.2" stroke="currentColor" stroke-width="1.65"/>
-                                                            <line class="nb-v785-meas" pathLength="1" x1="44" y1="20" x2="44" y2="76.8" stroke="var(--diag-accent)" stroke-width="2.1"/>
+                                                            <path class="nb-el-anim nb-v785-pulse" d="M20.0 66.0 L27.0 66.0 L29.5 64.4 L32.0 57.4 L34.5 46.8 L37.0 36.1 L39.5 27.5 L42.0 22.1 L44.5 20.0 L47.0 20.8 L49.5 23.6 L52.0 27.6 L54.5 32.3 L57.0 37.2 L59.5 41.8 L62.0 46.1 L64.5 49.9 L67.0 53.1 L69.5 55.8 L72.0 58.0 L74.5 59.8 L77.0 61.2 L79.5 62.4 L82.0 63.2 L84.5 63.9 L87.0 64.4 L89.5 64.8 L92.0 65.1 L94.5 65.4 L97.0 65.5 L99.5 65.7 L102.0 65.8 L104.5 65.8 L107.0 65.9 L109.5 65.9 L112.0 65.9" stroke="currentColor" stroke-width="1.65"/>
+                                                            <line class="nb-v785-meas" pathLength="1" x1="44.5" y1="66" x2="44.5" y2="20.0" stroke="var(--diag-accent)" stroke-width="2.1"/>
                                                             <line class="nb-v785-meas" pathLength="1" x1="154" y1="84" x2="243.4" y2="84" stroke="var(--diag-accent)" stroke-width="2.4"/>
                                                             <g class="nb-el-anim nb-v785-hit">
-                                                                <circle cx="44" cy="76.8" r="2.3" fill="var(--diag-accent)" stroke="none"/>
+                                                                <circle cx="44.5" cy="20.0" r="2.3" fill="var(--diag-accent)" stroke="none"/>
                                                                 <circle cx="243.4" cy="84" r="2.1" fill="var(--diag-accent)" stroke="none"/>
                                                                 <line x1="243.4" y1="84" x2="243.4" y2="72.1" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.72"/>
                                                                 <circle cx="243.4" cy="72.1" r="2.6" fill="var(--diag-accent)" stroke="none"/>
@@ -3109,7 +3116,110 @@
                                                         </g>
                                                     </svg>
                         </div>
-                        <p class="text-muted italic" data-en="Notes coming soon." data-zh="笔记待补充。">Notes coming soon.</p>
+                        <p data-en="The V785 is a single-width 6U VME module housing <span class=&quot;nb-spec&quot;>32 peak-sensing ADC channels</span> (or <span class=&quot;nb-spec&quot;>16 channels on LEMO 00</span> in the <strong>V785 N</strong> variant). It sits at the end of the energy chain, right after a shaping amplifier like the N568E, and converts the peak voltage of each <span class=&quot;nb-spec&quot;>positive</span> analog pulse (<code>0–4 V</code> standard, <code>0–8 V</code> optional, rise time $\ge 50\,\text{ns}$) into a 12-bit digital number." data-zh="V785 是一个单宽 6U VME 模块，内部集成 <span class=&quot;nb-spec&quot;>32 路峰值敏感 ADC</span>（<strong>V785 N</strong> 版本为 <span class=&quot;nb-spec&quot;>16 路 LEMO 00 接口</span>）。它位于能量测量链路的末端，直接接在 N568E 这类成形主放大器之后，将每个<span class=&quot;nb-spec&quot;>正极性</span>模拟脉冲的峰值电压（标准量程 <code>0–4 V</code>，可选 <code>0–8 V</code>，上升时间 $\ge 50\,\text{ns}$）转换为 12 位数字量。">The V785 is a single-width 6U VME module housing <span class="nb-spec">32 peak-sensing ADC channels</span> (or <span class="nb-spec">16 channels on LEMO 00</span> in the <strong>V785 N</strong> variant). It sits at the end of the energy chain, right after a shaping amplifier like the N568E, and converts the peak voltage of each <span class="nb-spec">positive</span> analog pulse (<code>0–4 V</code> standard, <code>0–8 V</code> optional, rise time $\ge 50\,\text{ns}$) into a 12-bit digital number.</p>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Peak-hold and the GATE window" data-zh="峰值保持与 GATE 门宽">Peak-hold and the GATE window</h4>
+                        <p data-en="Inside each channel, a peak-sensing section charges a hold capacitor $C_1$ through a diode whenever the input rises, so $C_1$ remembers the highest voltage it has seen. However, the board does not record pulses continuously on its own: every channel shares a common <span class=&quot;nb-spec&quot;>GATE</span> logic input (NIM on the front-panel <code>GATE/COMMON</code> LEMO, or differential ECL on the <code>CONTROL</code> bus)." data-zh="每个通道内部都有一级峰值检测电路：当输入电压上升时，它通过二极管给保持电容 $C_1$ 充电，使 $C_1$ 记住曾到达的最高电压。但模块不会一直盲目记录脉冲，所有通道共用一个 <span class=&quot;nb-spec&quot;>GATE</span> 逻辑门输入（前面板 <code>GATE/COMMON</code> LEMO 为 NIM 电平，<code>CONTROL</code> 总线为差分 ECL 电平）。">Inside each channel, a peak-sensing section charges a hold capacitor $C_1$ through a diode whenever the input rises, so $C_1$ remembers the highest voltage it has seen. However, the board does not record pulses continuously on its own: every channel shares a common <span class="nb-spec">GATE</span> logic input (NIM on the front-panel <code>GATE/COMMON</code> LEMO, or differential ECL on the <code>CONTROL</code> bus).</p>
+                        <p data-en="When a square <code>GATE</code> pulse arrives, an internal switch closes and lets $C_1$ track the input. In practice, you derive <code>GATE</code> from your fast trigger (typically delayed and widened with a gate generator like the GG8020) so that the gate opens at least <span class=&quot;nb-spec&quot;>250 ns before the shaped peak</span> and stays open past the top of the pulse." data-zh="当一个方形 <code>GATE</code> 脉冲到来时，内部开关闭合，$C_1$ 开始追踪输入峰值。实际连线中，通常把快触发信号送进门信号产生器（如 GG8020）做延时和展宽，让 <code>GATE</code> 在<span class=&quot;nb-spec&quot;>成形脉冲到达峰值前至少 250 ns</span> 打开，并完整罩住峰顶。">When a square <code>GATE</code> pulse arrives, an internal switch closes and lets $C_1$ track the input. In practice, you derive <code>GATE</code> from your fast trigger (typically delayed and widened with a gate generator like the GG8020) so that the gate opens at least <span class="nb-spec">250 ns before the shaped peak</span> and stays open past the top of the pulse.</p>
+                        <p data-en="Once <code>GATE</code> closes, the board enters a fixed conversion cycle:" data-zh="<code>GATE</code> 结束后，模块按固定流程完成转换：">Once <code>GATE</code> closes, the board enters a fixed conversion cycle:</p>
+                        <ol>
+                            <li data-en="<strong>Settling (~600 ns):</strong> the held voltage on $C_1$ stabilizes." data-zh="<strong>稳定时间（约 600 ns）：</strong> $C_1$ 上锁存的峰值电压趋于稳定。"><strong>Settling (~600 ns):</strong> the held voltage on $C_1$ stabilizes.</li>
+                            <li data-en="<strong>Digitization (~5.7 µs for 32 ch, ~2.8 µs for 16 ch V785 N):</strong> channels are multiplexed in groups of 4 into two fast 12-bit ADCs (Block A and Block B)." data-zh="<strong>数字化（32 路约 5.7 µs，16 路 V785 N 约 2.8 µs）：</strong> 通道按 4 路一组多路复用，送入两片高速 12 位 ADC（Block A 与 Block B）完成转换。"><strong>Digitization (~5.7 µs for 32 ch, ~2.8 µs for 16 ch V785 N):</strong> channels are multiplexed in groups of 4 into two fast 12-bit ADCs (Block A and Block B).</li>
+                            <li data-en="<strong>Clear (~600 ns):</strong> a discharge switch empties $C_1$ back to zero so the board is ready for the next trigger." data-zh="<strong>清零（约 600 ns）：</strong> 放电开关闭合，把 $C_1$ 快速放电回零，等待下一次触发。"><strong>Clear (~600 ns):</strong> a discharge switch empties $C_1$ back to zero so the board is ready for the next trigger.</li>
+                        </ol>
+                        <p data-en="Throughout the entire cycle, <code>BUSY</code> stays asserted (red front-panel LED on) and any incoming <code>GATE</code> pulse is ignored. If your trigger logic later decides an event is unwanted, sending a <span class=&quot;nb-spec&quot;>FAST CLEAR (<code>FCLR</code>)</span> pulse within the programmable fast-clear window (7–37.2 µs) aborts the conversion and discharges $C_1$ in 600 ns." data-zh="整个周期内 <code>BUSY</code> 保持有效（前面板红灯亮），期间到达的新 <code>GATE</code> 会被忽略。如果触发逻辑事后判定该事例不需要，只要在可编程快清除窗口（7–37.2 µs）内送入 <span class=&quot;nb-spec&quot;>FAST CLEAR（<code>FCLR</code>）</span> 脉冲，就能立即中止转换并在 600 ns 内清空 $C_1$。">Throughout the entire cycle, <code>BUSY</code> stays asserted (red front-panel LED on) and any incoming <code>GATE</code> pulse is ignored. If your trigger logic later decides an event is unwanted, sending a <span class="nb-spec">FAST CLEAR (<code>FCLR</code>)</span> pulse within the programmable fast-clear window (7–37.2 µs) aborts the conversion and discharges $C_1$ in 600 ns.</p>
+                        <div class="nb-fig nb-anchor" id="fig-v785-timing">
+                            <div class="nb-fig-head">
+                                <span class="nb-fig-title" data-en="Fig. 3b.1.1 · Peak-hold and conversion timing" data-zh="图 3b.1.1 · 峰值保持与转换时序">Fig. 3b.1.1 · Peak-hold and conversion timing</span>
+                                <span class="nb-fig-cue" data-en="hover to animate" data-zh="悬停播放">hover to animate</span>
+                            </div>
+                            <svg viewBox="0 0 460 158" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <defs>
+                                    <clipPath id="nb-cp-v785-timing"><rect class="nb-sweep-clip" x="63" y="8" width="387" height="146"/></clipPath>
+                                    <path id="nb-p-v785-in" d="M64.0 42.0 L98.0 42.0 L102.0 41.5 L106.0 38.9 L110.0 34.6 L114.0 29.5 L118.0 24.4 L122.0 20.3 L126.0 17.3 L130.0 15.5 L134.0 15.0 L138.0 15.5 L142.0 16.7 L146.0 18.5 L150.0 20.6 L154.0 22.8 L158.0 25.1 L162.0 27.3 L166.0 29.4 L170.0 31.2 L174.0 32.9 L178.0 34.4 L182.0 35.7 L186.0 36.8 L190.0 37.8 L194.0 38.6 L198.0 39.2 L202.0 39.7 L206.0 40.2 L210.0 40.6 L214.0 40.9 L218.0 41.1 L222.0 41.3 L226.0 41.4 L230.0 41.6 L234.0 41.7 L238.0 41.7 L440.0 42.0"/>
+                                    <path id="nb-p-v785-gate" d="M64 70 H88 V54 H182 V70 H440"/>
+                                    <path id="nb-p-v785-hold" d="M64.0 104.0 L98.0 104.0 L101.0 103.8 L104.0 102.6 L107.0 100.3 L110.0 97.2 L113.0 93.6 L116.0 90.0 L119.0 86.7 L122.0 83.9 L125.0 81.7 L128.0 80.1 L131.0 79.3 L134.0 79.0 L374.0 79.0 L377.0 88.1 L380.0 93.8 L383.0 97.5 L386.0 99.9 L389.0 101.4 L392.0 102.3 L395.0 102.9 L398.0 103.3 L401.0 103.6 L404.0 103.7 L440.0 104.0"/>
+                                    <path id="nb-p-v785-busy" d="M64 132 H88 V116 H404 V132 H440"/>
+                                </defs>
+
+                                <!-- Row labels -->
+                                <text x="10" y="38" opacity="0.82" style="font-size:8.4px">INPUT</text>
+                                <text x="10" y="67" opacity="0.82" style="font-size:8.4px">GATE</text>
+                                <text x="10" y="100" opacity="0.82" style="font-size:8.4px;fill:var(--fig-accent)">PEAK</text>
+                                <text x="10" y="129" opacity="0.82" style="font-size:8.4px">BUSY</text>
+
+                                <!-- Baselines -->
+                                <line x1="64" y1="42" x2="440" y2="42" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.28"/>
+                                <line x1="64" y1="70" x2="440" y2="70" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+                                <line x1="64" y1="104" x2="440" y2="104" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.28"/>
+                                <line x1="64" y1="132" x2="440" y2="132" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+
+                                <!-- Vertical phase boundaries -->
+                                <rect x="88" y="12" width="94" height="122" fill="var(--fig-accent)" fill-opacity="0.06" stroke="none"/>
+                                <line x1="88" y1="12" x2="88" y2="136" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.32"/>
+                                <line x1="182" y1="12" x2="182" y2="136" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.32"/>
+                                <line x1="216" y1="74" x2="216" y2="136" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.28"/>
+                                <line x1="374" y1="74" x2="374" y2="136" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.32"/>
+                                <line x1="404" y1="74" x2="404" y2="136" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.28"/>
+
+                                <!-- Static resting base -->
+                                <g class="nb-sweep-base">
+                                    <use href="#nb-p-v785-in" stroke="currentColor" stroke-width="1.55" opacity="0.88"/>
+                                    <use href="#nb-p-v785-gate" stroke="var(--fig-accent)" stroke-width="1.45" opacity="0.82"/>
+                                    <use href="#nb-p-v785-hold" stroke="var(--fig-accent)" stroke-width="1.95"/>
+                                    <use href="#nb-p-v785-busy" stroke="currentColor" stroke-width="1.35" opacity="0.65"/>
+                                    <circle cx="134" cy="15" r="2.3" fill="var(--fig-accent)" stroke="none"/>
+                                    <line x1="134" y1="15" x2="134" y2="79" stroke="var(--fig-accent)" stroke-width="0.85" stroke-dasharray="2 2" opacity="0.6"/>
+                                    <circle cx="134" cy="79" r="2.3" fill="var(--fig-accent)" stroke="none"/>
+                                </g>
+
+                                <!-- Hover-animated sweep -->
+                                <g class="nb-sweep-anim nb-sweep-scope-g" clip-path="url(#nb-cp-v785-timing)">
+                                    <use href="#nb-p-v785-in" stroke="currentColor" stroke-width="1.75"/>
+                                    <use href="#nb-p-v785-gate" stroke="var(--fig-accent)" stroke-width="1.65"/>
+                                    <use href="#nb-p-v785-hold" stroke="var(--fig-accent)" stroke-width="2.2"/>
+                                    <use href="#nb-p-v785-busy" stroke="currentColor" stroke-width="1.55" opacity="0.8"/>
+                                    <circle cx="134" cy="15" r="2.5" fill="var(--fig-accent)" stroke="none"/>
+                                    <line x1="134" y1="15" x2="134" y2="79" stroke="var(--fig-accent)" stroke-width="0.95" stroke-dasharray="2 2" opacity="0.72"/>
+                                    <circle cx="134" cy="79" r="2.5" fill="var(--fig-accent)" stroke="none"/>
+                                </g>
+
+                                <!-- Phase captions -->
+                                <text x="135" y="148" text-anchor="middle" opacity="0.78" style="font-size:7.6px;fill:var(--fig-accent)">acquire</text>
+                                <text x="199" y="148" text-anchor="middle" opacity="0.62" style="font-size:7.2px">settle</text>
+                                <text x="295" y="148" text-anchor="middle" opacity="0.72" style="font-size:7.6px">12-bit digitization (~5.7 µs)</text>
+                                <text x="389" y="148" text-anchor="middle" opacity="0.62" style="font-size:7.2px">clear</text>
+                                <text x="254" y="75" opacity="0.6" style="font-size:7.3px;fill:var(--fig-accent)">held on C1</text>
+                            </svg>
+                            <p class="nb-dyn-note" data-en="While the square GATE pulse is open, the internal capacitor $C_1$ tracks the rising positive input and latches the highest peak. After GATE ends, the board waits ~600 ns to settle, digitizes all channels (~5.7 µs for 32 ch), and discharges $C_1$ (~600 ns clear) before releasing BUSY." data-zh="在方形 GATE 门宽打开期间，内部电容 $C_1$ 跟随正极性输入脉冲上升并锁存窗口内的最高峰值。GATE 结束后，模块经过约 600 ns 的稳定时间，对所有通道完成 12 位数字化（32 路约 5.7 µs），最后用约 600 ns 快速放电清零（clear）并释放 BUSY。">While the square GATE pulse is open, the internal capacitor $C_1$ tracks the rising positive input and latches the highest peak. After GATE ends, the board waits ~600 ns to settle, digitizes all channels (~5.7 µs for 32 ch), and discharges $C_1$ (~600 ns clear) before releasing BUSY.</p>
+                        </div>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Sliding scale and suppression" data-zh="滑尺线性化与零压缩">Sliding scale and suppression</h4>
+                        <p data-en="Two built-in digital features keep the spectra clean and the readout compact:" data-zh="模块内置了两项数字处理机制，用来保证能谱平整并减小数据量：">Two built-in digital features keep the spectra clean and the readout compact:</p>
+                        <ul>
+                            <li data-en="<strong>Sliding scale:</strong> ordinary ADCs have slight bin-to-bin width variations (differential non-linearity). Before each conversion, the V785 adds a known 8-bit analog offset from an up-counter and subtracts the same value digitally afterward, so the same pulse height spans many different ADC cells and averages out DNL (down to ±1.5%). The trade-off is a slightly trimmed top end: with sliding scale enabled, valid 12-bit output runs from <span class=&quot;nb-spec&quot;>0 to 3840</span> (3841–4095 are not valid)." data-zh="<strong>滑尺技术（Sliding scale）：</strong> 普通 ADC 相邻道宽存在微小差异（微分非线性 DNL）。V785 在每次转换前，会由递增计数器生成一个已知的 8 位模拟偏置叠加到峰值上，转换后再从数字结果里精确减去，让同一能量的脉冲分散到不同的 ADC 区间取平均，将 DNL 压低到 ±1.5%。代价是高端有效范围略微缩减：开启滑尺后，12 位有效输出范围为 <span class=&quot;nb-spec&quot;>0–3840</span>（3841–4095 无效）。"><strong>Sliding scale:</strong> ordinary ADCs have slight bin-to-bin width variations (differential non-linearity). Before each conversion, the V785 adds a known 8-bit analog offset from an up-counter and subtracts the same value digitally afterward, so the same pulse height spans many different ADC cells and averages out DNL (down to ±1.5%). The trade-off is a slightly trimmed top end: with sliding scale enabled, valid 12-bit output runs from <span class="nb-spec">0 to 3840</span> (3841–4095 are not valid).</li>
+                            <li data-en="<strong>Zero and overflow suppression:</strong> each channel has a programmable low threshold (in steps of 16 ADC counts over the full scale, or 2 counts over 1/8 of the full scale) plus a <code>KILL</code> bit to mask noisy channels. Values below threshold or in overflow are normally skipped before reaching memory; you can also disable suppression so they are kept and tagged by the <code>UN</code> (under-threshold) or <code>OV</code> (overflow) flag bits." data-zh="<strong>零压缩与溢出抑制：</strong> 每个通道都可设置独立的低阈值（全量程下按 16 道步进，或 1/8 量程内按 2 道步进），并带一个 <code>KILL</code> 位用于屏蔽噪声通道。低于阈值或发生溢出的道默认不会写入缓存；也可以关闭抑制，改为写入并用数据字里的 <code>UN</code>（低于阈值）或 <code>OV</code>（溢出）标志位标记。"><strong>Zero and overflow suppression:</strong> each channel has a programmable low threshold (in steps of 16 ADC counts over the full scale, or 2 counts over 1/8 of the full scale) plus a <code>KILL</code> bit to mask noisy channels. Values below threshold or in overflow are normally skipped before reaching memory; you can also disable suppression so they are kept and tagged by the <code>UN</code> (under-threshold) or <code>OV</code> (overflow) flag bits.</li>
+                        </ul>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Multi-Event Buffer (MEB) and VME readout" data-zh="多事件缓存（MEB）与 VME 读出">Multi-Event Buffer (MEB) and VME readout</h4>
+                        <p data-en="Accepted conversions are written into a dual-port <span class=&quot;nb-spec&quot;>Multi-Event Buffer (MEB)</span> that holds up to <span class=&quot;nb-spec&quot;>32 events</span> (up to 34 × 32-bit words per event). Because the MEB is dual-port, the VME controller can read older events out over D32, BLT32, MBLT64, or chained block transfer (CBLT) while new triggers are still being digitized." data-zh="通过筛选的转换结果会存入双端口<span class=&quot;nb-spec&quot;>多事件缓存（MEB）</span>，最多可缓存 <span class=&quot;nb-spec&quot;>32 个事例</span>（每个事例最多 34 个 32 位字）。得益于双端口结构，VME 控制器可以通过 D32、BLT32、MBLT64 或链式块传输（CBLT）读走旧事例，同时不影响新事例继续采集。">Accepted conversions are written into a dual-port <span class="nb-spec">Multi-Event Buffer (MEB)</span> that holds up to <span class="nb-spec">32 events</span> (up to 34 × 32-bit words per event). Because the MEB is dual-port, the VME controller can read older events out over D32, BLT32, MBLT64, or chained block transfer (CBLT) while new triggers are still being digitized.</p>
+                        <p data-en="Each event in the output buffer is framed by three 32-bit word types (identified by bits <code>[26:24]</code>):" data-zh="输出缓存中的每个事例由三类 32 位字组成（由第 <code>[26:24]</code> 位区分）：">Each event in the output buffer is framed by three 32-bit word types (identified by bits <code>[26:24]</code>):</p>
+                        <div class="nb-codebox">
+                            <div class="nb-codebox-bar">
+                                <span class="nb-codebox-lang">text</span>
+                                <button type="button" class="nb-codebox-copy" data-copy-code aria-label="Copy text" data-en="Copy" data-zh="复制">Copy</button>
+                            </div>
+                            <pre><code>Header (010)  [31:27] GEO | 010 | [23:16] Crate | 00 | [13:8] Channel Count
+Datum  (000)  [31:27] GEO | 000 | [20:16] Ch*   | 000 | UN | OV | [11:0] ADC
+EOB    (100)  [31:27] GEO | 100 | [23:0]  24-bit Event Counter</code></pre>
+                        </div>
+                        <p data-en="Reading an empty buffer returns a <code>Not Valid</code> word (<code>110</code> in bits <code>[26:24]</code>). On the 16-channel V785 N, the channel number sits in bits <code>[20:17]</code> instead of <code>[20:16]</code>." data-zh="缓存为空时读出的是无效字（<code>[26:24]</code> 为 <code>110</code>）。在 16 路的 V785 N 上，通道号位于 <code>[20:17]</code> 位而非 <code>[20:16]</code> 位。">Reading an empty buffer returns a <code>Not Valid</code> word (<code>110</code> in bits <code>[26:24]</code>). On the 16-channel V785 N, the channel number sits in bits <code>[20:17]</code> instead of <code>[20:16]</code>.</p>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Others" data-zh="其他">Others</h4>
+                        <ul>
+                            <li data-en="Channels & inputs: 32 ch on two 34-pin flat-cable headers (V785) or 16 ch on LEMO 00 (V785 N); positive polarity, 1 kΩ DC-coupled, rise time ≥ 50 ns" data-zh="通道与输入：32 路双 34 针排针（V785）或 16 路 LEMO 00（V785 N）；正极性，1 kΩ 直流耦合，上升时间 ≥ 50 ns">Channels & inputs: 32 ch on two 34-pin flat-cable headers (V785) or 16 ch on LEMO 00 (V785 N); positive polarity, 1 kΩ DC-coupled, rise time ≥ 50 ns</li>
+                            <li data-en="Full-scale range: 0–4 V (0–8 V optional); minimum input voltage 10 mV" data-zh="满量程：0–4 V（可选 0–8 V）；最小输入电压 10 mV">Full-scale range: 0–4 V (0–8 V optional); minimum input voltage 10 mV</li>
+                            <li data-en="Resolution & linearity: 12-bit (0–3840 with sliding scale), 0.8 counts typical RMS noise, INL ±0.1%, DNL ±1.5%" data-zh="分辨率与线性度：12 位（开启滑尺后有效 0–3840），典型 RMS 噪声 0.8 道，INL ±0.1%，DNL ±1.5%">Resolution & linearity: 12-bit (0–3840 with sliding scale), 0.8 counts typical RMS noise, INL ±0.1%, DNL ±1.5%</li>
+                            <li data-en="Gate & conversion: min gate-to-peak delay 250 ns, max gate width 1 ms; conversion 5.7 µs (V785) / 2.8 µs (V785 N); fast clear 600 ns" data-zh="门宽与转换时间：门前沿到峰值最小延时 250 ns，最大门宽 1 ms；转换时间 5.7 µs（V785）/ 2.8 µs（V785 N）；快清除 600 ns">Gate & conversion: min gate-to-peak delay 250 ns, max gate width 1 ms; conversion 5.7 µs (V785) / 2.8 µs (V785 N); fast clear 600 ns</li>
+                            <li data-en="Control lines: <code>GATE</code>, <code>BUSY</code>, <code>DRDY</code>, <code>VETO</code>, <code>FCLR</code>, <code>RST</code> (diff. ECL on V785; NIM LEMO on V785 N); front-panel <code>GATE/COMMON</code> NIM LEMO requires 50 Ω termination" data-zh="控制信号：<code>GATE</code>、<code>BUSY</code>、<code>DRDY</code>、<code>VETO</code>、<code>FCLR</code>、<code>RST</code>（V785 为差分 ECL，V785 N 为 NIM LEMO）；前面板 <code>GATE/COMMON</code> NIM 接口需接 50 Ω 端接">Control lines: <code>GATE</code>, <code>BUSY</code>, <code>DRDY</code>, <code>VETO</code>, <code>FCLR</code>, <code>RST</code> (diff. ECL on V785; NIM LEMO on V785 N); front-panel <code>GATE/COMMON</code> NIM LEMO requires 50 Ω termination</li>
+                            <li data-en="VME interface: 6U 1-wide, A24/A32, D16/D32/BLT32/MBLT64, CBLT & MCST, 32-event MEB" data-zh="VME 接口：6U 单宽，支持 A24/A32、D16/D32/BLT32/MBLT64、CBLT 与 MCST，32 事例 MEB">VME interface: 6U 1-wide, A24/A32, D16/D32/BLT32/MBLT64, CBLT & MCST, 32-event MEB</li>
+                        </ul>
                     </div>
 
                     <div class="nb-module nb-anchor acc-amber" id="v775">
