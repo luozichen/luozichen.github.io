@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import datetime
 import html
 import json
+import subprocess
 from typing import Any
 
 from .assets import apply_partials
@@ -215,6 +217,67 @@ def build_ml() -> None:
     print(f"Built {dest.relative_to(REPO)} ({len(out.splitlines())} lines)")
 
 
+def _url_sources(url_path: str) -> list[str]:
+    clean = url_path.lstrip("/")
+    if clean.endswith(".zh.html"):
+        base = clean[:-8]
+        clean = "index.html" if base == "index" else (base + ".html")
+    if clean == "" or clean == "index.html":
+        return ["index.html", "data/feed.json"]
+    if clean in ("study/", "study/index.html"):
+        return ["content/study.template.html"]
+    if clean in ("study/research/", "study/research/index.html"):
+        return ["content/research-index.template.html", "content/cshine"]
+    if clean == "study/research/cshine.html":
+        return ["content/cshine"]
+    if clean == "study/notes.html":
+        return ["content/notes.json", "content/notes.template.html"]
+    if clean == "study/ml.html":
+        return ["content/ml.json", "content/ml.template.html"]
+    if clean == "running.html":
+        return ["content/running.json", "content/running.template.html"]
+    if clean in ("journal/", "journal/index.html"):
+        return ["content/journal.template.html"]
+    if clean == "journal/feed.html":
+        return ["data/feed.json", "content/feed.template.html"]
+    if clean == "journal/blog.html":
+        return ["content/blog"]
+    if clean.startswith("journal/blog/") and clean.endswith(".html"):
+        slug = clean[len("journal/blog/"):-len(".html")]
+        return [f"content/blog/posts/{slug}.md", "content/blog/post.template.html"]
+    return [clean]
+
+
+def _lastmod_for(url_path: str) -> str | None:
+    sources = [s for s in _url_sources(url_path) if (REPO / s).exists()]
+    if not sources:
+        return None
+    try:
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--", *sources],
+            cwd=REPO,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if dirty.returncode == 0 and dirty.stdout.strip():
+            return datetime.date.today().isoformat()
+        res = subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--", *sources],
+            cwd=REPO,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        date_str = res.stdout.strip()
+        if res.returncode == 0 and len(date_str) == 10:
+            return date_str
+    except OSError:
+        pass
+    latest = max((REPO / s).stat().st_mtime for s in sources)
+    return datetime.date.fromtimestamp(latest).isoformat()
+
+
 def build_sitemap() -> None:
     urls = list(SITEMAP_URLS)
     all_pages = list(SITE_HTML_PAGES)
@@ -237,6 +300,9 @@ def build_sitemap() -> None:
     for u in urls:
         lines.append("  <url>")
         lines.append(f"    <loc>{SITE_ORIGIN}{u}</loc>")
+        lastmod = _lastmod_for(u)
+        if lastmod:
+            lines.append(f"    <lastmod>{lastmod}</lastmod>")
         lines.append("  </url>")
     lines.append("</urlset>")
     out = "\n".join(lines) + "\n"
