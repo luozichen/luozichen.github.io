@@ -2526,9 +2526,74 @@
         return d;
     }
 
+    function isRibbonPoints(list) {
+        return list && list.length > 0 && list[0].length >= 3;
+    }
+
+    function pointsToRibbonPath(list) {
+        var n = list.length;
+        if (!n) return '';
+        if (n === 1) {
+            var p0 = list[0];
+            var r0 = Math.max(0.5, p0[2] || 1.2);
+            return 'M' + (p0[0] - r0).toFixed(1) + ' ' + p0[1].toFixed(1)
+                + ' A' + r0.toFixed(2) + ' ' + r0.toFixed(2) + ' 0 1 0 ' + (p0[0] + r0).toFixed(1) + ' ' + p0[1].toFixed(1)
+                + ' A' + r0.toFixed(2) + ' ' + r0.toFixed(2) + ' 0 1 0 ' + (p0[0] - r0).toFixed(1) + ' ' + p0[1].toFixed(1) + ' Z';
+        }
+        var left = new Array(n);
+        var right = new Array(n);
+        var lastNx = 0;
+        var lastNy = 1;
+        for (var i = 0; i < n; i++) {
+            var prev = list[i > 0 ? i - 1 : i];
+            var next = list[i < n - 1 ? i + 1 : i];
+            var dx = next[0] - prev[0];
+            var dy = next[1] - prev[1];
+            var len = Math.hypot(dx, dy);
+            var nx, ny;
+            if (len > 0.001) {
+                nx = -dy / len;
+                ny = dx / len;
+                lastNx = nx;
+                lastNy = ny;
+            } else {
+                nx = lastNx;
+                ny = lastNy;
+            }
+            var r = Math.max(0.45, list[i][2] || 1.1);
+            left[i] = [list[i][0] + nx * r, list[i][1] + ny * r];
+            right[i] = [list[i][0] - nx * r, list[i][1] - ny * r];
+        }
+
+        var rStart = Math.max(0.45, list[0][2] || 1.1);
+        var rEnd = Math.max(0.45, list[n - 1][2] || 1.1);
+        var d = 'M' + right[0][0].toFixed(1) + ' ' + right[0][1].toFixed(1)
+            + ' A' + rStart.toFixed(2) + ' ' + rStart.toFixed(2) + ' 0 0 0 ' + left[0][0].toFixed(1) + ' ' + left[0][1].toFixed(1);
+        for (var j = 1; j < n - 1; j++) {
+            var lmx = (left[j][0] + left[j + 1][0]) * 0.5;
+            var lmy = (left[j][1] + left[j + 1][1]) * 0.5;
+            d += ' Q' + left[j][0].toFixed(1) + ' ' + left[j][1].toFixed(1) + ' ' + lmx.toFixed(1) + ' ' + lmy.toFixed(1);
+        }
+        d += ' L' + left[n - 1][0].toFixed(1) + ' ' + left[n - 1][1].toFixed(1)
+            + ' A' + rEnd.toFixed(2) + ' ' + rEnd.toFixed(2) + ' 0 0 0 ' + right[n - 1][0].toFixed(1) + ' ' + right[n - 1][1].toFixed(1);
+        for (var k = n - 2; k > 0; k--) {
+            var rmx = (right[k][0] + right[k - 1][0]) * 0.5;
+            var rmy = (right[k][1] + right[k - 1][1]) * 0.5;
+            d += ' Q' + right[k][0].toFixed(1) + ' ' + right[k][1].toFixed(1) + ' ' + rmx.toFixed(1) + ' ' + rmy.toFixed(1);
+        }
+        d += ' L' + right[0][0].toFixed(1) + ' ' + right[0][1].toFixed(1) + ' Z';
+        return d;
+    }
+
     function createPathEl(rec) {
         var el = document.createElementNS(SVG_NS, 'path');
         var isHl = rec.m === 'hl';
+        if (!isHl && isRibbonPoints(rec.p)) {
+            el.setAttribute('fill', rec.c);
+            el.setAttribute('stroke', 'none');
+            el.setAttribute('d', pointsToRibbonPath(rec.p));
+            return el;
+        }
         el.setAttribute('fill', 'none');
         el.setAttribute('stroke', rec.c);
         el.setAttribute('stroke-width', String(rec.w || (isHl ? 15 : 2.2)));
@@ -2570,6 +2635,8 @@
         var redoStack = [];    // [rec]
         var currentRec = null;
         var currentPath = null;
+        var lastMoveTime = 0;
+        var smoothVel = 0;
         var ro = null;
 
         function syncLayerSize() {
@@ -2714,34 +2781,85 @@
 
             var isHl = mode === 'hl';
             var width = isHl ? 15 : 2.2;
-            if (!isHl && e.pointerType === 'pen' && typeof e.pressure === 'number' && e.pressure > 0 && e.pressure !== 0.5) {
-                width = Number((1.4 + e.pressure * 2.0).toFixed(2));
+            var startX = Math.round(e.pageX * 10) / 10;
+            var startY = Math.round(e.pageY * 10) / 10;
+            lastMoveTime = e.timeStamp || performance.now();
+            smoothVel = 0;
+
+            if (isHl) {
+                currentRec = {
+                    m: mode,
+                    c: inkByMode[mode],
+                    w: width,
+                    p: [[startX, startY]]
+                };
+            } else {
+                var startR = 1.45;
+                if (e.pointerType === 'pen' && typeof e.pressure === 'number' && e.pressure > 0 && e.pressure !== 0.5) {
+                    startR = Number((0.7 + e.pressure * 1.35).toFixed(2));
+                }
+                currentRec = {
+                    m: mode,
+                    c: inkByMode[mode],
+                    p: [[startX, startY, startR]]
+                };
             }
-            currentRec = {
-                m: mode,
-                c: inkByMode[mode],
-                w: width,
-                p: [[Math.round(e.pageX * 10) / 10, Math.round(e.pageY * 10) / 10]]
-            };
             currentPath = createPathEl(currentRec);
             layer.appendChild(currentPath);
             strokes.push({ el: currentPath, rec: currentRec });
             updateControls();
         }
 
+        function appendSample(ev, isHl) {
+            var pts = currentRec.p;
+            var prev = pts[pts.length - 1];
+            var x = Math.round(ev.pageX * 10) / 10;
+            var y = Math.round(ev.pageY * 10) / 10;
+            var dx = x - prev[0];
+            var dy = y - prev[1];
+            var distSq = dx * dx + dy * dy;
+            if (distSq < (isHl ? 4 : 3.2)) return false;
+
+            if (isHl) {
+                pts.push([x, y]);
+                return true;
+            }
+
+            var now = ev.timeStamp || performance.now();
+            var dt = Math.max(4, now - lastMoveTime);
+            lastMoveTime = now;
+            var vel = Math.sqrt(distSq) / dt; // px/ms
+            smoothVel = smoothVel * 0.65 + vel * 0.35;
+
+            var minR = 0.55;
+            var maxR = 1.85;
+            var speedFactor = Math.min(1, smoothVel / 1.35);
+            var targetR = maxR - (maxR - minR) * speedFactor;
+            if (ev.pointerType === 'pen' && typeof ev.pressure === 'number' && ev.pressure > 0 && ev.pressure !== 0.5) {
+                targetR *= (0.65 + ev.pressure * 0.7);
+            }
+            var prevR = prev[2] || 1.25;
+            var r = Math.round((prevR * 0.55 + targetR * 0.45) * 100) / 100;
+            pts.push([x, y, Math.max(0.45, Math.min(2.3, r))]);
+            return true;
+        }
+
         function onPointerMove(e) {
             if (!drawing || !currentPath || !currentRec) return;
             if (activePointerId !== null && e.pointerId !== activePointerId) return;
             if (e.cancelable) e.preventDefault();
-            var pts = currentRec.p;
-            var prev = pts[pts.length - 1];
-            var x = Math.round(e.pageX * 10) / 10;
-            var y = Math.round(e.pageY * 10) / 10;
-            var dx = x - prev[0];
-            var dy = y - prev[1];
-            if (dx * dx + dy * dy < 4) return;
-            pts.push([x, y]);
-            currentPath.setAttribute('d', pointsToPath(pts));
+            var isHl = currentRec.m === 'hl';
+            var events = (!isHl && typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : null;
+            var changed = false;
+            if (events && events.length) {
+                for (var i = 0; i < events.length; i++) {
+                    if (appendSample(events[i], isHl)) changed = true;
+                }
+            } else {
+                changed = appendSample(e, isHl);
+            }
+            if (!changed) return;
+            currentPath.setAttribute('d', isHl ? pointsToPath(currentRec.p) : pointsToRibbonPath(currentRec.p));
         }
 
         function onPointerUp(e) {
@@ -2749,6 +2867,13 @@
             if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
             if (layer && activePointerId !== null) {
                 try { layer.releasePointerCapture(activePointerId); } catch (err) { /* ignore */ }
+            }
+            if (currentRec && currentPath && currentRec.m !== 'hl' && currentRec.p.length >= 4 && smoothVel > 0.35) {
+                var pts = currentRec.p;
+                var n = pts.length;
+                pts[n - 1][2] = Math.max(0.45, Math.round(pts[n - 1][2] * 0.65 * 100) / 100);
+                pts[n - 2][2] = Math.max(0.48, Math.round(pts[n - 2][2] * 0.85 * 100) / 100);
+                currentPath.setAttribute('d', pointsToRibbonPath(pts));
             }
             drawing = false;
             activePointerId = null;
