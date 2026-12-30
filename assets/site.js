@@ -454,8 +454,8 @@
 (function () {
     var REST_COUNTS = [2, 9, 21, 25, 17, 11, 7, 4, 2, 2];
     var LANDAU_CDF = [0.02, 0.11, 0.32, 0.57, 0.74, 0.85, 0.92, 0.96, 0.98, 1.0];
-    var MAX_EVENTS = 100;
-    var STEP_MS = 140;
+    var MAX_EVENTS = 168;
+    var STEP_MS = 125;
     var MAX_H = 60;
     var BASE_Y = 84;
     var PULSE_Y0 = 66;
