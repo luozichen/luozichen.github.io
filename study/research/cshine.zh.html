@@ -3178,9 +3178,224 @@ EOB    (100)  [31:27] GEO | 100 | [23:0]  24-bit Event Counter</code></pre>
                     <div class="nb-module nb-anchor acc-amber" id="v775">
                         <div class="mh">
                             <span class="mn">V775<a class="nb-anchor-link" href="#v775" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
-                            <span class="mf" data-en="CAEN multievent TDC (Time-to-Digital Conversion)" data-zh="CAEN 多事件 TDC（时间数字转换）">CAEN 多事件 TDC（时间数字转换）</span>
+                            <span class="mf" data-en="32/16-channel multievent VME TDC" data-zh="32/16 路多事件 VME TDC">32/16 路多事件 VME TDC</span>
                         </div>
-                        <p class="text-muted italic" data-en="Notes coming soon." data-zh="笔记待补充。">笔记待补充。</p>
+                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-v775">
+                            <div class="nb-diag-num" data-en="Fig. 3b.2.0" data-zh="图 3b.2.0">图 3b.2.0</div>
+                            <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                        <defs>
+                                                            <clipPath id="nb-cp-v775-in"><rect class="nb-v775-in-clip" x="14" y="8" width="104" height="86"/></clipPath>
+                                                            <clipPath id="nb-cp-v775-out"><rect class="nb-v775-out-clip" x="152" y="8" width="118" height="86"/></clipPath>
+                                                        </defs>
+                                                        <!-- Left: START & STOP negative NIM timing edges -->
+                                                        <text x="4" y="34" opacity="0.78" style="font-size:6.8px">START</text>
+                                                        <line x1="28" y1="24" x2="114" y2="24" stroke-width="0.65" stroke-dasharray="2 2" opacity="0.28"/>
+                                                        <text x="6" y="72" opacity="0.78" style="font-size:6.8px">STOP</text>
+                                                        <line x1="28" y1="62" x2="114" y2="62" stroke-width="0.65" stroke-dasharray="2 2" opacity="0.28"/>
+                                                        <!-- Delta-t bracket -->
+                                                        <line x1="42" y1="24" x2="42" y2="86" stroke="var(--diag-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.48"/>
+                                                        <line x1="88" y1="24" x2="88" y2="86" stroke="var(--diag-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.48"/>
+                                                        <path d="M44 84 H86 M47 81.8 L44 84 L47 86.2 M83 81.8 L86 84 L83 86.2" stroke="var(--diag-accent)" stroke-width="0.95" opacity="0.8"/>
+                                                        <foreignObject x="55" y="86" width="22" height="14" style="overflow:visible">
+                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-sm is-center">$\Delta t$</div>
+                                                        </foreignObject>
+                                                        <!-- Middle arrow -->
+                                                        <path d="M120 52 H144 M140 49 L144 52 L140 55" stroke-width="1.05" opacity="0.58"/>
+                                                        <text x="123" y="45" opacity="0.72" style="font-size:7.4px">TAC</text>
+                                                        <!-- Right axes: V_TAC vs t -->
+                                                        <path d="M154 84 V14 M151.5 18 L154 14 L156.5 18" stroke-width="0.95" opacity="0.65"/>
+                                                        <path d="M154 84 H268 M264 81.5 L268 84 L264 86.5" stroke-width="0.95" opacity="0.65"/>
+                                                        <foreignObject x="158" y="8" width="28" height="14" style="overflow:visible">
+                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math" style="opacity:0.78">$V_{\text{TAC}}$</div>
+                                                        </foreignObject>
+                                                        <foreignObject x="260" y="86" width="12" height="14" style="overflow:visible">
+                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math" style="opacity:0.75">$t$</div>
+                                                        </foreignObject>
+                                                        <!-- Static resting base -->
+                                                        <g class="nb-el-base">
+                                                            <path d="M28 24 H42 V38 H54 V24 H114" stroke="currentColor" stroke-width="1.45"/>
+                                                            <path d="M28 62 H88 V76 H100 V62 H114" stroke="var(--diag-accent)" stroke-width="1.45"/>
+                                                            <path d="M154 84 H172 L218 32 H256" stroke="var(--diag-accent)" stroke-width="1.85"/>
+                                                            <circle cx="218" cy="32" r="2.3" fill="var(--diag-accent)" stroke="none"/>
+                                                            <line x1="154" y1="32" x2="218" y2="32" stroke="var(--diag-accent)" stroke-width="0.85" stroke-dasharray="2.5 2" opacity="0.55"/>
+                                                            <foreignObject x="218" y="18" width="44" height="14" style="overflow:visible">
+                                                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-sm">$\propto \Delta t$</div>
+                                                            </foreignObject>
+                                                        </g>
+                                                        <!-- Hover-animated sweep -->
+                                                        <g class="nb-el-anim nb-v775-in-g" clip-path="url(#nb-cp-v775-in)">
+                                                            <path d="M28 24 H42 V38 H54 V24 H114" stroke="currentColor" stroke-width="1.65"/>
+                                                            <path d="M28 62 H88 V76 H100 V62 H114" stroke="var(--diag-accent)" stroke-width="1.65"/>
+                                                        </g>
+                                                        <g class="nb-el-anim nb-v775-out-g" clip-path="url(#nb-cp-v775-out)">
+                                                            <path d="M154 84 H172 L218 32 H256" stroke="var(--diag-accent)" stroke-width="2.1"/>
+                                                            <circle cx="218" cy="32" r="2.5" fill="var(--diag-accent)" stroke="none"/>
+                                                            <line x1="154" y1="32" x2="218" y2="32" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.65"/>
+                                                            <foreignObject x="218" y="18" width="44" height="14" style="overflow:visible">
+                                                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-sm">$\propto \Delta t$</div>
+                                                            </foreignObject>
+                                                        </g>
+                                                    </svg>
+                        </div>
+                        <p data-en="The V775 is the timing twin of the V785: a single-width 6U VME module housing <span class=&quot;nb-spec&quot;>32 Time-to-Digital Conversion (TDC) channels</span> on differential ECL headers (or <span class=&quot;nb-spec&quot;>16 NIM channels on LEMO 00</span> in the <strong>V775 N</strong>). It takes fast logic timing pulses from discriminators (such as the CF8000 or N405) and converts the time interval between each channel and a common reference signal (<code>COM</code>) into a 12-bit number." data-zh="V775 是 V785 的时间测量姊妹模块：单宽 6U VME 插件，内置 <span class=&quot;nb-spec&quot;>32 路时间数字转换器（TDC）</span>（差分 ECL 排针输入；<strong>V775 N</strong> 版本为 <span class=&quot;nb-spec&quot;>16 路 LEMO 00 NIM 输入</span>）。它接收来自甄别器（如 CF8000 或 N405）的快逻辑定时脉冲，将每路输入与公共参考信号（<code>COM</code>）之间的时间间隔转换为 12 位数字量。">V775 是 V785 的时间测量姊妹模块：单宽 6U VME 插件，内置 <span class="nb-spec">32 路时间数字转换器（TDC）</span>（差分 ECL 排针输入；<strong>V775 N</strong> 版本为 <span class="nb-spec">16 路 LEMO 00 NIM 输入</span>）。它接收来自甄别器（如 CF8000 或 N405）的快逻辑定时脉冲，将每路输入与公共参考信号（<code>COM</code>）之间的时间间隔转换为 12 位数字量。</p>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="TAC principle: turning time into voltage" data-zh="TAC 原理：把时间变成电压">TAC 原理：把时间变成电压</h4>
+                        <p data-en="Each channel contains a <span class=&quot;nb-spec&quot;>Time-to-Amplitude Converter (TAC)</span>. A Start edge closes an internal switch <code>SW1</code> and feeds a constant current into an integrating capacitor $C_1$, producing a linear voltage ramp $V(t) \propto \Delta t$. When the Stop edge arrives, <code>SW1</code> opens and holds that voltage level." data-zh="每个通道内部都有一级<span class=&quot;nb-spec&quot;>时间-幅度转换器（TAC）</span>。Start 边沿到来时，内部开关 <code>SW1</code> 闭合，恒流源向积分电容 $C_1$ 充电，产生线性上升的斜坡电压 $V(t) \propto \Delta t$；Stop 边沿到来时，<code>SW1</code> 断开并将该电压锁存。">每个通道内部都有一级<span class="nb-spec">时间-幅度转换器（TAC）</span>。Start 边沿到来时，内部开关 <code>SW1</code> 闭合，恒流源向积分电容 $C_1$ 充电，产生线性上升的斜坡电压 $V(t) \propto \Delta t$；Stop 边沿到来时，<code>SW1</code> 断开并将该电压锁存。</p>
+                        <p data-en="From there, the V775 shares the exact same back-end as the V785: ~600 ns settling time, two multiplexed 12-bit ADCs with sliding-scale linearization (<strong>5.7 µs</strong> for 32 ch, <strong>2.8 µs</strong> for 16 ch V775 N), and a ~600 ns fast capacitor discharge (<code>CLEAR</code>)." data-zh="后续处理与 V785 完全一致：约 600 ns 稳定时间、两片带滑尺线性化的高速 12 位 ADC 多路复用转换（32 路约 <strong>5.7 µs</strong>，16 路 V775 N 约 <strong>2.8 µs</strong>），最后经约 600 ns 快速放电清零（<code>CLEAR</code>）。">后续处理与 V785 完全一致：约 600 ns 稳定时间、两片带滑尺线性化的高速 12 位 ADC 多路复用转换（32 路约 <strong>5.7 µs</strong>，16 路 V775 N 约 <strong>2.8 µs</strong>），最后经约 600 ns 快速放电清零（<code>CLEAR</code>）。</p>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Common Start vs. Common Stop" data-zh="公共启动与公共停止">公共启动与公共停止</h4>
+                        <p data-en="Whether <code>COM</code> starts or stops the ramps is selectable in software (bit 10 of <code>Bit Set 2</code>):" data-zh="<code>COM</code> 究竟作为启动还是停止信号，可通过软件选择（<code>Bit Set 2</code> 第 10 位）："><code>COM</code> 究竟作为启动还是停止信号，可通过软件选择（<code>Bit Set 2</code> 第 10 位）：</p>
+                        <ul>
+                            <li data-en="<strong>Common Start:</strong> <code>COM</code> starts all channels at once and each hit stops its own channel (min delay 14 ns). Larger TDC counts mean later hits." data-zh="<strong>公共启动（Common Start）：</strong> <code>COM</code> 同时启动所有通道，各通道击中分别停止本路斜坡（最小间隔 14 ns）。TDC 读数越大代表击中越晚。"><strong>公共启动（Common Start）：</strong> <code>COM</code> 同时启动所有通道，各通道击中分别停止本路斜坡（最小间隔 14 ns）。TDC 读数越大代表击中越晚。</li>
+                            <li data-en="<strong>Common Stop:</strong> each hit starts its own ramp and a delayed trigger on <code>COM</code> stops all channels together (min delay 4 ns). Larger TDC counts mean <em>earlier</em> hits, and you avoid having to delay every individual detector channel." data-zh="<strong>公共停止（Common Stop）：</strong> 各通道击中到来时各自启动斜坡，延时后的全局触发 <code>COM</code> 统一停止所有通道（最小间隔 4 ns）。此时时间方向反转，读数越大代表击中<em>越早</em>，好处是不必给每一路探测器信号单独加长延时线。"><strong>公共停止（Common Stop）：</strong> 各通道击中到来时各自启动斜坡，延时后的全局触发 <code>COM</code> 统一停止所有通道（最小间隔 4 ns）。此时时间方向反转，读数越大代表击中<em>越早</em>，好处是不必给每一路探测器信号单独加长延时线。</li>
+                        </ul>
+                        <p data-en="In Common Stop mode, a stray background hit can start a channel when no global <code>COM</code> trigger follows. Once that channel's TAC ramp reaches full scale, it <span class=&quot;nb-spec&quot;>auto-resets</span> by discharging $C_1$ in ~700 ns. If a real <code>COM</code> Stop lands during that 700 ns discharge, the board marks the channel as not valid (<code>VD = 0</code> in bit 14) and drops it automatically unless not-valid-data suppression is disabled." data-zh="在公共停止模式下，如果某个通道收到本底噪声启动却没有全局 <code>COM</code> 停止，TAC 斜坡到达满量程后会自动以约 700 ns 完成<span class=&quot;nb-spec&quot;>自动复位（auto-reset）</span>。若真正的 <code>COM</code> 恰好落在 700 ns 放电期间，该道会被标记为无效（第 14 位 <code>VD = 0</code>），并在开启无效数据抑制时自动丢弃。">在公共停止模式下，如果某个通道收到本底噪声启动却没有全局 <code>COM</code> 停止，TAC 斜坡到达满量程后会自动以约 700 ns 完成<span class="nb-spec">自动复位（auto-reset）</span>。若真正的 <code>COM</code> 恰好落在 700 ns 放电期间，该道会被标记为无效（第 14 位 <code>VD = 0</code>），并在开启无效数据抑制时自动丢弃。</p>
+                        <div class="nb-fig nb-anchor" id="fig-v775-modes">
+                            <div class="nb-fig-head">
+                                <span class="nb-fig-title" data-en="Fig. 3b.2.1 · Common Start vs. Common Stop TAC timing" data-zh="图 3b.2.1 · 公共启动与公共停止 TAC 时序">图 3b.2.1 · 公共启动与公共停止 TAC 时序</span>
+                                <span class="nb-fig-cue" data-en="hover to animate" data-zh="悬停播放">悬停播放</span>
+                            </div>
+                            <div class="nb-dyn-tabs" role="tablist">
+                                <button type="button" class="nb-dyn-tab is-on" role="tab" aria-selected="true" data-tab="cstart" data-en="Common Start" data-zh="公共启动（Common Start）">公共启动（Common Start）</button>
+                                <button type="button" class="nb-dyn-tab" role="tab" aria-selected="false" data-tab="cstop" data-en="Common Stop" data-zh="公共停止（Common Stop）">公共停止（Common Stop）</button>
+                            </div>
+
+                            <!-- Pane 1: Common Start -->
+                            <div class="nb-dyn-pane is-on" data-pane="cstart">
+                                <svg viewBox="0 0 460 156" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <defs>
+                                        <clipPath id="nb-cp-v775-cstart"><rect class="nb-sweep-clip" x="63" y="8" width="387" height="144"/></clipPath>
+                                        <path id="nb-p-v775-cs-com" d="M64 20 H94 V34 H116 V20 H440"/>
+                                        <path id="nb-p-v775-cs-ch0" d="M64 50 H156 V64 H176 V50 H440"/>
+                                        <path id="nb-p-v775-cs-ch1" d="M64 80 H230 V94 H250 V80 H440"/>
+                                        <path id="nb-p-v775-cs-r0" d="M64 134 H94 L156 114 H368 L388 134 H440"/>
+                                        <path id="nb-p-v775-cs-r1" d="M64 134 H94 L230 98 H368 L388 134 H440"/>
+                                    </defs>
+                                    <text x="8" y="31" opacity="0.82" style="font-size:8.2px;fill:var(--fig-accent)">COM</text>
+                                    <text x="8" y="61" opacity="0.82" style="font-size:8.2px">CH 0</text>
+                                    <text x="8" y="91" opacity="0.82" style="font-size:8.2px">CH 1</text>
+                                    <text x="8" y="130" opacity="0.82" style="font-size:8.2px;fill:var(--fig-accent)">TAC</text>
+
+                                    <line x1="64" y1="20" x2="440" y2="20" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+                                    <line x1="64" y1="50" x2="440" y2="50" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+                                    <line x1="64" y1="80" x2="440" y2="80" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+                                    <line x1="64" y1="134" x2="440" y2="134" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.28"/>
+
+                                    <line x1="94" y1="14" x2="94" y2="138" stroke="var(--fig-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.4"/>
+                                    <line x1="156" y1="46" x2="156" y2="138" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.3"/>
+                                    <line x1="230" y1="76" x2="230" y2="138" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.3"/>
+                                    <line x1="368" y1="94" x2="368" y2="138" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.3"/>
+
+                                    <g class="nb-sweep-base">
+                                        <use href="#nb-p-v775-cs-com" stroke="var(--fig-accent)" stroke-width="1.55"/>
+                                        <use href="#nb-p-v775-cs-ch0" stroke="currentColor" stroke-width="1.4" opacity="0.72"/>
+                                        <use href="#nb-p-v775-cs-ch1" stroke="currentColor" stroke-width="1.4"/>
+                                        <use href="#nb-p-v775-cs-r0" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2" opacity="0.62"/>
+                                        <use href="#nb-p-v775-cs-r1" stroke="var(--fig-accent)" stroke-width="1.95"/>
+                                        <circle cx="156" cy="114" r="2.2" fill="currentColor" opacity="0.72" stroke="none"/>
+                                        <circle cx="230" cy="98" r="2.4" fill="var(--fig-accent)" stroke="none"/>
+                                    </g>
+
+                                    <g class="nb-sweep-anim nb-sweep-scope-g" clip-path="url(#nb-cp-v775-cstart)">
+                                        <use href="#nb-p-v775-cs-com" stroke="var(--fig-accent)" stroke-width="1.75"/>
+                                        <use href="#nb-p-v775-cs-ch0" stroke="currentColor" stroke-width="1.55" opacity="0.78"/>
+                                        <use href="#nb-p-v775-cs-ch1" stroke="currentColor" stroke-width="1.65"/>
+                                        <use href="#nb-p-v775-cs-r0" stroke="currentColor" stroke-width="1.55" stroke-dasharray="3 2" opacity="0.7"/>
+                                        <use href="#nb-p-v775-cs-r1" stroke="var(--fig-accent)" stroke-width="2.2"/>
+                                        <circle cx="156" cy="114" r="2.4" fill="currentColor" opacity="0.8" stroke="none"/>
+                                        <circle cx="230" cy="98" r="2.6" fill="var(--fig-accent)" stroke="none"/>
+                                    </g>
+
+                                    <text x="122" y="148" text-anchor="middle" opacity="0.66" style="font-size:7.3px">start all</text>
+                                    <text x="298" y="110" text-anchor="middle" opacity="0.66" style="font-size:7.3px;fill:var(--fig-accent)">CH 1 (later → higher)</text>
+                                    <text x="298" y="126" text-anchor="middle" opacity="0.58" style="font-size:7.3px">CH 0 (earlier → lower)</text>
+                                    <text x="378" y="148" text-anchor="middle" opacity="0.62" style="font-size:7.2px">clear</text>
+                                </svg>
+                                <p class="nb-dyn-note" data-en="In Common Start mode, COM starts all 32 TAC ramps together and each channel's hit stops its own ramp (min Start-to-Stop delay 14 ns). A later hit ramps longer and gives a larger TDC count." data-zh="公共启动模式下，COM 同时启动所有 32 路 TAC 斜坡，各通道自己的击中信号分别停止本路斜坡（最小启动-停止间隔 14 ns）。越晚到达的击中斜坡爬升越久，TDC 读数越大。">公共启动模式下，COM 同时启动所有 32 路 TAC 斜坡，各通道自己的击中信号分别停止本路斜坡（最小启动-停止间隔 14 ns）。越晚到达的击中斜坡爬升越久，TDC 读数越大。</p>
+                            </div>
+
+                            <!-- Pane 2: Common Stop -->
+                            <div class="nb-dyn-pane" data-pane="cstop">
+                                <svg viewBox="0 0 460 156" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <defs>
+                                        <clipPath id="nb-cp-v775-cstop"><rect class="nb-sweep-clip" x="63" y="8" width="387" height="144"/></clipPath>
+                                        <path id="nb-p-v775-cp-ch0" d="M64 20 H96 V34 H116 V20 H440"/>
+                                        <path id="nb-p-v775-cp-ch1" d="M64 50 H164 V64 H184 V50 H440"/>
+                                        <path id="nb-p-v775-cp-com" d="M64 80 H232 V94 H254 V80 H440"/>
+                                        <path id="nb-p-v775-cp-r0" d="M64 134 H96 L232 98 H368 L388 134 H440"/>
+                                        <path id="nb-p-v775-cp-r1" d="M64 134 H164 L232 116 H368 L388 134 H440"/>
+                                    </defs>
+                                    <text x="8" y="31" opacity="0.82" style="font-size:8.2px">CH 0</text>
+                                    <text x="8" y="61" opacity="0.82" style="font-size:8.2px">CH 1</text>
+                                    <text x="8" y="91" opacity="0.82" style="font-size:8.2px;fill:var(--fig-accent)">COM</text>
+                                    <text x="8" y="130" opacity="0.82" style="font-size:8.2px;fill:var(--fig-accent)">TAC</text>
+
+                                    <line x1="64" y1="20" x2="440" y2="20" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+                                    <line x1="64" y1="50" x2="440" y2="50" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+                                    <line x1="64" y1="80" x2="440" y2="80" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+                                    <line x1="64" y1="134" x2="440" y2="134" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.28"/>
+
+                                    <line x1="96" y1="14" x2="96" y2="138" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.3"/>
+                                    <line x1="164" y1="46" x2="164" y2="138" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.3"/>
+                                    <line x1="232" y1="76" x2="232" y2="138" stroke="var(--fig-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.42"/>
+                                    <line x1="368" y1="94" x2="368" y2="138" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.3"/>
+
+                                    <g class="nb-sweep-base">
+                                        <use href="#nb-p-v775-cp-ch0" stroke="currentColor" stroke-width="1.4"/>
+                                        <use href="#nb-p-v775-cp-ch1" stroke="currentColor" stroke-width="1.4" opacity="0.72"/>
+                                        <use href="#nb-p-v775-cp-com" stroke="var(--fig-accent)" stroke-width="1.55"/>
+                                        <use href="#nb-p-v775-cp-r0" stroke="var(--fig-accent)" stroke-width="1.95"/>
+                                        <use href="#nb-p-v775-cp-r1" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2" opacity="0.62"/>
+                                        <circle cx="232" cy="98" r="2.4" fill="var(--fig-accent)" stroke="none"/>
+                                        <circle cx="232" cy="116" r="2.2" fill="currentColor" opacity="0.72" stroke="none"/>
+                                    </g>
+
+                                    <g class="nb-sweep-anim nb-sweep-scope-g" clip-path="url(#nb-cp-v775-cstop)">
+                                        <use href="#nb-p-v775-cp-ch0" stroke="currentColor" stroke-width="1.65"/>
+                                        <use href="#nb-p-v775-cp-ch1" stroke="currentColor" stroke-width="1.55" opacity="0.78"/>
+                                        <use href="#nb-p-v775-cp-com" stroke="var(--fig-accent)" stroke-width="1.75"/>
+                                        <use href="#nb-p-v775-cp-r0" stroke="var(--fig-accent)" stroke-width="2.2"/>
+                                        <use href="#nb-p-v775-cp-r1" stroke="currentColor" stroke-width="1.55" stroke-dasharray="3 2" opacity="0.7"/>
+                                        <circle cx="232" cy="98" r="2.6" fill="var(--fig-accent)" stroke="none"/>
+                                        <circle cx="232" cy="116" r="2.4" fill="currentColor" opacity="0.8" stroke="none"/>
+                                    </g>
+
+                                    <text x="232" y="148" text-anchor="middle" opacity="0.72" style="font-size:7.3px;fill:var(--fig-accent)">stop all</text>
+                                    <text x="300" y="110" text-anchor="middle" opacity="0.66" style="font-size:7.3px;fill:var(--fig-accent)">CH 0 (earlier → higher)</text>
+                                    <text x="300" y="128" text-anchor="middle" opacity="0.58" style="font-size:7.3px">CH 1 (later → lower)</text>
+                                    <text x="378" y="148" text-anchor="middle" opacity="0.62" style="font-size:7.2px">clear</text>
+                                </svg>
+                                <p class="nb-dyn-note" data-en="In Common Stop mode, each channel starts its own ramp on arrival and a delayed global trigger on COM stops all channels together (min Start-to-Stop delay 4 ns). Notice the time axis is inverted: earlier hits give larger TDC counts." data-zh="公共停止模式下，各通道击中到达时各自启动斜坡，延时后的全局触发 COM 统一停止所有通道（最小启动-停止间隔 4 ns）。注意时间轴是反向的：越早到达的击中，TDC 读数越大。">公共停止模式下，各通道击中到达时各自启动斜坡，延时后的全局触发 COM 统一停止所有通道（最小启动-停止间隔 4 ns）。注意时间轴是反向的：越早到达的击中，TDC 读数越大。</p>
+                            </div>
+                        </div>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Programmable full-scale range and resolution" data-zh="可编程满量程与时间分辨">可编程满量程与时间分辨</h4>
+                        <p data-en="Unlike a fixed-range TDC, the V775 lets you tune the TAC charging current via the 8-bit <span class=&quot;nb-spec&quot;>Full Scale Range (<code>0x1060</code>)</span> register ($N$ from <code>0x1E</code> to <code>0xFF</code>, recommended $\ge \text{0x18}$). Higher current ramps faster, trading range for finer time bins:" data-zh="V775 支持通过 8 位<span class=&quot;nb-spec&quot;>满量程寄存器（<code>0x1060</code>）</span>调节 TAC 充电电流（$N$ 取值 <code>0x1E</code> 至 <code>0xFF</code>，建议不低于 <code>0x18</code>）。电流越大，斜坡越陡，满量程越短而单道时间分辨越精细：">V775 支持通过 8 位<span class="nb-spec">满量程寄存器（<code>0x1060</code>）</span>调节 TAC 充电电流（$N$ 取值 <code>0x1E</code> 至 <code>0xFF</code>，建议不低于 <code>0x18</code>）。电流越大，斜坡越陡，满量程越短而单道时间分辨越精细：</p>
+                        <div class="my-4">$$T_{\text{LSB}} \approx \frac{8.9\,\text{ns}}{N}$$</div>
+                        <ul>
+                            <li data-en="<code>N = 0xFF</code> (255): <span class=&quot;nb-spec&quot;>35 ps/count</span> (full scale ≈ <span class=&quot;nb-spec&quot;>140 ns</span>)" data-zh="<code>N = 0xFF</code>（255）：<span class=&quot;nb-spec&quot;>35 ps/道</span>（满量程约 <span class=&quot;nb-spec&quot;>140 ns</span>）"><code>N = 0xFF</code>（255）：<span class="nb-spec">35 ps/道</span>（满量程约 <span class="nb-spec">140 ns</span>）</li>
+                            <li data-en="<code>N = 0x1E</code> (30): <span class=&quot;nb-spec&quot;>300 ps/count</span> (full scale ≈ <span class=&quot;nb-spec&quot;>1200 ns</span>)" data-zh="<code>N = 0x1E</code>（30）：<span class=&quot;nb-spec&quot;>300 ps/道</span>（满量程约 <span class=&quot;nb-spec&quot;>1200 ns</span>）"><code>N = 0x1E</code>（30）：<span class="nb-spec">300 ps/道</span>（满量程约 <span class="nb-spec">1200 ns</span>）</li>
+                        </ul>
+                        <p data-en="Because of ~10% analog component tolerances, you still calibrate the exact ps/channel slope per board (e.g. with a known cable delay or precision time calibrator). As on the V785, enabling sliding scale reduces DNL to ±1% while capping valid 12-bit output at <span class=&quot;nb-spec&quot;>0–3840</span>." data-zh="由于模拟器件存在约 10% 的离散性，实际实验中仍需用已知延时线或精密时间刻度器逐板标定每道对应的 ps 值。与 V785 相同，开启滑尺后 DNL 可压低至 ±1%，同时 12 位有效输出范围为 <span class=&quot;nb-spec&quot;>0–3840</span>。">由于模拟器件存在约 10% 的离散性，实际实验中仍需用已知延时线或精密时间刻度器逐板标定每道对应的 ps 值。与 V785 相同，开启滑尺后 DNL 可压低至 ±1%，同时 12 位有效输出范围为 <span class="nb-spec">0–3840</span>。</p>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Multi-Event Buffer and readout word format" data-zh="多事件缓存与读出字格式">多事件缓存与读出字格式</h4>
+                        <p data-en="The V775 uses the same 32-event dual-port Multi-Event Buffer, zero/overflow suppression, <code>FAST CLEAR</code> (min 10 ns width, 7–39 µs window, 600 ns clear), and VME readout modes (D32, BLT32, MBLT64, CBLT) as the V785. The 32-bit Datum word adds one extra flag in bit <code>[14]</code> for TAC validity (<code>VD</code>):" data-zh="V775 与 V785 共用同一套 32 事例双端口多事件缓存（MEB）、零压缩/溢出抑制、快清除（最小脉宽 10 ns，窗口 7–39 µs，清零 600 ns）以及 VME 读出模式（D32、BLT32、MBLT64、CBLT）。区别在于 32 位数据字的第 <code>[14]</code> 位增加了一个 TAC 有效标志位 <code>VD</code>：">V775 与 V785 共用同一套 32 事例双端口多事件缓存（MEB）、零压缩/溢出抑制、快清除（最小脉宽 10 ns，窗口 7–39 µs，清零 600 ns）以及 VME 读出模式（D32、BLT32、MBLT64、CBLT）。区别在于 32 位数据字的第 <code>[14]</code> 位增加了一个 TAC 有效标志位 <code>VD</code>：</p>
+                        <div class="nb-codebox">
+                            <div class="nb-codebox-bar">
+                                <span class="nb-codebox-lang">text</span>
+                                <button type="button" class="nb-codebox-copy" data-copy-code aria-label="Copy text" data-en="Copy" data-zh="复制">复制</button>
+                            </div>
+                            <pre><code>Header (010)  [31:27] GEO | 010 | [23:16] Crate | 00 | [13:8] Channel Count
+Datum  (000)  [31:27] GEO | 000 | [20:16] Ch*   | 00 | VD | UN | OV | [11:0] TDC
+EOB    (100)  [31:27] GEO | 100 | [23:0]  24-bit Event Counter</code></pre>
+                        </div>
+                        <p data-en="On the 16-channel V775 N, the channel number sits in bits <code>[20:17]</code>." data-zh="在 16 路的 V775 N 上，通道号位于 <code>[20:17]</code> 位。">在 16 路的 V775 N 上，通道号位于 <code>[20:17]</code> 位。</p>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Others" data-zh="其他">其他</h4>
+                        <ul>
+                            <li data-en="Channels & inputs: 32 ch diff. ECL (110 Ω) on two 34-pin headers (V775), or 16 ch NIM (50 Ω) on LEMO 00 (V775 N)" data-zh="通道与输入：32 路双 34 针差分 ECL（110 Ω，V775）或 16 路 LEMO 00 NIM（50 Ω，V775 N）">通道与输入：32 路双 34 针差分 ECL（110 Ω，V775）或 16 路 LEMO 00 NIM（50 Ω，V775 N）</li>
+                            <li data-en="Full-scale range & LSB: VME-programmable 140–1200 ns (35–300 ps/count, 8-bit register <code>0x1060</code>)" data-zh="满量程与分辨：VME 程控 140–1200 ns（35–300 ps/道，8 位寄存器 <code>0x1060</code>）">满量程与分辨：VME 程控 140–1200 ns（35–300 ps/道，8 位寄存器 <code>0x1060</code>）</li>
+                            <li data-en="Resolution & linearity: 12-bit (0–3840 with sliding scale), 0.8 counts typical RMS noise, INL ±0.1%, DNL ±1%" data-zh="精度与线性度：12 位（开启滑尺后有效 0–3840），典型 RMS 噪声 0.8 道，INL ±0.1%，DNL ±1%">精度与线性度：12 位（开启滑尺后有效 0–3840），典型 RMS 噪声 0.8 道，INL ±0.1%，DNL ±1%</li>
+                            <li data-en="Minimum Start/Stop delay: 14 ns (Common Start), 4 ns (Common Stop); TAC auto-reset ~700 ns" data-zh="最小启动/停止间隔：14 ns（公共启动），4 ns（公共停止）；TAC 自动复位约 700 ns">最小启动/停止间隔：14 ns（公共启动），4 ns（公共停止）；TAC 自动复位约 700 ns</li>
+                            <li data-en="Conversion & clear: 5.7 µs (V775) / 2.8 µs (V775 N); fast clear 600 ns (min <code>FCLR</code> width 10 ns)" data-zh="转换与清零时间：5.7 µs（V775）/ 2.8 µs（V775 N）；快清除 600 ns（<code>FCLR</code> 最小脉宽 10 ns）">转换与清零时间：5.7 µs（V775）/ 2.8 µs（V775 N）；快清除 600 ns（<code>FCLR</code> 最小脉宽 10 ns）</li>
+                            <li data-en="Control lines: <code>COM</code>, <code>BUSY</code>, <code>DRDY</code>, <code>VETO</code>, <code>FCLR</code>, <code>RST</code> (diff. ECL on V775; NIM LEMO on V775 N); front-panel <code>GATE/COMM</code> NIM LEMO (min 10 ns) requires 50 Ω termination" data-zh="控制信号：<code>COM</code>、<code>BUSY</code>、<code>DRDY</code>、<code>VETO</code>、<code>FCLR</code>、<code>RST</code>（V775 为差分 ECL，V775 N 为 NIM LEMO）；前面板 <code>GATE/COMM</code> NIM 接口（最小脉宽 10 ns）需接 50 Ω 端接">控制信号：<code>COM</code>、<code>BUSY</code>、<code>DRDY</code>、<code>VETO</code>、<code>FCLR</code>、<code>RST</code>（V775 为差分 ECL，V775 N 为 NIM LEMO）；前面板 <code>GATE/COMM</code> NIM 接口（最小脉宽 10 ns）需接 50 Ω 端接</li>
+                            <li data-en="VME interface: 6U 1-wide, A24/A32, D16/D32/BLT32/MBLT64, CBLT & MCST, 32-event MEB" data-zh="VME 接口：6U 单宽，支持 A24/A32、D16/D32/BLT32/MBLT64、CBLT 与 MCST，32 事例 MEB">VME 接口：6U 单宽，支持 A24/A32、D16/D32/BLT32/MBLT64、CBLT 与 MCST，32 事例 MEB</li>
+                        </ul>
                     </div>
 
                     <div class="nb-module nb-anchor acc-amber" id="vme8011">

@@ -1215,15 +1215,71 @@
                     </div>
                 </a>
 
-                <a href="cshine.html#v775" class="nb-slot is-amber flex flex-col justify-between">
+                <a href="cshine.html#v775" class="nb-card is-amber flex flex-col justify-between">
                     <div>
                         <div class="flex items-baseline justify-between gap-3">
                             <h3 class="text-[1.16rem] font-bold">V775</h3>
-                            <span class="nb-eyebrow" data-en="not yet" data-zh="待写">not yet</span>
+                            <span class="nb-card-arrow text-[14px] text-muted">→</span>
                         </div>
                         <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
-                           data-en="CAEN multievent TDC (Time-to-Digital Conversion)."
-                           data-zh="CAEN 多事件 TDC（时间数字转换）。">CAEN multievent TDC (Time-to-Digital Conversion).</p>
+                           data-en="CAEN 32/16-channel 12-bit multievent VME TDC (35–300 ps LSB, 140–1200 ns FSR)."
+                           data-zh="CAEN 32/16 路 12 位多事件 VME TDC（35–300 ps 分辨，140–1200 ns 满量程）。">CAEN 32/16-channel 12-bit multievent VME TDC (35–300 ps LSB, 140–1200 ns FSR).</p>
+                    </div>
+                    <div class="nb-diagram" aria-hidden="true">
+                        <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                    <defs>
+                                                        <clipPath id="nb-cp-v775-in"><rect class="nb-v775-in-clip" x="14" y="8" width="104" height="86"/></clipPath>
+                                                        <clipPath id="nb-cp-v775-out"><rect class="nb-v775-out-clip" x="152" y="8" width="118" height="86"/></clipPath>
+                                                    </defs>
+                                                    <!-- Left: START & STOP negative NIM timing edges -->
+                                                    <text x="4" y="34" opacity="0.78" style="font-size:6.8px">START</text>
+                                                    <line x1="28" y1="24" x2="114" y2="24" stroke-width="0.65" stroke-dasharray="2 2" opacity="0.28"/>
+                                                    <text x="6" y="72" opacity="0.78" style="font-size:6.8px">STOP</text>
+                                                    <line x1="28" y1="62" x2="114" y2="62" stroke-width="0.65" stroke-dasharray="2 2" opacity="0.28"/>
+                                                    <!-- Delta-t bracket -->
+                                                    <line x1="42" y1="24" x2="42" y2="86" stroke="var(--diag-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.48"/>
+                                                    <line x1="88" y1="24" x2="88" y2="86" stroke="var(--diag-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.48"/>
+                                                    <path d="M44 84 H86 M47 81.8 L44 84 L47 86.2 M83 81.8 L86 84 L83 86.2" stroke="var(--diag-accent)" stroke-width="0.95" opacity="0.8"/>
+                                                    <foreignObject x="55" y="86" width="22" height="14" style="overflow:visible">
+                                                        <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-sm is-center">$\Delta t$</div>
+                                                    </foreignObject>
+                                                    <!-- Middle arrow -->
+                                                    <path d="M120 52 H144 M140 49 L144 52 L140 55" stroke-width="1.05" opacity="0.58"/>
+                                                    <text x="123" y="45" opacity="0.72" style="font-size:7.4px">TAC</text>
+                                                    <!-- Right axes: V_TAC vs t -->
+                                                    <path d="M154 84 V14 M151.5 18 L154 14 L156.5 18" stroke-width="0.95" opacity="0.65"/>
+                                                    <path d="M154 84 H268 M264 81.5 L268 84 L264 86.5" stroke-width="0.95" opacity="0.65"/>
+                                                    <foreignObject x="158" y="8" width="28" height="14" style="overflow:visible">
+                                                        <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math" style="opacity:0.78">$V_{\text{TAC}}$</div>
+                                                    </foreignObject>
+                                                    <foreignObject x="260" y="86" width="12" height="14" style="overflow:visible">
+                                                        <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math" style="opacity:0.75">$t$</div>
+                                                    </foreignObject>
+                                                    <!-- Static resting base -->
+                                                    <g class="nb-el-base">
+                                                        <path d="M28 24 H42 V38 H54 V24 H114" stroke="currentColor" stroke-width="1.45"/>
+                                                        <path d="M28 62 H88 V76 H100 V62 H114" stroke="var(--diag-accent)" stroke-width="1.45"/>
+                                                        <path d="M154 84 H172 L218 32 H256" stroke="var(--diag-accent)" stroke-width="1.85"/>
+                                                        <circle cx="218" cy="32" r="2.3" fill="var(--diag-accent)" stroke="none"/>
+                                                        <line x1="154" y1="32" x2="218" y2="32" stroke="var(--diag-accent)" stroke-width="0.85" stroke-dasharray="2.5 2" opacity="0.55"/>
+                                                        <foreignObject x="218" y="18" width="44" height="14" style="overflow:visible">
+                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-sm">$\propto \Delta t$</div>
+                                                        </foreignObject>
+                                                    </g>
+                                                    <!-- Hover-animated sweep -->
+                                                    <g class="nb-el-anim nb-v775-in-g" clip-path="url(#nb-cp-v775-in)">
+                                                        <path d="M28 24 H42 V38 H54 V24 H114" stroke="currentColor" stroke-width="1.65"/>
+                                                        <path d="M28 62 H88 V76 H100 V62 H114" stroke="var(--diag-accent)" stroke-width="1.65"/>
+                                                    </g>
+                                                    <g class="nb-el-anim nb-v775-out-g" clip-path="url(#nb-cp-v775-out)">
+                                                        <path d="M154 84 H172 L218 32 H256" stroke="var(--diag-accent)" stroke-width="2.1"/>
+                                                        <circle cx="218" cy="32" r="2.5" fill="var(--diag-accent)" stroke="none"/>
+                                                        <line x1="154" y1="32" x2="218" y2="32" stroke="var(--diag-accent)" stroke-width="0.95" stroke-dasharray="2.5 2" opacity="0.65"/>
+                                                        <foreignObject x="218" y="18" width="44" height="14" style="overflow:visible">
+                                                            <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-accent is-sm">$\propto \Delta t$</div>
+                                                        </foreignObject>
+                                                    </g>
+                                                </svg>
                     </div>
                 </a>
 

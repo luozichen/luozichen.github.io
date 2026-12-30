@@ -100,6 +100,11 @@
 
   .nb-v785-bin { transition: fill-opacity 0.12s ease; }
 
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-v775-in-clip { animation: nb-v775-in 2.6s linear infinite; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-v775-in-g { animation: nb-el-fade-in 2.6s linear infinite; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-v775-out-clip { animation: nb-v775-out 2.6s linear infinite; }
+  :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-v775-out-g { animation: nb-v775-out-vis 2.6s linear infinite; }
+
   .nb-gg-s1 { --nb-d: 0s; }
   .nb-gg-s2 { --nb-d: 2s; }
   .nb-gg-s3 { --nb-d: 4s; }
@@ -360,6 +365,20 @@
 @keyframes nb-n405-dt-vis {
   0%, 58% { opacity: 0; }
   64%, 90%{ opacity: 0.9; }
+  97%,100%{ opacity: 0; }
+}
+
+@keyframes nb-v775-in {
+  0%      { transform: translateX(-104px); }
+  40%,100%{ transform: translateX(0px); }
+}
+@keyframes nb-v775-out {
+  0%, 34% { transform: translateX(-118px); }
+  84%,100%{ transform: translateX(0px); }
+}
+@keyframes nb-v775-out-vis {
+  0%, 33% { opacity: 0; }
+  35%, 90%{ opacity: 1; }
   97%,100%{ opacity: 0; }
 }
 

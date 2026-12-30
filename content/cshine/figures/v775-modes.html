@@ -1,0 +1,118 @@
+<div class="nb-fig">
+    <div class="nb-fig-head">
+        <span class="nb-fig-title" data-en="Figure · Common Start vs. Common Stop TAC timing" data-zh="图示 · 公共启动与公共停止 TAC 时序">Figure · Common Start vs. Common Stop TAC timing</span>
+        <span class="nb-fig-cue" data-en="hover to animate" data-zh="悬停播放">hover to animate</span>
+    </div>
+    <div class="nb-dyn-tabs" role="tablist">
+        <button type="button" class="nb-dyn-tab is-on" role="tab" aria-selected="true" data-tab="cstart" data-en="Common Start" data-zh="公共启动（Common Start）">Common Start</button>
+        <button type="button" class="nb-dyn-tab" role="tab" aria-selected="false" data-tab="cstop" data-en="Common Stop" data-zh="公共停止（Common Stop）">Common Stop</button>
+    </div>
+
+    <!-- Pane 1: Common Start -->
+    <div class="nb-dyn-pane is-on" data-pane="cstart">
+        <svg viewBox="0 0 460 156" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <defs>
+                <clipPath id="nb-cp-v775-cstart"><rect class="nb-sweep-clip" x="63" y="8" width="387" height="144"/></clipPath>
+                <path id="nb-p-v775-cs-com" d="M64 20 H94 V34 H116 V20 H440"/>
+                <path id="nb-p-v775-cs-ch0" d="M64 50 H156 V64 H176 V50 H440"/>
+                <path id="nb-p-v775-cs-ch1" d="M64 80 H230 V94 H250 V80 H440"/>
+                <path id="nb-p-v775-cs-r0" d="M64 134 H94 L156 114 H368 L388 134 H440"/>
+                <path id="nb-p-v775-cs-r1" d="M64 134 H94 L230 98 H368 L388 134 H440"/>
+            </defs>
+            <text x="8" y="31" opacity="0.82" style="font-size:8.2px;fill:var(--fig-accent)">COM</text>
+            <text x="8" y="61" opacity="0.82" style="font-size:8.2px">CH 0</text>
+            <text x="8" y="91" opacity="0.82" style="font-size:8.2px">CH 1</text>
+            <text x="8" y="130" opacity="0.82" style="font-size:8.2px;fill:var(--fig-accent)">TAC</text>
+
+            <line x1="64" y1="20" x2="440" y2="20" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+            <line x1="64" y1="50" x2="440" y2="50" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+            <line x1="64" y1="80" x2="440" y2="80" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+            <line x1="64" y1="134" x2="440" y2="134" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.28"/>
+
+            <line x1="94" y1="14" x2="94" y2="138" stroke="var(--fig-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.4"/>
+            <line x1="156" y1="46" x2="156" y2="138" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.3"/>
+            <line x1="230" y1="76" x2="230" y2="138" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.3"/>
+            <line x1="368" y1="94" x2="368" y2="138" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.3"/>
+
+            <g class="nb-sweep-base">
+                <use href="#nb-p-v775-cs-com" stroke="var(--fig-accent)" stroke-width="1.55"/>
+                <use href="#nb-p-v775-cs-ch0" stroke="currentColor" stroke-width="1.4" opacity="0.72"/>
+                <use href="#nb-p-v775-cs-ch1" stroke="currentColor" stroke-width="1.4"/>
+                <use href="#nb-p-v775-cs-r0" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2" opacity="0.62"/>
+                <use href="#nb-p-v775-cs-r1" stroke="var(--fig-accent)" stroke-width="1.95"/>
+                <circle cx="156" cy="114" r="2.2" fill="currentColor" opacity="0.72" stroke="none"/>
+                <circle cx="230" cy="98" r="2.4" fill="var(--fig-accent)" stroke="none"/>
+            </g>
+
+            <g class="nb-sweep-anim nb-sweep-scope-g" clip-path="url(#nb-cp-v775-cstart)">
+                <use href="#nb-p-v775-cs-com" stroke="var(--fig-accent)" stroke-width="1.75"/>
+                <use href="#nb-p-v775-cs-ch0" stroke="currentColor" stroke-width="1.55" opacity="0.78"/>
+                <use href="#nb-p-v775-cs-ch1" stroke="currentColor" stroke-width="1.65"/>
+                <use href="#nb-p-v775-cs-r0" stroke="currentColor" stroke-width="1.55" stroke-dasharray="3 2" opacity="0.7"/>
+                <use href="#nb-p-v775-cs-r1" stroke="var(--fig-accent)" stroke-width="2.2"/>
+                <circle cx="156" cy="114" r="2.4" fill="currentColor" opacity="0.8" stroke="none"/>
+                <circle cx="230" cy="98" r="2.6" fill="var(--fig-accent)" stroke="none"/>
+            </g>
+
+            <text x="122" y="148" text-anchor="middle" opacity="0.66" style="font-size:7.3px">start all</text>
+            <text x="298" y="110" text-anchor="middle" opacity="0.66" style="font-size:7.3px;fill:var(--fig-accent)">CH 1 (later → higher)</text>
+            <text x="298" y="126" text-anchor="middle" opacity="0.58" style="font-size:7.3px">CH 0 (earlier → lower)</text>
+            <text x="378" y="148" text-anchor="middle" opacity="0.62" style="font-size:7.2px">clear</text>
+        </svg>
+        <p class="nb-dyn-note" data-en="In Common Start mode, COM starts all 32 TAC ramps together and each channel's hit stops its own ramp (min Start-to-Stop delay 14 ns). A later hit ramps longer and gives a larger TDC count." data-zh="公共启动模式下，COM 同时启动所有 32 路 TAC 斜坡，各通道自己的击中信号分别停止本路斜坡（最小启动-停止间隔 14 ns）。越晚到达的击中斜坡爬升越久，TDC 读数越大。">In Common Start mode, COM starts all 32 TAC ramps together and each channel's hit stops its own ramp (min Start-to-Stop delay 14 ns). A later hit ramps longer and gives a larger TDC count.</p>
+    </div>
+
+    <!-- Pane 2: Common Stop -->
+    <div class="nb-dyn-pane" data-pane="cstop">
+        <svg viewBox="0 0 460 156" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <defs>
+                <clipPath id="nb-cp-v775-cstop"><rect class="nb-sweep-clip" x="63" y="8" width="387" height="144"/></clipPath>
+                <path id="nb-p-v775-cp-ch0" d="M64 20 H96 V34 H116 V20 H440"/>
+                <path id="nb-p-v775-cp-ch1" d="M64 50 H164 V64 H184 V50 H440"/>
+                <path id="nb-p-v775-cp-com" d="M64 80 H232 V94 H254 V80 H440"/>
+                <path id="nb-p-v775-cp-r0" d="M64 134 H96 L232 98 H368 L388 134 H440"/>
+                <path id="nb-p-v775-cp-r1" d="M64 134 H164 L232 116 H368 L388 134 H440"/>
+            </defs>
+            <text x="8" y="31" opacity="0.82" style="font-size:8.2px">CH 0</text>
+            <text x="8" y="61" opacity="0.82" style="font-size:8.2px">CH 1</text>
+            <text x="8" y="91" opacity="0.82" style="font-size:8.2px;fill:var(--fig-accent)">COM</text>
+            <text x="8" y="130" opacity="0.82" style="font-size:8.2px;fill:var(--fig-accent)">TAC</text>
+
+            <line x1="64" y1="20" x2="440" y2="20" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+            <line x1="64" y1="50" x2="440" y2="50" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+            <line x1="64" y1="80" x2="440" y2="80" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.24"/>
+            <line x1="64" y1="134" x2="440" y2="134" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.28"/>
+
+            <line x1="96" y1="14" x2="96" y2="138" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.3"/>
+            <line x1="164" y1="46" x2="164" y2="138" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.3"/>
+            <line x1="232" y1="76" x2="232" y2="138" stroke="var(--fig-accent)" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.42"/>
+            <line x1="368" y1="94" x2="368" y2="138" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.3"/>
+
+            <g class="nb-sweep-base">
+                <use href="#nb-p-v775-cp-ch0" stroke="currentColor" stroke-width="1.4"/>
+                <use href="#nb-p-v775-cp-ch1" stroke="currentColor" stroke-width="1.4" opacity="0.72"/>
+                <use href="#nb-p-v775-cp-com" stroke="var(--fig-accent)" stroke-width="1.55"/>
+                <use href="#nb-p-v775-cp-r0" stroke="var(--fig-accent)" stroke-width="1.95"/>
+                <use href="#nb-p-v775-cp-r1" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2" opacity="0.62"/>
+                <circle cx="232" cy="98" r="2.4" fill="var(--fig-accent)" stroke="none"/>
+                <circle cx="232" cy="116" r="2.2" fill="currentColor" opacity="0.72" stroke="none"/>
+            </g>
+
+            <g class="nb-sweep-anim nb-sweep-scope-g" clip-path="url(#nb-cp-v775-cstop)">
+                <use href="#nb-p-v775-cp-ch0" stroke="currentColor" stroke-width="1.65"/>
+                <use href="#nb-p-v775-cp-ch1" stroke="currentColor" stroke-width="1.55" opacity="0.78"/>
+                <use href="#nb-p-v775-cp-com" stroke="var(--fig-accent)" stroke-width="1.75"/>
+                <use href="#nb-p-v775-cp-r0" stroke="var(--fig-accent)" stroke-width="2.2"/>
+                <use href="#nb-p-v775-cp-r1" stroke="currentColor" stroke-width="1.55" stroke-dasharray="3 2" opacity="0.7"/>
+                <circle cx="232" cy="98" r="2.6" fill="var(--fig-accent)" stroke="none"/>
+                <circle cx="232" cy="116" r="2.4" fill="currentColor" opacity="0.8" stroke="none"/>
+            </g>
+
+            <text x="232" y="148" text-anchor="middle" opacity="0.72" style="font-size:7.3px;fill:var(--fig-accent)">stop all</text>
+            <text x="300" y="110" text-anchor="middle" opacity="0.66" style="font-size:7.3px;fill:var(--fig-accent)">CH 0 (earlier → higher)</text>
+            <text x="300" y="128" text-anchor="middle" opacity="0.58" style="font-size:7.3px">CH 1 (later → lower)</text>
+            <text x="378" y="148" text-anchor="middle" opacity="0.62" style="font-size:7.2px">clear</text>
+        </svg>
+        <p class="nb-dyn-note" data-en="In Common Stop mode, each channel starts its own ramp on arrival and a delayed global trigger on COM stops all channels together (min Start-to-Stop delay 4 ns). Notice the time axis is inverted: earlier hits give larger TDC counts." data-zh="公共停止模式下，各通道击中到达时各自启动斜坡，延时后的全局触发 COM 统一停止所有通道（最小启动-停止间隔 4 ns）。注意时间轴是反向的：越早到达的击中，TDC 读数越大。">In Common Stop mode, each channel starts its own ramp on arrival and a delayed global trigger on COM stops all channels together (min Start-to-Stop delay 4 ns). Notice the time axis is inverted: earlier hits give larger TDC counts.</p>
+    </div>
+</div>
