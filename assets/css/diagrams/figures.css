@@ -294,13 +294,13 @@
 @keyframes nb-cfd-t4-vis   { 0%, 55% { opacity: 0; } 57%, 91% { opacity: 1; } 97%, 100% { opacity: 0; } }
 @keyframes nb-cfd-dt-vis   { 0%, 66% { opacity: 0; } 71%, 91% { opacity: 0.92; } 97%, 100% { opacity: 0; } }
 
-@keyframes nb-sum-in       { 0%, 2% { transform: translateX(-158px); } 42%, 100% { transform: translateX(0px); } }
+@keyframes nb-sum-in       { 0%, 2% { transform: translateX(-158px); } 76%, 100% { transform: translateX(0px); } }
 @keyframes nb-sum-in-vis   { 0%, 1% { opacity: 0; } 3%, 91% { opacity: 1; } 97%, 100% { opacity: 0; } }
-@keyframes nb-sum-wire     { 0%, 34% { stroke-dashoffset: 1; opacity: 0; } 35% { stroke-dashoffset: 1; opacity: 0.95; } 48%, 91% { stroke-dashoffset: 0; opacity: 0.85; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes nb-sum-box      { 0%, 38% { opacity: 0; } 48% { opacity: 0.95; } 64%, 100% { opacity: 0; } }
-@keyframes nb-sum-out      { 0%, 46% { transform: translateX(-158px); } 86%, 100% { transform: translateX(0px); } }
-@keyframes nb-sum-out-vis  { 0%, 45% { opacity: 0; } 47%, 91% { opacity: 1; } 97%, 100% { opacity: 0; } }
-@keyframes nb-sum-lbl      { 0%, 64% { opacity: 0; } 72%, 91% { opacity: 0.88; } 97%, 100% { opacity: 0; } }
+@keyframes nb-sum-wire     { 0%, 4% { stroke-dashoffset: 1; opacity: 0; } 5% { stroke-dashoffset: 1; opacity: 0.95; } 24%, 91% { stroke-dashoffset: 0; opacity: 0.85; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nb-sum-box      { 0%, 8% { opacity: 0; } 24%, 52% { opacity: 0.95; } 70%, 100% { opacity: 0; } }
+@keyframes nb-sum-out      { 0%, 2% { transform: translateX(-158px); } 76%, 100% { transform: translateX(0px); } }
+@keyframes nb-sum-out-vis  { 0%, 1% { opacity: 0; } 3%, 91% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes nb-sum-lbl      { 0%, 34% { opacity: 0; } 44%, 91% { opacity: 0.88; } 97%, 100% { opacity: 0; } }
 
 @keyframes nb-ps-s0        { 0% { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } 9%, 89% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes nb-ps-s1a       { 0%, 8% { stroke-dashoffset: 1; opacity: 0; } 9% { opacity: 1; } 17%, 89% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
