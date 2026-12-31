@@ -2238,6 +2238,18 @@
                 loadExternalScriptOnce(new URL(notesTag.getAttribute('src'), targetUrl).href, false);
             }
         }
+
+        // 4. Nuclear electronics playground (study/research/playground.html)
+        if (document.getElementById('pgApp')) {
+            if (typeof window.nbInitPlayground === 'function') {
+                window.nbInitPlayground();
+            } else {
+                var pgTag = doc.querySelector('script[src*="playground.js"]');
+                if (pgTag) {
+                    loadExternalScriptOnce(new URL(pgTag.getAttribute('src'), targetUrl).href, false);
+                }
+            }
+        }
     }
 
     function scrollAfterNav(targetUrl, isPop) {

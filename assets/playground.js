@@ -1,15 +1,18 @@
 /* Nuclear Electronics Visual Rack Playground (drag & drop + click-to-place) */
 (function () {
     const PANEL_BASE = "../../assets/panels/";
-    const palVme = document.getElementById("pgPalVme");
-    const palNim = document.getElementById("pgPalNim");
-    const rackVme8011 = document.getElementById("pgRackVme8011");
-    const rackNim = document.getElementById("pgRackNim");
-    const rackVme8002 = document.getElementById("pgRackVme8002");
-    const presetBtn = document.getElementById("pgPresetBtn");
-    const clearBtn = document.getElementById("pgClearBtn");
+    let manifestCache = null;
 
-    if (!palVme || !palNim || !rackVme8011 || !rackNim || !rackVme8002) return;
+    function initPlayground() {
+        const palVme = document.getElementById("pgPalVme");
+        const palNim = document.getElementById("pgPalNim");
+        const rackVme8011 = document.getElementById("pgRackVme8011");
+        const rackNim = document.getElementById("pgRackNim");
+        const rackVme8002 = document.getElementById("pgRackVme8002");
+        const presetBtn = document.getElementById("pgPresetBtn");
+        const clearBtn = document.getElementById("pgClearBtn");
+
+        if (!palVme || !palNim || !rackVme8011 || !rackNim || !rackVme8002) return;
 
     const RACKS = {
         vme8011: { el: rackVme8011, standard: "vme", slots: 21, horizontal: false },
@@ -232,13 +235,20 @@
         renderAllRacks();
     });
 
-    fetch(PANEL_BASE + "manifest.json")
-        .then((r) => r.json())
-        .then((data) => {
-            buildPalette(data.modules || []);
-            loadCshinePreset();
-        })
-        .catch(() => {
-            renderAllRacks();
-        });
+        const load = manifestCache
+            ? Promise.resolve(manifestCache)
+            : fetch(PANEL_BASE + "manifest.json").then((r) => r.json()).then((d) => (manifestCache = d));
+
+        load
+            .then((data) => {
+                buildPalette(data.modules || []);
+                loadCshinePreset();
+            })
+            .catch(() => {
+                renderAllRacks();
+            });
+    }
+
+    window.nbInitPlayground = initPlayground;
+    initPlayground();
 })();
