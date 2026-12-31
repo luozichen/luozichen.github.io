@@ -1657,13 +1657,13 @@
 
                 <section id="part-2" class="mt-20 pt-8 border-t-2 border-border nb-anchor">
                     <div class="pb-3 border-b-2 border-border">
-                        <div class="nb-eyebrow nb-head-red" data-en="Chap. 2" data-zh="第二章">Chap. 2</div>
+                        <div class="nb-eyebrow nb-head-amber" data-en="Chap. 2" data-zh="第二章">Chap. 2</div>
                         <h2 class="text-[1.75rem] font-bold font-serif mt-1.5 leading-tight"><span data-en="Signal Types" data-zh="信号类型">Signal Types</span><a class="nb-anchor-link" href="#part-2" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h2>
                     </div>
 
-                    <div class="nb-sect acc-red" id="pmt-signal-card">
+                    <div class="nb-sect acc-amber" id="pmt-signal-card">
                         <h3 class="nb-anchor" id="pmt-signal"><span data-en="PMT Signal" data-zh="PMT 信号">PMT Signal</span><a class="nb-anchor-link" href="#pmt-signal" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h3>
-                        <div class="nb-diagram-box is-red nb-anchor" id="fig-pmt-signal">
+                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-pmt-signal">
                             <div class="nb-diag-num" data-en="Fig. 2.1.0" data-zh="图 2.1.0">Fig. 2.1.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <defs>
@@ -1706,9 +1706,9 @@
                         <p data-en="The second problem, fortunately, does not arise here. Like most scintillators, plastic scintillators have a <em>nearly</em> constant rise time: every pulse takes roughly the same time to reach its peak. This makes the CFD much easier to implement. There is no need to store the whole waveform, find the peak, scale it and analyse it, all of which costs time. If all pulses are assumed to share the same rise time, there is a mathematically equivalent and much faster way to perform CFD." data-zh="幸运的是第二个问题在这里并不存在。与多数闪烁体一样，塑料闪烁体的上升时间是<em>近乎</em>恒定的：每个脉冲到达峰值所需的时间大体相同。这使得 CFD 的实现容易得多，不必保存整条波形再去求峰、按比例缩放并分析，那些都会引入延迟。若假定所有脉冲上升时间相同，就存在数学上等价而快得多的 CFD 实现方式。">The second problem, fortunately, does not arise here. Like most scintillators, plastic scintillators have a <em>nearly</em> constant rise time: every pulse takes roughly the same time to reach its peak. This makes the CFD much easier to implement. There is no need to store the whole waveform, find the peak, scale it and analyse it, all of which costs time. If all pulses are assumed to share the same rise time, there is a mathematically equivalent and much faster way to perform CFD.</p>
                     </div>
 
-                    <div class="nb-sect acc-red" id="nim-signal-card">
+                    <div class="nb-sect acc-amber" id="nim-signal-card">
                         <h3 class="nb-anchor" id="nim-signal"><span data-en="NIM Signal" data-zh="NIM 信号">NIM Signal</span><a class="nb-anchor-link" href="#nim-signal" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h3>
-                        <div class="nb-diagram-box is-red nb-anchor" id="fig-nim-signal">
+                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-nim-signal">
                             <div class="nb-diag-num" data-en="Fig. 2.2.0" data-zh="图 2.2.0">Fig. 2.2.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <defs>
@@ -1752,9 +1752,9 @@
                         <p data-en="In practice, NIM signals are almost always carried over $50\,\Omega$ coaxial cables with LEMO connectors." data-zh="实际实验中，NIM 信号几乎都通过 $50\,\Omega$ 同轴线缆与 LEMO 接头传输。">In practice, NIM signals are almost always carried over $50\,\Omega$ coaxial cables with LEMO connectors.</p>
                     </div>
 
-                    <div class="nb-sect acc-red" id="ttl-signal-card">
+                    <div class="nb-sect acc-amber" id="ttl-signal-card">
                         <h3 class="nb-anchor" id="ttl-signal"><span data-en="TTL Signal" data-zh="TTL 信号">TTL Signal</span><a class="nb-anchor-link" href="#ttl-signal" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h3>
-                        <div class="nb-diagram-box is-red nb-anchor" id="fig-ttl-signal">
+                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-ttl-signal">
                             <div class="nb-diag-num" data-en="Fig. 2.3.0" data-zh="图 2.3.0">Fig. 2.3.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <defs>
@@ -1807,9 +1807,9 @@
                         <p data-en="Do not feed a TTL output directly into a $50\,\Omega$ fast-NIM input: a positive pulse will not trigger a negative NIM threshold, and driving <code>+5 V</code> into $50\,\Omega$ draws 100 mA." data-zh="不要把 TTL 输出直接插进 $50\,\Omega$ 的快 NIM 输入端：正向脉冲无法触发负向 NIM 阈值，而且 <code>+5 V</code> 直接灌入 $50\,\Omega$ 会产生高达 100 mA 的电流。">Do not feed a TTL output directly into a $50\,\Omega$ fast-NIM input: a positive pulse will not trigger a negative NIM threshold, and driving <code>+5 V</code> into $50\,\Omega$ draws 100 mA.</p>
                     </div>
 
-                    <div class="nb-sect acc-red" id="ecl-signal-card">
+                    <div class="nb-sect acc-amber" id="ecl-signal-card">
                         <h3 class="nb-anchor" id="ecl-signal"><span data-en="ECL Signal" data-zh="ECL 信号">ECL Signal</span><a class="nb-anchor-link" href="#ecl-signal" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h3>
-                        <div class="nb-diagram-box is-red nb-anchor" id="fig-ecl-signal">
+                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-ecl-signal">
                             <div class="nb-diag-num" data-en="Fig. 2.4.0" data-zh="图 2.4.0">Fig. 2.4.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <defs>
@@ -1866,16 +1866,16 @@
 
                 <section id="part-3a" class="mt-20 pt-8 border-t-2 border-border nb-anchor">
                     <div class="pb-3 border-b-2 border-border">
-                        <div class="nb-eyebrow nb-head-amber" data-en="Chap. 3a" data-zh="第三章 a">Chap. 3a</div>
+                        <div class="nb-eyebrow nb-head-red" data-en="Chap. 3a" data-zh="第三章 a">Chap. 3a</div>
                         <h2 class="text-[1.75rem] font-bold font-serif mt-1.5 leading-tight"><span data-en="CAEN NIM Nuclear Electronic Modules" data-zh="CAEN NIM 核电子学模块">CAEN NIM Nuclear Electronic Modules</span><a class="nb-anchor-link" href="#part-3a" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h2>
                     </div>
 
-                    <div class="nb-module nb-anchor acc-amber" id="n625">
+                    <div class="nb-module nb-anchor acc-red" id="n625">
                         <div class="mh">
                             <span class="mn">N625<a class="nb-anchor-link" href="#n625" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="Quad linear fan-in / fan-out" data-zh="四路线性扇入扇出">Quad linear fan-in / fan-out</span>
                         </div>
-                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-n625">
+                        <div class="nb-diagram-box is-red nb-anchor" id="fig-n625">
                             <div class="nb-diag-num" data-en="Fig. 3a.1.0" data-zh="图 3a.1.0">Fig. 3a.1.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <defs>
@@ -2075,12 +2075,12 @@
                         <p data-en="<span class=&quot;nb-spec&quot;>Output polarity can be adjusted (normal or inverted) via internal jumpers.</span>" data-zh="<span class=&quot;nb-spec&quot;>输出极性可通过内部跳线调节（同相或反相）。</span>"><span class="nb-spec">Output polarity can be adjusted (normal or inverted) via internal jumpers.</span></p>
                     </div>
 
-                    <div class="nb-module nb-anchor acc-amber" id="n914">
+                    <div class="nb-module nb-anchor acc-red" id="n914">
                         <div class="mh">
                             <span class="mn">N914<a class="nb-anchor-link" href="#n914" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="8-fold charge preamplifier / discriminator &amp; linear fan-in" data-zh="八路电荷前置放大/甄别与线性扇入">8-fold charge preamplifier / discriminator &amp; linear fan-in</span>
                         </div>
-                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-n914">
+                        <div class="nb-diagram-box is-red nb-anchor" id="fig-n914">
                             <div class="nb-diag-num" data-en="Fig. 3a.2.0" data-zh="图 3a.2.0">Fig. 3a.2.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <defs>
@@ -2294,12 +2294,12 @@
                         </ul>
                     </div>
 
-                    <div class="nb-module nb-anchor acc-amber" id="n405">
+                    <div class="nb-module nb-anchor acc-red" id="n405">
                         <div class="mh">
                             <span class="mn">N405<a class="nb-anchor-link" href="#n405" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="3-fold logic unit" data-zh="三路逻辑单元">3-fold logic unit</span>
                         </div>
-                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-n405">
+                        <div class="nb-diagram-box is-red nb-anchor" id="fig-n405">
                             <div class="nb-diag-num" data-en="Fig. 3a.3.0" data-zh="图 3a.3.0">Fig. 3a.3.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <defs>
@@ -2719,7 +2719,7 @@
                         <p data-en="<span class=&quot;nb-spec&quot;>Input/output delay is 14 ns ± 2 ns for <code>OUT</code> and $\overline{\text{OUT}}$, and 12 ns ± 2 ns for <code>LIN</code>.</span>" data-zh="<span class=&quot;nb-spec&quot;><code>OUT</code> 与 $\overline{\text{OUT}}$ 的输入输出延迟为 14 ns ± 2 ns，<code>LIN</code> 的延迟为 12 ns ± 2 ns。</span>"><span class="nb-spec">Input/output delay is 14 ns ± 2 ns for <code>OUT</code> and $\overline{\text{OUT}}$, and 12 ns ± 2 ns for <code>LIN</code>.</span></p>
                     </div>
 
-                    <div class="nb-module nb-anchor acc-amber" id="n93b">
+                    <div class="nb-module nb-anchor acc-red" id="n93b">
                         <div class="mh">
                             <span class="mn">N93B<a class="nb-anchor-link" href="#n93b" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="Signal processing" data-zh="信号处理">Signal processing</span>
@@ -2727,12 +2727,12 @@
                         <p class="text-muted italic" data-en="Notes coming soon." data-zh="笔记待补充。">Notes coming soon.</p>
                     </div>
 
-                    <div class="nb-module nb-anchor acc-amber" id="n568e">
+                    <div class="nb-module nb-anchor acc-red" id="n568e">
                         <div class="mh">
                             <span class="mn">N568E<a class="nb-anchor-link" href="#n568e" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="16-channel programmable spectroscopy amplifier" data-zh="16 路程控谱学主放大器">16-channel programmable spectroscopy amplifier</span>
                         </div>
-                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-n568e">
+                        <div class="nb-diagram-box is-red nb-anchor" id="fig-n568e">
                             <div class="nb-diag-num" data-en="Fig. 3a.5.0" data-zh="图 3a.5.0">Fig. 3a.5.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <defs>
@@ -2991,16 +2991,16 @@
 
                 <section id="part-3b" class="mt-20 pt-8 border-t-2 border-border nb-anchor">
                     <div class="pb-3 border-b-2 border-border">
-                        <div class="nb-eyebrow nb-head-amber" data-en="Chap. 3b" data-zh="第三章 b">Chap. 3b</div>
+                        <div class="nb-eyebrow nb-head-red" data-en="Chap. 3b" data-zh="第三章 b">Chap. 3b</div>
                         <h2 class="text-[1.75rem] font-bold font-serif mt-1.5 leading-tight"><span data-en="CAEN VME Nuclear Electronic Modules" data-zh="CAEN VME 核电子学模块">CAEN VME Nuclear Electronic Modules</span><a class="nb-anchor-link" href="#part-3b" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h2>
                     </div>
 
-                    <div class="nb-module nb-anchor acc-amber" id="v785">
+                    <div class="nb-module nb-anchor acc-red" id="v785">
                         <div class="mh">
                             <span class="mn">V785<a class="nb-anchor-link" href="#v785" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="32/16-channel peak-sensing VME ADC" data-zh="32/16 路峰值敏感 VME ADC">32/16-channel peak-sensing VME ADC</span>
                         </div>
-                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-v785">
+                        <div class="nb-diagram-box is-red nb-anchor" id="fig-v785">
                             <div class="nb-diag-num" data-en="Fig. 3b.1.0" data-zh="图 3b.1.0">Fig. 3b.1.0</div>
                             <svg class="nb-v785-svg" viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <!-- Left axes: +V (up) vs t (baseline y=66) -->
@@ -3156,12 +3156,12 @@ EOB    (100)  [31:27] GEO | 100 | [23:0]  24-bit Event Counter</code></pre>
                         </ul>
                     </div>
 
-                    <div class="nb-module nb-anchor acc-amber" id="v775">
+                    <div class="nb-module nb-anchor acc-red" id="v775">
                         <div class="mh">
                             <span class="mn">V775<a class="nb-anchor-link" href="#v775" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="32/16-channel multievent VME TDC" data-zh="32/16 路多事件 VME TDC">32/16-channel multievent VME TDC</span>
                         </div>
-                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-v775">
+                        <div class="nb-diagram-box is-red nb-anchor" id="fig-v775">
                             <div class="nb-diag-num" data-en="Fig. 3b.2.0" data-zh="图 3b.2.0">Fig. 3b.2.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <defs>
@@ -3379,12 +3379,12 @@ EOB    (100)  [31:27] GEO | 100 | [23:0]  24-bit Event Counter</code></pre>
                         </ul>
                     </div>
 
-                    <div class="nb-module nb-anchor acc-amber" id="v2718">
+                    <div class="nb-module nb-anchor acc-red" id="v2718">
                         <div class="mh">
                             <span class="mn">V2718<a class="nb-anchor-link" href="#v2718" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="VME-to-PCI optical link bridge" data-zh="VME–PCI 光纤链路桥接器">VME-to-PCI optical link bridge</span>
                         </div>
-                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-v2718">
+                        <div class="nb-diagram-box is-red nb-anchor" id="fig-v2718">
                             <div class="nb-diag-num" data-en="Fig. 3b.3.0" data-zh="图 3b.3.0">Fig. 3b.3.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <!-- Left: VME64 crate with Slot 1 V2718 -->
@@ -3435,12 +3435,12 @@ EOB    (100)  [31:27] GEO | 100 | [23:0]  24-bit Event Counter</code></pre>
                         </ul>
                     </div>
 
-                    <div class="nb-module nb-anchor acc-amber" id="v3718">
+                    <div class="nb-module nb-anchor acc-red" id="v3718">
                         <div class="mh">
                             <span class="mn">V3718<a class="nb-anchor-link" href="#v3718" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="VME-to-USB 2.0 / optical link bridge" data-zh="VME–USB 2.0 / 光纤链路桥接器">VME-to-USB 2.0 / optical link bridge</span>
                         </div>
-                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-v3718">
+                        <div class="nb-diagram-box is-red nb-anchor" id="fig-v3718">
                             <div class="nb-diag-num" data-en="Fig. 3b.4.0" data-zh="图 3b.4.0">Fig. 3b.4.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <!-- Left: VME64 crate with Slot 1 V3718 -->
@@ -3499,12 +3499,12 @@ EOB    (100)  [31:27] GEO | 100 | [23:0]  24-bit Event Counter</code></pre>
                         </ul>
                     </div>
 
-                    <div class="nb-module nb-anchor acc-amber" id="vme8011">
+                    <div class="nb-module nb-anchor acc-red" id="vme8011">
                         <div class="mh">
                             <span class="mn">VME8011<a class="nb-anchor-link" href="#vme8011" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="21-slot 7U VME64 crate" data-zh="21 槽 7U VME64 机箱">21-slot 7U VME64 crate</span>
                         </div>
-                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-vme8011">
+                        <div class="nb-diagram-box is-red nb-anchor" id="fig-vme8011">
                             <div class="nb-diag-num" data-en="Fig. 3b.5.0" data-zh="图 3b.5.0">Fig. 3b.5.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <!-- Top label -->
@@ -3562,12 +3562,12 @@ EOB    (100)  [31:27] GEO | 100 | [23:0]  24-bit Event Counter</code></pre>
                         </ul>
                     </div>
 
-                    <div class="nb-module nb-anchor acc-amber" id="vme8002">
+                    <div class="nb-module nb-anchor acc-red" id="vme8002">
                         <div class="mh">
                             <span class="mn">VME8002<a class="nb-anchor-link" href="#vme8002" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="9-slot 6U VME64 mini crate" data-zh="9 槽 6U VME64 迷你机箱">9-slot 6U VME64 mini crate</span>
                         </div>
-                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-vme8002">
+                        <div class="nb-diagram-box is-red nb-anchor" id="fig-vme8002">
                             <div class="nb-diag-num" data-en="Fig. 3b.6.0" data-zh="图 3b.6.0">Fig. 3b.6.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <!-- Top label -->
@@ -3621,16 +3621,16 @@ EOB    (100)  [31:27] GEO | 100 | [23:0]  24-bit Event Counter</code></pre>
 
                 <section id="part-3c" class="mt-20 pt-8 border-t-2 border-border nb-anchor">
                     <div class="pb-3 border-b-2 border-border">
-                        <div class="nb-eyebrow nb-head-amber" data-en="Chap. 3c" data-zh="第三章 c">Chap. 3c</div>
+                        <div class="nb-eyebrow nb-head-red" data-en="Chap. 3c" data-zh="第三章 c">Chap. 3c</div>
                         <h2 class="text-[1.75rem] font-bold font-serif mt-1.5 leading-tight"><span data-en="Other Nuclear Electronics Modules" data-zh="其他核电子学模块">Other Nuclear Electronics Modules</span><a class="nb-anchor-link" href="#part-3c" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h2>
                     </div>
 
-                    <div class="nb-module nb-anchor acc-amber" id="cf8000">
+                    <div class="nb-module nb-anchor acc-red" id="cf8000">
                         <div class="mh">
                             <span class="mn">CF8000<a class="nb-anchor-link" href="#cf8000" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="Octal constant-fraction discriminator" data-zh="八路恒比定时甄别器">Octal constant-fraction discriminator</span>
                         </div>
-                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-cf8000">
+                        <div class="nb-diagram-box is-red nb-anchor" id="fig-cf8000">
                             <div class="nb-diag-num" data-en="Fig. 3c.1.0" data-zh="图 3c.1.0">Fig. 3c.1.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <defs>
@@ -3819,12 +3819,12 @@ EOB    (100)  [31:27] GEO | 100 | [23:0]  24-bit Event Counter</code></pre>
                         </ol>
                     </div>
 
-                    <div class="nb-module nb-anchor acc-amber" id="gg8020">
+                    <div class="nb-module nb-anchor acc-red" id="gg8020">
                         <div class="mh">
                             <span class="mn">GG8020<a class="nb-anchor-link" href="#gg8020" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="Octal gate generator" data-zh="八路门产生器">Octal gate generator</span>
                         </div>
-                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-gg8020">
+                        <div class="nb-diagram-box is-red nb-anchor" id="fig-gg8020">
                             <div class="nb-diag-num" data-en="Fig. 3c.2.0" data-zh="图 3c.2.0">Fig. 3c.2.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <!-- Channel labels & baseline guides -->

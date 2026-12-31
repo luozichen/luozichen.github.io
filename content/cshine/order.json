@@ -27,7 +27,7 @@
       "hub_title_zh": "信号类型",
       "toc_en": "Chap. 2 · Signal Types",
       "toc_zh": "第二章 · 信号类型",
-      "accent": "red",
+      "accent": "amber",
       "sections": [
         "pmt-signal.md",
         "nim-signal.md",
@@ -45,7 +45,7 @@
       "hub_title_zh": "CAEN NIM 模块",
       "toc_en": "Chap. 3a · CAEN NIM Modules",
       "toc_zh": "第三章 a · CAEN NIM 模块",
-      "accent": "amber",
+      "accent": "red",
       "sections": [
         "n625.md",
         "n914.md",
@@ -64,7 +64,7 @@
       "hub_title_zh": "CAEN VME 模块",
       "toc_en": "Chap. 3b · CAEN VME Modules",
       "toc_zh": "第三章 b · CAEN VME 模块",
-      "accent": "amber",
+      "accent": "red",
       "sections": [
         "v785.md",
         "v775.md",
@@ -84,7 +84,7 @@
       "hub_title_zh": "其他模块",
       "toc_en": "Chap. 3c · Other Modules",
       "toc_zh": "第三章 c · 其他模块",
-      "accent": "amber",
+      "accent": "red",
       "sections": [
         "cf8000.md",
         "gg8020.md"
