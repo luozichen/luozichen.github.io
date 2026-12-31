@@ -362,6 +362,17 @@
   0%   { stroke-dashoffset: 1; }
   100% { stroke-dashoffset: 0; }
 }
+.nb-vme-led { opacity: 0.72; }
+:is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-vme-led {
+  animation: nb-vme-blink 0.8s steps(2, end) infinite;
+}
+:is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-vme-led-2 {
+  animation-delay: -0.4s;
+}
+@keyframes nb-vme-blink {
+  0%   { opacity: 1; }
+  100% { opacity: 0.25; }
+}
 
 @keyframes nb-gg-in {
   0%        { opacity: 0; }

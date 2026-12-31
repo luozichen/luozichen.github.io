@@ -1,37 +1,71 @@
 <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                            <!-- Top label -->
-                            <text x="140" y="11" text-anchor="middle" opacity="0.75" style="font-size:6.8px">21 slots · 7U (6U cage + 1U fan tray)</text>
+                            <!-- Left side spec labels -->
+                            <text x="27" y="42" text-anchor="middle" opacity="0.62" style="font-size:6px">6U cage</text>
+                            <text x="27" y="51" text-anchor="middle" opacity="0.48" style="font-size:5.5px">vertical</text>
+                            <text x="27" y="83" text-anchor="middle" style="font-size:5.8px;fill:var(--diag-accent)">1U bezel</text>
 
-                            <!-- 19" rack ears -->
-                            <rect x="14" y="16" width="8" height="68" rx="1.2" fill="currentColor" fill-opacity="0.06" stroke-width="0.95" opacity="0.7"/>
-                            <rect x="258" y="16" width="8" height="68" rx="1.2" fill="currentColor" fill-opacity="0.06" stroke-width="0.95" opacity="0.7"/>
-                            <circle cx="18" cy="24" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
-                            <circle cx="18" cy="76" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
-                            <circle cx="262" cy="24" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
-                            <circle cx="262" cy="76" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
+                            <!-- 19" aluminum rack ears & vertical grab handles -->
+                            <rect x="59" y="8" width="9" height="82" rx="1.2" fill="currentColor" fill-opacity="0.1" stroke-width="0.9" opacity="0.72"/>
+                            <rect x="61.5" y="18" width="4" height="62" rx="1.5" fill="currentColor" fill-opacity="0.06" stroke-width="0.75" opacity="0.55"/>
+                            <circle cx="63.5" cy="12" r="1.4" fill="currentColor" stroke="none" opacity="0.45"/>
+                            <circle cx="63.5" cy="85.5" r="1.4" fill="currentColor" stroke="none" opacity="0.45"/>
 
-                            <!-- Outer 7U chassis -->
-                            <rect x="22" y="16" width="236" height="68" rx="2.2" fill="currentColor" fill-opacity="0.03" stroke-width="1.15"/>
+                            <rect x="212" y="8" width="9" height="82" rx="1.2" fill="currentColor" fill-opacity="0.1" stroke-width="0.9" opacity="0.72"/>
+                            <rect x="214.5" y="18" width="4" height="62" rx="1.5" fill="currentColor" fill-opacity="0.06" stroke-width="0.75" opacity="0.55"/>
+                            <circle cx="216.5" cy="12" r="1.4" fill="currentColor" stroke="none" opacity="0.45"/>
+                            <circle cx="216.5" cy="85.5" r="1.4" fill="currentColor" stroke="none" opacity="0.45"/>
 
-                            <!-- Upper 6U 21-slot card cage (x=27..253, 21 slots x 10.6px) -->
-                            <rect x="27" y="20" width="226" height="44" rx="1.5" fill="currentColor" fill-opacity="0.02" stroke-width="0.85" opacity="0.7"/>
-                            <!-- Highlighted Slot 1 (System Controller) + populated readout slots -->
-                            <rect x="28.5" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.28" stroke="var(--diag-accent)" stroke-width="1"/>
-                            <rect x="50" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
-                            <rect x="60.7" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
-                            <rect x="71.4" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
-                            <!-- Slot guide rails (20 vertical dividers for 21 slots) -->
-                            <path d="M38.5 21 V63 M49.2 21 V63 M60 21 V63 M70.7 21 V63 M81.4 21 V63 M92.1 21 V63 M102.9 21 V63 M113.6 21 V63 M124.3 21 V63 M135 21 V63 M145.8 21 V63 M156.5 21 V63 M167.2 21 V63 M177.9 21 V63 M188.7 21 V63 M199.4 21 V63 M210.1 21 V63 M220.8 21 V63 M231.6 21 V63 M242.3 21 V63" stroke-width="0.55" opacity="0.28"/>
-                            <!-- Monolithic J1/J2 backplane bus line -->
-                            <line x1="33" y1="42" x2="248" y2="42" stroke="var(--diag-accent)" stroke-width="1.2" opacity="0.35"/>
-                            <path class="nb-vme-pulse" pathLength="1" d="M33 42 H248" stroke="var(--diag-accent)" stroke-width="1.9" stroke-dasharray="0.18 0.82" stroke-dashoffset="0"/>
+                            <!-- Outer 7U chassis frame (realistic 19" x 7U proportion) -->
+                            <rect x="68" y="8" width="144" height="82" rx="1.8" fill="currentColor" fill-opacity="0.04" stroke-width="1.15"/>
 
-                            <!-- Lower 1U fan tray + pluggable 470 W PSU -->
-                            <rect x="27" y="67" width="144" height="13" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.75"/>
-                            <text x="99" y="75.8" text-anchor="middle" opacity="0.72" style="font-size:6.1px">1U fan tray · 408 m³/h</text>
-                            <rect x="175" y="67" width="78" height="13" rx="1.2" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.9"/>
-                            <text x="214" y="75.8" text-anchor="middle" style="font-size:6.1px;fill:var(--diag-accent)">470 W PSU</text>
+                            <!-- Upper 6U open 21-slot card cage (x=71..209, 21 slots x 6.57px) -->
+                            <rect x="71" y="11" width="138" height="61" rx="1" fill="currentColor" fill-opacity="0.08" stroke-width="0.85" opacity="0.75"/>
+                            <!-- Green monolithic J1/J2 backplane PCB visible inside empty slots -->
+                            <rect x="72" y="14" width="136" height="46" fill="#15803d" fill-opacity="0.16" stroke="none"/>
+                            <!-- J1 & J2 DIN connector columns across backplane -->
+                            <path d="M81 17 V35 M87.5 17 V35 M94 17 V35 M100.5 17 V35 M107 17 V35 M113.5 17 V35 M120 17 V35 M126.5 17 V35 M133 17 V35 M139.5 17 V35 M146 17 V35 M152.5 17 V35 M159 17 V35 M165.5 17 V35 M172 17 V35 M178.5 17 V35 M185 17 V35 M191.5 17 V35 M198 17 V35 M204.5 17 V35" stroke="currentColor" stroke-width="1.2" opacity="0.18"/>
+                            <path d="M81 40 V58 M87.5 40 V58 M94 40 V58 M100.5 40 V58 M107 40 V58 M113.5 40 V58 M120 40 V58 M126.5 40 V58 M133 40 V58 M139.5 40 V58 M146 40 V58 M152.5 40 V58 M159 40 V58 M165.5 40 V58 M172 40 V58 M178.5 40 V58 M185 40 V58 M191.5 40 V58 M198 40 V58 M204.5 40 V58" stroke="currentColor" stroke-width="1.2" opacity="0.18"/>
+                            <!-- Bottom card-guide rails -->
+                            <line x1="71" y1="67" x2="209" y2="67" stroke-width="0.7" opacity="0.35"/>
 
-                            <!-- Bottom caption -->
-                            <text x="140" y="95" text-anchor="middle" opacity="0.6" style="font-size:6.3px">monolithic J1/J2 backplane · CBLT · +5 V / ±12 V</text>
+                            <!-- Populated CAEN red VME modules (Slots 1, 3, 4, 8, 10 with iconic blue top/bottom tabs) -->
+                            <!-- Slot 1: V3718 -->
+                            <rect x="72" y="12" width="5.5" height="59" rx="0.6" fill="var(--diag-accent)" fill-opacity="0.88" stroke="none"/>
+                            <rect x="72" y="12" width="5.5" height="4.2" rx="0.4" fill="#2563eb" stroke="none"/>
+                            <rect x="72" y="66.8" width="5.5" height="4.2" rx="0.4" fill="#2563eb" stroke="none"/>
+                            <!-- Slot 3: V775 -->
+                            <rect x="85.2" y="12" width="5.5" height="59" rx="0.6" fill="var(--diag-accent)" fill-opacity="0.85" stroke="none"/>
+                            <rect x="85.2" y="12" width="5.5" height="4.2" rx="0.4" fill="#2563eb" stroke="none"/>
+                            <rect x="85.2" y="66.8" width="5.5" height="4.2" rx="0.4" fill="#2563eb" stroke="none"/>
+                            <!-- Slot 4: V785 -->
+                            <rect x="91.8" y="12" width="5.5" height="59" rx="0.6" fill="var(--diag-accent)" fill-opacity="0.85" stroke="none"/>
+                            <rect x="91.8" y="12" width="5.5" height="4.2" rx="0.4" fill="#2563eb" stroke="none"/>
+                            <rect x="91.8" y="66.8" width="5.5" height="4.2" rx="0.4" fill="#2563eb" stroke="none"/>
+                            <!-- Slot 8: V785 -->
+                            <rect x="118.2" y="12" width="5.5" height="59" rx="0.6" fill="var(--diag-accent)" fill-opacity="0.85" stroke="none"/>
+                            <rect x="118.2" y="12" width="5.5" height="4.2" rx="0.4" fill="#2563eb" stroke="none"/>
+                            <rect x="118.2" y="66.8" width="5.5" height="4.2" rx="0.4" fill="#2563eb" stroke="none"/>
+                            <!-- Slot 10: V785 -->
+                            <rect x="131.4" y="12" width="5.5" height="59" rx="0.6" fill="var(--diag-accent)" fill-opacity="0.85" stroke="none"/>
+                            <rect x="131.4" y="12" width="5.5" height="4.2" rx="0.4" fill="#2563eb" stroke="none"/>
+                            <rect x="131.4" y="66.8" width="5.5" height="4.2" rx="0.4" fill="#2563eb" stroke="none"/>
+
+                            <!-- Hover CBLT bus pulse across backplane -->
+                            <path class="nb-vme-pulse" pathLength="1" d="M74 37.5 H206" stroke="var(--diag-accent)" stroke-width="1.9" stroke-dasharray="0.2 0.8" stroke-dashoffset="0"/>
+
+                            <!-- Lower 1U CAEN red front bezel (exact look of VME8011) -->
+                            <rect x="71" y="75" width="138" height="12.5" rx="0.9" fill="var(--diag-accent)" fill-opacity="0.88" stroke="var(--diag-accent)" stroke-width="0.6"/>
+                            <text x="80" y="83.4" style="font-size:6.3px;font-weight:700;fill:#ffffff;stroke:none">CAEN</text>
+                            <text x="103" y="83.2" style="font-size:4.5px;fill:#ffffff;opacity:0.8;stroke:none">Tools for discovery</text>
+                            <text x="180" y="81.6" text-anchor="middle" style="font-size:4.6px;font-weight:600;fill:#ffffff;stroke:none">VME 8011</text>
+                            <circle cx="171" cy="84.6" r="1.1" fill="#fde047" stroke="none" opacity="0.85"/>
+                            <!-- Green illuminated rocker power switch -->
+                            <rect x="195" y="77.4" width="9.5" height="7.6" rx="1" fill="#16a34a" stroke="#052e16" stroke-width="0.7"/>
+                            <line x1="199.7" y1="78.5" x2="199.7" y2="83.8" stroke="#bbf7d0" stroke-width="0.65" opacity="0.7"/>
+
+                            <!-- Right side spec labels -->
+                            <text x="251" y="34" text-anchor="middle" opacity="0.72" style="font-size:6.1px">21 slots</text>
+                            <text x="251" y="45" text-anchor="middle" opacity="0.54" style="font-size:5.6px">7U · 19"</text>
+                            <text x="251" y="57" text-anchor="middle" opacity="0.54" style="font-size:5.6px">470 W PSU</text>
+                            <text x="251" y="68" text-anchor="middle" opacity="0.54" style="font-size:5.6px">J1/J2 CBLT</text>
                         </svg>
