@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 284" data-module="ndt1471" data-standard="nim" data-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 2-unit double-width NIM front panel: CAEN NDT1471 4-Ch Reversible ±5.5 kV / 300 uA HV Power Supply -->
+  <rect x="0.5" y="0.5" width="87" height="283" rx="2" fill="#c8232c" stroke="#7f1d1d" stroke-width="1"/>
+  <!-- Top dark-blue CAEN header -->
+  <rect x="0.5" y="0.5" width="87" height="22" rx="2" fill="#1b365d" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="22" cy="5.5" r="3.2" fill="#d4d4d8" stroke="#52525b" stroke-width="0.75"/>
+  <circle cx="66" cy="5.5" r="3.2" fill="#d4d4d8" stroke="#52525b" stroke-width="0.75"/>
+  <text x="6" y="12.5" fill="#ffffff" font-family="sans-serif" font-size="4.4" font-weight="700">CAEN</text>
+  <text x="6" y="18.5" fill="#cbd5e1" font-family="sans-serif" font-size="3.3">4 Ch NIM/Desktop HV Power Supply</text>
+
+  <!-- NDT1471 badge -->
+  <rect x="30" y="25.5" width="28" height="7" rx="1" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.5"/>
+  <text x="44" y="30.6" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="4.2" font-weight="700">NDT1471</text>
+
+  <!-- 2.8" Color Touchscreen Display -->
+  <rect x="13" y="37" width="62" height="86" rx="2.5" fill="#18181b" stroke="#52525b" stroke-width="1"/>
+  <rect x="16" y="40" width="56" height="80" rx="1.5" fill="#f8fafc"/>
+  <!-- Screen UI header -->
+  <rect x="16" y="40" width="56" height="12" rx="1.5" fill="#c8232c"/>
+  <text x="44" y="48" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="4.6" font-weight="700">CAEN · HV</text>
+  <!-- 4 channel readouts on touchscreen -->
+  <g font-family="monospace" font-size="4.6">
+    <rect x="19" y="56" width="50" height="12" rx="1" fill="#e2e8f0"/>
+    <text x="22" y="64" fill="#0f172a" font-weight="700">CH0</text>
+    <text x="66" y="64" text-anchor="end" fill="#b91c1c" font-weight="700">-1450 V</text>
+    <rect x="19" y="71" width="50" height="12" rx="1" fill="#e2e8f0"/>
+    <text x="22" y="79" fill="#0f172a" font-weight="700">CH1</text>
+    <text x="66" y="79" text-anchor="end" fill="#b91c1c" font-weight="700">-1420 V</text>
+    <rect x="19" y="86" width="50" height="12" rx="1" fill="#e2e8f0"/>
+    <text x="22" y="94" fill="#0f172a" font-weight="700">CH2</text>
+    <text x="66" y="94" text-anchor="end" fill="#b91c1c" font-weight="700">-1380 V</text>
+    <rect x="19" y="101" width="50" height="12" rx="1" fill="#e2e8f0"/>
+    <text x="22" y="109" fill="#0f172a" font-weight="700">CH3</text>
+    <text x="66" y="109" text-anchor="end" fill="#64748b">OFF</text>
+  </g>
+
+  <!-- CH0 / CH1 / CH2 / CH3 status LEDs & individual KILL blocks -->
+  <text x="22" y="137" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="4.4" font-weight="700">CH0</text>
+  <text x="66" y="137" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="4.4" font-weight="700">CH1</text>
+  <circle cx="15" cy="144" r="1.8" fill="#4ade80" stroke="#14532d" stroke-width="0.4" data-led="ch0-on"/>
+  <rect x="20" y="141" width="16" height="6.5" rx="0.8" fill="#18181b" stroke="#d4d4d8" stroke-width="0.5" data-port="kill-0"/>
+  <circle cx="73" cy="144" r="1.8" fill="#4ade80" stroke="#14532d" stroke-width="0.4" data-led="ch1-on"/>
+  <rect x="52" y="141" width="16" height="6.5" rx="0.8" fill="#18181b" stroke="#d4d4d8" stroke-width="0.5" data-port="kill-1"/>
+
+  <text x="22" y="160" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="4.4" font-weight="700">CH2</text>
+  <text x="66" y="160" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="4.4" font-weight="700">CH3</text>
+  <circle cx="15" cy="167" r="1.8" fill="#4ade80" stroke="#14532d" stroke-width="0.4" data-led="ch2-on"/>
+  <rect x="20" y="164" width="16" height="6.5" rx="0.8" fill="#18181b" stroke="#d4d4d8" stroke-width="0.5" data-port="kill-2"/>
+  <circle cx="73" cy="167" r="1.8" fill="#7f1d1d" stroke="#450a0a" stroke-width="0.4" data-led="ch3-on"/>
+  <rect x="52" y="164" width="16" height="6.5" rx="0.8" fill="#18181b" stroke="#d4d4d8" stroke-width="0.5" data-port="kill-3"/>
+
+  <!-- ALARM / INTERLOCK / HV ON / COMM -->
+  <line x1="8" y1="180" x2="80" y2="180" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.6"/>
+  <text x="24" y="189" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="3.4" font-weight="600">ALARM</text>
+  <text x="64" y="189" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="3.4" font-weight="600">INTERLOCK</text>
+  <rect x="14" y="192" width="20" height="7" rx="0.8" fill="#18181b" stroke="#d4d4d8" stroke-width="0.5" data-port="alarm"/>
+  <rect x="54" y="192" width="20" height="7" rx="0.8" fill="#18181b" stroke="#d4d4d8" stroke-width="0.5" data-port="interlock"/>
+  <circle cx="44" cy="195.5" r="2.2" fill="#facc15" stroke="#713f12" stroke-width="0.45" data-led="hv-on"/>
+  <text x="44" y="205.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="3.4" font-weight="700">HV ON</text>
+
+  <!-- Daisy-chain OUT / IN + COMM -->
+  <rect x="14" y="210" width="18" height="6.5" rx="0.8" fill="#18181b" stroke="#d4d4d8" stroke-width="0.5" data-port="chain-out"/>
+  <rect x="56" y="210" width="18" height="6.5" rx="0.8" fill="#18181b" stroke="#d4d4d8" stroke-width="0.5" data-port="chain-in"/>
+  <text x="44" y="215" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="3.5" font-weight="600">COMM</text>
+
+  <!-- Bottom: Ethernet RJ-45 + USB-B -->
+  <rect x="16" y="228" width="19" height="19" rx="1.4" fill="#18181b" stroke="#d4d4d8" stroke-width="0.85" data-port="eth"/>
+  <rect x="20" y="232" width="11" height="10" rx="0.8" fill="#27272a"/>
+  <text x="25.5" y="255" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="3.4">ETHERNET</text>
+
+  <rect x="55" y="231" width="15" height="14" rx="1.2" fill="#d4d4d8" stroke="#27272a" stroke-width="0.8" data-port="usb"/>
+  <rect x="58.5" y="234" width="8" height="8" rx="0.8" fill="#18181b"/>
+  <text x="62.5" y="255" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="3.4">USB</text>
+
+  <!-- Bottom NIM thumbscrew -->
+  <circle cx="66" cy="278.5" r="3.4" fill="#d4d4d8" stroke="#52525b" stroke-width="0.8"/>
+  <line x1="63.5" y1="278.5" x2="68.5" y2="278.5" stroke="#52525b" stroke-width="0.7"/>
+</svg>

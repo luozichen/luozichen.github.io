@@ -347,6 +347,7 @@
                                 <li><a href="#n405" class="is-sub" data-en="N405 <span class=&quot;nb-toc-desc&quot;>· Logic unit</span>" data-zh="N405 <span class=&quot;nb-toc-desc&quot;>· 逻辑单元</span>">N405 <span class="nb-toc-desc">· Logic unit</span></a></li>
                                 <li><a href="#n93b" class="is-sub" data-en="N93B <span class=&quot;nb-toc-desc&quot;>· Signal processing</span>" data-zh="N93B <span class=&quot;nb-toc-desc&quot;>· 信号处理</span>">N93B <span class="nb-toc-desc">· Signal processing</span></a></li>
                                 <li><a href="#n568e" class="is-sub" data-en="N568E <span class=&quot;nb-toc-desc&quot;>· Spectroscopy amp</span>" data-zh="N568E <span class=&quot;nb-toc-desc&quot;>· 谱学主放大器</span>">N568E <span class="nb-toc-desc">· Spectroscopy amp</span></a></li>
+                                <li><a href="#ndt1471" class="is-sub" data-en="NDT1471 <span class=&quot;nb-toc-desc&quot;>· 4-ch ±5.5 kV HV supply</span>" data-zh="NDT1471 <span class=&quot;nb-toc-desc&quot;>· 4 通道 ±5.5 kV 高压电源</span>">NDT1471 <span class="nb-toc-desc">· 4-ch ±5.5 kV HV supply</span></a></li>
                                 <li><a href="#nim8303" class="is-sub" data-en="NIM8303 <span class=&quot;nb-toc-desc&quot;>· 12-slot NIM crate</span>" data-zh="NIM8303 <span class=&quot;nb-toc-desc&quot;>· 12 槽 NIM 机箱</span>">NIM8303 <span class="nb-toc-desc">· 12-slot NIM crate</span></a></li>
                             </ul>
                         </div>
@@ -442,6 +443,7 @@
                                 <li><a href="#n405" class="is-sub" data-en="N405 <span class=&quot;nb-toc-desc&quot;>· Logic unit</span>" data-zh="N405 <span class=&quot;nb-toc-desc&quot;>· 逻辑单元</span>">N405 <span class="nb-toc-desc">· Logic unit</span></a></li>
                                 <li><a href="#n93b" class="is-sub" data-en="N93B <span class=&quot;nb-toc-desc&quot;>· Signal processing</span>" data-zh="N93B <span class=&quot;nb-toc-desc&quot;>· 信号处理</span>">N93B <span class="nb-toc-desc">· Signal processing</span></a></li>
                                 <li><a href="#n568e" class="is-sub" data-en="N568E <span class=&quot;nb-toc-desc&quot;>· Spectroscopy amp</span>" data-zh="N568E <span class=&quot;nb-toc-desc&quot;>· 谱学主放大器</span>">N568E <span class="nb-toc-desc">· Spectroscopy amp</span></a></li>
+                                <li><a href="#ndt1471" class="is-sub" data-en="NDT1471 <span class=&quot;nb-toc-desc&quot;>· 4-ch ±5.5 kV HV supply</span>" data-zh="NDT1471 <span class=&quot;nb-toc-desc&quot;>· 4 通道 ±5.5 kV 高压电源</span>">NDT1471 <span class="nb-toc-desc">· 4-ch ±5.5 kV HV supply</span></a></li>
                                 <li><a href="#nim8303" class="is-sub" data-en="NIM8303 <span class=&quot;nb-toc-desc&quot;>· 12-slot NIM crate</span>" data-zh="NIM8303 <span class=&quot;nb-toc-desc&quot;>· 12 槽 NIM 机箱</span>">NIM8303 <span class="nb-toc-desc">· 12-slot NIM crate</span></a></li>
                             </ul>
                         </div>
@@ -3002,13 +3004,73 @@
                         </ul>
                     </div>
 
+                    <div class="nb-module nb-anchor acc-red" id="ndt1471">
+                        <div class="mh">
+                            <span class="mn">NDT1471<a class="nb-anchor-link" href="#ndt1471" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
+                            <span class="mf" data-en="4-channel reversible ±5.5 kV / 300 µA HV power supply" data-zh="4 通道可逆极性 ±5.5 kV / 300 µA 高压电源">4-channel reversible ±5.5 kV / 300 µA HV power supply</span>
+                        </div>
+                        <div class="nb-diagram-box is-red nb-anchor" id="fig-ndt1471">
+                            <div class="nb-diag-num" data-en="Fig. 3a.6.0" data-zh="图 3a.6.0">Fig. 3a.6.0</div>
+                            <div class="nb-diag-split">
+                                <img class="nb-panel-thumb" src="../../assets/panels/ndt1471.svg" alt="" loading="lazy" decoding="async">
+                                <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                            <!-- Axes: HV output vs time -->
+                                                            <path d="M22 84 V14 M19.5 18 L22 14 L24.5 18" stroke-width="0.95" opacity="0.65"/>
+                                                            <path d="M22 84 H268 M264 81.5 L268 84 L264 86.5" stroke-width="0.95" opacity="0.65"/>
+                                                            <text x="27" y="16" opacity="0.78" style="font-size:7px">|V| (up to ±5.5 kV)</text>
+                                                            <text x="263" y="95" text-anchor="end" opacity="0.7" style="font-size:7px">t</text>
+
+                                                            <!-- Vmax ceiling dashed line -->
+                                                            <line x1="22" y1="24" x2="258" y2="24" stroke="var(--diag-accent)" stroke-width="0.8" stroke-dasharray="3 2.5" opacity="0.55"/>
+                                                            <text x="256" y="21" text-anchor="end" style="font-size:6.3px;fill:var(--diag-accent);opacity:0.8">Vmax limit</text>
+
+                                                            <!-- Vset plateau dashed guide -->
+                                                            <line x1="22" y1="36" x2="188" y2="36" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.32"/>
+                                                            <text x="128" y="32" text-anchor="middle" opacity="0.78" style="font-size:6.6px">Vset (0.1 V step · 4× SHV)</text>
+
+                                                            <!-- Static HV ramp-up -> steady plateau -> overcurrent TRIP ramp-down -->
+                                                            <path d="M22 84 H42 L84 36 H188 L222 84 H256" stroke="var(--diag-accent)" stroke-width="1.9" opacity="0.4"/>
+                                                            <path class="nb-vme-pulse" pathLength="1" d="M22 84 H42 L84 36 H188 L222 84 H256" stroke="var(--diag-accent)" stroke-width="2.3" stroke-dasharray="0.24 0.76" stroke-dashoffset="0"/>
+
+                                                            <!-- Key annotations -->
+                                                            <text x="58" y="65" text-anchor="middle" opacity="0.75" style="font-size:6.2px">ramp</text>
+                                                            <text x="58" y="74" text-anchor="middle" opacity="0.58" style="font-size:5.8px">1–500 V/s</text>
+
+                                                            <!-- Trip event marker -->
+                                                            <circle cx="188" cy="36" r="2.6" fill="var(--diag-accent)" stroke="none"/>
+                                                            <text x="206" y="45" style="font-size:6.3px;fill:var(--diag-accent)">I &gt; Iset</text>
+                                                            <text x="206" y="54" opacity="0.72" style="font-size:5.9px">TRIP / ramp-down</text>
+
+                                                            <!-- Bottom spec strip -->
+                                                            <text x="142" y="96" text-anchor="middle" opacity="0.62" style="font-size:6.1px">±5.5 kV · 300 µA (500 pA zoom) · 2.8" touch · USB / Eth</text>
+                                                        </svg>
+                            </div>
+                        </div>
+                        <p data-en="The NDT1471 is a <span class=&quot;nb-spec&quot;>double-width (2-unit) NIM high-voltage power supply</span> with <span class=&quot;nb-spec&quot;>4 independent channels</span> delivering up to <span class=&quot;nb-spec&quot;>±5.5 kV and 300 µA</span> (max <code>1.65 W</code> per channel) over SHV connectors. Unlike standard NIM-only modules, it can also run <span class=&quot;nb-spec&quot;>standalone on a benchtop</span> directly from <code>110/220 VAC</code> without a NIM crate." data-zh="NDT1471 是一款<span class=&quot;nb-spec&quot;>双宽（2U）NIM 高压电源模块</span>，提供 <span class=&quot;nb-spec&quot;>4 路独立通道</span>，每路可通过 SHV 接口输出最高 <span class=&quot;nb-spec&quot;>±5.5 kV、300 µA</span>（单通道最大 <code>1.65 W</code>）。除插在 NIM 机箱中使用外，它还支持直接接入 <code>110/220 VAC</code> 作为<span class=&quot;nb-spec&quot;>独立桌面高压电源</span>运行。">The NDT1471 is a <span class="nb-spec">double-width (2-unit) NIM high-voltage power supply</span> with <span class="nb-spec">4 independent channels</span> delivering up to <span class="nb-spec">±5.5 kV and 300 µA</span> (max <code>1.65 W</code> per channel) over SHV connectors. Unlike standard NIM-only modules, it can also run <span class="nb-spec">standalone on a benchtop</span> directly from <code>110/220 VAC</code> without a NIM crate.</p>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Reversible polarity, ramping, and current monitoring" data-zh="可逆极性、斜坡升降压与微电流监测">Reversible polarity, ramping, and current monitoring</h4>
+                        <p data-en="Each channel's output polarity (positive or negative) can be set independently, with a <span class=&quot;nb-spec&quot;>common floating return</span> insulated from crate ground. Ramp-up and ramp-down rates are programmable per channel from <span class=&quot;nb-spec&quot;>1 to 500 V/s</span> in <code>1 V/s</code> steps, which protects PMT voltage dividers and silicon detectors from abrupt voltage steps." data-zh="4 个通道均可独立设置正/负输出极性，并采用与机箱地绝缘的<span class=&quot;nb-spec&quot;>公共浮地回路</span>。每路通道的升压/降压速率可在 <span class=&quot;nb-spec&quot;>1–500 V/s</span> 范围内以 <code>1 V/s</code> 步进独立编程，避免电压突变损伤光电倍增管分压器或硅探测器。">Each channel's output polarity (positive or negative) can be set independently, with a <span class="nb-spec">common floating return</span> insulated from crate ground. Ramp-up and ramp-down rates are programmable per channel from <span class="nb-spec">1 to 500 V/s</span> in <code>1 V/s</code> steps, which protects PMT voltage dividers and silicon detectors from abrupt voltage steps.</p>
+                        <p data-en="Voltage setting and readback have <code>0.1 V</code> (<code>100 mV</code>) resolution; current monitoring reaches <code>5 nA</code> in High range (<code>300 µA</code>) and <span class=&quot;nb-spec&quot;>500 pA</span> with <code>×10 Imon Zoom</code> (<code>30 µA</code> range)." data-zh="电压设置与回读分辨率均为 <code>0.1 V</code>（<code>100 mV</code>）；电流监测在高量程（<code>300 µA</code>）下分辨率为 <code>5 nA</code>，开启 <code>×10 Imon Zoom</code>（<code>30 µA</code> 量程）后可达 <span class=&quot;nb-spec&quot;>500 pA</span>。">Voltage setting and readback have <code>0.1 V</code> (<code>100 mV</code>) resolution; current monitoring reaches <code>5 nA</code> in High range (<code>300 µA</code>) and <span class="nb-spec">500 pA</span> with <code>×10 Imon Zoom</code> (<code>30 µA</code> range).</p>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Protection and control" data-zh="保护机制与控制方式">Protection and control</h4>
+                        <ul>
+                            <li data-en="<strong>Safety limits:</strong> programmable <code>Vmax</code> ceiling (<code>0–5600 V</code>), over/under-voltage alerts (<code>±2%</code>, min <code>10 V</code>), overcurrent <span class=&quot;nb-spec&quot;>TRIP</span> timer (<code>0–999.9 s</code>, holding constant current until trip-off), global board <strong>Interlock</strong>, and per-channel <strong>Kill</strong> inputs." data-zh="<strong>安全保护：</strong> 可编程 <code>Vmax</code> 上限（<code>0–5600 V</code>）、过压/欠压告警（偏差 <code>&gt; 2%</code>、最小 <code>10 V</code>）、过流 <span class=&quot;nb-spec&quot;>TRIP</span> 定时保护（<code>0–999.9 s</code>，期间恒流限幅，超时后关断）、全局 <strong>Interlock</strong> 联锁以及各通道独立 <strong>Kill</strong> 急停输入。"><strong>Safety limits:</strong> programmable <code>Vmax</code> ceiling (<code>0–5600 V</code>), over/under-voltage alerts (<code>±2%</code>, min <code>10 V</code>), overcurrent <span class="nb-spec">TRIP</span> timer (<code>0–999.9 s</code>, holding constant current until trip-off), global board <strong>Interlock</strong>, and per-channel <strong>Kill</strong> inputs.</li>
+                            <li data-en="<strong>Control:</strong> locally via the front-panel <span class=&quot;nb-spec&quot;>2.8&quot; color touchscreen</span>, or remotely over <span class=&quot;nb-spec&quot;>USB 2.0 / Ethernet</span> (with CAEN <code>GECO2020</code>, <code>CAEN HV Wrapper</code>, EPICS, or LabVIEW)." data-zh="<strong>控制接口：</strong> 本地可通过前面板 <span class=&quot;nb-spec&quot;>2.8 英寸彩色触屏</span>操作，远程支持 <span class=&quot;nb-spec&quot;>USB 2.0 / 以太网</span>（兼容 CAEN <code>GECO2020</code>、<code>CAEN HV Wrapper</code>、EPICS 与 LabVIEW）。"><strong>Control:</strong> locally via the front-panel <span class="nb-spec">2.8" color touchscreen</span>, or remotely over <span class="nb-spec">USB 2.0 / Ethernet</span> (with CAEN <code>GECO2020</code>, <code>CAEN HV Wrapper</code>, EPICS, or LabVIEW).</li>
+                        </ul>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Others" data-zh="其他参数">Others</h4>
+                        <ul>
+                            <li data-en="Mechanics: double-width 2U NIM (<code>~2.6 kg</code>), also standalone <code>110/220 VAC</code> desktop capable" data-zh="机械规格：双宽 2U NIM 模块（约 <code>2.6 kg</code>），支持 <code>110/220 VAC</code> 桌面独立供电">Mechanics: double-width 2U NIM (<code>~2.6 kg</code>), also standalone <code>110/220 VAC</code> desktop capable</li>
+                            <li data-en="Channels: 4 independent, reversible polarity, SHV outputs, common floating return" data-zh="输出通道：4 路独立可逆极性 SHV 输出，公共浮地回路">Channels: 4 independent, reversible polarity, SHV outputs, common floating return</li>
+                            <li data-en="Resolution: <code>Vset/Vmon = 100 mV</code>, <code>Iset = 5 nA</code>, <code>Imon = 5 nA</code> (<code>500 pA</code> in <code>×10 Imon Zoom</code>)" data-zh="分辨率：<code>Vset/Vmon = 100 mV</code>、<code>Iset = 5 nA</code>、<code>Imon = 5 nA</code>（<code>×10 Imon Zoom</code> 下 <code>500 pA</code>）">Resolution: <code>Vset/Vmon = 100 mV</code>, <code>Iset = 5 nA</code>, <code>Imon = 5 nA</code> (<code>500 pA</code> in <code>×10 Imon Zoom</code>)</li>
+                            <li data-en="Interfaces: 2.8&quot; touchscreen, USB 2.0, Ethernet, daisy-chain <code>COMM</code>, Interlock & individual Kill" data-zh="通信与安全：2.8&quot; 触屏、USB 2.0、以太网、级联 <code>COMM</code>、全局 Interlock 与分通道 Kill">Interfaces: 2.8" touchscreen, USB 2.0, Ethernet, daisy-chain <code>COMM</code>, Interlock & individual Kill</li>
+                        </ul>
+                    </div>
+
                     <div class="nb-module nb-anchor acc-red" id="nim8303">
                         <div class="mh">
                             <span class="mn">NIM8303<a class="nb-anchor-link" href="#nim8303" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="12-slot 5U NIM crate (300/600 W)" data-zh="12 槽 5U NIM 机箱（300/600 W）">12-slot 5U NIM crate (300/600 W)</span>
                         </div>
                         <div class="nb-diagram-box is-red nb-anchor" id="fig-nim8303">
-                            <div class="nb-diag-num" data-en="Fig. 3a.6.0" data-zh="图 3a.6.0">Fig. 3a.6.0</div>
+                            <div class="nb-diag-num" data-en="Fig. 3a.7.0" data-zh="图 3a.7.0">Fig. 3a.7.0</div>
                             <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                                         <!-- Left height label -->
                                                         <text x="23" y="48" text-anchor="middle" opacity="0.68" style="font-size:6.1px">5U · 19"</text>
