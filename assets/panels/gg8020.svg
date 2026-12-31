@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 284" data-module="gg8020" data-standard="nim" data-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 1-unit NIM front panel: ORTEC GG8020 Octal Gate & Delay Generator -->
+  <rect x="0.5" y="0.5" width="43" height="283" rx="1.8" fill="#27272a" stroke="#09090b" stroke-width="1"/>
+  <circle cx="22" cy="5.2" r="3.2" fill="#d4d4d8" stroke="#52525b" stroke-width="0.75"/>
+  <text x="22" y="14.5" text-anchor="middle" fill="#f4f4f5" font-family="sans-serif" font-size="5.1" font-weight="700">ORTEC</text>
+  <text x="22" y="21" text-anchor="middle" fill="#e4e4e7" font-family="sans-serif" font-size="4.2" font-weight="600">GG8020</text>
+  <text x="22" y="25.5" text-anchor="middle" fill="#a1a1aa" font-family="sans-serif" font-size="2.7">OCTAL GATE GENERATOR</text>
+
+  <!-- 8 Stacked Gate & Delay Channels -->
+  <g stroke-width="0.7">
+    <g transform="translate(0,0)">
+      <circle cx="10" cy="36" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="in-1"/><circle cx="10" cy="36" r="1" fill="#18181b"/>
+      <circle cx="22" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/>
+      <circle cx="34" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/>
+      <circle cx="10" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out1-1"/><circle cx="10" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="22" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out2-1"/><circle cx="22" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="34" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="ttl-1"/><circle cx="34" cy="46.5" r="1" fill="#18181b"/>
+      <line x1="4" y1="53" x2="40" y2="53" stroke="#71717a" stroke-opacity="0.4" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(0,28)">
+      <circle cx="10" cy="36" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="in-2"/><circle cx="10" cy="36" r="1" fill="#18181b"/>
+      <circle cx="22" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/><circle cx="34" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/>
+      <circle cx="10" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out1-2"/><circle cx="10" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="22" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out2-2"/><circle cx="22" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="34" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="ttl-2"/><circle cx="34" cy="46.5" r="1" fill="#18181b"/>
+      <line x1="4" y1="53" x2="40" y2="53" stroke="#71717a" stroke-opacity="0.4" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(0,56)">
+      <circle cx="10" cy="36" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="in-3"/><circle cx="10" cy="36" r="1" fill="#18181b"/>
+      <circle cx="22" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/><circle cx="34" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/>
+      <circle cx="10" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out1-3"/><circle cx="10" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="22" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out2-3"/><circle cx="22" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="34" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="ttl-3"/><circle cx="34" cy="46.5" r="1" fill="#18181b"/>
+      <line x1="4" y1="53" x2="40" y2="53" stroke="#71717a" stroke-opacity="0.4" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(0,84)">
+      <circle cx="10" cy="36" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="in-4"/><circle cx="10" cy="36" r="1" fill="#18181b"/>
+      <circle cx="22" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/><circle cx="34" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/>
+      <circle cx="10" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out1-4"/><circle cx="10" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="22" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out2-4"/><circle cx="22" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="34" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="ttl-4"/><circle cx="34" cy="46.5" r="1" fill="#18181b"/>
+      <line x1="4" y1="53" x2="40" y2="53" stroke="#71717a" stroke-opacity="0.4" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(0,112)">
+      <circle cx="10" cy="36" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="in-5"/><circle cx="10" cy="36" r="1" fill="#18181b"/>
+      <circle cx="22" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/><circle cx="34" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/>
+      <circle cx="10" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out1-5"/><circle cx="10" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="22" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out2-5"/><circle cx="22" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="34" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="ttl-5"/><circle cx="34" cy="46.5" r="1" fill="#18181b"/>
+      <line x1="4" y1="53" x2="40" y2="53" stroke="#71717a" stroke-opacity="0.4" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(0,140)">
+      <circle cx="10" cy="36" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="in-6"/><circle cx="10" cy="36" r="1" fill="#18181b"/>
+      <circle cx="22" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/><circle cx="34" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/>
+      <circle cx="10" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out1-6"/><circle cx="10" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="22" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out2-6"/><circle cx="22" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="34" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="ttl-6"/><circle cx="34" cy="46.5" r="1" fill="#18181b"/>
+      <line x1="4" y1="53" x2="40" y2="53" stroke="#71717a" stroke-opacity="0.4" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(0,168)">
+      <circle cx="10" cy="36" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="in-7"/><circle cx="10" cy="36" r="1" fill="#18181b"/>
+      <circle cx="22" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/><circle cx="34" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/>
+      <circle cx="10" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out1-7"/><circle cx="10" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="22" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out2-7"/><circle cx="22" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="34" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="ttl-7"/><circle cx="34" cy="46.5" r="1" fill="#18181b"/>
+      <line x1="4" y1="53" x2="40" y2="53" stroke="#71717a" stroke-opacity="0.4" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(0,196)">
+      <circle cx="10" cy="36" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="in-8"/><circle cx="10" cy="36" r="1" fill="#18181b"/>
+      <circle cx="22" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/><circle cx="34" cy="36" r="1.5" fill="#71717a" stroke="#e4e4e7" stroke-width="0.45"/>
+      <circle cx="10" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out1-8"/><circle cx="10" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="22" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="out2-8"/><circle cx="22" cy="46.5" r="1" fill="#18181b"/>
+      <circle cx="34" cy="46.5" r="2.7" fill="#d4d4d8" stroke="#09090b" data-port="ttl-8"/><circle cx="34" cy="46.5" r="1" fill="#18181b"/>
+    </g>
+  </g>
+
+  <!-- Bottom NIM thumbscrew -->
+  <circle cx="22" cy="278.5" r="3.2" fill="#d4d4d8" stroke="#52525b" stroke-width="0.75"/>
+</svg>

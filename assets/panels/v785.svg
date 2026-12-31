@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 300" data-module="v785" data-standard="vme" data-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 1-slot 6U VME64 front panel: CAEN V785 32-Ch Peak Sensing ADC -->
+  <rect x="0.5" y="0.5" width="27" height="299" rx="1.6" fill="#c8232c" stroke="#7f1d1d" stroke-width="1"/>
+  <!-- Top & bottom CAEN blue ejector tabs -->
+  <rect x="1" y="1" width="26" height="19" rx="1.2" fill="#2563eb" stroke="#1e40af" stroke-width="0.6"/>
+  <text x="14" y="9" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="4.6" font-weight="700">CAEN</text>
+  <text x="14" y="16" text-anchor="middle" fill="#dbeafe" font-family="sans-serif" font-size="3.9" font-weight="600">Mod. V785</text>
+
+  <!-- DTACK LED + OVC/PWR -->
+  <circle cx="7.5" cy="28" r="2" fill="#4ade80" stroke="#14532d" stroke-width="0.5" data-led="dtack"/>
+  <text x="18" y="29.3" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="3.1" font-weight="600">DTACK</text>
+  <text x="5.5" y="38.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="2.7">OVC</text>
+  <text x="5.5" y="42.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="2.7">PWR</text>
+
+  <!-- Upper 34-pin INPUT 16..31 ribbon header with eject latches -->
+  <rect x="10.5" y="35" width="11.5" height="72" rx="1" fill="#18181b" stroke="#a1a1aa" stroke-width="0.8" data-port="in-16-31"/>
+  <rect x="12" y="31" width="8.5" height="4.5" rx="0.6" fill="#d4d4d8" stroke="#52525b" stroke-width="0.5"/>
+  <rect x="12" y="106.5" width="8.5" height="4.5" rx="0.6" fill="#d4d4d8" stroke="#52525b" stroke-width="0.5"/>
+  <line x1="14.5" y1="39" x2="14.5" y2="103" stroke="#d4d4d8" stroke-width="0.8" stroke-dasharray="1.5 2"/>
+  <line x1="18" y1="39" x2="18" y2="103" stroke="#d4d4d8" stroke-width="0.8" stroke-dasharray="1.5 2"/>
+  <text x="5.5" y="75" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="2.7">TERM</text>
+  <circle cx="5.5" cy="80" r="1.4" fill="#d4d4d8" stroke="#27272a" stroke-width="0.4"/>
+
+  <!-- Lower 34-pin INPUT 0..15 ribbon header with eject latches -->
+  <rect x="10.5" y="128" width="11.5" height="72" rx="1" fill="#18181b" stroke="#a1a1aa" stroke-width="0.8" data-port="in-0-15"/>
+  <rect x="12" y="124" width="8.5" height="4.5" rx="0.6" fill="#d4d4d8" stroke="#52525b" stroke-width="0.5"/>
+  <rect x="12" y="199.5" width="8.5" height="4.5" rx="0.6" fill="#d4d4d8" stroke="#52525b" stroke-width="0.5"/>
+  <line x1="14.5" y1="132" x2="14.5" y2="196" stroke="#d4d4d8" stroke-width="0.8" stroke-dasharray="1.5 2"/>
+  <line x1="18" y1="132" x2="18" y2="196" stroke="#d4d4d8" stroke-width="0.8" stroke-dasharray="1.5 2"/>
+
+  <!-- GATE/COMM LEMO 00 + BUSY LED -->
+  <text x="14" y="213.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="2.8" font-weight="600">GATE/COMM</text>
+  <circle cx="14" cy="221.5" r="3.4" fill="#e4e4e7" stroke="#27272a" stroke-width="0.8" data-port="gate"/>
+  <circle cx="14" cy="221.5" r="1.3" fill="#27272a"/>
+  <circle cx="8" cy="233" r="1.6" fill="#facc15" stroke="#713f12" stroke-width="0.45" data-led="busy"/>
+  <text x="17" y="234.2" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="2.8">BUSY</text>
+
+  <!-- Bottom 16-pin CONTROL header -->
+  <rect x="9.5" y="239" width="9" height="34" rx="0.9" fill="#18181b" stroke="#a1a1aa" stroke-width="0.7" data-port="control"/>
+  <line x1="12.5" y1="242" x2="12.5" y2="270" stroke="#d4d4d8" stroke-width="0.7" stroke-dasharray="1.5 2"/>
+  <line x1="15.5" y1="242" x2="15.5" y2="270" stroke="#d4d4d8" stroke-width="0.7" stroke-dasharray="1.5 2"/>
+
+  <!-- Bottom blue CAEN ejector tab -->
+  <rect x="1" y="280" width="26" height="19" rx="1.2" fill="#2563eb" stroke="#1e40af" stroke-width="0.6"/>
+  <text x="14" y="287.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="3.1" font-weight="700">32 CH</text>
+  <text x="14" y="292.5" text-anchor="middle" fill="#dbeafe" font-family="sans-serif" font-size="2.8">PEAK ADC</text>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "standards": {
+    "nim": { "unit_width": 44, "height": 284, "label": "NIM (1-unit = 34.3 × 221.3 mm)" },
+    "vme": { "unit_width": 28, "height": 300, "label": "VME64 6U (1-slot = 20.32 × 261.8 mm)" }
+  },
+  "modules": [
+    { "id": "n625",   "name": "CAEN N625",    "role": "Quad Linear Fan-In / Fan-Out", "standard": "nim", "width_units": 1, "file": "n625.svg" },
+    { "id": "n914",   "name": "CAEN N914",    "role": "8-Ch PMT Front-End",           "standard": "nim", "width_units": 1, "file": "n914.svg" },
+    { "id": "n405",   "name": "CAEN N405",    "role": "Triple 4-Fold Logic Unit",     "standard": "nim", "width_units": 1, "file": "n405.svg" },
+    { "id": "n93b",   "name": "CAEN N93B",    "role": "Dual Timer",                   "standard": "nim", "width_units": 1, "file": "n93b.svg" },
+    { "id": "n568e",  "name": "CAEN N568E",   "role": "16-Ch Spectroscopy Amplifier", "standard": "nim", "width_units": 1, "file": "n568e.svg" },
+    { "id": "cf8000", "name": "ORTEC CF8000", "role": "Octal Constant-Fraction Discriminator", "standard": "nim", "width_units": 1, "file": "cf8000.svg" },
+    { "id": "gg8020", "name": "ORTEC GG8020", "role": "Octal Gate & Delay Generator", "standard": "nim", "width_units": 1, "file": "gg8020.svg" },
+    { "id": "v785",   "name": "CAEN V785",    "role": "32-Ch Peak Sensing ADC",       "standard": "vme", "width_units": 1, "file": "v785.svg" },
+    { "id": "v775",   "name": "CAEN V775",    "role": "32-Ch Multievent TDC",         "standard": "vme", "width_units": 1, "file": "v775.svg" },
+    { "id": "v2718",  "name": "CAEN V2718",   "role": "VME-to-PCI Optical Bridge",    "standard": "vme", "width_units": 1, "file": "v2718.svg" },
+    { "id": "v3718",  "name": "CAEN V3718",   "role": "VME-to-USB / Optical Bridge",  "standard": "vme", "width_units": 1, "file": "v3718.svg" }
+  ]
+}

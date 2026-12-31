@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 300" data-module="v2718" data-standard="vme" data-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 1-slot 6U VME64 front panel: CAEN V2718 VME-to-PCI Optical Link Bridge -->
+  <rect x="0.5" y="0.5" width="27" height="299" rx="1.6" fill="#c8232c" stroke="#7f1d1d" stroke-width="1"/>
+  <!-- Top CAEN blue ejector tab -->
+  <rect x="1" y="1" width="26" height="19" rx="1.2" fill="#2563eb" stroke="#1e40af" stroke-width="0.6"/>
+  <text x="14" y="9" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="4.6" font-weight="700">CAEN</text>
+  <text x="14" y="16" text-anchor="middle" fill="#dbeafe" font-family="sans-serif" font-size="3.7" font-weight="600">Mod. V2718</text>
+
+  <!-- Upper half: 88-LED Dataway Display (A00..A31 / D00..D31 + AM/IRQ/CTRL) -->
+  <g data-led="dataway" stroke="none">
+    <rect x="9.2" y="27" width="3.4" height="2" fill="#ffffff" opacity="0.55"/><rect x="15.4" y="27" width="3.4" height="2" fill="#ffffff" opacity="0.55"/>
+    <rect x="9.2" y="33" width="3.4" height="2" fill="#fde047"/><rect x="15.4" y="33" width="3.4" height="2" fill="#ffffff" opacity="0.55"/>
+    <rect x="9.2" y="39" width="3.4" height="2" fill="#ffffff" opacity="0.55"/><rect x="15.4" y="39" width="3.4" height="2" fill="#4ade80"/>
+    <rect x="9.2" y="45" width="3.4" height="2" fill="#4ade80"/><rect x="15.4" y="45" width="3.4" height="2" fill="#ffffff" opacity="0.55"/>
+    <rect x="9.2" y="51" width="3.4" height="2" fill="#ffffff" opacity="0.55"/><rect x="15.4" y="51" width="3.4" height="2" fill="#fde047"/>
+    <rect x="9.2" y="57" width="3.4" height="2" fill="#ffffff" opacity="0.55"/><rect x="15.4" y="57" width="3.4" height="2" fill="#ffffff" opacity="0.55"/>
+    <rect x="9.2" y="63" width="3.4" height="2" fill="#fde047"/><rect x="15.4" y="63" width="3.4" height="2" fill="#4ade80"/>
+    <rect x="9.2" y="69" width="3.4" height="2" fill="#ffffff" opacity="0.55"/><rect x="15.4" y="69" width="3.4" height="2" fill="#ffffff" opacity="0.55"/>
+    <rect x="9.2" y="75" width="3.4" height="2" fill="#4ade80"/><rect x="15.4" y="75" width="3.4" height="2" fill="#ffffff" opacity="0.55"/>
+    <rect x="9.2" y="81" width="3.4" height="2" fill="#ffffff" opacity="0.55"/><rect x="15.4" y="81" width="3.4" height="2" fill="#fde047"/>
+    <rect x="9.2" y="87" width="3.4" height="2" fill="#ffffff" opacity="0.55"/><rect x="15.4" y="87" width="3.4" height="2" fill="#ffffff" opacity="0.55"/>
+    <rect x="9.2" y="93" width="3.4" height="2" fill="#fde047"/><rect x="15.4" y="93" width="3.4" height="2" fill="#4ade80"/>
+    <rect x="9.2" y="102" width="3.4" height="2" fill="#ffffff" opacity="0.55"/><rect x="15.4" y="102" width="3.4" height="2" fill="#ffffff" opacity="0.55"/>
+    <rect x="9.2" y="108" width="3.4" height="2" fill="#4ade80"/><rect x="15.4" y="108" width="3.4" height="2" fill="#fde047"/>
+    <rect x="9.2" y="114" width="3.4" height="2" fill="#ffffff" opacity="0.55"/><rect x="15.4" y="114" width="3.4" height="2" fill="#ffffff" opacity="0.55"/>
+    <rect x="9.2" y="120" width="3.4" height="2" fill="#fde047"/><rect x="15.4" y="120" width="3.4" height="2" fill="#ffffff" opacity="0.55"/>
+    <rect x="9.2" y="126" width="3.4" height="2" fill="#ffffff" opacity="0.55"/><rect x="15.4" y="126" width="3.4" height="2" fill="#4ade80"/>
+  </g>
+
+  <!-- 7 Programmable LEMO 00 I/O connectors (OUT 0..4, IN 0..1) -->
+  <g fill="#e4e4e7" stroke="#27272a" stroke-width="0.75">
+    <circle cx="14" cy="144" r="3.4" data-port="out-0"/>
+    <circle cx="14" cy="157" r="3.4" data-port="out-1"/>
+    <circle cx="14" cy="170" r="3.4" data-port="out-2"/>
+    <circle cx="14" cy="183" r="3.4" data-port="out-3"/>
+    <circle cx="14" cy="196" r="3.4" data-port="out-4"/>
+    <circle cx="14" cy="209" r="3.4" data-port="in-0"/>
+    <circle cx="14" cy="222" r="3.4" data-port="in-1"/>
+  </g>
+  <g fill="#27272a">
+    <circle cx="14" cy="144" r="1.3"/><circle cx="14" cy="157" r="1.3"/><circle cx="14" cy="170" r="1.3"/>
+    <circle cx="14" cy="183" r="1.3"/><circle cx="14" cy="196" r="1.3"/><circle cx="14" cy="209" r="1.3"/>
+    <circle cx="14" cy="222" r="1.3"/>
+  </g>
+
+  <!-- CONET LC Duplex Optical Transceiver -->
+  <rect x="7.5" y="238" width="13" height="16" rx="1.2" fill="#e4e4e7" stroke="#27272a" stroke-width="0.8" data-port="optical"/>
+  <rect x="9.8" y="241" width="3.5" height="10" rx="0.4" fill="#0891b2"/>
+  <rect x="14.7" y="241" width="3.5" height="10" rx="0.4" fill="#0891b2"/>
+  <text x="14" y="263" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="3.1" font-weight="600">LINK</text>
+
+  <!-- Bottom CAEN blue ejector tab -->
+  <rect x="1" y="280" width="26" height="19" rx="1.2" fill="#2563eb" stroke="#1e40af" stroke-width="0.6"/>
+  <text x="14" y="288" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="3.2" font-weight="700">CONET-VME</text>
+  <text x="14" y="294" text-anchor="middle" fill="#dbeafe" font-family="sans-serif" font-size="3.1">BRIDGE</text>
+</svg>

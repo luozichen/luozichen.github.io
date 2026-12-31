@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 284" data-module="cf8000" data-standard="nim" data-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 1-unit NIM front panel: ORTEC CF8000 Octal Constant-Fraction Discriminator -->
+  <rect x="0.5" y="0.5" width="43" height="283" rx="1.8" fill="#d4d4d8" stroke="#52525b" stroke-width="1"/>
+  <circle cx="22" cy="5.2" r="3.2" fill="#e4e4e7" stroke="#52525b" stroke-width="0.75"/>
+  <text x="22" y="13.5" text-anchor="middle" fill="#18181b" font-family="sans-serif" font-size="3.6" font-weight="700">OCT. CF. DISCR.</text>
+  <text x="22" y="19.5" text-anchor="middle" fill="#18181b" font-family="sans-serif" font-size="4.8" font-weight="700">CF 8000</text>
+
+  <!-- 8 Stacked CFD Channels (Ch 1..8) -->
+  <g stroke-width="0.7">
+    <!-- Ch 1 -->
+    <g transform="translate(0,0)">
+      <circle cx="10" cy="31" r="2.7" fill="#f4f4f5" stroke="#27272a" data-port="in-1"/><circle cx="10" cy="31" r="1" fill="#27272a"/>
+      <circle cx="18.5" cy="39" r="1.4" fill="#27272a" stroke="#52525b"/>
+      <circle cx="25" cy="39" r="1.2" fill="#f4f4f5" stroke="#27272a"/>
+      <circle cx="33" cy="29" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b1-1"/><circle cx="33" cy="29" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="36" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b2-1"/><circle cx="33" cy="36" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="43" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-a-1"/><circle cx="33" cy="43" r="0.95" fill="#27272a"/>
+      <line x1="4" y1="47.5" x2="40" y2="47.5" stroke="#71717a" stroke-opacity="0.45" stroke-width="0.5"/>
+    </g>
+    <!-- Ch 2..8 -->
+    <g transform="translate(0,26)">
+      <circle cx="10" cy="31" r="2.7" fill="#f4f4f5" stroke="#27272a" data-port="in-2"/><circle cx="10" cy="31" r="1" fill="#27272a"/>
+      <circle cx="18.5" cy="39" r="1.4" fill="#27272a" stroke="#52525b"/><circle cx="25" cy="39" r="1.2" fill="#f4f4f5" stroke="#27272a"/>
+      <circle cx="33" cy="29" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b1-2"/><circle cx="33" cy="29" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="36" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b2-2"/><circle cx="33" cy="36" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="43" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-a-2"/><circle cx="33" cy="43" r="0.95" fill="#27272a"/>
+      <line x1="4" y1="47.5" x2="40" y2="47.5" stroke="#71717a" stroke-opacity="0.45" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(0,52)">
+      <circle cx="10" cy="31" r="2.7" fill="#f4f4f5" stroke="#27272a" data-port="in-3"/><circle cx="10" cy="31" r="1" fill="#27272a"/>
+      <circle cx="18.5" cy="39" r="1.4" fill="#27272a" stroke="#52525b"/><circle cx="25" cy="39" r="1.2" fill="#f4f4f5" stroke="#27272a"/>
+      <circle cx="33" cy="29" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b1-3"/><circle cx="33" cy="29" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="36" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b2-3"/><circle cx="33" cy="36" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="43" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-a-3"/><circle cx="33" cy="43" r="0.95" fill="#27272a"/>
+      <line x1="4" y1="47.5" x2="40" y2="47.5" stroke="#71717a" stroke-opacity="0.45" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(0,78)">
+      <circle cx="10" cy="31" r="2.7" fill="#f4f4f5" stroke="#27272a" data-port="in-4"/><circle cx="10" cy="31" r="1" fill="#27272a"/>
+      <circle cx="18.5" cy="39" r="1.4" fill="#27272a" stroke="#52525b"/><circle cx="25" cy="39" r="1.2" fill="#f4f4f5" stroke="#27272a"/>
+      <circle cx="33" cy="29" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b1-4"/><circle cx="33" cy="29" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="36" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b2-4"/><circle cx="33" cy="36" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="43" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-a-4"/><circle cx="33" cy="43" r="0.95" fill="#27272a"/>
+      <line x1="4" y1="47.5" x2="40" y2="47.5" stroke="#71717a" stroke-opacity="0.45" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(0,104)">
+      <circle cx="10" cy="31" r="2.7" fill="#f4f4f5" stroke="#27272a" data-port="in-5"/><circle cx="10" cy="31" r="1" fill="#27272a"/>
+      <circle cx="18.5" cy="39" r="1.4" fill="#27272a" stroke="#52525b"/><circle cx="25" cy="39" r="1.2" fill="#f4f4f5" stroke="#27272a"/>
+      <circle cx="33" cy="29" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b1-5"/><circle cx="33" cy="29" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="36" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b2-5"/><circle cx="33" cy="36" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="43" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-a-5"/><circle cx="33" cy="43" r="0.95" fill="#27272a"/>
+      <line x1="4" y1="47.5" x2="40" y2="47.5" stroke="#71717a" stroke-opacity="0.45" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(0,130)">
+      <circle cx="10" cy="31" r="2.7" fill="#f4f4f5" stroke="#27272a" data-port="in-6"/><circle cx="10" cy="31" r="1" fill="#27272a"/>
+      <circle cx="18.5" cy="39" r="1.4" fill="#27272a" stroke="#52525b"/><circle cx="25" cy="39" r="1.2" fill="#f4f4f5" stroke="#27272a"/>
+      <circle cx="33" cy="29" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b1-6"/><circle cx="33" cy="29" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="36" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b2-6"/><circle cx="33" cy="36" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="43" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-a-6"/><circle cx="33" cy="43" r="0.95" fill="#27272a"/>
+      <line x1="4" y1="47.5" x2="40" y2="47.5" stroke="#71717a" stroke-opacity="0.45" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(0,156)">
+      <circle cx="10" cy="31" r="2.7" fill="#f4f4f5" stroke="#27272a" data-port="in-7"/><circle cx="10" cy="31" r="1" fill="#27272a"/>
+      <circle cx="18.5" cy="39" r="1.4" fill="#27272a" stroke="#52525b"/><circle cx="25" cy="39" r="1.2" fill="#f4f4f5" stroke="#27272a"/>
+      <circle cx="33" cy="29" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b1-7"/><circle cx="33" cy="29" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="36" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b2-7"/><circle cx="33" cy="36" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="43" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-a-7"/><circle cx="33" cy="43" r="0.95" fill="#27272a"/>
+      <line x1="4" y1="47.5" x2="40" y2="47.5" stroke="#71717a" stroke-opacity="0.45" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(0,182)">
+      <circle cx="10" cy="31" r="2.7" fill="#f4f4f5" stroke="#27272a" data-port="in-8"/><circle cx="10" cy="31" r="1" fill="#27272a"/>
+      <circle cx="18.5" cy="39" r="1.4" fill="#27272a" stroke="#52525b"/><circle cx="25" cy="39" r="1.2" fill="#f4f4f5" stroke="#27272a"/>
+      <circle cx="33" cy="29" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b1-8"/><circle cx="33" cy="29" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="36" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-b2-8"/><circle cx="33" cy="36" r="0.95" fill="#27272a"/>
+      <circle cx="33" cy="43" r="2.5" fill="#f4f4f5" stroke="#27272a" data-port="out-a-8"/><circle cx="33" cy="43" r="0.95" fill="#27272a"/>
+      <line x1="4" y1="47.5" x2="40" y2="47.5" stroke="#71717a" stroke-opacity="0.45" stroke-width="0.5"/>
+    </g>
+  </g>
+
+  <!-- Bottom: INH, M, OR, Sigma + TA/TB trimmers + ORTEC logo -->
+  <circle cx="10" cy="239" r="2.6" fill="#f4f4f5" stroke="#27272a" stroke-width="0.7" data-port="inh"/><circle cx="10" cy="239" r="1" fill="#27272a"/>
+  <circle cx="22" cy="239" r="2.6" fill="#f4f4f5" stroke="#27272a" stroke-width="0.7" data-port="mult"/><circle cx="22" cy="239" r="1" fill="#27272a"/>
+  <circle cx="34" cy="239" r="2.6" fill="#f4f4f5" stroke="#27272a" stroke-width="0.7" data-port="or"/><circle cx="34" cy="239" r="1" fill="#27272a"/>
+  <circle cx="22" cy="252" r="2.6" fill="#f4f4f5" stroke="#27272a" stroke-width="0.7" data-port="sum"/><circle cx="22" cy="252" r="1" fill="#27272a"/>
+  <circle cx="9.5" cy="252" r="1.4" fill="#27272a"/><circle cx="34.5" cy="252" r="1.4" fill="#27272a"/>
+  <text x="22" y="267" text-anchor="middle" fill="#18181b" font-family="sans-serif" font-size="4.6" font-weight="700">ORTEC</text>
+  <circle cx="22" cy="278.5" r="3.2" fill="#e4e4e7" stroke="#52525b" stroke-width="0.75"/>
+</svg>
