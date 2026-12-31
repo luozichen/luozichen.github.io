@@ -1,0 +1,47 @@
+<svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Left: Q, K, V projections -->
+                            <rect x="8" y="14" width="28" height="18" rx="3" fill="var(--diag-accent)" fill-opacity="0.14" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                            <text x="22" y="26" text-anchor="middle" style="font-size:8.4px;fill:var(--diag-accent)">Q</text>
+                            <rect x="8" y="42" width="28" height="18" rx="3" fill="currentColor" fill-opacity="0.04" stroke-width="1.1"/>
+                            <text x="22" y="54" text-anchor="middle" style="font-size:8.4px">K</text>
+                            <rect x="8" y="70" width="28" height="18" rx="3" fill="currentColor" fill-opacity="0.04" stroke-width="1.1"/>
+                            <text x="22" y="82" text-anchor="middle" style="font-size:8.4px">V</text>
+
+                            <!-- Q and K feed into causal attention matrix -->
+                            <path d="M36 23 H52 V34 H66 M62 31.8 L66 34 L62 36.2" stroke="var(--diag-accent)" stroke-width="1.05" opacity="0.82"/>
+                            <path d="M36 51 H52 V44 H66" stroke-width="1.05" opacity="0.6"/>
+
+                            <!-- Center: 4x4 Causal Attention Weights Matrix -->
+                            <text x="99" y="11" text-anchor="middle" opacity="0.72" style="font-size:7px">causal weights</text>
+                            <g transform="translate(69,16)">
+                                <rect x="0" y="0" width="60" height="60" rx="2.5" fill="currentColor" fill-opacity="0.03" stroke-width="1.05"/>
+                                <!-- Lower triangular active cells -->
+                                <rect x="2" y="2" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.75" stroke="none"/>
+                                <rect x="2" y="16.5" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.32" stroke="none"/>
+                                <rect x="16.5" y="16.5" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.58" stroke="none"/>
+                                <rect x="2" y="31" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.18" stroke="none"/>
+                                <rect x="16.5" y="31" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.48" stroke="none"/>
+                                <rect x="31" y="31" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.36" stroke="none"/>
+                                <rect x="2" y="45.5" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.14" stroke="none"/>
+                                <rect x="16.5" y="45.5" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.22" stroke="none"/>
+                                <rect x="31" y="45.5" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.62" stroke="none"/>
+                                <rect x="45.5" y="45.5" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.28" stroke="none"/>
+                                <!-- Upper triangular masked indicator -->
+                                <text x="43" y="13" text-anchor="middle" opacity="0.48" style="font-size:6.4px">0 (mask)</text>
+                            </g>
+                            <foreignObject x="62" y="79" width="76" height="16" style="overflow:visible">
+                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-sm is-center" style="opacity:0.74">$\text{softmax}(\frac{QK^\top}{\sqrt{d_k}})$</div>
+                            </foreignObject>
+
+                            <!-- Multiply with V -->
+                            <path d="M129 46 H162 M158 43.8 L162 46 L158 48.2" stroke="var(--diag-accent)" stroke-width="1.1"/>
+                            <path d="M36 79 H173 V56 M170.8 60 L173 56 L175.2 60" stroke-width="1.05" opacity="0.6"/>
+                            <circle cx="173" cy="46" r="10" fill="currentColor" fill-opacity="0.04" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                            <text x="173" y="49.5" text-anchor="middle" style="font-size:10px;fill:var(--diag-accent)">×</text>
+
+                            <!-- Output -->
+                            <path d="M183 46 H204 M200 43.8 L204 46 L200 48.2" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                            <rect x="207" y="30" width="64" height="32" rx="4" fill="var(--diag-accent)" fill-opacity="0.14" stroke="var(--diag-accent)" stroke-width="1.3"/>
+                            <text x="239" y="44" text-anchor="middle" style="font-size:8px;fill:var(--diag-accent)">context</text>
+                            <text x="239" y="55" text-anchor="middle" opacity="0.72" style="font-size:7px">mixed tokens</text>
+                        </svg>

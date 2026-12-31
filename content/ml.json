@@ -16,6 +16,8 @@
         {
           "title_en": "Attention",
           "title_zh": "注意力机制",
+          "href": "llm.html#attention",
+          "diagram": "attention",
           "desc_en": "Scaled dot-product self-attention, causal masking, and how multi-head projections let tokens mix information.",
           "desc_zh": "缩放点积自注意力、因果掩码，以及多头投影如何让不同位置的 Token 交换信息。"
         },
