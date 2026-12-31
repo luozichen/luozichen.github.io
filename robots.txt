@@ -1,4 +1,6 @@
 User-agent: *
 Disallow: /articles/
+Disallow: /feed.xml
+Disallow: /blog.xml
 
 Sitemap: https://luozichen.github.io/sitemap.xml
