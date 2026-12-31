@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive visual rack layout playground for CAEN VME64 and NIM nuclear electronics modules (work in progress).">
+    <link rel="canonical" href="https://luozichen.github.io/study/research/playground.html">
+    <title>Zichen Luo | Nuclear Electronics Playground</title>
+
+    {{HEAD_COMMON:../../}}
+    <style>
+        .pg-banner {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            padding: 0.8rem 1rem;
+            border: 1px solid rgb(217 119 6 / 0.35);
+            border-left: 3px solid rgb(217 119 6 / 0.85);
+            border-radius: 6px;
+            background: rgb(217 119 6 / 0.07);
+            font-size: 0.94rem;
+            line-height: 1.55;
+        }
+        .pg-shell {
+            display: grid;
+            grid-template-columns: 16.5rem minmax(0, 1fr);
+            gap: 1.4rem;
+            align-items: start;
+        }
+        @media (max-width: 960px) {
+            .pg-shell { grid-template-columns: 1fr; }
+        }
+        .pg-palette {
+            border: 1px solid rgb(var(--border));
+            border-radius: 8px;
+            background: rgb(var(--surface));
+            padding: 0.9rem;
+            position: sticky;
+            top: 1.25rem;
+        }
+        .pg-pal-group + .pg-pal-group {
+            margin-top: 1rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed rgb(var(--border));
+        }
+        .pg-pal-title {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgb(var(--muted));
+            margin-bottom: 0.55rem;
+        }
+        .pg-pal-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .pg-pal-item {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.45rem 0.55rem;
+            border: 1px solid rgb(var(--border));
+            border-radius: 6px;
+            background: rgb(var(--bg));
+            cursor: grab;
+            user-select: none;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+        }
+        .pg-pal-item:hover {
+            border-color: rgb(var(--accent) / 0.55);
+            box-shadow: 0 4px 12px -8px rgb(var(--accent) / 0.35);
+        }
+        .pg-pal-item.is-selected {
+            border-color: rgb(var(--accent));
+            box-shadow: 0 0 0 2px rgb(var(--accent) / 0.22);
+        }
+        .pg-pal-item:active { cursor: grabbing; }
+        .pg-pal-item img {
+            height: 2.8rem;
+            width: auto;
+            flex: 0 0 auto;
+            display: block;
+            pointer-events: none;
+        }
+        .pg-pal-name {
+            font-size: 0.84rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+        .pg-pal-role {
+            font-size: 0.72rem;
+            color: rgb(var(--muted));
+            line-height: 1.3;
+        }
+        .pg-racks {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            min-width: 0;
+        }
+        .pg-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        .pg-btn {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: 0.42rem 0.78rem;
+            border: 1px solid rgb(var(--border));
+            border-radius: 6px;
+            background: rgb(var(--surface));
+            color: rgb(var(--fg));
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .pg-btn:hover {
+            border-color: rgb(var(--accent) / 0.6);
+            background: rgb(var(--accent) / 0.08);
+        }
+        .pg-crate-card {
+            border: 1px solid rgb(var(--border));
+            border-radius: 8px;
+            background: rgb(var(--surface));
+            padding: 0.9rem 1rem 1rem;
+            overflow-x: auto;
+        }
+        .pg-crate-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.7rem;
+        }
+        .pg-crate-title {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+        .pg-crate-sub {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: rgb(var(--muted));
+        }
+
+        /* VME8011 21-slot 7U chassis */
+        .pg-vme8011 {
+            min-width: 620px;
+            border: 3px solid #a1a1aa;
+            border-left-width: 14px;
+            border-right-width: 14px;
+            border-radius: 5px;
+            background: #27272a;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 1px #52525b;
+        }
+        .pg-vme8011-slots {
+            display: grid;
+            grid-template-columns: repeat(21, minmax(26px, 1fr));
+            gap: 2px;
+            padding: 5px 5px 6px;
+            background: linear-gradient(180deg, #163020 0%, #1c3d28 50%, #163020 100%);
+        }
+        .pg-vme8011-bezel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.35rem 0.75rem;
+            background: #c8232c;
+            border-top: 2px solid #d4d4d8;
+            color: #ffffff;
+            font-family: var(--font-mono);
+            font-size: 11px;
+        }
+        .pg-power-sw {
+            display: inline-block;
+            width: 18px;
+            height: 12px;
+            border-radius: 2px;
+            background: #16a34a;
+            border: 1px solid #052e16;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        /* NIM 12-slot Bin */
+        .pg-nimbin {
+            min-width: 580px;
+            border: 3px solid #a1a1aa;
+            border-left-width: 14px;
+            border-right-width: 14px;
+            border-radius: 5px;
+            background: #18181b;
+            overflow: hidden;
+        }
+        .pg-nimbin-slots {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(42px, 1fr));
+            gap: 2px;
+            padding: 5px 5px 6px;
+            background: #27272a;
+        }
+        .pg-nimbin-bezel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.32rem 0.75rem;
+            background: #d4d4d8;
+            border-top: 2px solid #71717a;
+            color: #18181b;
+            font-family: var(--font-mono);
+            font-size: 11px;
+        }
+
+        /* VME8002 9-slot 5U horizontal mini crate */
+        .pg-vme8002 {
+            min-width: 540px;
+            max-width: 680px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(160px, 0.85fr);
+            border: 3px solid #a1a1aa;
+            border-left-width: 14px;
+            border-right-width: 14px;
+            border-radius: 5px;
+            background: #c8232c;
+            padding: 8px;
+            gap: 10px;
+        }
+        .pg-vme8002-slots {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 4px;
+            background: #18181b;
+            border-radius: 3px;
+        }
+        .pg-vme8002-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0.5rem 0.65rem;
+            color: #ffffff;
+            font-family: var(--font-mono);
+            font-size: 11px;
+        }
+
+        /* Shared vertical slot */
+        .pg-slot {
+            position: relative;
+            aspect-ratio: 28 / 300;
+            border: 1px dashed rgb(255 255 255 / 0.22);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgb(0 0 0 / 0.24);
+            transition: border-color 0.14s ease, background-color 0.14s ease;
+        }
+        .pg-nimbin .pg-slot {
+            aspect-ratio: 44 / 284;
+        }
+        .pg-slot-num {
+            position: absolute;
+            bottom: 3px;
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: rgb(255 255 255 / 0.45);
+            pointer-events: none;
+        }
+        .pg-slot.is-compatible {
+            border-color: rgb(56 189 248 / 0.72);
+            background: rgb(56 189 248 / 0.12);
+        }
+        .pg-slot.is-over {
+            border-color: #38bdf8;
+            border-style: solid;
+            background: rgb(56 189 248 / 0.26);
+        }
+        .pg-slot.is-occupied {
+            border-style: solid;
+            border-color: transparent;
+            background: transparent;
+        }
+        .pg-mod-wrap {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+        .pg-mod-wrap:active { cursor: grabbing; }
+        .pg-mod-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            pointer-events: none;
+        }
+        .pg-mod-rm {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 15px;
+            height: 15px;
+            border-radius: 999px;
+            border: none;
+            background: rgb(0 0 0 / 0.75);
+            color: #ffffff;
+            font-size: 11px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            cursor: pointer;
+            transition: opacity 0.14s ease;
+        }
+        .pg-mod-wrap:hover .pg-mod-rm,
+        .pg-mod-rm:focus-visible { opacity: 1; }
+
+        /* Horizontal VME8002 slot */
+        .pg-hslot {
+            position: relative;
+            height: 28px;
+            border: 1px dashed rgb(255 255 255 / 0.2);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgb(255 255 255 / 0.04);
+            overflow: hidden;
+            transition: border-color 0.14s ease, background-color 0.14s ease;
+        }
+        .pg-hslot .pg-slot-num {
+            left: 5px;
+            bottom: auto;
+        }
+        .pg-hslot.is-compatible {
+            border-color: rgb(56 189 248 / 0.72);
+            background: rgb(56 189 248 / 0.14);
+        }
+        .pg-hslot.is-over {
+            border-color: #38bdf8;
+            border-style: solid;
+            background: rgb(56 189 248 / 0.28);
+        }
+        .pg-hslot.is-occupied {
+            border-color: transparent;
+            background: transparent;
+        }
+        .pg-hslot .pg-mod-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pg-hslot .pg-mod-wrap img {
+            height: 290px;
+            width: auto;
+            transform: rotate(-90deg);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        {{NAV:research:../../}}
+
+        <main class="flex-1 pt-10 pb-12">
+
+            <nav class="nb-crumb" aria-label="Breadcrumb">
+                <a href="../../index.html">~</a>
+                <span class="nb-crumb-sep" aria-hidden="true">/</span>
+                <a href="../index.html">study</a>
+                <span class="nb-crumb-sep" aria-hidden="true">/</span>
+                <a href="index.html">research</a>
+                <span class="nb-crumb-sep" aria-hidden="true">/</span>
+                <span class="nb-crumb-cur">playground</span>
+            </nav>
+
+            <header class="max-w-[54rem]">
+                <div class="nb-eyebrow" data-en="CSHINE · Interactive Rack Sandbox" data-zh="CSHINE · 交互式机箱沙盒">CSHINE · Interactive Rack Sandbox</div>
+                <h1 class="nb-hub-title mt-2" data-en="Nuclear Electronics Playground" data-zh="核电子学虚拟实验台">Nuclear Electronics Playground</h1>
+                <p class="mt-3 text-[1.06rem] text-muted leading-relaxed"
+                   data-en="Drag and drop CAEN VME64 and NIM / ORTEC modules into virtual crates to sketch rack layouts and discuss setups."
+                   data-zh="从左侧面板将 CAEN VME64 与 NIM / ORTEC 模块拖拽到虚拟机箱中，用于快速排布与讨论实验架位。">
+                    Drag and drop CAEN VME64 and NIM / ORTEC modules into virtual crates to sketch rack layouts and discuss setups.
+                </p>
+
+                <div class="pg-banner mt-4" role="status">
+                    <span aria-hidden="true" style="font-size:1.05rem;line-height:1.3">🚧</span>
+                    <div data-en="<strong>Under construction:</strong> This playground is currently visual-only (rack &amp; slot layout). Cable wiring (LEMO / ribbon / optical fiber) and live signal simulation are not implemented yet."
+                         data-zh="<strong>施工中：</strong>当前版本仅支持可视化机箱排布与模块插拔；LEMO / 排线 / 光纤连线与实时信号仿真尚未接入。">
+                        <strong>Under construction:</strong> This playground is currently visual-only (rack &amp; slot layout). Cable wiring (LEMO / ribbon / optical fiber) and live signal simulation are not implemented yet.
+                    </div>
+                </div>
+            </header>
+
+            <section class="pg-shell mt-7" id="pgApp">
+                <aside class="pg-palette" aria-label="Module palette">
+                    <div class="pg-pal-group">
+                        <div class="pg-pal-title" data-en="VME64 · 6U Modules" data-zh="VME64 · 6U 插件">VME64 · 6U Modules</div>
+                        <div class="pg-pal-list" id="pgPalVme"></div>
+                    </div>
+                    <div class="pg-pal-group">
+                        <div class="pg-pal-title" data-en="NIM · 1-Unit Modules" data-zh="NIM · 单宽插件">NIM · 1-Unit Modules</div>
+                        <div class="pg-pal-list" id="pgPalNim"></div>
+                    </div>
+                </aside>
+
+                <div class="pg-racks">
+                    <div class="pg-toolbar">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" class="pg-btn" id="pgPresetBtn"
+                                    data-en="Load CSHINE Lab Preset" data-zh="载入 CSHINE 实验室布局">Load CSHINE Lab Preset</button>
+                            <button type="button" class="pg-btn" id="pgClearBtn"
+                                    data-en="Clear All Crates" data-zh="清空全部机箱">Clear All Crates</button>
+                        </div>
+                        <span class="pg-crate-sub" id="pgStatus"
+                              data-en="Tip: drag a module into a matching crate, or click a module then click a slot."
+                              data-zh="提示：拖放模块到对应标准的机箱槽位，或先点击模块再点击目标槽位。">
+                            Tip: drag a module into a matching crate, or click a module then click a slot.
+                        </span>
+                    </div>
+
+                    <!-- Crate 1: VME8011 (21-slot 7U) -->
+                    <div class="pg-crate-card">
+                        <div class="pg-crate-head">
+                            <span class="pg-crate-title">CAEN VME8011 · 21-Slot 7U VME64 Crate</span>
+                            <span class="pg-crate-sub" data-en="Accepts VME64 modules" data-zh="仅支持 VME64 模块">Accepts VME64 modules</span>
+                        </div>
+                        <div class="pg-vme8011">
+                            <div class="pg-vme8011-slots" id="pgRackVme8011" data-rack="vme8011" data-standard="vme"></div>
+                            <div class="pg-vme8011-bezel">
+                                <span><strong>CAEN</strong> <span style="opacity:0.8">Tools for discovery</span></span>
+                                <span>VME 8011 <span class="pg-power-sw" aria-hidden="true"></span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Crate 2: NIM Bin (12-slot) -->
+                    <div class="pg-crate-card">
+                        <div class="pg-crate-head">
+                            <span class="pg-crate-title">Standard 12-Slot NIM Bin</span>
+                            <span class="pg-crate-sub" data-en="Accepts NIM modules" data-zh="仅支持 NIM 模块">Accepts NIM modules</span>
+                        </div>
+                        <div class="pg-nimbin">
+                            <div class="pg-nimbin-slots" id="pgRackNim" data-rack="nimbin" data-standard="nim"></div>
+                            <div class="pg-nimbin-bezel">
+                                <span><strong>NIM BIN</strong> · ±6 V / ±12 V / ±24 V</span>
+                                <span>12 slots</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Crate 3: VME8002 (9-slot 5U horizontal mini crate) -->
+                    <div class="pg-crate-card">
+                        <div class="pg-crate-head">
+                            <span class="pg-crate-title">CAEN VME8002 · 9-Slot 5U Horizontal Mini Crate</span>
+                            <span class="pg-crate-sub" data-en="Accepts VME64 modules (horizontal)" data-zh="仅支持 VME64 模块（横插）">Accepts VME64 modules (horizontal)</span>
+                        </div>
+                        <div class="pg-vme8002">
+                            <div class="pg-vme8002-slots" id="pgRackVme8002" data-rack="vme8002" data-standard="vme"></div>
+                            <div class="pg-vme8002-panel">
+                                <div style="display:flex;justify-content:space-between;align-items:center">
+                                    <span>On ●</span>
+                                    <span>Stby ●</span>
+                                    <span>Power [I/O]</span>
+                                </div>
+                                <div style="opacity:0.85">CANBUS [DB-9]</div>
+                                <div>
+                                    <div style="font-size:16px;font-weight:800;letter-spacing:0.04em">CAEN</div>
+                                    <div style="font-size:10px;opacity:0.85">VME 8002 · 350 W</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        {{FOOTER:mt-auto}}
+    </div>
+
+    <script src="../../assets/playground.js" defer></script>
+</body>
+
+</html>

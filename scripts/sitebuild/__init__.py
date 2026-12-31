@@ -30,6 +30,7 @@ def build_all() -> int:
         build_notebook(notebook_dir, output_rel)
     build_static_page("study.template.html", "study/index.html")
     build_research_index()
+    build_static_page("playground.template.html", "study/research/playground.html")
     build_notes()
     build_ml()
     build_running()

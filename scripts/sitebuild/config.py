@@ -36,6 +36,7 @@ SITEMAP_URLS: tuple[str, ...] = (
     "/study/",
     "/study/research/",
     "/study/research/cshine.html",
+    "/study/research/playground.html",
     "/study/ml.html",
     "/study/llm.html",
     "/running.html",
@@ -47,6 +48,7 @@ SITE_HTML_PAGES: tuple[str, ...] = (
     "study/index.html",
     "study/research/index.html",
     "study/research/cshine.html",
+    "study/research/playground.html",
     "study/notes.html",
     "study/ml.html",
     "study/llm.html",
@@ -75,6 +77,10 @@ ZH_META: dict[str, tuple[str, str]] = {
     "study/research/cshine.html": (
         "罗子辰 | CSHINE 中子探测器笔记",
         "CSHINE 中子探测器阵列：塑料闪烁体单元测试与信号处理电子学模块笔记。",
+    ),
+    "study/research/playground.html": (
+        "罗子辰 | 核电子学虚拟实验台",
+        "CAEN VME64 与 NIM 核电子学模块的可视化机箱排布沙盒（施工中）。",
     ),
     "study/notes.html": ("罗子辰 | 物理笔记", "罗子辰的物理学习笔记、“什么是”系列与文章。"),
     "study/ml.html": (
