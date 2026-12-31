@@ -234,6 +234,8 @@ def _url_sources(url_path: str) -> list[str]:
         return ["content/notes.json", "content/notes.template.html"]
     if clean == "study/ml.html":
         return ["content/ml.json", "content/ml.template.html"]
+    if clean == "study/llm.html":
+        return ["content/llm"]
     if clean == "running.html":
         return ["content/running.json", "content/running.template.html"]
     if clean in ("journal/", "journal/index.html"):
@@ -280,18 +282,13 @@ def _lastmod_for(url_path: str) -> str | None:
 
 def build_sitemap() -> None:
     urls = list(SITEMAP_URLS)
-    all_pages = list(SITE_HTML_PAGES)
     for _, output_rel in NOTEBOOKS:
         url_path = "/" + output_rel.lstrip("/")
         if url_path not in urls:
             urls.append(url_path)
-    for rel in blog_page_rels():
-        if rel not in all_pages:
-            all_pages.append(rel)
-        url_path = "/" + rel.lstrip("/")
-        if url_path not in urls:
-            urls.append(url_path)
-    for rel in all_pages:
+    # Append Chinese mirror URLs only for pages included in the public sitemap.
+    for u in list(urls):
+        rel = "index.html" if u == "/" else (u.lstrip("/") + "index.html" if u.endswith("/") else u.lstrip("/"))
         zh_path = page_url(zh_rel(rel))[len(SITE_ORIGIN):]
         if zh_path not in urls:
             urls.append(zh_path)

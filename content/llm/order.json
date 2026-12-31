@@ -1,0 +1,57 @@
+{
+  "parts": [
+    {
+      "id": "part-1",
+      "eyebrow_en": "Chap. 1",
+      "eyebrow_zh": "第一章",
+      "title_en": "Vanilla Transformer",
+      "title_zh": "原始 Transformer",
+      "hub_title_en": "Vanilla Transformer",
+      "hub_title_zh": "原始 Transformer",
+      "toc_en": "Chap. 1 · Vanilla Transformer",
+      "toc_zh": "第一章 · 原始 Transformer",
+      "accent": "blue",
+      "sections": [
+        "01-embedding.md",
+        "02-attention.md",
+        "03-ffn.md"
+      ]
+    },
+    {
+      "id": "part-2",
+      "eyebrow_en": "Chap. 2",
+      "eyebrow_zh": "第二章",
+      "title_en": "More Basics",
+      "title_zh": "更多基础组件",
+      "toc_en": "Chap. 2 · More Basics",
+      "toc_zh": "第二章 · 更多基础组件",
+      "accent": "emerald",
+      "coming_soon": true,
+      "sections": []
+    },
+    {
+      "id": "part-3",
+      "eyebrow_en": "Chap. 3",
+      "eyebrow_zh": "第三章",
+      "title_en": "Early Modern Techniques",
+      "title_zh": "近代演进技术",
+      "toc_en": "Chap. 3 · Early Modern",
+      "toc_zh": "第三章 · 近代演进",
+      "accent": "amber",
+      "coming_soon": true,
+      "sections": []
+    },
+    {
+      "id": "part-4",
+      "eyebrow_en": "Chap. 4",
+      "eyebrow_zh": "第四章",
+      "title_en": "Frontier Techniques",
+      "title_zh": "前沿技术",
+      "toc_en": "Chap. 4 · Frontier",
+      "toc_zh": "第四章 · 前沿技术",
+      "accent": "indigo",
+      "coming_soon": true,
+      "sections": []
+    }
+  ]
+}

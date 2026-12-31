@@ -599,6 +599,402 @@
     });
 })();
 
+/* Hover token-by-token lookup animator for the LLM Embedding overview diagram. */
+(function () {
+    var STEPS = [
+        { x: 5,  w: 14, id: 'ID 12',  dy: 6  },
+        { x: 20, w: 24, id: 'ID 42',  dy: 13 },
+        { x: 45, w: 16, id: 'ID 291', dy: 27 },
+        { x: 62, w: 20, id: 'ID 318', dy: 34 },
+        { x: 82, w: 10, id: 'ID 1',   dy: 0  }
+    ];
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    var states = new WeakMap();
+
+    function pulseArrow(el, delayMs) {
+        if (!el) return;
+        el.style.transition = 'none';
+        el.style.strokeDashoffset = '1';
+        el.style.opacity = '0.95';
+        window.setTimeout(function () {
+            el.style.transition = 'stroke-dashoffset 0.24s ease-out';
+            el.style.strokeDashoffset = '0';
+        }, delayMs);
+    }
+
+    function applyStep(svg, stepIdx, showAll, animateArrows) {
+        var s = STEPS[stepIdx] || STEPS[0];
+        var tokBox = svg.querySelector('.nb-emb-tok-box');
+        var tblRow = svg.querySelector('.nb-emb-tbl-row');
+        var idLbl = svg.querySelector('.nb-emb-id-lbl');
+        if (tokBox) {
+            tokBox.setAttribute('x', String(s.x));
+            tokBox.setAttribute('width', String(s.w));
+        }
+        if (tblRow) tblRow.style.transform = 'translateY(' + s.dy + 'px)';
+        if (idLbl) idLbl.textContent = s.id;
+        if (animateArrows) {
+            pulseArrow(svg.querySelector('.nb-emb-arr-l'), 20);
+            pulseArrow(svg.querySelector('.nb-emb-arr-r'), 190);
+        } else {
+            var al = svg.querySelector('.nb-emb-arr-l');
+            var ar = svg.querySelector('.nb-emb-arr-r');
+            if (al) { al.style.transition = 'none'; al.style.strokeDashoffset = '0'; }
+            if (ar) { ar.style.transition = 'none'; ar.style.strokeDashoffset = '0'; }
+        }
+        var rows = svg.querySelectorAll('.nb-emb-out');
+        for (var i = 0; i < rows.length; i++) {
+            var visible = showAll || i <= stepIdx;
+            rows[i].style.opacity = visible ? '1' : '0.1';
+            var rect = rows[i].querySelector('rect');
+            if (rect) {
+                rect.setAttribute('fill-opacity', i === stepIdx ? '0.22' : '0.08');
+                rect.setAttribute('stroke-width', i === stepIdx ? '1.1' : '0.8');
+            }
+        }
+    }
+
+    function getHost(el) {
+        return el && el.closest ? el.closest('.nb-card, .nb-diagram-box') : null;
+    }
+
+    function start(host) {
+        if (reducedMotion && reducedMotion.matches) return;
+        var svg = host.querySelector('svg.nb-emb-svg');
+        if (!svg) return;
+        var st = states.get(host);
+        if (st && st.running) return;
+        st = { running: true, idx: 0, timer: null };
+        states.set(host, st);
+
+        function tick() {
+            if (!st.running || !document.contains(svg)) {
+                stop(host, false);
+                return;
+            }
+            applyStep(svg, st.idx, false, true);
+            var delay = st.idx === STEPS.length - 1 ? 1300 : 720;
+            st.idx = (st.idx + 1) % STEPS.length;
+            st.timer = window.setTimeout(tick, delay);
+        }
+        tick();
+    }
+
+    function stop(host, restore) {
+        var st = states.get(host);
+        if (st) {
+            st.running = false;
+            if (st.timer) window.clearTimeout(st.timer);
+            st.timer = null;
+        }
+        if (restore) {
+            var svg = host.querySelector('svg.nb-emb-svg');
+            if (svg) applyStep(svg, 0, true, false);
+        }
+    }
+
+    document.addEventListener('pointerenter', function (e) {
+        var host = getHost(e.target);
+        if (host && host.querySelector('svg.nb-emb-svg')) start(host);
+    }, true);
+
+    document.addEventListener('pointerleave', function (e) {
+        var host = getHost(e.target);
+        if (!host || !host.querySelector('svg.nb-emb-svg')) return;
+        if (e.relatedTarget && host.contains(e.relatedTarget)) return;
+        if (!host.classList.contains('is-playing')) stop(host, true);
+    }, true);
+
+    document.addEventListener('click', function (e) {
+        var box = e.target && e.target.closest ? e.target.closest('.nb-diagram-box') : null;
+        if (!box || !box.querySelector('svg.nb-emb-svg')) return;
+        if (box.classList.contains('is-playing')) start(box);
+        else stop(box, true);
+    });
+})();
+
+/* Interactive draggable 3D vector space for the LLM Embedding figure. */
+(function () {
+    var SVG_NS = 'http://www.w3.org/2000/svg';
+    var CX = 230;
+    var CY = 112;
+    var SCALE = 78;
+    var AXES = [
+        [1.15, 0, 0],
+        [0, 1.15, 0],
+        [0, 0, 1.05]
+    ];
+    var GRID_TICKS = [-1, -0.5, 0, 0.5, 1];
+    var VECS = [
+        { key: 'apple',  v: [0.78,  0.62,  0.14] },
+        { key: 'pear',   v: [0.95, -0.18,  0.18] },
+        { key: 'google', v: [-0.18, 0.95,  0.16] },
+        { key: 'chair',  v: [-0.38, -0.35, -0.84] }
+    ];
+    var PRESETS = {
+        fruit: { yaw: 0.14,  pitch: 0.28 },
+        tech:  { yaw: -1.42, pitch: 0.28 }
+    };
+    var states = new WeakMap();
+
+    function project(p, yaw, pitch) {
+        var cy = Math.cos(yaw), sy = Math.sin(yaw);
+        var cp = Math.cos(pitch), sp = Math.sin(pitch);
+        var x1 = p[0] * cy - p[1] * sy;
+        var y1 = p[0] * sy + p[1] * cy;
+        var z1 = p[2];
+        var y2 = y1 * cp + z1 * sp;
+        var z2 = -y1 * sp + z1 * cp;
+        var persp = 3.2 / (3.2 + y2 * 0.45);
+        return {
+            x: CX + x1 * SCALE * persp,
+            y: CY - z2 * SCALE * persp,
+            depth: y2
+        };
+    }
+
+    function ensureGridLines(svg) {
+        var g = svg.querySelector('.nb-emb3d-grid');
+        if (!g || g.childNodes.length) return g;
+        var total = GRID_TICKS.length * 2;
+        for (var i = 0; i < total; i++) {
+            var ln = document.createElementNS(SVG_NS, 'line');
+            g.appendChild(ln);
+        }
+        return g;
+    }
+
+    function render(svg, yaw, pitch) {
+        var gridG = ensureGridLines(svg);
+        if (gridG) {
+            var lines = gridG.childNodes;
+            var idx = 0;
+            for (var t = 0; t < GRID_TICKS.length; t++) {
+                var v = GRID_TICKS[t];
+                var a1 = project([-1, v, 0], yaw, pitch);
+                var a2 = project([1, v, 0], yaw, pitch);
+                lines[idx].setAttribute('x1', a1.x.toFixed(1));
+                lines[idx].setAttribute('y1', a1.y.toFixed(1));
+                lines[idx].setAttribute('x2', a2.x.toFixed(1));
+                lines[idx].setAttribute('y2', a2.y.toFixed(1));
+                idx++;
+                var b1 = project([v, -1, 0], yaw, pitch);
+                var b2 = project([v, 1, 0], yaw, pitch);
+                lines[idx].setAttribute('x1', b1.x.toFixed(1));
+                lines[idx].setAttribute('y1', b1.y.toFixed(1));
+                lines[idx].setAttribute('x2', b2.x.toFixed(1));
+                lines[idx].setAttribute('y2', b2.y.toFixed(1));
+                idx++;
+            }
+        }
+        for (var a = 0; a < AXES.length; a++) {
+            var p = project(AXES[a], yaw, pitch);
+            var line = svg.querySelector('line[data-axis="' + a + '"]');
+            var lbl = svg.querySelector('text[data-axis-lbl="' + a + '"]');
+            if (line) {
+                line.setAttribute('x2', p.x.toFixed(1));
+                line.setAttribute('y2', p.y.toFixed(1));
+            }
+            if (lbl) {
+                var dx = p.x - CX, dy = p.y - CY;
+                var len = Math.hypot(dx, dy) || 1;
+                lbl.setAttribute('x', (p.x + (dx / len) * 10).toFixed(1));
+                lbl.setAttribute('y', (p.y + (dy / len) * 10 + 3).toFixed(1));
+                lbl.setAttribute('text-anchor', dx < -8 ? 'end' : (dx > 8 ? 'start' : 'middle'));
+            }
+        }
+        var projected = VECS.map(function (item) {
+            return {
+                key: item.key,
+                p: project(item.v, yaw, pitch),
+                base: project([item.v[0], item.v[1], 0], yaw, pitch)
+            };
+        });
+        projected.sort(function (a, b) { return b.p.depth - a.p.depth; });
+        var container = svg.querySelector('.nb-emb3d-vecs');
+        for (var i = 0; i < projected.length; i++) {
+            var item = projected[i];
+            var g = svg.querySelector('g[data-vec="' + item.key + '"]');
+            if (!g) continue;
+            if (container) container.appendChild(g);
+            var p = item.p;
+            var base = item.base;
+            var stem = g.querySelector('.nb-emb3d-stem');
+            var ln = g.querySelector('.nb-emb3d-ray');
+            var dot = g.querySelector('circle');
+            var txt = g.querySelector('text');
+            var depthOp = Math.max(0.45, Math.min(1, 0.78 - p.depth * 0.25));
+            g.style.opacity = depthOp.toFixed(2);
+            if (stem) {
+                stem.setAttribute('x1', p.x.toFixed(1));
+                stem.setAttribute('y1', p.y.toFixed(1));
+                stem.setAttribute('x2', base.x.toFixed(1));
+                stem.setAttribute('y2', base.y.toFixed(1));
+            }
+            if (ln) {
+                ln.setAttribute('x2', p.x.toFixed(1));
+                ln.setAttribute('y2', p.y.toFixed(1));
+            }
+            if (dot) {
+                dot.setAttribute('cx', p.x.toFixed(1));
+                dot.setAttribute('cy', p.y.toFixed(1));
+            }
+            if (txt) {
+                var ox = p.x >= CX ? 7 : -7;
+                txt.setAttribute('x', (p.x + ox).toFixed(1));
+                txt.setAttribute('y', (p.y + (p.y < CY ? -3 : 6)).toFixed(1));
+                txt.setAttribute('text-anchor', p.x >= CX ? 'start' : 'end');
+            }
+        }
+    }
+
+    function ensureState(svg) {
+        var st = states.get(svg);
+        if (!st) {
+            st = { yaw: PRESETS.fruit.yaw, pitch: PRESETS.fruit.pitch, dragging: false, raf: 0 };
+            states.set(svg, st);
+            render(svg, st.yaw, st.pitch);
+        }
+        return st;
+    }
+
+    function animateTo(svg, targetYaw, targetPitch) {
+        var st = ensureState(svg);
+        if (st.raf) cancelAnimationFrame(st.raf);
+        var startYaw = st.yaw, startPitch = st.pitch;
+        var t0 = performance.now();
+        var dur = 420;
+        function step(now) {
+            var u = Math.min(1, (now - t0) / dur);
+            var e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+            st.yaw = startYaw + (targetYaw - startYaw) * e;
+            st.pitch = startPitch + (targetPitch - startPitch) * e;
+            render(svg, st.yaw, st.pitch);
+            if (u < 1) st.raf = requestAnimationFrame(step);
+            else st.raf = 0;
+        }
+        st.raf = requestAnimationFrame(step);
+    }
+
+    function initAll() {
+        document.querySelectorAll('svg.nb-emb3d-svg').forEach(ensureState);
+    }
+
+    document.addEventListener('pointerdown', function (e) {
+        var svg = e.target && e.target.closest ? e.target.closest('svg.nb-emb3d-svg') : null;
+        if (!svg) return;
+        var st = ensureState(svg);
+        if (st.raf) { cancelAnimationFrame(st.raf); st.raf = 0; }
+        st.dragging = true;
+        st.lastX = e.clientX;
+        st.lastY = e.clientY;
+        st.pid = e.pointerId;
+        svg.style.cursor = 'grabbing';
+        try { svg.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    });
+
+    document.addEventListener('pointermove', function (e) {
+        document.querySelectorAll('svg.nb-emb3d-svg').forEach(function (svg) {
+            var st = states.get(svg);
+            if (!st || !st.dragging || st.pid !== e.pointerId) return;
+            var dx = e.clientX - st.lastX;
+            var dy = e.clientY - st.lastY;
+            st.lastX = e.clientX;
+            st.lastY = e.clientY;
+            st.yaw += dx * 0.012;
+            st.pitch = Math.max(-1.25, Math.min(1.25, st.pitch - dy * 0.01));
+            render(svg, st.yaw, st.pitch);
+        });
+    });
+
+    function endDrag(e) {
+        document.querySelectorAll('svg.nb-emb3d-svg').forEach(function (svg) {
+            var st = states.get(svg);
+            if (!st || !st.dragging || st.pid !== e.pointerId) return;
+            st.dragging = false;
+            svg.style.cursor = 'grab';
+            try { svg.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        });
+    }
+    document.addEventListener('pointerup', endDrag);
+    document.addEventListener('pointercancel', endDrag);
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('[data-emb3d-view]') : null;
+        if (!btn) return;
+        var fig = btn.closest('.nb-fig');
+        var svg = fig ? fig.querySelector('svg.nb-emb3d-svg') : null;
+        var preset = PRESETS[btn.getAttribute('data-emb3d-view')];
+        if (!svg || !preset) return;
+        fig.querySelectorAll('[data-emb3d-view]').forEach(function (b) {
+            b.classList.toggle('is-on', b === btn);
+        });
+        animateTo(svg, preset.yaw, preset.pitch);
+    });
+
+    initAll();
+    window.addEventListener('nb:navigate', initAll);
+})();
+
+/* Hover swap animation for the Positional Encoding figure (man bites dog <-> dog bites man). */
+(function () {
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    var states = new WeakMap();
+
+    function applySwap(svg, swapped) {
+        var man = svg.querySelector('.nb-pos-man');
+        var dog = svg.querySelector('.nb-pos-dog');
+        if (man) man.style.transform = swapped ? 'translateX(240px)' : 'translateX(0px)';
+        if (dog) dog.style.transform = swapped ? 'translateX(-240px)' : 'translateX(0px)';
+    }
+
+    function start(fig) {
+        if (reducedMotion && reducedMotion.matches) return;
+        var svg = fig.querySelector('svg.nb-pos-svg');
+        if (!svg) return;
+        var st = states.get(fig);
+        if (st && st.running) return;
+        st = { running: true, swapped: false, timer: null };
+        states.set(fig, st);
+
+        function toggle() {
+            if (!st.running || !document.contains(svg)) {
+                stop(fig, false);
+                return;
+            }
+            st.swapped = !st.swapped;
+            applySwap(svg, st.swapped);
+            st.timer = window.setTimeout(toggle, 1500);
+        }
+        st.timer = window.setTimeout(toggle, 260);
+    }
+
+    function stop(fig, restore) {
+        var st = states.get(fig);
+        if (st) {
+            st.running = false;
+            if (st.timer) window.clearTimeout(st.timer);
+            st.timer = null;
+        }
+        if (restore) {
+            var svg = fig.querySelector('svg.nb-pos-svg');
+            if (svg) applySwap(svg, false);
+        }
+    }
+
+    document.addEventListener('pointerenter', function (e) {
+        var fig = e.target && e.target.closest ? e.target.closest('.nb-fig') : null;
+        if (fig && fig.querySelector('svg.nb-pos-svg')) start(fig);
+    }, true);
+
+    document.addEventListener('pointerleave', function (e) {
+        var fig = e.target && e.target.closest ? e.target.closest('.nb-fig') : null;
+        if (!fig || !fig.querySelector('svg.nb-pos-svg')) return;
+        if (e.relatedTarget && fig.contains(e.relatedTarget)) return;
+        stop(fig, true);
+    }, true);
+})();
+
 /* Auto-collapsing left icon rail (desktop fine-pointer proximity hover) and
    tap-triggered slide-over drawer (mobile/touch), plus back-to-top chip. */
 (function () {

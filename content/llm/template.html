@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LLM architectures from the ground up: interactive visual notes on embeddings, scaled dot-product attention, feed-forward networks, and modern Transformer designs.">
+    <link rel="canonical" href="https://luozichen.github.io/study/llm.html">
+    <title>Zichen Luo | LLM Architectures, Explained Intuitively</title>
+
+    {{HEAD_COMMON:../}}
+    <link rel="stylesheet" href="../assets/diagrams.css?v={{DIAG_VER}}" data-page-style="diagrams">
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        {{NAV:ml:../}}
+
+        <div class="flex-1 pt-10 pb-12">
+
+        <nav class="nb-crumb" aria-label="Breadcrumb">
+            <a href="../index.html">~</a>
+            <span class="nb-crumb-sep" aria-hidden="true">/</span>
+            <a href="index.html">study</a>
+            <span class="nb-crumb-sep" aria-hidden="true">/</span>
+            <a href="ml.html">ml</a>
+            <span class="nb-crumb-sep" aria-hidden="true">/</span>
+            <span class="nb-crumb-cur">llm</span>
+        </nav>
+
+        <div>
+            <h1 class="text-[clamp(1.75rem,3.1vw,2.35rem)] font-bold leading-[1.18] text-foreground font-serif"
+                data-en="LLM Architectures, Explained Intuitively"
+                data-zh="大语言模型架构：直观图解">LLM Architectures, Explained Intuitively</h1>
+            <p class="mt-2 text-[1.18rem] md:text-[1.26rem] text-foreground font-semibold font-serif italic"
+               data-en="from the vanilla Transformer to frontier designs"
+               data-zh="从原始 Transformer 到前沿架构演进">from the vanilla Transformer to frontier designs</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-mono text-muted border-t border-border pt-3">
+                <span data-en="Zichen Luo" data-zh="罗子辰">Zichen Luo</span>
+                <span class="text-muted/40">|</span>
+                <span data-en="Working notes &#183; 2026" data-zh="工作笔记 &#183; 2026">Working notes &#183; 2026</span>
+                <span class="text-muted/40">|</span>
+                <span data-en="Machine Learning" data-zh="机器学习">Machine Learning</span>
+            </div>
+        </div>
+
+        <details class="nb-toc-mobile lg:hidden mt-6 max-w-[40rem]">
+            <summary data-en="Contents" data-zh="目录">Contents</summary>
+            <div class="nb-toc">
+                {{MOBILE_TOC}}
+            </div>
+        </details>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-x-12 gap-y-8 items-start mt-10">
+
+            <aside class="hidden lg:flex lg:flex-col lg:sticky lg:top-8 lg:h-[calc(100vh-4rem)]">
+            <div class="flex-1 min-h-0 overflow-y-auto pr-1">
+                <a href="ml.html" class="nb-back" data-en="&#8592; All ML topics" data-zh="&#8592; 全部 ML 主题">&#8592; All ML topics</a>
+                <div class="nb-toc mt-4">
+                    <div class="text-[13px] uppercase tracking-[0.14em] text-foreground mb-1" data-en="Contents" data-zh="目录">Contents</div>
+                    {{SIDEBAR_TOC}}
+                </div>
+            </div>
+            <div class="nb-draw-dock">
+                <div class="nb-draw-head">
+                    <button type="button" class="nb-draw-btn" data-draw-toggle aria-pressed="false" title="Toggle margin pen (Esc to exit, P/H mode, 1-3 color)">
+                        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5l2 2-7.5 7.5-3 .8.8-3 7.7-7.3z"/></svg>
+                        <span data-draw-label>Draw</span>
+                    </button>
+                    <div class="nb-draw-modes" role="group" aria-label="Drawing tool">
+                        <button type="button" class="nb-draw-mode is-on" data-draw-mode="pen" aria-pressed="true" aria-label="Pen (P)" title="Pen (P)">
+                            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5l2 2-7.5 7.5-3 .8.8-3 7.7-7.3z"/></svg>
+                        </button>
+                        <button type="button" class="nb-draw-mode" data-draw-mode="hl" aria-pressed="false" aria-label="Highlighter (H)" title="Highlighter (H)">
+                            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5l4 4-6.5 6.5H3.5v-3.5l6-7z"/><path d="M2.5 13.5h11"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="nb-draw-tools">
+                    <div class="nb-draw-colors" role="group" aria-label="Ink color">
+                        <button type="button" class="nb-draw-swatch is-on" data-draw-color="var(--nb-ink-red)" style="--sw:var(--nb-ink-red)" aria-label="Red ink"></button>
+                        <button type="button" class="nb-draw-swatch" data-draw-color="var(--nb-ink-accent)" style="--sw:var(--nb-ink-accent)" aria-label="Purple ink"></button>
+                        <button type="button" class="nb-draw-swatch" data-draw-color="var(--nb-ink-fg)" style="--sw:var(--nb-ink-fg)" aria-label="Ink"></button>
+                    </div>
+                    <button type="button" class="nb-draw-act" data-draw-undo disabled data-en="Undo" data-zh="撤销">Undo</button>
+                    <button type="button" class="nb-draw-act" data-draw-clear disabled data-en="Clear" data-zh="清空">Clear</button>
+                </div>
+            </div>
+            </aside>
+
+            <main class="nb-prose min-w-0 max-w-[54rem]">
+
+                {{SECTIONS_BODY}}
+
+                <div class="mt-14 pt-6 border-t border-border flex flex-wrap items-center justify-between gap-3 text-[12.5px] font-mono">
+                    <a href="ml.html" class="nb-link" data-en="&#8592; All ML topics" data-zh="&#8592; 全部 ML 主题">&#8592; All ML topics</a>
+                    <a href="#top" class="text-muted hover:text-primary" data-en="Back to top" data-zh="回到顶部">Back to top</a>
+                </div>
+
+            </main>
+        </div>
+        </div>
+
+        {{FOOTER:mt-auto}}
+    </div>
+
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+    <script src="../assets/grid-warp.js" defer></script>
+</body>
+
+</html>

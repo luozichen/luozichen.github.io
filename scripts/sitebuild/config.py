@@ -24,6 +24,7 @@ ACTIVE_ATTR = ' aria-current="page"'
 # Adding a new notebook is adding a folder under content/ and one tuple here.
 NOTEBOOKS: list[tuple[pathlib.Path, str]] = [
     (CONTENT / "cshine", "study/research/cshine.html"),
+    (CONTENT / "llm", "study/llm.html"),
 ]
 
 # Hand-edited root pages whose shared head/nav/footer blocks are synced in place.
@@ -35,12 +36,9 @@ SITEMAP_URLS: tuple[str, ...] = (
     "/study/",
     "/study/research/",
     "/study/research/cshine.html",
-    "/study/notes.html",
     "/study/ml.html",
+    "/study/llm.html",
     "/running.html",
-    "/journal/",
-    "/journal/feed.html",
-    "/journal/blog.html",
 )
 
 # All built/synced HTML pages checked by validate_site().
@@ -51,6 +49,7 @@ SITE_HTML_PAGES: tuple[str, ...] = (
     "study/research/cshine.html",
     "study/notes.html",
     "study/ml.html",
+    "study/llm.html",
     "running.html",
     "journal/index.html",
     "journal/feed.html",
@@ -81,6 +80,10 @@ ZH_META: dict[str, tuple[str, str]] = {
     "study/ml.html": (
         "罗子辰 | 机器学习 | 大语言模型架构",
         "关于大语言模型架构的笔记：预训练、从原始 Transformer 到前沿设计的演变，以及 NeonBench。",
+    ),
+    "study/llm.html": (
+        "罗子辰 | 大语言模型架构：直观图解",
+        "从零理解大语言模型架构：词嵌入、缩放点积注意力、前馈网络与现代 Transformer 演进笔记。",
     ),
     "running.html": ("罗子辰 | 跑步", "罗子辰的跑步成绩、比赛记录与训练日志。"),
     "journal/index.html": (

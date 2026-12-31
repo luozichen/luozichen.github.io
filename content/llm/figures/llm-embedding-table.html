@@ -1,0 +1,75 @@
+<div class="nb-fig">
+    <div class="nb-fig-head">
+        <span class="nb-fig-title" data-en="Figure · Embedding lookup table (V = 1024, d = 128)" data-zh="图示 · 词嵌入查找表（V = 1024，d = 128）">Figure · Embedding lookup table (V = 1024, d = 128)</span>
+    </div>
+    <svg viewBox="0 0 460 220" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- Left bracket: Vocabulary size V = 1024 -->
+        <path d="M84 36 H77 V204 H84" stroke="var(--fig-accent)" stroke-width="1.15" opacity="0.8"/>
+        <text x="70" y="110" text-anchor="end" style="font-size:8.4px;fill:var(--fig-accent)">Vocabulary</text>
+        <text x="70" y="122" text-anchor="end" style="font-size:8.4px;fill:var(--fig-accent)">size V = 1024</text>
+
+        <!-- Table outer frame -->
+        <rect x="90" y="14" width="358" height="192" rx="5" fill="currentColor" fill-opacity="0.02" stroke-width="1.15"/>
+        <path d="M90 36 H448" stroke-width="1" opacity="0.45"/>
+        <line x1="142" y1="14" x2="142" y2="206" stroke-width="0.8" opacity="0.28"/>
+        <line x1="216" y1="14" x2="216" y2="206" stroke-width="0.8" opacity="0.28"/>
+
+        <!-- Column headers -->
+        <text x="116" y="28" text-anchor="middle" opacity="0.8" style="font-size:8.5px;font-weight:600">Index</text>
+        <text x="179" y="28" text-anchor="middle" opacity="0.8" style="font-size:8.5px;font-weight:600">Token</text>
+        <text x="332" y="28" text-anchor="middle" style="font-size:8.5px;font-weight:600;fill:var(--fig-accent)">Embedding (128-dimensional vector)</text>
+
+        <!-- Row 1: index 1 ("a") -->
+        <rect x="91" y="37" width="356" height="22" fill="var(--fig-accent)" fill-opacity="0.1" stroke="none"/>
+        <text x="116" y="51" text-anchor="middle" style="font-size:8.2px;font-family:var(--font-mono);fill:var(--fig-accent);font-weight:600">1</text>
+        <text x="179" y="51" text-anchor="middle" style="font-size:8.4px;fill:var(--fig-accent);font-weight:600">"a"</text>
+        <text x="242" y="51" style="font-size:8px;font-family:var(--font-mono);white-space:pre;fill:var(--fig-accent)">[ 0.44,  0.11, -0.23, ...,  0.52]</text>
+        <line x1="90" y1="59" x2="448" y2="59" stroke-width="0.6" opacity="0.2"/>
+
+        <!-- Row 12: ("An") -->
+        <rect x="91" y="60" width="356" height="22" fill="var(--fig-accent)" fill-opacity="0.1" stroke="none"/>
+        <text x="116" y="74" text-anchor="middle" style="font-size:8.2px;font-family:var(--font-mono);fill:var(--fig-accent);font-weight:600">12</text>
+        <text x="179" y="74" text-anchor="middle" style="font-size:8.4px;fill:var(--fig-accent);font-weight:600">"An"</text>
+        <text x="242" y="74" style="font-size:8px;font-family:var(--font-mono);white-space:pre;fill:var(--fig-accent)">[ 0.12, -0.45,  0.83, ..., -0.19]</text>
+        <line x1="90" y1="82" x2="448" y2="82" stroke-width="0.6" opacity="0.2"/>
+
+        <!-- Row 42: ("apple") -->
+        <rect x="91" y="83" width="356" height="22" fill="var(--fig-accent)" fill-opacity="0.1" stroke="none"/>
+        <text x="116" y="97" text-anchor="middle" style="font-size:8.2px;font-family:var(--font-mono);fill:var(--fig-accent);font-weight:600">42</text>
+        <text x="179" y="97" text-anchor="middle" style="font-size:8.4px;fill:var(--fig-accent);font-weight:600">"apple"</text>
+        <text x="242" y="97" style="font-size:8px;font-family:var(--font-mono);white-space:pre;fill:var(--fig-accent)">[ 0.71,  0.24, -0.66, ...,  0.38]</text>
+        <line x1="90" y1="105" x2="448" y2="105" stroke-width="0.6" opacity="0.2"/>
+
+        <!-- Ellipsis row -->
+        <text x="116" y="118" text-anchor="middle" opacity="0.45" style="font-size:8.5px">⋮</text>
+        <text x="179" y="118" text-anchor="middle" opacity="0.45" style="font-size:8.5px">⋮</text>
+        <text x="332" y="118" text-anchor="middle" opacity="0.45" style="font-size:8.5px">⋮</text>
+        <line x1="90" y1="124" x2="448" y2="124" stroke-width="0.6" opacity="0.18"/>
+
+        <!-- Row 291: ("fell") -->
+        <rect x="91" y="125" width="356" height="22" fill="var(--fig-accent)" fill-opacity="0.1" stroke="none"/>
+        <text x="116" y="139" text-anchor="middle" style="font-size:8.2px;font-family:var(--font-mono);fill:var(--fig-accent);font-weight:600">291</text>
+        <text x="179" y="139" text-anchor="middle" style="font-size:8.4px;fill:var(--fig-accent);font-weight:600">"fell"</text>
+        <text x="242" y="139" style="font-size:8px;font-family:var(--font-mono);white-space:pre;fill:var(--fig-accent)">[-0.31,  0.88,  0.14, ...,  0.07]</text>
+        <line x1="90" y1="147" x2="448" y2="147" stroke-width="0.6" opacity="0.2"/>
+
+        <!-- Row 318: ("from") -->
+        <rect x="91" y="148" width="356" height="22" fill="var(--fig-accent)" fill-opacity="0.1" stroke="none"/>
+        <text x="116" y="162" text-anchor="middle" style="font-size:8.2px;font-family:var(--font-mono);fill:var(--fig-accent);font-weight:600">318</text>
+        <text x="179" y="162" text-anchor="middle" style="font-size:8.4px;fill:var(--fig-accent);font-weight:600">"from"</text>
+        <text x="242" y="162" style="font-size:8px;font-family:var(--font-mono);white-space:pre;fill:var(--fig-accent)">[ 0.05, -0.19,  0.47, ..., -0.62]</text>
+        <line x1="90" y1="170" x2="448" y2="170" stroke-width="0.6" opacity="0.2"/>
+
+        <!-- Ellipsis row -->
+        <text x="116" y="182" text-anchor="middle" opacity="0.45" style="font-size:8.5px">⋮</text>
+        <text x="179" y="182" text-anchor="middle" opacity="0.45" style="font-size:8.5px">⋮</text>
+        <text x="332" y="182" text-anchor="middle" opacity="0.45" style="font-size:8.5px">⋮</text>
+        <line x1="90" y1="187" x2="448" y2="187" stroke-width="0.6" opacity="0.18"/>
+
+        <!-- Last Row: index 1024 ("zebra") -->
+        <text x="116" y="200" text-anchor="middle" opacity="0.7" style="font-size:8.2px;font-family:var(--font-mono)">1024</text>
+        <text x="179" y="200" text-anchor="middle" opacity="0.78" style="font-size:8.4px">"zebra"</text>
+        <text x="242" y="200" opacity="0.72" style="font-size:8px;font-family:var(--font-mono);white-space:pre">[-0.28,  0.63,  0.09, ..., -0.41]</text>
+    </svg>
+    <p class="nb-dyn-note" data-en="Toy lookup table sorted alphabetically (vocabulary size V = 1024, embedding dimension d = 128). Looking up each token ID simply pulls out its row of 128 numbers." data-zh="按字母序排列的示意查找表（词表大小 V = 1024，嵌入维度 d = 128）。拿到每个 Token ID 后，嵌入层做的事情就是直接取出对应那一行的 128 个数字。">Toy lookup table sorted alphabetically (vocabulary size V = 1024, embedding dimension d = 128). Looking up each token ID simply pulls out its row of 128 numbers.</p>
+</div>

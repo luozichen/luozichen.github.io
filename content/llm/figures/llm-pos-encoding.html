@@ -1,0 +1,81 @@
+<div class="nb-fig">
+    <div class="nb-fig-head">
+        <span class="nb-fig-title" data-en="Figure · Positional encoding (man bites dog ⇄ dog bites man)" data-zh="图示 · 位置编码（man bites dog ⇄ dog bites man）">Figure · Positional encoding (man bites dog ⇄ dog bites man)</span>
+        <span class="nb-fig-cue" data-en="hover to swap" data-zh="悬停交换">hover to swap</span>
+    </div>
+    <svg class="nb-pos-svg" viewBox="0 0 460 226" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- Left margin labels for top (embedding) and bottom (position) halves -->
+        <text x="72" y="80" text-anchor="end" opacity="0.65" style="font-size:8.4px">embedding</text>
+        <text x="72" y="166" text-anchor="end" style="font-size:8.4px;font-weight:700;fill:var(--fig-accent)">position</text>
+
+        <!-- Horizontal dashed divider across all three tall column vectors -->
+        <line x1="82" y1="122" x2="438" y2="122" stroke="var(--fig-accent)" stroke-width="1.05" stroke-dasharray="5 4" opacity="0.6"/>
+
+        <!-- Tall parentheses (fixed to slots 1, 2, 3) -->
+        <g stroke-width="1.45" opacity="0.72">
+            <!-- Slot 1 (center x=145) -->
+            <path d="M114 42 Q100 122 114 202"/>
+            <path d="M176 42 Q190 122 176 202"/>
+            <!-- Slot 2 (center x=265) -->
+            <path d="M234 42 Q220 122 234 202"/>
+            <path d="M296 42 Q310 122 296 202"/>
+            <!-- Slot 3 (center x=385) -->
+            <path d="M354 42 Q340 122 354 202"/>
+            <path d="M416 42 Q430 122 416 202"/>
+        </g>
+
+        <!-- Moving Top Half A: "Man" + word embedding numbers (slides +240px on swap) -->
+        <g class="nb-pos-man" style="transform:translateX(0px);transition:transform 0.55s cubic-bezier(0.22,1,0.36,1)">
+            <text x="145" y="25" text-anchor="middle" style="font-size:12.5px;font-weight:700">Man</text>
+            <text x="145" y="60" text-anchor="middle" opacity="0.82" style="font-size:9.2px;font-family:var(--font-mono)"> 0.62</text>
+            <text x="145" y="76" text-anchor="middle" opacity="0.45" style="font-size:9.5px">⋮</text>
+            <text x="145" y="94" text-anchor="middle" opacity="0.82" style="font-size:9.2px;font-family:var(--font-mono)">-0.14</text>
+            <text x="145" y="112" text-anchor="middle" opacity="0.82" style="font-size:9.2px;font-family:var(--font-mono)"> 0.38</text>
+        </g>
+
+        <!-- Fixed Middle Top Half: "bites" + word embedding numbers -->
+        <g>
+            <text x="265" y="25" text-anchor="middle" style="font-size:12.5px;font-weight:700">bites</text>
+            <text x="265" y="60" text-anchor="middle" opacity="0.78" style="font-size:9.2px;font-family:var(--font-mono)">-0.25</text>
+            <text x="265" y="76" text-anchor="middle" opacity="0.45" style="font-size:9.5px">⋮</text>
+            <text x="265" y="94" text-anchor="middle" opacity="0.78" style="font-size:9.2px;font-family:var(--font-mono)"> 0.48</text>
+            <text x="265" y="112" text-anchor="middle" opacity="0.78" style="font-size:9.2px;font-family:var(--font-mono)">-0.09</text>
+        </g>
+
+        <!-- Moving Top Half C: "dog" + word embedding numbers (slides -240px on swap) -->
+        <g class="nb-pos-dog" style="transform:translateX(0px);transition:transform 0.55s cubic-bezier(0.22,1,0.36,1)">
+            <text x="385" y="25" text-anchor="middle" style="font-size:12.5px;font-weight:700">dog</text>
+            <text x="385" y="60" text-anchor="middle" opacity="0.82" style="font-size:9.2px;font-family:var(--font-mono)"> 0.19</text>
+            <text x="385" y="76" text-anchor="middle" opacity="0.45" style="font-size:9.5px">⋮</text>
+            <text x="385" y="94" text-anchor="middle" opacity="0.82" style="font-size:9.2px;font-family:var(--font-mono)"> 0.77</text>
+            <text x="385" y="112" text-anchor="middle" opacity="0.82" style="font-size:9.2px;font-family:var(--font-mono)">-0.51</text>
+        </g>
+
+        <!-- Fixed Bottom Halves: Bold Positional Encoding numbers (never move!) -->
+        <g style="font-size:9.2px;font-family:var(--font-mono);font-weight:700;fill:var(--fig-accent)">
+            <!-- Slot 1 position -->
+            <text x="145" y="142" text-anchor="middle"> 0.00</text>
+            <text x="145" y="160" text-anchor="middle"> 1.00</text>
+            <text x="145" y="176" text-anchor="middle" opacity="0.55" style="font-weight:400">⋮</text>
+            <text x="145" y="194" text-anchor="middle"> 0.01</text>
+
+            <!-- Slot 2 position -->
+            <text x="265" y="142" text-anchor="middle"> 0.84</text>
+            <text x="265" y="160" text-anchor="middle"> 0.54</text>
+            <text x="265" y="176" text-anchor="middle" opacity="0.55" style="font-weight:400">⋮</text>
+            <text x="265" y="194" text-anchor="middle"> 0.02</text>
+
+            <!-- Slot 3 position -->
+            <text x="385" y="142" text-anchor="middle"> 0.91</text>
+            <text x="385" y="160" text-anchor="middle">-0.42</text>
+            <text x="385" y="176" text-anchor="middle" opacity="0.55" style="font-weight:400">⋮</text>
+            <text x="385" y="194" text-anchor="middle"> 0.03</text>
+        </g>
+
+        <!-- Subtle slot indices at the very bottom -->
+        <text x="145" y="218" text-anchor="middle" opacity="0.5" style="font-size:7.6px;font-family:var(--font-mono)">pos 1</text>
+        <text x="265" y="218" text-anchor="middle" opacity="0.5" style="font-size:7.6px;font-family:var(--font-mono)">pos 2</text>
+        <text x="385" y="218" text-anchor="middle" opacity="0.5" style="font-size:7.6px;font-family:var(--font-mono)">pos 3</text>
+    </svg>
+    <p class="nb-dyn-note" data-en="When &quot;Man&quot; and &quot;dog&quot; swap places, their word embeddings (top half) swap with them, while the bold positional numbers (bottom half) stay fixed to each slot." data-zh="当“Man”和“dog”互换位置时，上半部分的词嵌入数字会跟着互换，但下半部分加粗的位置编码数字始终固定在各自的位置上。">When "Man" and "dog" swap places, their word embeddings (top half) swap with them, while the bold positional numbers (bottom half) stay fixed to each slot.</p>
+</div>

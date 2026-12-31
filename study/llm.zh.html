@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh" data-page-lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="从零理解大语言模型架构：词嵌入、缩放点积注意力、前馈网络与现代 Transformer 演进笔记。">
+    <link rel="canonical" href="https://luozichen.github.io/study/llm.zh.html">
+    <link rel="alternate" hreflang="en" href="https://luozichen.github.io/study/llm.html">
+    <link rel="alternate" hreflang="zh" href="https://luozichen.github.io/study/llm.zh.html">
+    <link rel="alternate" hreflang="x-default" href="https://luozichen.github.io/study/llm.html">
+    <title>罗子辰 | 大语言模型架构：直观图解</title>
+    <meta property="og:site_name" content="Zichen Luo (罗子辰)">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:url" content="https://luozichen.github.io/study/llm.zh.html">
+    <meta property="og:title" content="罗子辰 | 大语言模型架构：直观图解">
+    <meta property="og:description" content="从零理解大语言模型架构：词嵌入、缩放点积注意力、前馈网络与现代 Transformer 演进笔记。">
+    <meta property="og:image" content="https://luozichen.github.io/images/og-card.png?v=2">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="罗子辰，清华大学实验核物理">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@luozhangzichen">
+    <meta name="twitter:title" content="罗子辰 | 大语言模型架构：直观图解">
+    <meta name="twitter:description" content="从零理解大语言模型架构：词嵌入、缩放点积注意力、前馈网络与现代 Transformer 演进笔记。">
+    <meta name="twitter:image" content="https://luozichen.github.io/images/og-card.png?v=2">
+    <script type="application/ld+json" data-seo-ld="1">{"@context":"https://schema.org","@type":"WebPage","name":"罗子辰 | 大语言模型架构：直观图解","description":"从零理解大语言模型架构：词嵌入、缩放点积注意力、前馈网络与现代 Transformer 演进笔记。","url":"https://luozichen.github.io/study/llm.zh.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Zichen Luo (罗子辰)","url":"https://luozichen.github.io/"}}</script>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://luozichen.github.io/#website",
+          "name": "Zichen Luo (罗子辰)",
+          "url": "https://luozichen.github.io/",
+          "inLanguage": ["en", "zh"],
+          "author": { "@id": "https://luozichen.github.io/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://luozichen.github.io/#person",
+          "name": "Zichen Luo",
+          "alternateName": ["罗子辰", "Luo Zichen"],
+          "url": "https://luozichen.github.io/",
+          "image": "https://luozichen.github.io/images/og-card.png?v=2",
+          "description": "Postgraduate student in experimental nuclear physics at Tsinghua University (Experimental Nuclear Physics Group, CSHINE).",
+          "jobTitle": "Postgraduate Student in Experimental Nuclear Physics",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "Tsinghua University",
+            "department": "Department of Physics",
+            "url": "https://www.tsinghua.edu.cn/"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Tsinghua University",
+            "url": "https://www.tsinghua.edu.cn/"
+          },
+          "knowsAbout": [
+            "Experimental Nuclear Physics",
+            "CSHINE",
+            "Plastic Scintillator Detectors",
+            "Nuclear Instrumentation",
+            "Machine Learning"
+          ],
+          "sameAs": [
+            "https://github.com/luozichen",
+            "https://x.com/luozhangzichen",
+            "https://www.xiaohongshu.com/user/profile/68308c8e000000000a03c72a"
+          ]
+        }
+      ]
+    }
+    </script>
+    <meta name="theme-color" content="#faf9f5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Zichen Luo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <link rel="preload" href="../assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <script>
+        // Apply saved theme and hold untranslated text before first paint if Chinese is active (saved or OS default).
+        (function () {
+            function syncPrePaint() {
+                try {
+                    const t = localStorage.getItem('theme');
+                    if (t) document.documentElement.setAttribute('data-theme', t);
+                    const savedLang = localStorage.getItem('preferred-lang');
+                    const sysLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+                    const wantZh = savedLang === 'zh' || (savedLang !== 'en' && /^zh(?:-|$)/i.test(sysLang));
+                    if (wantZh) {
+                        document.documentElement.setAttribute('data-lang-pending', '');
+                        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1500);
+                    }
+                    var rk = Number(sessionStorage.getItem('nb-rail-keep') || 0);
+                    if (rk && Date.now() - rk < 5000 && matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)').matches) {
+                        document.documentElement.classList.add('nb-rail-open', 'nb-rail-instant');
+                    }
+                } catch (e) { }
+            }
+            syncPrePaint();
+            if (document.prerendering) {
+                document.addEventListener('prerenderingchange', syncPrePaint, { once: true });
+            }
+        })();
+    </script>
+    <script type="speculationrules">
+    {
+      "prerender": [{
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/articles/*" } },
+            { "not": { "selector_matches": "[download], [target='_blank']" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }]
+    }
+    </script>
+    <link rel="stylesheet" href="../assets/site.css?v=47233aa2">
+    <script src="../assets/site.js?v=d6ba3e41" defer></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      },
+      "integrity": {
+        "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js": "sha384-eCdgjbMm+jekI8fyaeCZ4Pnyg5k4Jn45w2qs3lfnAd5ES5IO4hKOXNisVBTyUzDO",
+        "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/controls/OrbitControls.js": "sha384-aJoe4qqS/DgF2jh9njAuvA6QIveJYoCuYOfYjdFY8P3eawzmc9bEQ40jq2TvOyuP"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="../assets/diagrams.css?v=4bfd17cb" data-page-style="diagrams">
+</head>
+
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+    <div class="nb-wrap mx-auto px-8 min-h-screen flex flex-col" id="top">
+        <div class="nb-mob-bar no-print">
+            <button type="button" class="nb-mob-menu" onclick="toggleRail()" data-rail-toggle aria-label="Open navigation" aria-expanded="false">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
+                <span data-en="Menu" data-zh="导航">导航</span>
+            </button>
+            <div class="nb-mob-util">
+                <button type="button" class="nb-top-btn" data-search-open onclick="openSearch()" aria-label="Search site" title="Search (/)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                </button>
+                <button type="button" class="nb-top-btn" data-lang-toggle onclick="toggleLang()" aria-label="Switch to Chinese" title="Switch to Chinese">
+                    <span class="nb-lang-glyph" data-en="中" data-zh="EN">EN</span>
+                </button>
+                <button type="button" class="nb-top-btn" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+                    <svg class="nb-ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7Z"/></svg>
+                    <svg class="nb-ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+                <button type="button" class="nb-top-btn" onclick="toggleFullscreen()" data-fs-toggle aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false">
+                    <svg class="nb-fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+                    <svg class="nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="nb-rail-scrim no-print" onclick="closeRail()" aria-hidden="true"></div>
+        <aside class="nb-bar no-print" id="nb-rail" aria-label="Site navigation">
+            <div class="nb-rail-mob-head">
+                <span class="nb-rail-mob-title" data-en="Navigation" data-zh="导航">导航</span>
+                <button type="button" class="nb-rail-mob-close" onclick="closeRail()" aria-label="Close navigation" title="Close navigation">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                </button>
+            </div>
+            <nav>
+                <a class="nb-rail-item" href="../index.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6.5h-5V21h-5a1 1 0 0 1-1-1v-9.5z"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Home" data-zh="主页">主页</span>
+                </a>
+                <div class="nb-rail-tree is-active" data-rail-tree="study">
+                    <a class="nb-rail-item" href="index.zh.html">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                        <span class="nb-rail-lbl" data-en="Study" data-zh="学习">学习</span>
+                        <svg class="nb-rail-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+                    </a>
+                    <div class="nb-rail-sub-wrap">
+                        <div class="nb-rail-sub-list">
+                            <a class="nb-rail-sub" href="research/index.zh.html">
+                                <span class="nb-rail-sub-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="24" rx="19" ry="7.8"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.8" transform="rotate(-60 24 24)"/><circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none"/></svg></span>
+                                <span class="nb-rail-sub-lbl" data-en="Research" data-zh="科研">科研</span>
+                            </a>
+                            <a class="nb-rail-sub" href="notes.zh.html">
+                                <span class="nb-rail-sub-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12 C20 10 12 10 7 12 V37 C12 35 20 35 24 37"/><path d="M24 12 C28 10 36 10 41 12 V37 C36 35 28 35 24 37"/><line x1="24" y1="12" x2="24" y2="37"/></svg></span>
+                                <span class="nb-rail-sub-lbl" data-en="Physics Notes" data-zh="物理笔记">物理笔记</span>
+                            </a>
+                            <a class="nb-rail-sub" href="ml.zh.html" aria-current="page">
+                                <span class="nb-rail-sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-opacity="0.65" stroke-width="1.2"><line x1="5" y1="7" x2="12" y2="5"/><line x1="5" y1="7" x2="12" y2="12"/><line x1="5" y1="7" x2="12" y2="19"/><line x1="5" y1="17" x2="12" y2="5"/><line x1="5" y1="17" x2="12" y2="12"/><line x1="5" y1="17" x2="12" y2="19"/><line x1="12" y1="5" x2="19" y2="8"/><line x1="12" y1="5" x2="19" y2="16"/><line x1="12" y1="12" x2="19" y2="8"/><line x1="12" y1="12" x2="19" y2="16"/><line x1="12" y1="19" x2="19" y2="8"/><line x1="12" y1="19" x2="19" y2="16"/></g><circle cx="5" cy="7" r="1.8" fill="rgb(var(--bg))"/><circle cx="5" cy="17" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="5" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="12" r="1.8" fill="rgb(var(--bg))"/><circle cx="12" cy="19" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="8" r="1.8" fill="rgb(var(--bg))"/><circle cx="19" cy="16" r="1.8" fill="rgb(var(--bg))"/></svg></span>
+                                <span class="nb-rail-sub-lbl" data-en="ML" data-zh="机器学习">机器学习</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nb-rail-tree" data-rail-tree="journal">
+                    <a class="nb-rail-item" href="../journal/index.zh.html">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 11 L37 21 L32 26 L22 16 Z"/><path d="M22 16 L14 22 L11 37 L26 34 L32 26"/><line x1="11" y1="37" x2="20.6" y2="27.4"/><circle cx="22" cy="26" r="2.2"/><line x1="10" y1="41" x2="38" y2="41"/></svg></span>
+                        <span class="nb-rail-lbl" data-en="Journal" data-zh="日志">日志</span>
+                        <svg class="nb-rail-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+                    </a>
+                    <div class="nb-rail-sub-wrap">
+                        <div class="nb-rail-sub-list">
+                            <a class="nb-rail-sub" href="../journal/blog.zh.html">
+                                <span class="nb-rail-sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>
+                                <span class="nb-rail-sub-lbl" data-en="Blog" data-zh="博客">博客</span>
+                            </a>
+                            <a class="nb-rail-sub" href="../journal/feed.zh.html">
+                                <span class="nb-rail-sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+                                <span class="nb-rail-sub-lbl" data-en="Feed" data-zh="动态">动态</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a class="nb-rail-item" href="../running.zh.html">
+                    <span class="nb-rail-slot"><svg class="nb-rail-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="9.5" r="4.2" fill="currentColor" stroke="none"/><path d="M23.9 15.1 Q27.2 14.3 29.1 17.9 L23.2 27.7 Q20.4 28.8 18.8 25.3 Z" fill="currentColor" stroke="none"/><path d="M24.8 16.2 L18.2 17.5 L13.5 22.5" stroke-width="4.2"/><path d="M27.6 17.8 L32.5 21.8 L38 19.8" stroke-width="4.2"/><path d="M22.4 26.8 L30.2 29.2 L33.6 39.2" stroke-width="4.6"/><path d="M19.8 26 L16 33.2 L8.8 35.4" stroke-width="4.6"/></svg></span>
+                    <span class="nb-rail-lbl" data-en="Running" data-zh="跑步">跑步</span>
+                </a>
+            </nav>
+            <div class="util">
+                <div class="nb-rail-group">
+                    <button type="button" class="nb-rail-item is-sm" data-email-copy aria-label="Copy email" title="Copy email">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+                        <span class="nb-rail-lbl" data-email-label data-en="Email" data-zh="邮箱">邮箱</span>
+                    </button>
+                    <a class="nb-rail-item is-sm" href="https://github.com/luozichen" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+                        <span class="nb-rail-lbl">GitHub</span>
+                    </a>
+                    <a class="nb-rail-item is-sm" href="https://x.com/luozhangzichen" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X">
+                        <span class="nb-rail-slot"><svg class="nb-rail-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+                        <span class="nb-rail-lbl">X</span>
+                    </a>
+                    <a class="nb-rail-item is-sm" href="https://www.xiaohongshu.com/user/profile/68308c8e000000000a03c72a" target="_blank" rel="noopener" aria-label="RedNote" title="RedNote">
+                        <span class="nb-rail-slot"><span class="nb-rail-badge" aria-hidden="true">红</span></span>
+                        <span class="nb-rail-lbl" data-en="RedNote" data-zh="小红书">小红书</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+        <div class="nb-top-controls no-print" aria-label="Display controls">
+            <button type="button" class="nb-top-btn" data-search-open onclick="openSearch()" aria-label="Search site" title="Search (Cmd/Ctrl+K)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            </button>
+            <button type="button" class="nb-top-btn" data-lang-toggle onclick="toggleLang()" aria-label="Switch to Chinese" title="Switch to Chinese">
+                <span class="nb-lang-glyph" data-en="中" data-zh="EN">EN</span>
+            </button>
+            <button id="theme-toggle" type="button" class="nb-top-btn" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+                <svg class="nb-ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7Z"/></svg>
+                <svg class="nb-ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </button>
+            <button type="button" class="nb-top-btn" onclick="toggleFullscreen()" data-fs-toggle aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false">
+                <svg class="nb-fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+                <svg class="nb-fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+            </button>
+        </div>
+        <!-- Presenter mode temporarily disabled:
+        <div class="nb-fs-pill no-print" aria-label="Presentation controls">
+            <button type="button" class="nb-fs-pill-btn" data-lang-toggle onclick="toggleLang()" data-en="中文" data-zh="EN" aria-label="Switch to Chinese" title="Switch to Chinese">中文</button>
+            <button type="button" class="nb-fs-pill-btn" onclick="toggleTheme()" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+            <button type="button" class="nb-fs-pill-btn" onclick="togglePresenter()" data-present-toggle aria-label="Exit presenter mode" title="Exit presenter mode" aria-pressed="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+            </button>
+        </div>
+        -->
+
+        <div class="flex-1 pt-10 pb-12">
+
+        <nav class="nb-crumb" aria-label="Breadcrumb">
+            <a href="../index.zh.html">~</a>
+            <span class="nb-crumb-sep" aria-hidden="true">/</span>
+            <a href="index.zh.html">study</a>
+            <span class="nb-crumb-sep" aria-hidden="true">/</span>
+            <a href="ml.zh.html">ml</a>
+            <span class="nb-crumb-sep" aria-hidden="true">/</span>
+            <span class="nb-crumb-cur">llm</span>
+        </nav>
+
+        <div>
+            <h1 class="text-[clamp(1.75rem,3.1vw,2.35rem)] font-bold leading-[1.18] text-foreground font-serif"
+                data-en="LLM Architectures, Explained Intuitively"
+                data-zh="大语言模型架构：直观图解">大语言模型架构：直观图解</h1>
+            <p class="mt-2 text-[1.18rem] md:text-[1.26rem] text-foreground font-semibold font-serif italic"
+               data-en="from the vanilla Transformer to frontier designs"
+               data-zh="从原始 Transformer 到前沿架构演进">从原始 Transformer 到前沿架构演进</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-mono text-muted border-t border-border pt-3">
+                <span data-en="Zichen Luo" data-zh="罗子辰">罗子辰</span>
+                <span class="text-muted/40">|</span>
+                <span data-en="Working notes &#183; 2026" data-zh="工作笔记 &#183; 2026">工作笔记 · 2026</span>
+                <span class="text-muted/40">|</span>
+                <span data-en="Machine Learning" data-zh="机器学习">机器学习</span>
+            </div>
+        </div>
+
+        <details class="nb-toc-mobile lg:hidden mt-6 max-w-[40rem]">
+            <summary data-en="Contents" data-zh="目录">目录</summary>
+            <div class="nb-toc">
+                <div class="nb-toc-tree">
+                    <div class="nb-toc-group" data-toc-group="part-1">
+                        <div class="nb-toc-row">
+                            <button type="button" class="nb-toc-toggle" aria-expanded="false" aria-label="Toggle chapter"><svg viewBox="0 0 10 10" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 2 L6.8 5 L3.2 8"/></svg></button>
+                            <a href="#part-1" class="is-part" data-en="Chap. 1 · Vanilla Transformer" data-zh="第一章 · 原始 Transformer">第一章 · 原始 Transformer</a>
+                        </div>
+                        <div class="nb-toc-panel">
+                            <ul class="nb-toc-children">
+                                <li><a href="#embedding" class="is-sub" data-en="Embedding <span class=&quot;nb-toc-desc&quot;>· Token IDs to vectors</span>" data-zh="词嵌入 <span class=&quot;nb-toc-desc&quot;>· Token ID 到稠密向量</span>">词嵌入 <span class="nb-toc-desc">· Token ID 到稠密向量</span></a></li>
+                                <li><a href="#attention" class="is-sub" data-en="Attention <span class=&quot;nb-toc-desc&quot;>· Mixing tokens via Q, K, V</span>" data-zh="注意力机制 <span class=&quot;nb-toc-desc&quot;>· 通过 Q/K/V 交换上下文信息</span>">注意力机制 <span class="nb-toc-desc">· 通过 Q/K/V 交换上下文信息</span></a></li>
+                                <li><a href="#ffn" class="is-sub" data-en="Feed-Forward Network <span class=&quot;nb-toc-desc&quot;>· Position-wise MLP &amp; capacity</span>" data-zh="前馈网络 <span class=&quot;nb-toc-desc&quot;>· 逐位置 MLP 与参数容量</span>">前馈网络 <span class="nb-toc-desc">· 逐位置 MLP 与参数容量</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="nb-toc-group is-leaf" data-toc-group="part-2">
+                        <div class="nb-toc-row">
+                            <span class="nb-toc-dot" aria-hidden="true"></span>
+                            <a href="#part-2" class="is-part" data-en="Chap. 2 · More Basics" data-zh="第二章 · 更多基础组件">第二章 · 更多基础组件</a>
+                        </div>
+                    </div>
+                    <div class="nb-toc-group is-leaf" data-toc-group="part-3">
+                        <div class="nb-toc-row">
+                            <span class="nb-toc-dot" aria-hidden="true"></span>
+                            <a href="#part-3" class="is-part" data-en="Chap. 3 · Early Modern" data-zh="第三章 · 近代演进">第三章 · 近代演进</a>
+                        </div>
+                    </div>
+                    <div class="nb-toc-group is-leaf" data-toc-group="part-4">
+                        <div class="nb-toc-row">
+                            <span class="nb-toc-dot" aria-hidden="true"></span>
+                            <a href="#part-4" class="is-part" data-en="Chap. 4 · Frontier" data-zh="第四章 · 前沿技术">第四章 · 前沿技术</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-x-12 gap-y-8 items-start mt-10">
+
+            <aside class="hidden lg:flex lg:flex-col lg:sticky lg:top-8 lg:h-[calc(100vh-4rem)]">
+            <div class="flex-1 min-h-0 overflow-y-auto pr-1">
+                <a href="ml.zh.html" class="nb-back" data-en="&#8592; All ML topics" data-zh="&#8592; 全部 ML 主题">← 全部 ML 主题</a>
+                <div class="nb-toc mt-4">
+                    <div class="text-[13px] uppercase tracking-[0.14em] text-foreground mb-1" data-en="Contents" data-zh="目录">目录</div>
+                    <div class="nb-toc-tree">
+                    <div class="nb-toc-group" data-toc-group="part-1">
+                        <div class="nb-toc-row">
+                            <button type="button" class="nb-toc-toggle" aria-expanded="false" aria-label="Toggle chapter"><svg viewBox="0 0 10 10" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 2 L6.8 5 L3.2 8"/></svg></button>
+                            <a href="#part-1" class="is-part" data-en="Chap. 1 · Vanilla Transformer" data-zh="第一章 · 原始 Transformer">第一章 · 原始 Transformer</a>
+                        </div>
+                        <div class="nb-toc-panel">
+                            <ul class="nb-toc-children">
+                                <li><a href="#embedding" class="is-sub" data-en="Embedding <span class=&quot;nb-toc-desc&quot;>· Token IDs to vectors</span>" data-zh="词嵌入 <span class=&quot;nb-toc-desc&quot;>· Token ID 到稠密向量</span>">词嵌入 <span class="nb-toc-desc">· Token ID 到稠密向量</span></a></li>
+                                <li><a href="#attention" class="is-sub" data-en="Attention <span class=&quot;nb-toc-desc&quot;>· Mixing tokens via Q, K, V</span>" data-zh="注意力机制 <span class=&quot;nb-toc-desc&quot;>· 通过 Q/K/V 交换上下文信息</span>">注意力机制 <span class="nb-toc-desc">· 通过 Q/K/V 交换上下文信息</span></a></li>
+                                <li><a href="#ffn" class="is-sub" data-en="Feed-Forward Network <span class=&quot;nb-toc-desc&quot;>· Position-wise MLP &amp; capacity</span>" data-zh="前馈网络 <span class=&quot;nb-toc-desc&quot;>· 逐位置 MLP 与参数容量</span>">前馈网络 <span class="nb-toc-desc">· 逐位置 MLP 与参数容量</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="nb-toc-group is-leaf" data-toc-group="part-2">
+                        <div class="nb-toc-row">
+                            <span class="nb-toc-dot" aria-hidden="true"></span>
+                            <a href="#part-2" class="is-part" data-en="Chap. 2 · More Basics" data-zh="第二章 · 更多基础组件">第二章 · 更多基础组件</a>
+                        </div>
+                    </div>
+                    <div class="nb-toc-group is-leaf" data-toc-group="part-3">
+                        <div class="nb-toc-row">
+                            <span class="nb-toc-dot" aria-hidden="true"></span>
+                            <a href="#part-3" class="is-part" data-en="Chap. 3 · Early Modern" data-zh="第三章 · 近代演进">第三章 · 近代演进</a>
+                        </div>
+                    </div>
+                    <div class="nb-toc-group is-leaf" data-toc-group="part-4">
+                        <div class="nb-toc-row">
+                            <span class="nb-toc-dot" aria-hidden="true"></span>
+                            <a href="#part-4" class="is-part" data-en="Chap. 4 · Frontier" data-zh="第四章 · 前沿技术">第四章 · 前沿技术</a>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            <div class="nb-draw-dock">
+                <div class="nb-draw-head">
+                    <button type="button" class="nb-draw-btn" data-draw-toggle aria-pressed="false" title="Toggle margin pen (Esc to exit, P/H mode, 1-3 color)">
+                        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5l2 2-7.5 7.5-3 .8.8-3 7.7-7.3z"/></svg>
+                        <span data-draw-label>Draw</span>
+                    </button>
+                    <div class="nb-draw-modes" role="group" aria-label="Drawing tool">
+                        <button type="button" class="nb-draw-mode is-on" data-draw-mode="pen" aria-pressed="true" aria-label="Pen (P)" title="Pen (P)">
+                            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5l2 2-7.5 7.5-3 .8.8-3 7.7-7.3z"/></svg>
+                        </button>
+                        <button type="button" class="nb-draw-mode" data-draw-mode="hl" aria-pressed="false" aria-label="Highlighter (H)" title="Highlighter (H)">
+                            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5l4 4-6.5 6.5H3.5v-3.5l6-7z"/><path d="M2.5 13.5h11"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="nb-draw-tools">
+                    <div class="nb-draw-colors" role="group" aria-label="Ink color">
+                        <button type="button" class="nb-draw-swatch is-on" data-draw-color="var(--nb-ink-red)" style="--sw:var(--nb-ink-red)" aria-label="Red ink"></button>
+                        <button type="button" class="nb-draw-swatch" data-draw-color="var(--nb-ink-accent)" style="--sw:var(--nb-ink-accent)" aria-label="Purple ink"></button>
+                        <button type="button" class="nb-draw-swatch" data-draw-color="var(--nb-ink-fg)" style="--sw:var(--nb-ink-fg)" aria-label="Ink"></button>
+                    </div>
+                    <button type="button" class="nb-draw-act" data-draw-undo disabled data-en="Undo" data-zh="撤销">撤销</button>
+                    <button type="button" class="nb-draw-act" data-draw-clear disabled data-en="Clear" data-zh="清空">清空</button>
+                </div>
+            </div>
+            </aside>
+
+            <main class="nb-prose min-w-0 max-w-[54rem]">
+
+                <section id="part-1" class="mt-10 nb-anchor">
+                    <div class="pb-3 border-b-2 border-border">
+                        <div class="nb-eyebrow nb-head-blue" data-en="Chap. 1" data-zh="第一章">第一章</div>
+                        <h2 class="text-[1.75rem] font-bold font-serif mt-1.5 leading-tight"><span data-en="Vanilla Transformer" data-zh="原始 Transformer">原始 Transformer</span><a class="nb-anchor-link" href="#part-1" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h2>
+                    </div>
+
+                    <div class="nb-sect acc-blue" id="embedding-card">
+                        <h3 class="nb-anchor" id="embedding"><span data-en="Embedding" data-zh="词嵌入">词嵌入</span><a class="nb-anchor-link" href="#embedding" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h3>
+                        <div class="nb-diagram-box nb-anchor" id="fig-embedding">
+                            <div class="nb-diag-num" data-en="Fig. 1.1.0" data-zh="图 1.1.0">图 1.1.0</div>
+                            <svg class="nb-emb-svg" viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                        <!-- Left: concrete sentence with smoothly sliding token highlight box -->
+                                                        <text x="48" y="34" text-anchor="middle" opacity="0.58" style="font-size:6.8px">sentence</text>
+                                                        <rect class="nb-emb-tok-box" x="5" y="42" width="14" height="15" rx="2.5" fill="var(--diag-accent)" fill-opacity="0.18" stroke="var(--diag-accent)" stroke-width="1.15" style="transition:x 0.3s cubic-bezier(0.22,1,0.36,1),width 0.3s cubic-bezier(0.22,1,0.36,1)"/>
+                                                        <text x="12" y="52.5" text-anchor="middle" style="font-size:7.6px">An</text>
+                                                        <text x="32" y="52.5" text-anchor="middle" style="font-size:7.6px">apple</text>
+                                                        <text x="53" y="52.5" text-anchor="middle" style="font-size:7.6px">fell</text>
+                                                        <text x="72" y="52.5" text-anchor="middle" style="font-size:7.6px">from</text>
+                                                        <text x="87" y="52.5" text-anchor="middle" style="font-size:7.6px">a</text>
+                                                        <text class="nb-emb-id-lbl" x="48" y="70" text-anchor="middle" style="font-size:6.8px;font-family:var(--font-mono);fill:var(--diag-accent)">ID 12</text>
+
+                                                        <!-- Left arrow into lookup table (base + animated pulse) -->
+                                                        <path d="M94 50 H107 M103.5 47.5 L107 50 L103.5 52.5" stroke="var(--diag-accent)" stroke-width="1" opacity="0.4"/>
+                                                        <path class="nb-emb-arr-l" pathLength="1" d="M94 50 H107" stroke="var(--diag-accent)" stroke-width="1.6" stroke-dasharray="1" stroke-dashoffset="0"/>
+
+                                                        <!-- Middle: alphabetical lookup table (a .. z with dots) -->
+                                                        <text x="131" y="12" text-anchor="middle" opacity="0.7" style="font-size:6.8px">lookup</text>
+                                                        <rect x="110" y="17" width="42" height="72" rx="3" fill="currentColor" fill-opacity="0.03" stroke-width="1.1"/>
+                                                        <line x1="110" y1="29" x2="152" y2="29" stroke-width="0.55" opacity="0.18"/>
+                                                        <line x1="110" y1="41" x2="152" y2="41" stroke-width="0.55" opacity="0.18"/>
+                                                        <line x1="110" y1="65" x2="152" y2="65" stroke-width="0.55" opacity="0.18"/>
+                                                        <line x1="110" y1="77" x2="152" y2="77" stroke-width="0.55" opacity="0.18"/>
+                                                        <text x="115" y="25" opacity="0.48" style="font-size:5.6px;font-family:var(--font-mono)">a</text>
+                                                        <text x="131" y="56" text-anchor="middle" opacity="0.42" style="font-size:8px">⋮</text>
+                                                        <text x="115" y="86" opacity="0.48" style="font-size:5.6px;font-family:var(--font-mono)">z</text>
+                                                        <!-- Smoothly sliding highlighted row inside lookup table -->
+                                                        <rect class="nb-emb-tbl-row" x="111" y="18" width="40" height="9" rx="1.2" fill="var(--diag-accent)" fill-opacity="0.28" stroke="var(--diag-accent)" stroke-width="1" style="transform:translateY(6px);transition:transform 0.3s cubic-bezier(0.22,1,0.36,1)"/>
+                                                        <text x="131" y="97" text-anchor="middle" opacity="0.55" style="font-size:6.3px">V = 1024</text>
+
+                                                        <!-- Right arrow out of lookup table (base + animated pulse) -->
+                                                        <path d="M154 50 H167 M163.5 47.5 L167 50 L163.5 52.5" stroke="var(--diag-accent)" stroke-width="1" opacity="0.4"/>
+                                                        <path class="nb-emb-arr-r" pathLength="1" d="M154 50 H167" stroke="var(--diag-accent)" stroke-width="1.6" stroke-dasharray="1" stroke-dashoffset="0"/>
+
+                                                        <!-- Right: 5 stacked horizontal embedding vectors (monospace pre-aligned) -->
+                                                        <text x="223" y="11" text-anchor="middle" style="font-size:6.8px;fill:var(--diag-accent)">5 × d vectors</text>
+                                                        <g class="nb-emb-out" data-idx="0" style="transition:opacity 0.22s ease">
+                                                            <text x="171" y="24" style="font-size:6.8px;fill:var(--diag-accent)">An</text>
+                                                            <rect x="193" y="15.5" width="83" height="12" rx="2" fill="var(--diag-accent)" fill-opacity="0.16" stroke="var(--diag-accent)" stroke-width="0.95" style="transition:fill-opacity 0.22s ease"/>
+                                                            <text x="197" y="23.8" style="font-size:5.7px;font-family:var(--font-mono);white-space:pre;fill:var(--diag-accent)">[ 0.12, -0.45, ...]</text>
+                                                        </g>
+                                                        <g class="nb-emb-out" data-idx="1" style="transition:opacity 0.22s ease">
+                                                            <text x="171" y="40" opacity="0.82" style="font-size:6.8px">apple</text>
+                                                            <rect x="193" y="31.5" width="83" height="12" rx="2" fill="var(--diag-accent)" fill-opacity="0.09" stroke="var(--diag-accent)" stroke-width="0.85" style="transition:fill-opacity 0.22s ease"/>
+                                                            <text x="197" y="39.8" opacity="0.82" style="font-size:5.7px;font-family:var(--font-mono);white-space:pre">[ 0.71,  0.24, ...]</text>
+                                                        </g>
+                                                        <g class="nb-emb-out" data-idx="2" style="transition:opacity 0.22s ease">
+                                                            <text x="171" y="56" opacity="0.82" style="font-size:6.8px">fell</text>
+                                                            <rect x="193" y="47.5" width="83" height="12" rx="2" fill="var(--diag-accent)" fill-opacity="0.09" stroke="var(--diag-accent)" stroke-width="0.85" style="transition:fill-opacity 0.22s ease"/>
+                                                            <text x="197" y="55.8" opacity="0.82" style="font-size:5.7px;font-family:var(--font-mono);white-space:pre">[-0.31,  0.88, ...]</text>
+                                                        </g>
+                                                        <g class="nb-emb-out" data-idx="3" style="transition:opacity 0.22s ease">
+                                                            <text x="171" y="72" opacity="0.82" style="font-size:6.8px">from</text>
+                                                            <rect x="193" y="63.5" width="83" height="12" rx="2" fill="var(--diag-accent)" fill-opacity="0.09" stroke="var(--diag-accent)" stroke-width="0.85" style="transition:fill-opacity 0.22s ease"/>
+                                                            <text x="197" y="71.8" opacity="0.82" style="font-size:5.7px;font-family:var(--font-mono);white-space:pre">[ 0.05, -0.19, ...]</text>
+                                                        </g>
+                                                        <g class="nb-emb-out" data-idx="4" style="transition:opacity 0.22s ease">
+                                                            <text x="171" y="88" opacity="0.82" style="font-size:6.8px">a</text>
+                                                            <rect x="193" y="79.5" width="83" height="12" rx="2" fill="var(--diag-accent)" fill-opacity="0.09" stroke="var(--diag-accent)" stroke-width="0.85" style="transition:fill-opacity 0.22s ease"/>
+                                                            <text x="197" y="87.8" opacity="0.82" style="font-size:5.7px;font-family:var(--font-mono);white-space:pre">[ 0.44,  0.11, ...]</text>
+                                                        </g>
+                                                    </svg>
+                        </div>
+                        <p data-en="A Transformer is essentially a huge neural network, and neural networks only know how to do calculations on numbers. So the very first thing a Transformer does is convert our text into numbers it can process. Likewise, at the very end of the Transformer, those numbers have to be converted back into text. That is the job of the <span class=&quot;nb-spec&quot;>embedding</span> (and <span class=&quot;nb-spec&quot;>unembedding</span>) layer." data-zh="Transformer 本质上是一个庞大的神经网络，而神经网络只擅长对数字做计算。因此，Transformer 做的第一件事，就是把我们输入的文本变成它可以处理的数字；同样地，在 Transformer 的最末端，这些数字也必须被变回文本。这就是<span class=&quot;nb-spec&quot;>词嵌入（Embedding）</span>与<span class=&quot;nb-spec&quot;>反嵌入（Unembedding）</span>层的工作。">Transformer 本质上是一个庞大的神经网络，而神经网络只擅长对数字做计算。因此，Transformer 做的第一件事，就是把我们输入的文本变成它可以处理的数字；同样地，在 Transformer 的最末端，这些数字也必须被变回文本。这就是<span class="nb-spec">词嵌入（Embedding）</span>与<span class="nb-spec">反嵌入（Unembedding）</span>层的工作。</p>
+                        <p data-en="Take a simple sentence like <code>&quot;An apple fell from a&quot;</code>. First, a tokenizer splits the text into pieces (tokens) and replaces each piece with its integer ID in a dictionary: <code>&quot;An&quot;</code> → <code>12</code>, <code>&quot;apple&quot;</code> → <code>42</code>, <code>&quot;fell&quot;</code> → <code>291</code>, <code>&quot;from&quot;</code> → <code>318</code>, <code>&quot;a&quot;</code> → <code>1</code>." data-zh="以一句简单的话 <code>&quot;An apple fell from a&quot;</code> 为例。首先，分词器会把文本切成若干片段（Token），再把每个片段换成字典里的整数编号（Token ID）：<code>&quot;An&quot;</code> → <code>12</code>、<code>&quot;apple&quot;</code> → <code>42</code>、<code>&quot;fell&quot;</code> → <code>291</code>、<code>&quot;from&quot;</code> → <code>318</code>、<code>&quot;a&quot;</code> → <code>1</code>。">以一句简单的话 <code>"An apple fell from a"</code> 为例。首先，分词器会把文本切成若干片段（Token），再把每个片段换成字典里的整数编号（Token ID）：<code>"An"</code> → <code>12</code>、<code>"apple"</code> → <code>42</code>、<code>"fell"</code> → <code>291</code>、<code>"from"</code> → <code>318</code>、<code>"a"</code> → <code>1</code>。</p>
+                        <p data-en="You cannot feed those raw IDs straight into a neural network, since token <code>42</code> (<code>&quot;apple&quot;</code>) is not &quot;bigger&quot; than token <code>12</code> (<code>&quot;An&quot;</code>). Instead, an <span class=&quot;nb-spec&quot;>embedding layer</span> uses a learned <span class=&quot;nb-spec&quot;>lookup table</span> where every token ID gets its own row of numbers (its <strong>embedding vector</strong>). When the model sees ID <code>42</code>, it simply pulls out row <code>42</code>:" data-zh="这些原始编号不能直接送进神经网络，因为编号 <code>42</code>（<code>&quot;apple&quot;</code>）并不比编号 <code>12</code>（<code>&quot;An&quot;</code>）“更大”。因此，<span class=&quot;nb-spec&quot;>词嵌入层</span>维护一张可学习的<span class=&quot;nb-spec&quot;>查找表</span>，词表里的每个 Token ID 都对应表里的一整行数字（即它的<strong>嵌入向量</strong>）。模型看到编号 <code>42</code> 时，直接把第 <code>42</code> 行抽出来就行：">这些原始编号不能直接送进神经网络，因为编号 <code>42</code>（<code>"apple"</code>）并不比编号 <code>12</code>（<code>"An"</code>）“更大”。因此，<span class="nb-spec">词嵌入层</span>维护一张可学习的<span class="nb-spec">查找表</span>，词表里的每个 Token ID 都对应表里的一整行数字（即它的<strong>嵌入向量</strong>）。模型看到编号 <code>42</code> 时，直接把第 <code>42</code> 行抽出来就行：</p>
+                        <div class="nb-fig nb-anchor" id="fig-llm-embedding-table">
+                            <div class="nb-fig-head">
+                                <span class="nb-fig-title" data-en="Fig. 1.1.1 · Embedding lookup table (V = 1024, d = 128)" data-zh="图 1.1.1 · 词嵌入查找表（V = 1024，d = 128）">图 1.1.1 · 词嵌入查找表（V = 1024，d = 128）</span>
+                            </div>
+                            <svg viewBox="0 0 460 220" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <!-- Left bracket: Vocabulary size V = 1024 -->
+                                <path d="M84 36 H77 V204 H84" stroke="var(--fig-accent)" stroke-width="1.15" opacity="0.8"/>
+                                <text x="70" y="110" text-anchor="end" style="font-size:8.4px;fill:var(--fig-accent)">Vocabulary</text>
+                                <text x="70" y="122" text-anchor="end" style="font-size:8.4px;fill:var(--fig-accent)">size V = 1024</text>
+
+                                <!-- Table outer frame -->
+                                <rect x="90" y="14" width="358" height="192" rx="5" fill="currentColor" fill-opacity="0.02" stroke-width="1.15"/>
+                                <path d="M90 36 H448" stroke-width="1" opacity="0.45"/>
+                                <line x1="142" y1="14" x2="142" y2="206" stroke-width="0.8" opacity="0.28"/>
+                                <line x1="216" y1="14" x2="216" y2="206" stroke-width="0.8" opacity="0.28"/>
+
+                                <!-- Column headers -->
+                                <text x="116" y="28" text-anchor="middle" opacity="0.8" style="font-size:8.5px;font-weight:600">Index</text>
+                                <text x="179" y="28" text-anchor="middle" opacity="0.8" style="font-size:8.5px;font-weight:600">Token</text>
+                                <text x="332" y="28" text-anchor="middle" style="font-size:8.5px;font-weight:600;fill:var(--fig-accent)">Embedding (128-dimensional vector)</text>
+
+                                <!-- Row 1: index 1 ("a") -->
+                                <rect x="91" y="37" width="356" height="22" fill="var(--fig-accent)" fill-opacity="0.1" stroke="none"/>
+                                <text x="116" y="51" text-anchor="middle" style="font-size:8.2px;font-family:var(--font-mono);fill:var(--fig-accent);font-weight:600">1</text>
+                                <text x="179" y="51" text-anchor="middle" style="font-size:8.4px;fill:var(--fig-accent);font-weight:600">"a"</text>
+                                <text x="242" y="51" style="font-size:8px;font-family:var(--font-mono);white-space:pre;fill:var(--fig-accent)">[ 0.44,  0.11, -0.23, ...,  0.52]</text>
+                                <line x1="90" y1="59" x2="448" y2="59" stroke-width="0.6" opacity="0.2"/>
+
+                                <!-- Row 12: ("An") -->
+                                <rect x="91" y="60" width="356" height="22" fill="var(--fig-accent)" fill-opacity="0.1" stroke="none"/>
+                                <text x="116" y="74" text-anchor="middle" style="font-size:8.2px;font-family:var(--font-mono);fill:var(--fig-accent);font-weight:600">12</text>
+                                <text x="179" y="74" text-anchor="middle" style="font-size:8.4px;fill:var(--fig-accent);font-weight:600">"An"</text>
+                                <text x="242" y="74" style="font-size:8px;font-family:var(--font-mono);white-space:pre;fill:var(--fig-accent)">[ 0.12, -0.45,  0.83, ..., -0.19]</text>
+                                <line x1="90" y1="82" x2="448" y2="82" stroke-width="0.6" opacity="0.2"/>
+
+                                <!-- Row 42: ("apple") -->
+                                <rect x="91" y="83" width="356" height="22" fill="var(--fig-accent)" fill-opacity="0.1" stroke="none"/>
+                                <text x="116" y="97" text-anchor="middle" style="font-size:8.2px;font-family:var(--font-mono);fill:var(--fig-accent);font-weight:600">42</text>
+                                <text x="179" y="97" text-anchor="middle" style="font-size:8.4px;fill:var(--fig-accent);font-weight:600">"apple"</text>
+                                <text x="242" y="97" style="font-size:8px;font-family:var(--font-mono);white-space:pre;fill:var(--fig-accent)">[ 0.71,  0.24, -0.66, ...,  0.38]</text>
+                                <line x1="90" y1="105" x2="448" y2="105" stroke-width="0.6" opacity="0.2"/>
+
+                                <!-- Ellipsis row -->
+                                <text x="116" y="118" text-anchor="middle" opacity="0.45" style="font-size:8.5px">⋮</text>
+                                <text x="179" y="118" text-anchor="middle" opacity="0.45" style="font-size:8.5px">⋮</text>
+                                <text x="332" y="118" text-anchor="middle" opacity="0.45" style="font-size:8.5px">⋮</text>
+                                <line x1="90" y1="124" x2="448" y2="124" stroke-width="0.6" opacity="0.18"/>
+
+                                <!-- Row 291: ("fell") -->
+                                <rect x="91" y="125" width="356" height="22" fill="var(--fig-accent)" fill-opacity="0.1" stroke="none"/>
+                                <text x="116" y="139" text-anchor="middle" style="font-size:8.2px;font-family:var(--font-mono);fill:var(--fig-accent);font-weight:600">291</text>
+                                <text x="179" y="139" text-anchor="middle" style="font-size:8.4px;fill:var(--fig-accent);font-weight:600">"fell"</text>
+                                <text x="242" y="139" style="font-size:8px;font-family:var(--font-mono);white-space:pre;fill:var(--fig-accent)">[-0.31,  0.88,  0.14, ...,  0.07]</text>
+                                <line x1="90" y1="147" x2="448" y2="147" stroke-width="0.6" opacity="0.2"/>
+
+                                <!-- Row 318: ("from") -->
+                                <rect x="91" y="148" width="356" height="22" fill="var(--fig-accent)" fill-opacity="0.1" stroke="none"/>
+                                <text x="116" y="162" text-anchor="middle" style="font-size:8.2px;font-family:var(--font-mono);fill:var(--fig-accent);font-weight:600">318</text>
+                                <text x="179" y="162" text-anchor="middle" style="font-size:8.4px;fill:var(--fig-accent);font-weight:600">"from"</text>
+                                <text x="242" y="162" style="font-size:8px;font-family:var(--font-mono);white-space:pre;fill:var(--fig-accent)">[ 0.05, -0.19,  0.47, ..., -0.62]</text>
+                                <line x1="90" y1="170" x2="448" y2="170" stroke-width="0.6" opacity="0.2"/>
+
+                                <!-- Ellipsis row -->
+                                <text x="116" y="182" text-anchor="middle" opacity="0.45" style="font-size:8.5px">⋮</text>
+                                <text x="179" y="182" text-anchor="middle" opacity="0.45" style="font-size:8.5px">⋮</text>
+                                <text x="332" y="182" text-anchor="middle" opacity="0.45" style="font-size:8.5px">⋮</text>
+                                <line x1="90" y1="187" x2="448" y2="187" stroke-width="0.6" opacity="0.18"/>
+
+                                <!-- Last Row: index 1024 ("zebra") -->
+                                <text x="116" y="200" text-anchor="middle" opacity="0.7" style="font-size:8.2px;font-family:var(--font-mono)">1024</text>
+                                <text x="179" y="200" text-anchor="middle" opacity="0.78" style="font-size:8.4px">"zebra"</text>
+                                <text x="242" y="200" opacity="0.72" style="font-size:8px;font-family:var(--font-mono);white-space:pre">[-0.28,  0.63,  0.09, ..., -0.41]</text>
+                            </svg>
+                            <p class="nb-dyn-note" data-en="Toy lookup table sorted alphabetically (vocabulary size V = 1024, embedding dimension d = 128). Looking up each token ID simply pulls out its row of 128 numbers." data-zh="按字母序排列的示意查找表（词表大小 V = 1024，嵌入维度 d = 128）。拿到每个 Token ID 后，嵌入层做的事情就是直接取出对应那一行的 128 个数字。">按字母序排列的示意查找表（词表大小 V = 1024，嵌入维度 d = 128）。拿到每个 Token ID 后，嵌入层做的事情就是直接取出对应那一行的 128 个数字。</p>
+                        </div>
+                        <p data-en="There are two key numbers here:" data-zh="这里引入了两个核心数字：">这里引入了两个核心数字：</p>
+                        <ul>
+                            <li data-en="<strong>Vocabulary size ($V$):</strong> how many distinct tokens the model knows (the number of rows in the table). We used $V = 1024$ in the toy table above; modern OpenAI models use around <code>200,000</code>." data-zh="<strong>词表大小（$V$）：</strong> 模型总共认识多少种不同的 Token（也就是查找表的总行数）。上面示意表里是 $V = 1024$，而 OpenAI 的现代模型大约有 <code>200,000</code> 个 Token。"><strong>词表大小（$V$）：</strong> 模型总共认识多少种不同的 Token（也就是查找表的总行数）。上面示意表里是 $V = 1024$，而 OpenAI 的现代模型大约有 <code>200,000</code> 个 Token。</li>
+                            <li data-en="<strong>Embedding dimension ($d$):</strong> the length of each token's vector ($d = 128$ above; real LLMs use $768$ up to $8192$ or more). Every single token in the vocabulary shares this exact same dimension." data-zh="<strong>嵌入维度（$d$）：</strong> 每个 Token 向量的长度（上面是 $d = 128$，真实大模型常见 $768$ 到 $8192$ 甚至更高）。词表里的每一个 Token 都共享完全相同的维度。"><strong>嵌入维度（$d$）：</strong> 每个 Token 向量的长度（上面是 $d = 128$，真实大模型常见 $768$ 到 $8192$ 甚至更高）。词表里的每一个 Token 都共享完全相同的维度。</li>
+                        </ul>
+                        <p data-en="So our 5-token sentence <code>&quot;An apple fell from a&quot;</code> turns from 5 single IDs into a stack of <span class=&quot;nb-spec&quot;>5 vectors, each of length $d$</span>." data-zh="于是，我们那句 5 个 Token 的 <code>&quot;An apple fell from a&quot;</code>，就从 5 个单独的整数，变成了一叠 <span class=&quot;nb-spec&quot;>5 个长度为 $d$ 的向量</span>。">于是，我们那句 5 个 Token 的 <code>"An apple fell from a"</code>，就从 5 个单独的整数，变成了一叠 <span class="nb-spec">5 个长度为 $d$ 的向量</span>。</p>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="What do the numbers mean?" data-zh="这些数字代表什么？">这些数字代表什么？</h4>
+                        <p data-en="Each vector is simply a direction in $d$-dimensional space. <span class=&quot;nb-spec&quot;>Tokens with closer meanings end up pointing in closer directions.</span> Because $d$ has hundreds or thousands of dimensions, a single word can sit near different neighbors along different axes: <code>&quot;apple&quot;</code> points near <code>&quot;pear&quot;</code> along the fruit direction, near <code>&quot;Google&quot;</code> along the tech-company direction, and far away from <code>&quot;chair&quot;</code>." data-zh="每个向量本质上都是 $d$ 维空间里的一个方向。<span class=&quot;nb-spec&quot;>含义越接近的词，向量指向的方向也越接近。</span> 正因为 $d$ 有成百上千个维度，同一个词在不同方向上可以同时靠近不同的邻居：<code>&quot;apple&quot;</code> 在水果方向上紧挨着 <code>&quot;pear&quot;</code>，在科技公司方向上又靠近 <code>&quot;Google&quot;</code>，而离 <code>&quot;chair&quot;</code> 很远。">每个向量本质上都是 $d$ 维空间里的一个方向。<span class="nb-spec">含义越接近的词，向量指向的方向也越接近。</span> 正因为 $d$ 有成百上千个维度，同一个词在不同方向上可以同时靠近不同的邻居：<code>"apple"</code> 在水果方向上紧挨着 <code>"pear"</code>，在科技公司方向上又靠近 <code>"Google"</code>，而离 <code>"chair"</code> 很远。</p>
+                        <div class="nb-fig nb-anchor" id="fig-llm-embedding-3d">
+                            <div class="nb-fig-head">
+                                <span class="nb-fig-title" data-en="Fig. 1.1.2 · Directions in embedding space (3D)" data-zh="图 1.1.2 · 嵌入空间里的方向（三维示意）">图 1.1.2 · 嵌入空间里的方向（三维示意）</span>
+                                <span class="nb-fig-cue" data-en="drag to rotate" data-zh="拖拽旋转">拖拽旋转</span>
+                            </div>
+                            <div class="nb-dyn-tabs" role="group" aria-label="3D camera viewpoints">
+                                <button type="button" class="nb-dyn-tab is-on" data-emb3d-view="fruit" data-en="Fruit view (apple ≈ pear)" data-zh="水果视角（apple ≈ pear）">水果视角（apple ≈ pear）</button>
+                                <button type="button" class="nb-dyn-tab" data-emb3d-view="tech" data-en="Tech view (apple ≈ Google)" data-zh="科技视角（apple ≈ Google）">科技视角（apple ≈ Google）</button>
+                            </div>
+                            <svg class="nb-emb3d-svg" viewBox="0 0 460 218" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="cursor:grab;touch-action:none;user-select:none" aria-hidden="true">
+                                <!-- Faint 3D x-y floor grid (populated & projected by JS) -->
+                                <g class="nb-emb3d-grid" stroke-width="0.65" opacity="0.14"></g>
+                                <!-- 3D axes (x: fruit, y: tech, z) -->
+                                <g class="nb-emb3d-axes" opacity="0.34" stroke-width="0.95">
+                                    <line data-axis="0" x1="230" y1="112" x2="310" y2="112"/>
+                                    <line data-axis="1" x1="230" y1="112" x2="230" y2="34"/>
+                                    <line data-axis="2" x1="230" y1="112" x2="230" y2="188"/>
+                                </g>
+                                <g class="nb-emb3d-axis-lbls" opacity="0.52" style="font-size:7.6px;font-family:var(--font-mono)">
+                                    <text data-axis-lbl="0" x="316" y="114">x (fruit)</text>
+                                    <text data-axis-lbl="1" x="234" y="30">y (tech)</text>
+                                    <text data-axis-lbl="2" x="234" y="196">z</text>
+                                </g>
+                                <!-- Origin dot -->
+                                <circle cx="230" cy="112" r="2.6" fill="currentColor" opacity="0.55" stroke="none"/>
+                                <!-- 4 word vectors (depth-sorted and projected by JS) -->
+                                <g class="nb-emb3d-vecs">
+                                    <g data-vec="apple">
+                                        <line class="nb-emb3d-stem" x1="296" y1="80" x2="296" y2="112" stroke="var(--fig-accent)" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.35"/>
+                                        <line class="nb-emb3d-ray" x1="230" y1="112" x2="296" y2="80" stroke="var(--fig-accent)" stroke-width="2.2"/>
+                                        <circle cx="296" cy="80" r="3.4" fill="var(--fig-accent)" stroke="none"/>
+                                        <text x="303" y="79" style="font-size:9.2px;font-weight:600;fill:var(--fig-accent)">"apple"</text>
+                                    </g>
+                                    <g data-vec="pear">
+                                        <line class="nb-emb3d-stem" x1="302" y1="90" x2="302" y2="112" stroke="var(--fig-accent)" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.3"/>
+                                        <line class="nb-emb3d-ray" x1="230" y1="112" x2="302" y2="90" stroke="var(--fig-accent)" stroke-width="1.65" opacity="0.78"/>
+                                        <circle cx="302" cy="90" r="2.8" fill="var(--fig-accent)" opacity="0.85" stroke="none"/>
+                                        <text x="309" y="94" style="font-size:8.6px;fill:var(--fig-accent)" opacity="0.88">"pear"</text>
+                                    </g>
+                                    <g data-vec="google">
+                                        <line class="nb-emb3d-stem" x1="246" y1="52" x2="246" y2="112" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.28"/>
+                                        <line class="nb-emb3d-ray" x1="230" y1="112" x2="246" y2="52" stroke="currentColor" stroke-width="1.65" opacity="0.78"/>
+                                        <circle cx="246" cy="52" r="2.8" fill="currentColor" opacity="0.85" stroke="none"/>
+                                        <text x="253" y="51" style="font-size:8.6px" opacity="0.88">"Google"</text>
+                                    </g>
+                                    <g data-vec="chair">
+                                        <line class="nb-emb3d-stem" x1="178" y1="160" x2="178" y2="112" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.25"/>
+                                        <line class="nb-emb3d-ray" x1="230" y1="112" x2="178" y2="160" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.62"/>
+                                        <circle cx="178" cy="160" r="2.6" fill="currentColor" opacity="0.65" stroke="none"/>
+                                        <text x="166" y="173" text-anchor="end" style="font-size:8.4px" opacity="0.72">"chair"</text>
+                                    </g>
+                                </g>
+                            </svg>
+                            <p class="nb-dyn-note" data-en="From one angle, &quot;apple&quot; and &quot;pear&quot; point almost the same way; rotate it and &quot;apple&quot; lines up with &quot;Google&quot; instead, while &quot;chair&quot; stays far off in its own direction." data-zh="从一个角度看，“apple”和“pear”几乎指向同一方向；换个角度旋转后，“apple”又和“Google”靠得很近，而“chair”始终远离它们。">从一个角度看，“apple”和“pear”几乎指向同一方向；换个角度旋转后，“apple”又和“Google”靠得很近，而“chair”始终远离它们。</p>
+                        </div>
+                        <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Positional Encoding" data-zh="位置编码（Positional Encoding）">位置编码（Positional Encoding）</h4>
+                        <p data-en="Right now, we have a stack of vectors obtained by replacing each word with its row from the lookup table. However, those tokens are still <span class=&quot;nb-spec&quot;>position-blind</span>: <code>&quot;man bites dog&quot;</code> and <code>&quot;dog bites man&quot;</code> pull out the exact same three vectors, even though they mean opposite things." data-zh="到这里，我们只是把每个词替换成了查找表里对应的向量。但此时每个 Token 依然对<span class=&quot;nb-spec&quot;>位置毫无感知</span>：<code>&quot;man bites dog&quot;</code> 和 <code>&quot;dog bites man&quot;</code> 查出来的是完全相同的三个向量，可意思截然相反。">到这里，我们只是把每个词替换成了查找表里对应的向量。但此时每个 Token 依然对<span class="nb-spec">位置毫无感知</span>：<code>"man bites dog"</code> 和 <code>"dog bites man"</code> 查出来的是完全相同的三个向量，可意思截然相反。</p>
+                        <p data-en="We need to inject positional information into the tokens. There are many ways to do this: one intuitive way is to <span class=&quot;nb-spec&quot;>attach a positional vector to the end of each token's embedding</span> (in practice, the vanilla Transformer adds them together element-wise, which keeps the vector length $d$ unchanged):" data-zh="我们必须把位置信息注入进去。做法有很多种：最直观的思路是<span class=&quot;nb-spec&quot;>在每个词嵌入向量的末尾拼上一段位置编码</span>（实际原始 Transformer 里会直接逐元素相加，保持向量长度 $d$ 不变）：">我们必须把位置信息注入进去。做法有很多种：最直观的思路是<span class="nb-spec">在每个词嵌入向量的末尾拼上一段位置编码</span>（实际原始 Transformer 里会直接逐元素相加，保持向量长度 $d$ 不变）：</p>
+                        <div class="nb-fig nb-anchor" id="fig-llm-pos-encoding">
+                            <div class="nb-fig-head">
+                                <span class="nb-fig-title" data-en="Fig. 1.1.3 · Positional encoding (man bites dog ⇄ dog bites man)" data-zh="图 1.1.3 · 位置编码（man bites dog ⇄ dog bites man）">图 1.1.3 · 位置编码（man bites dog ⇄ dog bites man）</span>
+                                <span class="nb-fig-cue" data-en="hover to swap" data-zh="悬停交换">悬停交换</span>
+                            </div>
+                            <svg class="nb-pos-svg" viewBox="0 0 460 226" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <!-- Left margin labels for top (embedding) and bottom (position) halves -->
+                                <text x="72" y="80" text-anchor="end" opacity="0.65" style="font-size:8.4px">embedding</text>
+                                <text x="72" y="166" text-anchor="end" style="font-size:8.4px;font-weight:700;fill:var(--fig-accent)">position</text>
+
+                                <!-- Horizontal dashed divider across all three tall column vectors -->
+                                <line x1="82" y1="122" x2="438" y2="122" stroke="var(--fig-accent)" stroke-width="1.05" stroke-dasharray="5 4" opacity="0.6"/>
+
+                                <!-- Tall parentheses (fixed to slots 1, 2, 3) -->
+                                <g stroke-width="1.45" opacity="0.72">
+                                    <!-- Slot 1 (center x=145) -->
+                                    <path d="M114 42 Q100 122 114 202"/>
+                                    <path d="M176 42 Q190 122 176 202"/>
+                                    <!-- Slot 2 (center x=265) -->
+                                    <path d="M234 42 Q220 122 234 202"/>
+                                    <path d="M296 42 Q310 122 296 202"/>
+                                    <!-- Slot 3 (center x=385) -->
+                                    <path d="M354 42 Q340 122 354 202"/>
+                                    <path d="M416 42 Q430 122 416 202"/>
+                                </g>
+
+                                <!-- Moving Top Half A: "Man" + word embedding numbers (slides +240px on swap) -->
+                                <g class="nb-pos-man" style="transform:translateX(0px);transition:transform 0.55s cubic-bezier(0.22,1,0.36,1)">
+                                    <text x="145" y="25" text-anchor="middle" style="font-size:12.5px;font-weight:700">Man</text>
+                                    <text x="145" y="60" text-anchor="middle" opacity="0.82" style="font-size:9.2px;font-family:var(--font-mono)"> 0.62</text>
+                                    <text x="145" y="76" text-anchor="middle" opacity="0.45" style="font-size:9.5px">⋮</text>
+                                    <text x="145" y="94" text-anchor="middle" opacity="0.82" style="font-size:9.2px;font-family:var(--font-mono)">-0.14</text>
+                                    <text x="145" y="112" text-anchor="middle" opacity="0.82" style="font-size:9.2px;font-family:var(--font-mono)"> 0.38</text>
+                                </g>
+
+                                <!-- Fixed Middle Top Half: "bites" + word embedding numbers -->
+                                <g>
+                                    <text x="265" y="25" text-anchor="middle" style="font-size:12.5px;font-weight:700">bites</text>
+                                    <text x="265" y="60" text-anchor="middle" opacity="0.78" style="font-size:9.2px;font-family:var(--font-mono)">-0.25</text>
+                                    <text x="265" y="76" text-anchor="middle" opacity="0.45" style="font-size:9.5px">⋮</text>
+                                    <text x="265" y="94" text-anchor="middle" opacity="0.78" style="font-size:9.2px;font-family:var(--font-mono)"> 0.48</text>
+                                    <text x="265" y="112" text-anchor="middle" opacity="0.78" style="font-size:9.2px;font-family:var(--font-mono)">-0.09</text>
+                                </g>
+
+                                <!-- Moving Top Half C: "dog" + word embedding numbers (slides -240px on swap) -->
+                                <g class="nb-pos-dog" style="transform:translateX(0px);transition:transform 0.55s cubic-bezier(0.22,1,0.36,1)">
+                                    <text x="385" y="25" text-anchor="middle" style="font-size:12.5px;font-weight:700">dog</text>
+                                    <text x="385" y="60" text-anchor="middle" opacity="0.82" style="font-size:9.2px;font-family:var(--font-mono)"> 0.19</text>
+                                    <text x="385" y="76" text-anchor="middle" opacity="0.45" style="font-size:9.5px">⋮</text>
+                                    <text x="385" y="94" text-anchor="middle" opacity="0.82" style="font-size:9.2px;font-family:var(--font-mono)"> 0.77</text>
+                                    <text x="385" y="112" text-anchor="middle" opacity="0.82" style="font-size:9.2px;font-family:var(--font-mono)">-0.51</text>
+                                </g>
+
+                                <!-- Fixed Bottom Halves: Bold Positional Encoding numbers (never move!) -->
+                                <g style="font-size:9.2px;font-family:var(--font-mono);font-weight:700;fill:var(--fig-accent)">
+                                    <!-- Slot 1 position -->
+                                    <text x="145" y="142" text-anchor="middle"> 0.00</text>
+                                    <text x="145" y="160" text-anchor="middle"> 1.00</text>
+                                    <text x="145" y="176" text-anchor="middle" opacity="0.55" style="font-weight:400">⋮</text>
+                                    <text x="145" y="194" text-anchor="middle"> 0.01</text>
+
+                                    <!-- Slot 2 position -->
+                                    <text x="265" y="142" text-anchor="middle"> 0.84</text>
+                                    <text x="265" y="160" text-anchor="middle"> 0.54</text>
+                                    <text x="265" y="176" text-anchor="middle" opacity="0.55" style="font-weight:400">⋮</text>
+                                    <text x="265" y="194" text-anchor="middle"> 0.02</text>
+
+                                    <!-- Slot 3 position -->
+                                    <text x="385" y="142" text-anchor="middle"> 0.91</text>
+                                    <text x="385" y="160" text-anchor="middle">-0.42</text>
+                                    <text x="385" y="176" text-anchor="middle" opacity="0.55" style="font-weight:400">⋮</text>
+                                    <text x="385" y="194" text-anchor="middle"> 0.03</text>
+                                </g>
+
+                                <!-- Subtle slot indices at the very bottom -->
+                                <text x="145" y="218" text-anchor="middle" opacity="0.5" style="font-size:7.6px;font-family:var(--font-mono)">pos 1</text>
+                                <text x="265" y="218" text-anchor="middle" opacity="0.5" style="font-size:7.6px;font-family:var(--font-mono)">pos 2</text>
+                                <text x="385" y="218" text-anchor="middle" opacity="0.5" style="font-size:7.6px;font-family:var(--font-mono)">pos 3</text>
+                            </svg>
+                            <p class="nb-dyn-note" data-en="When &quot;Man&quot; and &quot;dog&quot; swap places, their word embeddings (top half) swap with them, while the bold positional numbers (bottom half) stay fixed to each slot." data-zh="当“Man”和“dog”互换位置时，上半部分的词嵌入数字会跟着互换，但下半部分加粗的位置编码数字始终固定在各自的位置上。">当“Man”和“dog”互换位置时，上半部分的词嵌入数字会跟着互换，但下半部分加粗的位置编码数字始终固定在各自的位置上。</p>
+                        </div>
+                        <p data-en="At the very end of the Transformer, an <strong>unembedding</strong> layer reverses this step: it turns the final $d$-dimensional vector back into one score per vocabulary word to pick the next token ID (which is then <strong>detokenized</strong> back into text). Smaller models often reuse the same lookup table for both ends, a trick called <strong>weight tying</strong>." data-zh="到了 Transformer 的最末端，<strong>反嵌入（unembedding）</strong>层会做相反的事情：把最终的 $d$ 维向量映射回词表里每个词的得分，选出下一个 Token ID，再通过<strong>反分词（detokenization）</strong>变回可读文本（不少小模型会让开头和结尾共用同一张查找表，称为<strong>权重共享 / weight tying</strong>）。">到了 Transformer 的最末端，<strong>反嵌入（unembedding）</strong>层会做相反的事情：把最终的 $d$ 维向量映射回词表里每个词的得分，选出下一个 Token ID，再通过<strong>反分词（detokenization）</strong>变回可读文本（不少小模型会让开头和结尾共用同一张查找表，称为<strong>权重共享 / weight tying</strong>）。</p>
+                    </div>
+
+                    <div class="nb-sect acc-blue" id="attention-card">
+                        <h3 class="nb-anchor" id="attention"><span data-en="Attention" data-zh="注意力机制">注意力机制</span><a class="nb-anchor-link" href="#attention" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h3>
+                        <p class="text-muted italic" data-en="Notes coming soon." data-zh="笔记待补充。">笔记待补充。</p>
+                    </div>
+
+                    <div class="nb-sect acc-blue" id="ffn-card">
+                        <h3 class="nb-anchor" id="ffn"><span data-en="Feed-Forward Network" data-zh="前馈网络">前馈网络</span><a class="nb-anchor-link" href="#ffn" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h3>
+                        <p class="text-muted italic" data-en="Notes coming soon." data-zh="笔记待补充。">笔记待补充。</p>
+                    </div>
+                </section>
+
+                <section id="part-2" class="mt-20 pt-8 border-t-2 border-border nb-anchor">
+                    <div class="pb-3 border-b-2 border-border">
+                        <div class="nb-eyebrow nb-head-emerald" data-en="Chap. 2" data-zh="第二章">第二章</div>
+                        <h2 class="text-[1.75rem] font-bold font-serif mt-1.5 leading-tight"><span data-en="More Basics" data-zh="更多基础组件">更多基础组件</span><a class="nb-anchor-link" href="#part-2" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h2>
+                    </div>
+
+                    <div class="nb-sect">
+                        <p class="text-muted italic" data-en="Coming soon." data-zh="敬请期待。">敬请期待。</p>
+                    </div>
+                </section>
+
+                <section id="part-3" class="mt-20 pt-8 border-t-2 border-border nb-anchor">
+                    <div class="pb-3 border-b-2 border-border">
+                        <div class="nb-eyebrow nb-head-amber" data-en="Chap. 3" data-zh="第三章">第三章</div>
+                        <h2 class="text-[1.75rem] font-bold font-serif mt-1.5 leading-tight"><span data-en="Early Modern Techniques" data-zh="近代演进技术">近代演进技术</span><a class="nb-anchor-link" href="#part-3" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h2>
+                    </div>
+
+                    <div class="nb-sect">
+                        <p class="text-muted italic" data-en="Coming soon." data-zh="敬请期待。">敬请期待。</p>
+                    </div>
+                </section>
+
+                <section id="part-4" class="mt-20 pt-8 border-t-2 border-border nb-anchor">
+                    <div class="pb-3 border-b-2 border-border">
+                        <div class="nb-eyebrow nb-head-indigo" data-en="Chap. 4" data-zh="第四章">第四章</div>
+                        <h2 class="text-[1.75rem] font-bold font-serif mt-1.5 leading-tight"><span data-en="Frontier Techniques" data-zh="前沿技术">前沿技术</span><a class="nb-anchor-link" href="#part-4" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></h2>
+                    </div>
+
+                    <div class="nb-sect">
+                        <p class="text-muted italic" data-en="Coming soon." data-zh="敬请期待。">敬请期待。</p>
+                    </div>
+                </section>
+
+                <div class="mt-14 pt-6 border-t border-border flex flex-wrap items-center justify-between gap-3 text-[12.5px] font-mono">
+                    <a href="ml.zh.html" class="nb-link" data-en="&#8592; All ML topics" data-zh="&#8592; 全部 ML 主题">← 全部 ML 主题</a>
+                    <a href="#top" class="text-muted hover:text-primary" data-en="Back to top" data-zh="回到顶部">回到顶部</a>
+                </div>
+
+            </main>
+        </div>
+        </div>
+
+        <footer class="mt-auto pt-5 pb-28 sm:pb-12 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between text-[12px] font-mono text-muted">
+            <div class="flex items-center gap-2">
+                <span class="nb-motto" data-en="Never stop learning. Never stop growing." data-zh="好好学习，天天向上！">好好学习，天天向上！</span>
+                <button type="button" class="nb-footer-lock no-print" data-lock-trigger aria-hidden="true" tabindex="-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+                </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span data-en="&copy; 2026 Zichen Luo" data-zh="&copy; 2026 罗子辰">© 2026 罗子辰</span>
+                <span id="last-updated"></span>
+            </div>
+        </footer>
+        <div class="nb-engage font-mono no-print" aria-label="Page statistics and like button">
+            <span class="nb-stat" title="Total site views">
+                <svg class="nb-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="nb-stat-lbl" data-en="Views" data-zh="浏览">浏览</span>
+                <strong id="siteViewsCount" class="nb-stat-num">—</strong>
+            </span>
+            <button id="siteLikeBtn" type="button" class="nb-like" aria-pressed="false">
+                <svg id="siteLikeIcon" class="nb-stat-icon nb-like-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span id="siteLikeLabel" class="nb-stat-lbl" data-en="Like" data-zh="点赞">点赞</span>
+                <strong id="siteLikesCount" class="nb-stat-num">—</strong>
+            </button>
+            <button id="siteFeedbackBtn" type="button" class="nb-feedback-btn" data-feedback-open aria-haspopup="dialog" title="Send feedback">
+                <svg class="nb-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span class="nb-stat-lbl" data-en="Feedback" data-zh="反馈">反馈</span>
+            </button>
+        </div>
+    </div>
+
+    <a class="nb-totop font-mono" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+    <script src="../assets/grid-warp.js" defer></script>
+</body>
+
+</html>

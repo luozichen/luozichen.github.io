@@ -46,7 +46,9 @@ def validate_site() -> list[str]:
         for item in sec.get("items", []):
             href = item.get("href")
             if href and not href.startswith(("http://", "https://", "#")):
-                target = (REPO / href.split("#", 1)[0].split("?", 1)[0]).resolve()
+                clean_href = href.split("#", 1)[0].split("?", 1)[0]
+                base = REPO if clean_href.startswith("/") else (REPO / "study")
+                target = (base / clean_href.lstrip("/")).resolve()
                 if not target.exists():
                     errors.append(f"ml.json broken href: {href}")
 
