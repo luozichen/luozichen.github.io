@@ -1,47 +1,79 @@
 <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                            <!-- Left: Q, K, V projections -->
-                            <rect x="8" y="14" width="28" height="18" rx="3" fill="var(--diag-accent)" fill-opacity="0.14" stroke="var(--diag-accent)" stroke-width="1.15"/>
-                            <text x="22" y="26" text-anchor="middle" style="font-size:8.4px;fill:var(--diag-accent)">Q</text>
-                            <rect x="8" y="42" width="28" height="18" rx="3" fill="currentColor" fill-opacity="0.04" stroke-width="1.1"/>
-                            <text x="22" y="54" text-anchor="middle" style="font-size:8.4px">K</text>
-                            <rect x="8" y="70" width="28" height="18" rx="3" fill="currentColor" fill-opacity="0.04" stroke-width="1.1"/>
-                            <text x="22" y="82" text-anchor="middle" style="font-size:8.4px">V</text>
+                            <!-- Left: Input tokens block (X) -->
+                            <rect class="nb-att-x" x="6" y="30" width="30" height="40" rx="3.5" fill="currentColor" fill-opacity="0.05" stroke-width="1.15"/>
+                            <text x="21" y="48" text-anchor="middle" style="font-size:7.4px;font-weight:600">tokens</text>
+                            <text x="21" y="59" text-anchor="middle" opacity="0.62" style="font-size:6.8px">X</text>
 
-                            <!-- Q and K feed into causal attention matrix -->
-                            <path d="M36 23 H52 V34 H66 M62 31.8 L66 34 L62 36.2" stroke="var(--diag-accent)" stroke-width="1.05" opacity="0.82"/>
-                            <path d="M36 51 H52 V44 H66" stroke-width="1.05" opacity="0.6"/>
+                            <!-- Branching arrows: X -> Q, K, V (base + hover sweep) -->
+                            <g opacity="0.34" stroke-width="1">
+                                <path d="M36 42 H48 V22 H62 M58.8 19.8 L62 22 L58.8 24.2" stroke="var(--diag-accent)"/>
+                                <path d="M36 50 H62 M58.8 47.8 L62 50 L58.8 52.2"/>
+                                <path d="M36 58 H48 V78 H62 M58.8 75.8 L62 78 L58.8 80.2"/>
+                            </g>
+                            <g class="nb-att-s1" stroke-width="1.45">
+                                <path pathLength="1" d="M36 42 H48 V22 H62 L58.8 19.8 M62 22 L58.8 24.2" stroke="var(--diag-accent)"/>
+                                <path pathLength="1" d="M36 50 H62 L58.8 47.8 M62 50 L58.8 52.2" stroke="currentColor"/>
+                                <path pathLength="1" d="M36 58 H48 V78 H62 L58.8 75.8 M62 78 L58.8 80.2" stroke="currentColor"/>
+                            </g>
+
+                            <!-- Three projection boxes: Q, K, V -->
+                            <rect x="64" y="14" width="22" height="16" rx="2.8" fill="var(--diag-accent)" fill-opacity="0.15" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                            <text x="75" y="25" text-anchor="middle" style="font-size:8px;font-weight:600;fill:var(--diag-accent)">Q</text>
+                            <rect x="64" y="42" width="22" height="16" rx="2.8" fill="currentColor" fill-opacity="0.04" stroke-width="1.1"/>
+                            <text x="75" y="53" text-anchor="middle" style="font-size:8px;font-weight:600">K</text>
+                            <rect x="64" y="70" width="22" height="16" rx="2.8" fill="currentColor" fill-opacity="0.04" stroke-width="1.1"/>
+                            <text x="75" y="81" text-anchor="middle" style="font-size:8px;font-weight:600">V</text>
+
+                            <!-- Q and K feed into causal attention matrix (base + hover sweep) -->
+                            <g opacity="0.34" stroke-width="1">
+                                <path d="M86 22 H98 V34 H108 M104.8 31.8 L108 34 L104.8 36.2" stroke="var(--diag-accent)"/>
+                                <path d="M86 50 H98 V44 H108"/>
+                            </g>
+                            <g class="nb-att-s2" stroke-width="1.45">
+                                <path pathLength="1" d="M86 22 H98 V34 H108 L104.8 31.8 M108 34 L104.8 36.2" stroke="var(--diag-accent)"/>
+                                <path pathLength="1" d="M86 50 H98 V44 H108" stroke="currentColor"/>
+                            </g>
 
                             <!-- Center: 4x4 Causal Attention Weights Matrix -->
-                            <text x="99" y="11" text-anchor="middle" opacity="0.72" style="font-size:7px">causal weights</text>
-                            <g transform="translate(69,16)">
-                                <rect x="0" y="0" width="60" height="60" rx="2.5" fill="currentColor" fill-opacity="0.03" stroke-width="1.05"/>
-                                <!-- Lower triangular active cells -->
-                                <rect x="2" y="2" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.75" stroke="none"/>
-                                <rect x="2" y="16.5" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.32" stroke="none"/>
-                                <rect x="16.5" y="16.5" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.58" stroke="none"/>
-                                <rect x="2" y="31" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.18" stroke="none"/>
-                                <rect x="16.5" y="31" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.48" stroke="none"/>
-                                <rect x="31" y="31" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.36" stroke="none"/>
-                                <rect x="2" y="45.5" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.14" stroke="none"/>
-                                <rect x="16.5" y="45.5" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.22" stroke="none"/>
-                                <rect x="31" y="45.5" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.62" stroke="none"/>
-                                <rect x="45.5" y="45.5" width="13" height="13" rx="1" fill="var(--diag-accent)" fill-opacity="0.28" stroke="none"/>
+                            <text x="136" y="11" text-anchor="middle" opacity="0.72" style="font-size:6.8px">causal weights</text>
+                            <g transform="translate(110,16)">
+                                <rect x="0" y="0" width="52" height="52" rx="2.5" fill="currentColor" fill-opacity="0.03" stroke-width="1.05"/>
+                                <!-- Lower triangular active cells (pulse on hover) -->
+                                <rect class="nb-att-c1" x="2" y="2" width="11" height="11" rx="1" fill="var(--diag-accent)" fill-opacity="0.75" stroke="none"/>
+                                <rect class="nb-att-c2" x="2" y="14.5" width="11" height="11" rx="1" fill="var(--diag-accent)" fill-opacity="0.34" stroke="none"/>
+                                <rect class="nb-att-c2" x="14.5" y="14.5" width="11" height="11" rx="1" fill="var(--diag-accent)" fill-opacity="0.6" stroke="none"/>
+                                <rect class="nb-att-c3" x="2" y="27" width="11" height="11" rx="1" fill="var(--diag-accent)" fill-opacity="0.2" stroke="none"/>
+                                <rect class="nb-att-c3" x="14.5" y="27" width="11" height="11" rx="1" fill="var(--diag-accent)" fill-opacity="0.5" stroke="none"/>
+                                <rect class="nb-att-c3" x="27" y="27" width="11" height="11" rx="1" fill="var(--diag-accent)" fill-opacity="0.38" stroke="none"/>
+                                <rect class="nb-att-c4" x="2" y="39.5" width="11" height="11" rx="1" fill="var(--diag-accent)" fill-opacity="0.16" stroke="none"/>
+                                <rect class="nb-att-c4" x="14.5" y="39.5" width="11" height="11" rx="1" fill="var(--diag-accent)" fill-opacity="0.26" stroke="none"/>
+                                <rect class="nb-att-c4" x="27" y="39.5" width="11" height="11" rx="1" fill="var(--diag-accent)" fill-opacity="0.64" stroke="none"/>
+                                <rect class="nb-att-c4" x="39.5" y="39.5" width="11" height="11" rx="1" fill="var(--diag-accent)" fill-opacity="0.32" stroke="none"/>
                                 <!-- Upper triangular masked indicator -->
-                                <text x="43" y="13" text-anchor="middle" opacity="0.48" style="font-size:6.4px">0 (mask)</text>
+                                <text x="37" y="12" text-anchor="middle" opacity="0.48" style="font-size:6px">0 (mask)</text>
                             </g>
-                            <foreignObject x="62" y="79" width="76" height="16" style="overflow:visible">
-                                <div xmlns="http://www.w3.org/1999/xhtml" class="nb-svg-math is-sm is-center" style="opacity:0.74">$\text{softmax}(\frac{QK^\top}{\sqrt{d_k}})$</div>
-                            </foreignObject>
+                            <text x="136" y="76" text-anchor="middle" opacity="0.65" style="font-size:6px">softmax(QKᵀ/√d)</text>
 
-                            <!-- Multiply with V -->
-                            <path d="M129 46 H162 M158 43.8 L162 46 L158 48.2" stroke="var(--diag-accent)" stroke-width="1.1"/>
-                            <path d="M36 79 H173 V56 M170.8 60 L173 56 L175.2 60" stroke-width="1.05" opacity="0.6"/>
-                            <circle cx="173" cy="46" r="10" fill="currentColor" fill-opacity="0.04" stroke="var(--diag-accent)" stroke-width="1.15"/>
-                            <text x="173" y="49.5" text-anchor="middle" style="font-size:10px;fill:var(--diag-accent)">×</text>
+                            <!-- Multiply weights with V (base + hover sweep) -->
+                            <g opacity="0.34" stroke-width="1">
+                                <path d="M162 42 H184 M180.8 39.8 L184 42 L180.8 44.2" stroke="var(--diag-accent)"/>
+                                <path d="M86 78 H194 V52 M191.8 55.2 L194 52 L196.2 55.2"/>
+                                <path d="M204 42 H220 M216.8 39.8 L220 42 L216.8 44.2" stroke="var(--diag-accent)"/>
+                            </g>
+                            <g class="nb-att-s3" stroke-width="1.45">
+                                <path pathLength="1" d="M162 42 H184 L180.8 39.8 M184 42 L180.8 44.2" stroke="var(--diag-accent)"/>
+                                <path pathLength="1" d="M86 78 H194 V52 L191.8 55.2 M194 52 L196.2 55.2" stroke="currentColor"/>
+                            </g>
+                            <circle class="nb-att-mul" cx="194" cy="42" r="9.5" fill="currentColor" fill-opacity="0.04" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                            <text x="194" y="45.5" text-anchor="middle" style="font-size:10px;fill:var(--diag-accent)">×</text>
 
-                            <!-- Output -->
-                            <path d="M183 46 H204 M200 43.8 L204 46 L200 48.2" stroke="var(--diag-accent)" stroke-width="1.15"/>
-                            <rect x="207" y="30" width="64" height="32" rx="4" fill="var(--diag-accent)" fill-opacity="0.14" stroke="var(--diag-accent)" stroke-width="1.3"/>
-                            <text x="239" y="44" text-anchor="middle" style="font-size:8px;fill:var(--diag-accent)">context</text>
-                            <text x="239" y="55" text-anchor="middle" opacity="0.72" style="font-size:7px">mixed tokens</text>
+                            <!-- Output box -->
+                            <path class="nb-att-s4" pathLength="1" d="M204 42 H220 L216.8 39.8 M220 42 L216.8 44.2" stroke="var(--diag-accent)" stroke-width="1.5"/>
+                            <rect class="nb-att-out" x="222" y="27" width="52" height="30" rx="3.5" fill="var(--diag-accent)" fill-opacity="0.14" stroke="var(--diag-accent)" stroke-width="1.25"/>
+                            <text x="248" y="40.5" text-anchor="middle" style="font-size:7.6px;font-weight:600;fill:var(--diag-accent)">context</text>
+                            <text x="248" y="51" text-anchor="middle" opacity="0.72" style="font-size:6.4px">mixed tokens</text>
+
+                            <!-- Subtle ResNet-style residual bypass (+ X) along bottom -->
+                            <path d="M21 70 V92 H248 V59 M245.5 62.2 L248 59 L250.5 62.2" stroke-width="0.9" stroke-dasharray="2.5 2" opacity="0.45"/>
+                            <text x="136" y="90" text-anchor="middle" opacity="0.56" style="font-size:5.9px">+ X (residual)</text>
                         </svg>

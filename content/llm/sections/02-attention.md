@@ -8,91 +8,79 @@ overview_diagram: attention
 ---
 
 <!-- en -->
-Embeddings and feed-forward layers treat every token in isolation. ==Self-attention is the only mechanism in a vanilla Transformer where tokens actually talk to each other.==
+After embedding and positional encoding, every word in our sentence has its own vector. Still, each token is living in its own bubble: the vector for `"apple"` starts out identical in `"An apple fell from a tree"` and `"Apple released a new laptop"`. ==Self-attention is the step where tokens look around the sentence and pull in context from each other.==
 
 ### Queries, Keys, and Values
 
-Given a sequence of token vectors $X \in \mathbb{R}^{T \times d}$, attention projects each token into three roles via learned matrices $W_Q, W_K, W_V$:
+To let tokens talk to each other, attention projects every token vector into three different roles (`Q`, `K`, and `V`) using three learned linear layers:
 
-- **Query ($Q = X W_Q$):** *"what information am I looking for right now?"*
-- **Key ($K = X W_K$):** *"what kind of information do I advertise to others?"*
-- **Value ($V = X W_V$):** *"if someone attends to me, what payload should I send them?"*
+- **Query (`Q`):** *"what am I looking for right now?"* For example, `"it"` in `"The apple was sweet because it ..."` is looking for an earlier noun it refers to.
+- **Key (`K`):** *"what kind of label do I advertise to others?"* `"apple"` advertises that it is a singular fruit noun.
+- **Value (`V`):** *"if you decide to pay attention to me, what information should I hand over?"*
 
-Think of it as a differentiable dictionary lookup. Token $i$ compares its query $q_i$ against every key $k_j$ via dot product, turns those scores into normalized weights via softmax, and takes a weighted sum of the values $v_j$:
+Think of it as a soft, flexible search across the sentence. Every token compares its **Query** against every token's **Key** (by taking their dot product, scaled down slightly by $\sqrt{d_k}$ so the numbers stay well-behaved when vectors are long). Those match scores are turned into percentages that add up to 100% (`softmax`), and the token computes a weighted blend of the **Values**:
 
 $$\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}} + M\right) V$$
 
-### Why divide by $\sqrt{d_k}$?
+If `"it"` matches `"apple"` strongly (say 70% weight) and `"sweet"` a little (20%), its new vector blends mostly `"apple"`'s value with a bit of `"sweet"`.
 
-If the entries of $q_i$ and $k_j$ have zero mean and unit variance, then their dot product $q_i \cdot k_j = \sum_{m=1}^{d_k} q_{im} k_{jm}$ has variance $d_k$ (standard deviation $\sqrt{d_k}$). Without dividing by $\sqrt{d_k}$, large $d_k$ produces huge raw scores, pushing `softmax` into near-one-hot saturation where gradients almost vanish. Scaling by $1/\sqrt{d_k}$ keeps the pre-softmax variance at $\sim 1$ regardless of head dimension.
+### Don't peek at the future (Causal Masking)
 
-### Causal masking ($M$)
+When a language model predicts the next word, a token is only allowed to look at itself and earlier words, never words that come later. So before `softmax`, we apply a ==causal mask== ($M$) that forces all future weights (the upper-right triangle of the grid) to exact zero.
 
-For autoregressive language modeling, token $t$ must predict token $t+1$ without peeking at future tokens. The ==causal mask== $M \in \mathbb{R}^{T \times T}$ sets the upper triangle ($j > i$) to $-\infty$ (and $0$ elsewhere) before `softmax`, forcing future attention weights to exact zero.
+This is what makes Transformers fast to train: every word in the sentence can be predicted in parallel in a single pass, while strictly preventing any token from peeking ahead.
 
-The beauty of this mask is that during training, ==all $T$ next-token predictions are computed in a single parallel matrix multiply==, while strictly respecting causality at every position.
+### Multi-Head Attention
 
-### Multi-Head Attention (MHA)
+A single attention map can only focus on one kind of relationship at a time. ==Multi-Head Attention== splits each token's vector into several smaller parallel **heads** (say 8 or 32 of them), runs attention independently in each head, and stitches their outputs back together.
 
-A single attention map only computes one weighted average per token. ==Multi-Head Attention== splits the model width $d$ into $h$ parallel heads of size $d_k = d / h$, runs scaled dot-product attention independently in each subspace, concatenates the results, and mixes them back with an output projection $W_O \in \mathbb{R}^{d \times d}$:
+In practice, different heads naturally specialize: one might look right at the previous word, another tracks who did what to whom, and another resolves pronouns like `"it"` → `"apple"`.
 
-$$\text{MHA}(X) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)\, W_O$$
+### Residual connection (yes, like ResNet)
 
-Different heads naturally specialize: some look at the previous token, some track long-range subject-verb agreement or coreference, and others implement "induction" patterns (copying what followed an earlier occurrence of the current token).
+Just like a **ResNet**, a vanilla Transformer wraps attention in a ==residual connection== (skip connection): instead of throwing away a token's original vector, it **adds** the attention output back onto it (`x + Attention(x)`).
 
-### Compute and the KV cache
+That means attention does not have to rewrite `"apple"` from scratch. It simply nudges the vector along the right context direction, while the original word identity flows straight down the highway (often called the **residual stream**).
 
-Computing $Q K^\top$ costs $O(T^2 d)$ FLOPs and $O(T^2)$ attention-score memory (though fused kernels like FlashAttention avoid materializing the full $T \times T$ matrix in HBM).
+### One quick note on generation: the KV cache
 
-At inference time, we generate one token at a time. Since causal masking means past tokens' $K$ and $V$ never change when a new token is appended, we store them in a ==KV cache==. Each new step only projects one query $q_t$ and attends against the cached $K_{\le t}, V_{\le t}$ ($O(T d)$ per token), which makes decoding memory-bandwidth bound rather than compute bound. That bottleneck is the exact reason **GQA** and **MLA** exist in later chapters.
-
-#### Quick numbers
-
-- Projections per layer: $W_Q, W_K, W_V, W_O \in \mathbb{R}^{d \times d}$ → ==$4 d^2$ parameters==
-- Typical head dimension $d_k$: 64 or 128
-- Training prefill complexity: $O(T^2 d)$; cached decoding per step: $O(T d)$
+When generating text one token at a time, earlier words never change because of the causal mask. Rather than recomputing their `K` and `V` vectors at every step, inference engines store them in a ==KV cache== and only project the newest token's `Q`. Keeping that cache small is the main reason later tricks like **GQA** and **MLA** were invented.
 
 <!-- zh -->
-词嵌入和前馈网络都只对单个 Token 各自独立做变换。==在原始 Transformer 里，自注意力（Self-Attention）是不同位置的 Token 之间唯一能够互相交流信息的通道。==
+经过词嵌入和位置编码之后，句子里的每个词都有了自己的向量。但此时每个 Token 依然各自待在自己的小气泡里：`"An apple fell from a tree"` 和 `"Apple released a new laptop"` 里的 `"apple"` 一开始拿到的向量完全一样。==自注意力（Self-Attention）就是让不同位置的 Token 互相张望、根据上下文更新各自含义的步骤。==
 
 ### Query、Key 与 Value
 
-给定长度为 $T$ 的 Token 序列 $X \in \mathbb{R}^{T \times d}$，注意力层通过三组可学习投影矩阵 $W_Q, W_K, W_V$，把每个 Token 拆成三种角色：
+为了让 Token 之间能互相交流，注意力层会用三组可学习的线性变换，把每个 Token 的向量分别投影成三种角色（`Q`、`K`、`V`）：
 
-- **Query（$Q = X W_Q$）：**“我现在在找什么信息？”
-- **Key（$K = X W_K$）：**“我对外展示什么标签特征？”
-- **Value（$V = X W_V$）：**“如果别人注意到我，我要传给它什么内容？”
+- **Query（`Q`，查询）：** “我现在在找什么信息？”比如 `"The apple was sweet because it ..."` 里的 `"it"`，就在找前面它指代的那个名词。
+- **Key（`K`，键）：** “我对外展示什么标签？”`"apple"` 会亮出自己是个单数水果名词的标签。
+- **Value（`V`，值）：** “如果别人决定关注我，我要传给它什么实际内容？”
 
-可以把它看成一次可微分的“软字典查询”。第 $i$ 个 Token 用自己的查询 $q_i$ 和每个位置的键 $k_j$ 做点积打分，经 `softmax` 归一化成权重，再按权重对 $v_j$ 求加权平均：
+可以把它看成在句子里做一次“软检索”。每个 Token 用自己的 **Query** 去和所有 Token 的 **Key** 做点积比对（再除以 $\sqrt{d_k}$ 防止向量太长时分数炸掉），把得分经 `softmax` 转成加起来等于 100% 的权重，最后按权重把对应的 **Value** 混合起来：
 
 $$\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}} + M\right) V$$
 
-### 为什么要除以 $\sqrt{d_k}$？
+如果 `"it"` 和 `"apple"` 匹配度最高（比如占 70% 权重），和 `"sweet"` 占 20%，那算出来的新向量就会主要融进 `"apple"` 的信息，再带上一点 `"sweet"` 的语义。
 
-如果 $q_i$ 和 $k_j$ 的每个分量均值为 0、方差为 1，那么 $d_k$ 维点积 $q_i \cdot k_j = \sum_{m=1}^{d_k} q_{im} k_{jm}$ 的方差就是 $d_k$（标准差为 $\sqrt{d_k}$）。不除以 $\sqrt{d_k}$ 时，较大的 $d_k$ 会让点积绝对值变得很大，把 `softmax` 推向接近 one-hot 的饱和区，导致梯度几乎消失。乘上 $1/\sqrt{d_k}$ 能把 `softmax` 之前的分数方差稳住到约 1。
+### 不能偷看未来（因果掩码）
 
-### 因果掩码（Causal Mask，$M$）
+预测下一个词时，每个位置只能看自己和前面的词，绝不能偷看后面的词。因此在 `softmax` 之前，我们会套上一层==因果掩码（Causal Mask，$M$）==，把所有未来位置（权重矩阵的右上三角）强制压成精确的 0。
 
-在自回归语言建模中，位置 $t$ 预测下一个词 $t+1$ 时绝对不能偷看未来。==因果掩码== $M \in \mathbb{R}^{T \times T}$ 在 `softmax` 之前把上三角区域（$j > i$）设为 $-\infty$、其余设为 $0$，从而把所有未来位置的注意力权重精确压成 0。
+这一设计让 Transformer 训练时非常高效：整句话里所有位置的下一个词可以一次并行算完，同时严格保证谁也偷看不到未来。
 
-这一设计妙在：训练时只需==一次并行矩阵乘法就能同时算出全部 $T$ 个位置的预测==，同时严格保证每个位置都不泄露未来信息。
+### 多头注意力（Multi-Head Attention）
 
-### 多头注意力（MHA）
+单个注意力头一次只能聚焦一种关联。==多头注意力==把每个 Token 的向量切成好几个更小的并行**头（head）**（比如 8 个或 32 个），让每个头独立算一遍注意力，最后再拼回一起。
 
-单个注意力头只能对每个位置算出一组加权平均。==多头注意力==把总宽度 $d$ 切成 $h$ 个维度为 $d_k = d / h$ 的并行子空间，在每个头里独立跑缩放点积注意力，最后把各头输出拼接起来，再经过输出矩阵 $W_O \in \mathbb{R}^{d \times d}$ 融合回残差流：
+训练中不同头会自然分工：有的紧盯前一个词，有的负责主谓宾语法结构，有的专门做 `"it"` → `"apple"` 这类指代消解。
 
-$$\text{MHA}(X) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)\, W_O$$
+### 残差连接（没错，就是 ResNet 的思路）
 
-不同注意力头在训练中会自然分工：有的紧盯前一个词，有的负责长距离主谓一致或指代消解，还有的会学出“归纳头（induction head）”模式，把历史上某词后面出现过的内容直接搬过来。
+和 **ResNet** 一样，原始 Transformer 也给注意力层套了一层==残差连接（skip connection）==：它不会把原来的 Token 向量直接扔掉，而是把注意力的输出**加**回到原向量上（`x + Attention(x)`）。
 
-### 计算量与 KV Cache
+这样一来，注意力层不需要从零重写 `"apple"`，只需要在原向量上叠加一个“上下文修正量”，而词本身的身份信息则顺着主干道（常称为**残差流 / residual stream**）一路畅通往下传。
 
-计算 $Q K^\top$ 需要 $O(T^2 d)$ 次浮点运算和 $O(T^2)$ 的注意力分数显存（FlashAttention 等融合算子通过分块计算避免了在 HBM 里落盘整张 $T \times T$ 矩阵）。
+### 顺带一提推理时的 KV Cache
 
-推理阶段模型是逐个 Token 生成的。由于因果掩码保证了历史 Token 的 $K$ 和 $V$ 不会随新词到来而改变，可以把它们存进 ==KV Cache==。每生成一个新词，只需要算当前这一个 $q_t$ 并与缓存中的 $K_{\le t}, V_{\le t}$ 做注意力（单步 $O(T d)$）。这也让解码阶段受限于显存带宽而非算力，正是后续 **GQA** 与 **MLA** 要重点优化的瓶颈。
-
-#### 关键量级
-
-- 每层投影权重：$W_Q, W_K, W_V, W_O \in \mathbb{R}^{d \times d}$，共 ==$4 d^2$ 参数==
-- 常见单头维度 $d_k$：64 或 128
-- 训练并行计算复杂度：$O(T^2 d)$；带 KV Cache 的单步解码：$O(T d)$
+逐词生成文本时，由于因果掩码的存在，历史词的 `K` 和 `V` 永远不会随新词到来而改变。与其每生成一个词都把前面全重算一遍，推理引擎会把历史 `K` 和 `V` 存进 ==KV Cache==，每步只算最新那个词的 `Q`。如何把这份缓存压小，正是后面 **GQA** 和 **MLA** 诞生的直接原因。
