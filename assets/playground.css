@@ -208,24 +208,26 @@
     font-size: 11px;
 }
 
-/* VME8002 9-slot 5U horizontal mini crate (tight true-scale 6U horizontal bay) */
+/* VME8002 9-slot 5U horizontal mini crate (full 19" rack width matching VME8011 & NIM8303) */
 .pg-vme8002 {
-    width: fit-content;
+    width: 100%;
+    min-width: 580px;
     display: grid;
-    grid-template-columns: 288px 168px;
+    grid-template-columns: 62fr 38fr;
     border: 3px solid #a1a1aa;
     border-left-width: 14px;
     border-right-width: 14px;
     border-radius: 5px;
     background: #c8232c;
-    padding: 7px;
-    gap: 8px;
+    padding: 10px;
+    gap: 12px;
 }
 .pg-vme8002-slots {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: 4px;
+    gap: 3px;
+    padding: 5px;
     background: #18181b;
     border-radius: 3px;
 }
@@ -316,10 +318,11 @@
 .pg-mod-wrap:hover .pg-mod-rm,
 .pg-mod-rm:focus-visible { opacity: 1; }
 
-/* Horizontal VME8002 slot */
+/* Horizontal VME8002 slot (scales edge-to-edge via container inline-size) */
 .pg-hslot {
     position: relative;
-    height: 26px;
+    width: 100%;
+    aspect-ratio: 300 / 28;
     border: 1px dashed rgb(255 255 255 / 0.2);
     border-radius: 2px;
     display: flex;
@@ -330,7 +333,7 @@
     transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 .pg-hslot .pg-slot-num {
-    left: 4px;
+    left: 6px;
     bottom: auto;
 }
 .pg-hslot.is-compatible {
@@ -352,7 +355,7 @@
     justify-content: center;
 }
 .pg-hslot .pg-mod-wrap img {
-    height: 278px;
+    height: calc(100cqi - 10px);
     width: auto;
     max-width: none;
     transform: rotate(-90deg);
