@@ -1,29 +1,49 @@
-/* Nuclear Electronics Visual Rack Playground (drag & drop + click-to-place, 1U & 2U support) */
+/* Nuclear Electronics Visual Rack Playground (dynamic crates, 1U & 2U drag-and-drop) */
 (function () {
     const PANEL_BASE = "../../assets/panels/";
     let manifestCache = null;
 
+    const CRATE_SPECS = {
+        vme8011: {
+            type: "vme8011",
+            title: "CAEN VME8011 · 21-Slot 7U VME64 Crate",
+            sub: "VME64",
+            standard: "vme",
+            slots: 21,
+            horizontal: false,
+        },
+        nim8303: {
+            type: "nim8303",
+            title: "CAEN NIM8303 · 12-Slot 5U NIM Crate",
+            sub: "NIM (1U / 2U)",
+            standard: "nim",
+            slots: 12,
+            horizontal: false,
+        },
+        vme8002: {
+            type: "vme8002",
+            title: "CAEN VME8002 · 9-Slot 5U Horizontal Mini Crate",
+            sub: "VME64 (horiz.)",
+            standard: "vme",
+            slots: 9,
+            horizontal: true,
+        },
+    };
+
     function initPlayground() {
         const palVme = document.getElementById("pgPalVme");
         const palNim = document.getElementById("pgPalNim");
-        const rackVme8011 = document.getElementById("pgRackVme8011");
-        const rackNim = document.getElementById("pgRackNim");
+        const rackList = document.getElementById("pgRackList");
+        const addVme8011Btn = document.getElementById("pgAddVme8011");
+        const addNim8303Btn = document.getElementById("pgAddNim8303");
+        const addVme8002Btn = document.getElementById("pgAddVme8002");
         const presetBtn = document.getElementById("pgPresetBtn");
         const clearBtn = document.getElementById("pgClearBtn");
 
-        if (!palVme || !palNim || !rackVme8011 || !rackNim) return;
+        if (!palVme || !palNim || !rackList) return;
 
-        const RACKS = {
-            vme8011: { el: rackVme8011, standard: "vme", slots: 21 },
-            nimbin:  { el: rackNim,     standard: "nim", slots: 12 },
-        };
-
-        // Each slot holds null, a module id (anchor slot), or "__cont__" (occupied by a 2-unit module starting at i-1)
-        const state = {
-            vme8011: Array(21).fill(null),
-            nimbin:  Array(12).fill(null),
-        };
-
+        let nextCrateUid = 1;
+        let crates = []; // [{ id, type, slots: [...] }]
         let modulesById = {};
         let selectedModId = null;
         let dragPayload = null;
@@ -32,27 +52,48 @@
             return (modulesById[modId] && modulesById[modId].width_units) || 1;
         }
 
-        function clearModuleAt(rackId, anchorIdx) {
-            const modId = state[rackId][anchorIdx];
+        function findCrate(crateId) {
+            return crates.find((c) => c.id === crateId) || null;
+        }
+
+        function addCrate(type, initialPlacements) {
+            const spec = CRATE_SPECS[type];
+            if (!spec) return null;
+            const crate = {
+                id: `crate-${nextCrateUid++}`,
+                type,
+                slots: Array(spec.slots).fill(null),
+            };
+            crates.push(crate);
+            if (initialPlacements) {
+                Object.entries(initialPlacements).forEach(([slotIdx, modId]) => {
+                    if (modulesById[modId]) placeModule(crate, Number(slotIdx), modId);
+                });
+            }
+            return crate;
+        }
+
+        function clearModuleAt(crate, anchorIdx) {
+            const modId = crate.slots[anchorIdx];
             if (!modId || modId === "__cont__") return;
             const w = widthOf(modId);
             for (let k = 0; k < w; k++) {
-                if (anchorIdx + k < state[rackId].length) state[rackId][anchorIdx + k] = null;
+                if (anchorIdx + k < crate.slots.length) crate.slots[anchorIdx + k] = null;
             }
         }
 
-        function canPlace(rackId, idx, modId, ignoreRack, ignoreIdx) {
-            const cfg = RACKS[rackId];
+        function canPlace(crate, idx, modId, ignoreCrateId, ignoreIdx) {
+            const spec = CRATE_SPECS[crate.type];
             const mod = modulesById[modId];
-            if (!cfg || !mod || mod.standard !== cfg.standard) return false;
+            if (!spec || !mod || mod.standard !== spec.standard) return false;
             const w = widthOf(modId);
-            if (idx < 0 || idx + w > cfg.slots) return false;
+            if (idx < 0 || idx + w > spec.slots) return false;
             for (let k = 0; k < w; k++) {
                 const pos = idx + k;
-                const occ = state[rackId][pos];
+                const occ = crate.slots[pos];
                 if (!occ) continue;
-                if (ignoreRack === rackId && ignoreIdx != null) {
-                    const iw = widthOf(state[ignoreRack][ignoreIdx]);
+                if (ignoreCrateId === crate.id && ignoreIdx != null) {
+                    const iw = widthOf(crate.slots[ignoreIdx]);
                     if (pos >= ignoreIdx && pos < ignoreIdx + iw) continue;
                 }
                 return false;
@@ -60,29 +101,27 @@
             return true;
         }
 
-        function placeModule(rackId, idx, modId) {
+        function placeModule(crate, idx, modId) {
             const w = widthOf(modId);
-            state[rackId][idx] = modId;
-            for (let k = 1; k < w; k++) state[rackId][idx + k] = "__cont__";
+            crate.slots[idx] = modId;
+            for (let k = 1; k < w; k++) crate.slots[idx + k] = "__cont__";
         }
 
         function clearHighlights() {
-            document.querySelectorAll(".pg-slot").forEach((s) => {
+            rackList.querySelectorAll(".pg-slot, .pg-hslot").forEach((s) => {
                 s.classList.remove("is-compatible", "is-over");
             });
         }
 
-        function highlightCompatible(modId, ignoreRack, ignoreIdx) {
+        function highlightCompatible(modId, ignoreCrateId, ignoreIdx) {
             clearHighlights();
             if (!modId || !modulesById[modId]) return;
-            Object.keys(RACKS).forEach((rackId) => {
-                const cfg = RACKS[rackId];
-                cfg.el.querySelectorAll(".pg-slot").forEach((s) => {
-                    const idx = Number(s.dataset.slot);
-                    if (canPlace(rackId, idx, modId, ignoreRack, ignoreIdx)) {
-                        s.classList.add("is-compatible");
-                    }
-                });
+            rackList.querySelectorAll(".pg-slot, .pg-hslot").forEach((s) => {
+                const crate = findCrate(s.dataset.crate);
+                const idx = Number(s.dataset.slot);
+                if (crate && canPlace(crate, idx, modId, ignoreCrateId, ignoreIdx)) {
+                    s.classList.add("is-compatible");
+                }
             });
         }
 
@@ -94,19 +133,16 @@
             highlightCompatible(selectedModId, null, null);
         }
 
-        function renderRack(rackId) {
-            const cfg = RACKS[rackId];
-            const slots = state[rackId];
-            cfg.el.innerHTML = "";
-
-            for (let i = 0; i < cfg.slots; i++) {
-                if (slots[i] === "__cont__") continue;
-
-                const modId = slots[i];
+        function buildSlotElements(crate, container) {
+            const spec = CRATE_SPECS[crate.type];
+            container.innerHTML = "";
+            for (let i = 0; i < spec.slots; i++) {
+                if (crate.slots[i] === "__cont__") continue;
+                const modId = crate.slots[i];
                 const w = modId ? widthOf(modId) : 1;
                 const slotEl = document.createElement("div");
-                slotEl.className = "pg-slot" + (w === 2 ? " is-span-2" : "");
-                slotEl.dataset.rack = rackId;
+                slotEl.className = (spec.horizontal ? "pg-hslot" : "pg-slot") + (!spec.horizontal && w === 2 ? " is-span-2" : "");
+                slotEl.dataset.crate = crate.id;
                 slotEl.dataset.slot = String(i);
 
                 const num = document.createElement("span");
@@ -135,30 +171,29 @@
                     rm.setAttribute("aria-label", `Remove ${mod.name}`);
                     rm.addEventListener("click", (e) => {
                         e.stopPropagation();
-                        clearModuleAt(rackId, i);
-                        renderRack(rackId);
+                        clearModuleAt(crate, i);
+                        renderAllCrates();
                     });
                     wrap.appendChild(rm);
 
                     wrap.addEventListener("dragstart", (e) => {
-                        dragPayload = { modId, fromRack: rackId, fromSlot: i };
+                        dragPayload = { modId, fromCrateId: crate.id, fromSlot: i };
                         e.dataTransfer.effectAllowed = "move";
                         e.dataTransfer.setData("text/plain", modId);
-                        highlightCompatible(modId, rackId, i);
+                        highlightCompatible(modId, crate.id, i);
                     });
                     wrap.addEventListener("dragend", () => {
                         dragPayload = null;
                         clearHighlights();
                     });
-
                     slotEl.appendChild(wrap);
                 }
 
                 slotEl.addEventListener("dragover", (e) => {
                     if (!dragPayload) return;
-                    if (!canPlace(rackId, i, dragPayload.modId, dragPayload.fromRack, dragPayload.fromSlot)) return;
+                    if (!canPlace(crate, i, dragPayload.modId, dragPayload.fromCrateId, dragPayload.fromSlot)) return;
                     e.preventDefault();
-                    e.dataTransfer.dropEffect = dragPayload.fromRack ? "move" : "copy";
+                    e.dataTransfer.dropEffect = dragPayload.fromCrateId ? "move" : "copy";
                     slotEl.classList.add("is-over");
                 });
                 slotEl.addEventListener("dragleave", () => {
@@ -168,52 +203,118 @@
                     e.preventDefault();
                     slotEl.classList.remove("is-over");
                     if (!dragPayload) return;
-                    const { modId: mId, fromRack, fromSlot } = dragPayload;
-                    if (!canPlace(rackId, i, mId, fromRack, fromSlot)) return;
-                    if (fromRack) {
-                        clearModuleAt(fromRack, fromSlot);
-                        if (fromRack !== rackId) renderRack(fromRack);
+                    const { modId: mId, fromCrateId, fromSlot } = dragPayload;
+                    if (!canPlace(crate, i, mId, fromCrateId, fromSlot)) return;
+                    if (fromCrateId) {
+                        const src = findCrate(fromCrateId);
+                        if (src) clearModuleAt(src, fromSlot);
                     }
-                    placeModule(rackId, i, mId);
-                    renderRack(rackId);
+                    placeModule(crate, i, mId);
                     dragPayload = null;
-                    clearHighlights();
+                    renderAllCrates();
                 });
 
                 slotEl.addEventListener("click", () => {
                     if (!selectedModId) return;
-                    if (!canPlace(rackId, i, selectedModId, null, null)) return;
-                    placeModule(rackId, i, selectedModId);
-                    renderRack(rackId);
+                    if (!canPlace(crate, i, selectedModId, null, null)) return;
+                    placeModule(crate, i, selectedModId);
+                    renderAllCrates();
                     highlightCompatible(selectedModId, null, null);
                 });
 
-                cfg.el.appendChild(slotEl);
+                container.appendChild(slotEl);
             }
         }
 
-        function renderAllRacks() {
-            Object.keys(RACKS).forEach(renderRack);
+        function renderAllCrates() {
+            rackList.innerHTML = "";
+            crates.forEach((crate, idx) => {
+                const spec = CRATE_SPECS[crate.type];
+                const card = document.createElement("div");
+                card.className = "pg-crate-card";
+
+                const head = document.createElement("div");
+                head.className = "pg-crate-head";
+                const title = document.createElement("span");
+                title.className = "pg-crate-title";
+                title.textContent = `#${idx + 1} · ${spec.title}`;
+
+                const right = document.createElement("div");
+                right.style.display = "flex";
+                right.style.alignItems = "center";
+                right.style.gap = "0.55rem";
+                const sub = document.createElement("span");
+                sub.className = "pg-crate-sub";
+                sub.textContent = spec.sub;
+                right.appendChild(sub);
+
+                if (crates.length > 1) {
+                    const rmBtn = document.createElement("button");
+                    rmBtn.type = "button";
+                    rmBtn.className = "pg-crate-rm";
+                    rmBtn.textContent = "× Remove";
+                    rmBtn.addEventListener("click", () => {
+                        crates = crates.filter((c) => c.id !== crate.id);
+                        renderAllCrates();
+                    });
+                    right.appendChild(rmBtn);
+                }
+                head.appendChild(title);
+                head.appendChild(right);
+                card.appendChild(head);
+
+                if (crate.type === "vme8011") {
+                    const chassis = document.createElement("div");
+                    chassis.className = "pg-vme8011";
+                    const slotsEl = document.createElement("div");
+                    slotsEl.className = "pg-vme8011-slots";
+                    buildSlotElements(crate, slotsEl);
+                    const bezel = document.createElement("div");
+                    bezel.className = "pg-vme8011-bezel";
+                    bezel.innerHTML = '<span><strong>CAEN</strong> <span style="opacity:0.8">Tools for discovery</span></span><span>VME 8011 <span class="pg-power-sw" aria-hidden="true"></span></span>';
+                    chassis.appendChild(slotsEl);
+                    chassis.appendChild(bezel);
+                    card.appendChild(chassis);
+                } else if (crate.type === "nim8303") {
+                    const chassis = document.createElement("div");
+                    chassis.className = "pg-nimbin";
+                    const slotsEl = document.createElement("div");
+                    slotsEl.className = "pg-nimbin-slots";
+                    buildSlotElements(crate, slotsEl);
+                    const bezel = document.createElement("div");
+                    bezel.className = "pg-nimbin-bezel";
+                    bezel.innerHTML = "<span><strong>CAEN NIM8303</strong> · ±6 V / ±12 V / ±24 V (300/600 W)</span><span>12 slots</span>";
+                    chassis.appendChild(slotsEl);
+                    chassis.appendChild(bezel);
+                    card.appendChild(chassis);
+                } else if (crate.type === "vme8002") {
+                    const chassis = document.createElement("div");
+                    chassis.className = "pg-vme8002";
+                    const slotsEl = document.createElement("div");
+                    slotsEl.className = "pg-vme8002-slots";
+                    buildSlotElements(crate, slotsEl);
+                    const panel = document.createElement("div");
+                    panel.className = "pg-vme8002-panel";
+                    panel.innerHTML =
+                        '<div style="display:flex;justify-content:space-between;align-items:center"><span>On ●</span><span>Stby ●</span><span>Power [I/O]</span></div>' +
+                        '<div style="opacity:0.85">CANBUS [DB-9]</div>' +
+                        '<div><div style="font-size:16px;font-weight:800;letter-spacing:0.04em">CAEN</div><div style="font-size:10px;opacity:0.85">VME 8002 · 350 W</div></div>';
+                    chassis.appendChild(slotsEl);
+                    chassis.appendChild(panel);
+                    card.appendChild(chassis);
+                }
+
+                rackList.appendChild(card);
+            });
+            if (selectedModId) highlightCompatible(selectedModId, null, null);
         }
 
         function loadCshinePreset() {
-            state.vme8011.fill(null);
-            placeModule("vme8011", 0, "v3718");
-            placeModule("vme8011", 2, "v775");
-            placeModule("vme8011", 3, "v785");
-            placeModule("vme8011", 7, "v785");
-            placeModule("vme8011", 9, "v785");
-
-            state.nimbin.fill(null);
-            placeModule("nimbin", 0, "n625");
-            placeModule("nimbin", 1, "n914");
-            placeModule("nimbin", 2, "n405");
-            placeModule("nimbin", 3, "n568e");
-            placeModule("nimbin", 5, "cf8000");
-            placeModule("nimbin", 6, "gg8020");
-            if (modulesById["ndt1471"]) placeModule("nimbin", 9, "ndt1471");
-
-            renderAllRacks();
+            crates = [];
+            nextCrateUid = 1;
+            addCrate("vme8011", { 0: "v3718", 2: "v775", 3: "v785", 7: "v785", 9: "v785" });
+            addCrate("nim8303", { 0: "n625", 1: "n914", 2: "n405", 3: "n568e", 5: "cf8000", 6: "gg8020", 9: "ndt1471" });
+            renderAllCrates();
         }
 
         function buildPalette(modules) {
@@ -243,7 +344,7 @@
                 item.appendChild(meta);
 
                 item.addEventListener("dragstart", (e) => {
-                    dragPayload = { modId: mod.id, fromRack: null, fromSlot: null };
+                    dragPayload = { modId: mod.id, fromCrateId: null, fromSlot: null };
                     e.dataTransfer.effectAllowed = "copy";
                     e.dataTransfer.setData("text/plain", mod.id);
                     highlightCompatible(mod.id, null, null);
@@ -258,10 +359,13 @@
             });
         }
 
-        presetBtn.addEventListener("click", loadCshinePreset);
-        clearBtn.addEventListener("click", () => {
-            Object.keys(state).forEach((k) => state[k].fill(null));
-            renderAllRacks();
+        if (addVme8011Btn) addVme8011Btn.addEventListener("click", () => { addCrate("vme8011"); renderAllCrates(); });
+        if (addNim8303Btn) addNim8303Btn.addEventListener("click", () => { addCrate("nim8303"); renderAllCrates(); });
+        if (addVme8002Btn) addVme8002Btn.addEventListener("click", () => { addCrate("vme8002"); renderAllCrates(); });
+        if (presetBtn) presetBtn.addEventListener("click", loadCshinePreset);
+        if (clearBtn) clearBtn.addEventListener("click", () => {
+            crates.forEach((c) => c.slots.fill(null));
+            renderAllCrates();
         });
 
         const load = manifestCache
@@ -274,7 +378,7 @@
                 loadCshinePreset();
             })
             .catch(() => {
-                renderAllRacks();
+                loadCshinePreset();
             });
     }
 

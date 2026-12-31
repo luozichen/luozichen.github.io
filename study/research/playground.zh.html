@@ -317,45 +317,24 @@
                 <div class="pg-racks">
                     <div class="pg-toolbar">
                         <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" class="pg-btn" id="pgAddVme8011"
+                                    data-en="+ VME8011" data-zh="+ VME8011">+ VME8011</button>
+                            <button type="button" class="pg-btn" id="pgAddNim8303"
+                                    data-en="+ NIM8303" data-zh="+ NIM8303">+ NIM8303</button>
+                            <button type="button" class="pg-btn" id="pgAddVme8002"
+                                    data-en="+ VME8002" data-zh="+ VME8002">+ VME8002</button>
+                            <span style="width:1px;height:18px;background:rgb(var(--border));margin:0 2px" aria-hidden="true"></span>
                             <button type="button" class="pg-btn" id="pgPresetBtn"
-                                    data-en="Load CSHINE Lab Preset" data-zh="载入 CSHINE 实验室布局">载入 CSHINE 实验室布局</button>
+                                    data-en="Reset CSHINE Preset" data-zh="恢复 CSHINE 预设">恢复 CSHINE 预设</button>
                             <button type="button" class="pg-btn" id="pgClearBtn"
-                                    data-en="Clear All Crates" data-zh="清空全部机箱">清空全部机箱</button>
+                                    data-en="Clear Modules" data-zh="清空模块">清空模块</button>
                         </div>
                         <span class="pg-crate-sub" id="pgStatus"
                               data-en="Tip: drag a module into a matching crate, or click a module then click a slot."
                               data-zh="提示：拖放模块到对应标准的机箱槽位，或先点击模块再点击目标槽位。">提示：拖放模块到对应标准的机箱槽位，或先点击模块再点击目标槽位。</span>
                     </div>
 
-                    <!-- Crate 1: VME8011 (21-slot 7U) -->
-                    <div class="pg-crate-card">
-                        <div class="pg-crate-head">
-                            <span class="pg-crate-title">CAEN VME8011 · 21-Slot 7U VME64 Crate</span>
-                            <span class="pg-crate-sub" data-en="Accepts VME64 modules" data-zh="仅支持 VME64 模块">仅支持 VME64 模块</span>
-                        </div>
-                        <div class="pg-vme8011">
-                            <div class="pg-vme8011-slots" id="pgRackVme8011" data-rack="vme8011" data-standard="vme"></div>
-                            <div class="pg-vme8011-bezel">
-                                <span><strong>CAEN</strong> <span style="opacity:0.8">Tools for discovery</span></span>
-                                <span>VME 8011 <span class="pg-power-sw" aria-hidden="true"></span></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Crate 2: CAEN NIM8303 (12-slot 5U NIM crate) -->
-                    <div class="pg-crate-card">
-                        <div class="pg-crate-head">
-                            <span class="pg-crate-title">CAEN NIM8303 · 12-Slot 5U NIM Crate</span>
-                            <span class="pg-crate-sub" data-en="Accepts NIM modules (1-unit &amp; 2-unit)" data-zh="仅支持 NIM 模块（单宽与双宽）">仅支持 NIM 模块（单宽与双宽）</span>
-                        </div>
-                        <div class="pg-nimbin">
-                            <div class="pg-nimbin-slots" id="pgRackNim" data-rack="nimbin" data-standard="nim"></div>
-                            <div class="pg-nimbin-bezel">
-                                <span><strong>CAEN NIM8303</strong> · ±6 V / ±12 V / ±24 V (300/600 W)</span>
-                                <span>12 slots</span>
-                            </div>
-                        </div>
-                    </div>
+                    <div id="pgRackList" class="pg-racks"></div>
                 </div>
             </section>
 
