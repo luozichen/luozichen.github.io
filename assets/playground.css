@@ -255,6 +255,10 @@
 .pg-nimbin .pg-slot {
     aspect-ratio: 44 / 284;
 }
+.pg-nimbin .pg-slot.is-span-2 {
+    grid-column: span 2;
+    aspect-ratio: 88 / 284;
+}
 .pg-slot-num {
     position: absolute;
     bottom: 3px;
