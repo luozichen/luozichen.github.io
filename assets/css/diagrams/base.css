@@ -145,7 +145,6 @@
   .nb-diagram-box svg {
     display: block;
     width: 100%;
-    max-width: 28rem;
     margin-inline: auto;
     height: auto;
     color: rgb(var(--fg) / 0.68);
@@ -234,6 +233,7 @@
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-n405-"],
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-v785-"],
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-v775-"],
+    :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-vme-"],
     :is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) [class*="nb-gg-"],
     .nb-fig:hover [class*="nb-scm-"],
     .nb-fig:hover [class*="nb-pm-"],
