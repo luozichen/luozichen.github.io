@@ -86,6 +86,7 @@
   /* Framed schematic card inside detailed note sections (under title, before text) */
   .nb-diagram-box {
     position: relative;
+    contain: layout paint;
     margin: 0.85rem 0 1.05rem;
     padding: 0.9rem 1.15rem;
     border: 1px solid var(--card-blue-line);
@@ -171,7 +172,6 @@
     height: 5.4rem;
     max-width: none;
     display: block;
-    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.16));
   }
 
   .nb-diagram-box .nb-panel-thumb {

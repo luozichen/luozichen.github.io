@@ -133,6 +133,13 @@
             highlightCompatible(selectedModId, null, null);
         }
 
+        function rerenderCrateSlots(crateId) {
+            const crate = findCrate(crateId);
+            if (!crate) return;
+            const el = rackList.querySelector(`[data-crate-slots="${crateId}"]`);
+            if (el) buildSlotElements(crate, el);
+        }
+
         function buildSlotElements(crate, container) {
             const spec = CRATE_SPECS[crate.type];
             container.innerHTML = "";
@@ -172,7 +179,7 @@
                     rm.addEventListener("click", (e) => {
                         e.stopPropagation();
                         clearModuleAt(crate, i);
-                        renderAllCrates();
+                        rerenderCrateSlots(crate.id);
                     });
                     wrap.appendChild(rm);
 
@@ -211,14 +218,16 @@
                     }
                     placeModule(crate, i, mId);
                     dragPayload = null;
-                    renderAllCrates();
+                    if (fromCrateId && fromCrateId !== crate.id) rerenderCrateSlots(fromCrateId);
+                    rerenderCrateSlots(crate.id);
+                    clearHighlights();
                 });
 
                 slotEl.addEventListener("click", () => {
                     if (!selectedModId) return;
                     if (!canPlace(crate, i, selectedModId, null, null)) return;
                     placeModule(crate, i, selectedModId);
-                    renderAllCrates();
+                    rerenderCrateSlots(crate.id);
                     highlightCompatible(selectedModId, null, null);
                 });
 
@@ -268,6 +277,7 @@
                     chassis.className = "pg-vme8011";
                     const slotsEl = document.createElement("div");
                     slotsEl.className = "pg-vme8011-slots";
+                    slotsEl.dataset.crateSlots = crate.id;
                     buildSlotElements(crate, slotsEl);
                     const bezel = document.createElement("div");
                     bezel.className = "pg-vme8011-bezel";
@@ -280,6 +290,7 @@
                     chassis.className = "pg-nimbin";
                     const slotsEl = document.createElement("div");
                     slotsEl.className = "pg-nimbin-slots";
+                    slotsEl.dataset.crateSlots = crate.id;
                     buildSlotElements(crate, slotsEl);
                     const bezel = document.createElement("div");
                     bezel.className = "pg-nimbin-bezel";
@@ -292,6 +303,7 @@
                     chassis.className = "pg-vme8002";
                     const slotsEl = document.createElement("div");
                     slotsEl.className = "pg-vme8002-slots";
+                    slotsEl.dataset.crateSlots = crate.id;
                     buildSlotElements(crate, slotsEl);
                     const panel = document.createElement("div");
                     panel.className = "pg-vme8002-panel";

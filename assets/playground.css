@@ -119,6 +119,7 @@
     background: rgb(var(--surface));
     padding: 0.9rem 1rem 1rem;
     overflow-x: auto;
+    contain: layout paint;
 }
 .pg-crate-head {
     display: flex;
