@@ -169,6 +169,7 @@
     flex: 0 0 auto;
     width: auto;
     height: 5.4rem;
+    max-width: none;
     display: block;
     filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.16));
   }
