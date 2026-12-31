@@ -11,7 +11,7 @@ from typing import Any
 from .assets import apply_partials
 from .blog import blog_page_rels
 from .config import CONTENT, NOTEBOOKS, REPO, SITE_HTML_PAGES, SITE_ORIGIN, SITEMAP_URLS
-from .html_utils import attr_escape, html_attr_raw, indent_block, js_str_escape, page_url, zh_rel
+from .html_utils import attr_escape, html_attr_raw, indent_block, js_str_escape, load_diagram, page_url, zh_rel
 
 
 def build_static_page(template_name: str, output_rel: str) -> None:
@@ -164,8 +164,17 @@ def build_ml() -> None:
         cards: list[str] = []
         for item in sec.get("items", []):
             href = item.get("href")
+            diag_name = item.get("diagram")
+            diag_block = ""
+            if diag_name:
+                svg = load_diagram(diag_name, CONTENT / "llm" / "diagrams")
+                diag_block = "\n".join([
+                    '    <div class="nb-diagram">',
+                    indent_block(svg, 8),
+                    "    </div>",
+                ])
             if href:
-                cards.append("\n".join([
+                card_lines = [
                     f'<a href="{attr_escape(href)}" class="nb-card is-{accent} flex flex-col justify-between">',
                     "    <div>",
                     '        <div class="flex items-baseline justify-between gap-3">',
@@ -178,8 +187,11 @@ def build_ml() -> None:
                     f'            {html.escape(item["desc_en"])}',
                     "        </p>",
                     "    </div>",
-                    "</a>",
-                ]))
+                ]
+                if diag_block:
+                    card_lines.append(diag_block)
+                card_lines.append("</a>")
+                cards.append("\n".join(card_lines))
             else:
                 cards.append("\n".join([
                     f'<div class="nb-slot is-{accent}">',

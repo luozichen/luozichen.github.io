@@ -9,12 +9,12 @@
     <link rel="alternate" hreflang="en" href="https://luozichen.github.io/study/ml.html">
     <link rel="alternate" hreflang="zh" href="https://luozichen.github.io/study/ml.zh.html">
     <link rel="alternate" hreflang="x-default" href="https://luozichen.github.io/study/ml.html">
-    <title>罗子辰 | 机器学习 | 大语言模型架构</title>
+    <title>罗子辰 | 大语言模型架构：直观图解</title>
     <meta property="og:site_name" content="Zichen Luo (罗子辰)">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:url" content="https://luozichen.github.io/study/ml.zh.html">
-    <meta property="og:title" content="罗子辰 | 机器学习 | 大语言模型架构">
+    <meta property="og:title" content="罗子辰 | 大语言模型架构：直观图解">
     <meta property="og:description" content="关于大语言模型架构的笔记：预训练、从原始 Transformer 到前沿设计的演变，以及 NeonBench。">
     <meta property="og:image" content="https://luozichen.github.io/images/og-card.png?v=2">
     <meta property="og:image:width" content="1200">
@@ -22,10 +22,10 @@
     <meta property="og:image:alt" content="罗子辰，清华大学实验核物理">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@luozhangzichen">
-    <meta name="twitter:title" content="罗子辰 | 机器学习 | 大语言模型架构">
+    <meta name="twitter:title" content="罗子辰 | 大语言模型架构：直观图解">
     <meta name="twitter:description" content="关于大语言模型架构的笔记：预训练、从原始 Transformer 到前沿设计的演变，以及 NeonBench。">
     <meta name="twitter:image" content="https://luozichen.github.io/images/og-card.png?v=2">
-    <script type="application/ld+json" data-seo-ld="1">{"@context":"https://schema.org","@type":"WebPage","name":"罗子辰 | 机器学习 | 大语言模型架构","description":"关于大语言模型架构的笔记：预训练、从原始 Transformer 到前沿设计的演变，以及 NeonBench。","url":"https://luozichen.github.io/study/ml.zh.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Zichen Luo (罗子辰)","url":"https://luozichen.github.io/"}}</script>
+    <script type="application/ld+json" data-seo-ld="1">{"@context":"https://schema.org","@type":"WebPage","name":"罗子辰 | 大语言模型架构：直观图解","description":"关于大语言模型架构的笔记：预训练、从原始 Transformer 到前沿设计的演变，以及 NeonBench。","url":"https://luozichen.github.io/study/ml.zh.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Zichen Luo (罗子辰)","url":"https://luozichen.github.io/"}}</script>
 
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
@@ -141,6 +141,7 @@
       }
     }
     </script>
+    <link rel="stylesheet" href="../assets/diagrams.css?v=4bfd17cb" data-page-style="diagrams">
 </head>
 
 <body class="bg-background text-foreground font-sans min-h-screen">
@@ -288,8 +289,8 @@
             <div class="max-w-[54rem]">
                 <div class="nb-eyebrow" data-en="Machine Learning" data-zh="机器学习">机器学习</div>
                 <h1 class="mt-2 text-[1.7rem] font-bold leading-[1.25]" style="text-wrap: balance"
-                    data-en="Everything You Need to Know About LLM Architectures"
-                    data-zh="关于大语言模型架构，你需要知道的一切">关于大语言模型架构，你需要知道的一切</h1>
+                    data-en="LLM Architectures, Explained Intuitively"
+                    data-zh="大语言模型架构：直观图解">大语言模型架构：直观图解</h1>
                 <p class="mt-3 text-[1.12rem] text-muted leading-relaxed"
                    data-en="I am really into pretraining and how modern language models are actually put together under the hood. I am writing these notes to map out LLM architectures from the ground up, starting from the vanilla Transformer, working through the core upgrades that became standard, and moving all the way up to the linear, sparse, and residual ideas showing up in frontier models."
                    data-zh="我对大模型预训练以及现代语言模型底层的架构设计非常感兴趣。写这组笔记是为了从零梳理大语言模型架构的演进脉络：从最经典的原始 Transformer 出发，经过后来成为标配的基础改进，一路讲到如今前沿模型里不断涌现的线性注意力、稀疏路由与残差流新设计。">我对大模型预训练以及现代语言模型底层的架构设计非常感兴趣。写这组笔记是为了从零梳理大语言模型架构的演进脉络：从最经典的原始 Transformer 出发，经过后来成为标配的基础改进，一路讲到如今前沿模型里不断涌现的线性注意力、稀疏路由与残差流新设计。</p>
@@ -314,6 +315,69 @@
                             <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
                                data-en="Turning discrete token IDs into dense vectors, weight tying with the output head, and what lives in embedding space."
                                data-zh="把离散 Token ID 映射为稠密向量、输入输出权重共享，以及嵌入空间里到底学到了什么。">把离散 Token ID 映射为稠密向量、输入输出权重共享，以及嵌入空间里到底学到了什么。</p>
+                        </div>
+                        <div class="nb-diagram">
+                            <svg class="nb-emb-svg" viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                        <!-- Left: concrete sentence with smoothly sliding token highlight box -->
+                                                        <text x="48" y="34" text-anchor="middle" opacity="0.58" style="font-size:6.8px">sentence</text>
+                                                        <rect class="nb-emb-tok-box" x="5" y="42" width="14" height="15" rx="2.5" fill="var(--diag-accent)" fill-opacity="0.18" stroke="var(--diag-accent)" stroke-width="1.15" style="transition:x 0.3s cubic-bezier(0.22,1,0.36,1),width 0.3s cubic-bezier(0.22,1,0.36,1)"/>
+                                                        <text x="12" y="52.5" text-anchor="middle" style="font-size:7.6px">An</text>
+                                                        <text x="32" y="52.5" text-anchor="middle" style="font-size:7.6px">apple</text>
+                                                        <text x="53" y="52.5" text-anchor="middle" style="font-size:7.6px">fell</text>
+                                                        <text x="72" y="52.5" text-anchor="middle" style="font-size:7.6px">from</text>
+                                                        <text x="87" y="52.5" text-anchor="middle" style="font-size:7.6px">a</text>
+                                                        <text class="nb-emb-id-lbl" x="48" y="70" text-anchor="middle" style="font-size:6.8px;font-family:var(--font-mono);fill:var(--diag-accent)">ID 12</text>
+
+                                                        <!-- Left arrow into lookup table (base + animated shaft & head) -->
+                                                        <path d="M94 50 H107 M103.5 47.5 L107 50 L103.5 52.5" stroke="var(--diag-accent)" stroke-width="1" opacity="0.32"/>
+                                                        <path class="nb-emb-arr-l" pathLength="1" d="M94 50 H107 L103.5 47.5 M107 50 L103.5 52.5" stroke="var(--diag-accent)" stroke-width="1.45" stroke-dasharray="1" stroke-dashoffset="0"/>
+
+                                                        <!-- Middle: alphabetical lookup table (a .. z with dots) -->
+                                                        <text x="131" y="12" text-anchor="middle" opacity="0.7" style="font-size:6.8px">lookup</text>
+                                                        <rect x="110" y="17" width="42" height="72" rx="3" fill="currentColor" fill-opacity="0.03" stroke-width="1.1"/>
+                                                        <line x1="110" y1="29" x2="152" y2="29" stroke-width="0.55" opacity="0.18"/>
+                                                        <line x1="110" y1="41" x2="152" y2="41" stroke-width="0.55" opacity="0.18"/>
+                                                        <line x1="110" y1="65" x2="152" y2="65" stroke-width="0.55" opacity="0.18"/>
+                                                        <line x1="110" y1="77" x2="152" y2="77" stroke-width="0.55" opacity="0.18"/>
+                                                        <text x="115" y="25" opacity="0.48" style="font-size:5.6px;font-family:var(--font-mono)">a</text>
+                                                        <text x="131" y="56" text-anchor="middle" opacity="0.42" style="font-size:8px">⋮</text>
+                                                        <text x="115" y="86" opacity="0.48" style="font-size:5.6px;font-family:var(--font-mono)">z</text>
+                                                        <!-- Smoothly sliding highlighted row inside lookup table -->
+                                                        <rect class="nb-emb-tbl-row" x="111" y="18" width="40" height="9" rx="1.2" fill="var(--diag-accent)" fill-opacity="0.28" stroke="var(--diag-accent)" stroke-width="1" style="transform:translateY(6px);transition:transform 0.3s cubic-bezier(0.22,1,0.36,1)"/>
+                                                        <text x="131" y="97" text-anchor="middle" opacity="0.55" style="font-size:6.3px">V = 1024</text>
+
+                                                        <!-- Right arrow out of lookup table (base + animated shaft & head) -->
+                                                        <path d="M154 50 H167 M163.5 47.5 L167 50 L163.5 52.5" stroke="var(--diag-accent)" stroke-width="1" opacity="0.32"/>
+                                                        <path class="nb-emb-arr-r" pathLength="1" d="M154 50 H167 L163.5 47.5 M167 50 L163.5 52.5" stroke="var(--diag-accent)" stroke-width="1.45" stroke-dasharray="1" stroke-dashoffset="0"/>
+
+                                                        <!-- Right: 5 stacked horizontal embedding vectors (monospace pre-aligned) -->
+                                                        <text x="223" y="11" text-anchor="middle" style="font-size:6.8px;fill:var(--diag-accent)">5 × d vectors</text>
+                                                        <g class="nb-emb-out" data-idx="0" style="transition:opacity 0.22s ease">
+                                                            <text x="171" y="24" style="font-size:6.8px;fill:var(--diag-accent)">An</text>
+                                                            <rect x="193" y="15.5" width="83" height="12" rx="2" fill="var(--diag-accent)" fill-opacity="0.16" stroke="var(--diag-accent)" stroke-width="0.95" style="transition:fill-opacity 0.22s ease"/>
+                                                            <text x="197" y="23.8" style="font-size:5.7px;font-family:var(--font-mono);white-space:pre;fill:var(--diag-accent)">[ 0.12, -0.45, ...]</text>
+                                                        </g>
+                                                        <g class="nb-emb-out" data-idx="1" style="transition:opacity 0.22s ease">
+                                                            <text x="171" y="40" opacity="0.82" style="font-size:6.8px">apple</text>
+                                                            <rect x="193" y="31.5" width="83" height="12" rx="2" fill="var(--diag-accent)" fill-opacity="0.09" stroke="var(--diag-accent)" stroke-width="0.85" style="transition:fill-opacity 0.22s ease"/>
+                                                            <text x="197" y="39.8" opacity="0.82" style="font-size:5.7px;font-family:var(--font-mono);white-space:pre">[ 0.71,  0.24, ...]</text>
+                                                        </g>
+                                                        <g class="nb-emb-out" data-idx="2" style="transition:opacity 0.22s ease">
+                                                            <text x="171" y="56" opacity="0.82" style="font-size:6.8px">fell</text>
+                                                            <rect x="193" y="47.5" width="83" height="12" rx="2" fill="var(--diag-accent)" fill-opacity="0.09" stroke="var(--diag-accent)" stroke-width="0.85" style="transition:fill-opacity 0.22s ease"/>
+                                                            <text x="197" y="55.8" opacity="0.82" style="font-size:5.7px;font-family:var(--font-mono);white-space:pre">[-0.31,  0.88, ...]</text>
+                                                        </g>
+                                                        <g class="nb-emb-out" data-idx="3" style="transition:opacity 0.22s ease">
+                                                            <text x="171" y="72" opacity="0.82" style="font-size:6.8px">from</text>
+                                                            <rect x="193" y="63.5" width="83" height="12" rx="2" fill="var(--diag-accent)" fill-opacity="0.09" stroke="var(--diag-accent)" stroke-width="0.85" style="transition:fill-opacity 0.22s ease"/>
+                                                            <text x="197" y="71.8" opacity="0.82" style="font-size:5.7px;font-family:var(--font-mono);white-space:pre">[ 0.05, -0.19, ...]</text>
+                                                        </g>
+                                                        <g class="nb-emb-out" data-idx="4" style="transition:opacity 0.22s ease">
+                                                            <text x="171" y="88" opacity="0.82" style="font-size:6.8px">a</text>
+                                                            <rect x="193" y="79.5" width="83" height="12" rx="2" fill="var(--diag-accent)" fill-opacity="0.09" stroke="var(--diag-accent)" stroke-width="0.85" style="transition:fill-opacity 0.22s ease"/>
+                                                            <text x="197" y="87.8" opacity="0.82" style="font-size:5.7px;font-family:var(--font-mono);white-space:pre">[ 0.44,  0.11, ...]</text>
+                                                        </g>
+                                                    </svg>
                         </div>
                     </a>
 

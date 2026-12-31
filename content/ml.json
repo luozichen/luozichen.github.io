@@ -9,6 +9,7 @@
           "title_en": "Embedding",
           "title_zh": "词嵌入",
           "href": "llm.html#embedding",
+          "diagram": "embedding",
           "desc_en": "Turning discrete token IDs into dense vectors, weight tying with the output head, and what lives in embedding space.",
           "desc_zh": "把离散 Token ID 映射为稠密向量、输入输出权重共享，以及嵌入空间里到底学到了什么。"
         },

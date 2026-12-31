@@ -78,7 +78,7 @@ ZH_META: dict[str, tuple[str, str]] = {
     ),
     "study/notes.html": ("罗子辰 | 物理笔记", "罗子辰的物理学习笔记、“什么是”系列与文章。"),
     "study/ml.html": (
-        "罗子辰 | 机器学习 | 大语言模型架构",
+        "罗子辰 | 大语言模型架构：直观图解",
         "关于大语言模型架构的笔记：预训练、从原始 Transformer 到前沿设计的演变，以及 NeonBench。",
     ),
     "study/llm.html": (
