@@ -70,8 +70,14 @@ def build_feed_js() -> str:
 
 
 def compute_diagrams_css_version() -> str:
+    sources: list[pathlib.Path] = []
     diag = CSS_SRC_DIR / "diagrams.css"
-    return _short_hash([diag]) if diag.is_file() else ""
+    if diag.is_file():
+        sources.append(diag)
+    sub_dir = CSS_SRC_DIR / "diagrams"
+    if sub_dir.is_dir():
+        sources.extend(sorted(sub_dir.glob("*.css")))
+    return _short_hash(sources) if sources else ""
 
 
 def compute_panel_js_version() -> str:
