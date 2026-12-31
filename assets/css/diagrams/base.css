@@ -155,6 +155,33 @@
     color: rgb(var(--fg) / 0.9);
   }
 
+  .nb-diag-split {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .nb-diagram .nb-diag-split {
+    gap: 0.5rem;
+  }
+
+  .nb-panel-thumb {
+    flex: 0 0 auto;
+    width: auto;
+    height: 5.4rem;
+    display: block;
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.16));
+  }
+
+  .nb-diagram-box .nb-panel-thumb {
+    height: 11.5rem;
+  }
+
+  .nb-diag-split > svg {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+
   /* Inline interactive/animated deep-dive figures inside detailed article prose.
      Visually distinct from the tinted top-of-section .nb-diagram-box overview cards:
      neutral paper inset with a crisp left accent bar and hover-triggered animation. */

@@ -14,6 +14,18 @@ from .html_utils import attr_escape, html_attr_raw, indent_block, load_diagram, 
 from .markdown import parse_blocks, parse_frontmatter, render_body, split_languages
 
 
+_PANEL_SKIP_IN_CARD = {"v2718", "v3718"}
+
+
+def _panel_src(sec_id: str, meta: dict[str, Any]) -> str | None:
+    if meta.get("panel") is False or sec_id in _PANEL_SKIP_IN_CARD:
+        return None
+    panel_id = str(meta.get("panel") or sec_id)
+    if (REPO / "assets/panels" / f"{panel_id}.svg").is_file():
+        return f"../../assets/panels/{panel_id}.svg"
+    return None
+
+
 def _chapter_tag(part: dict[str, Any], idx: int) -> str:
     eyebrow = str(part.get("eyebrow_en", "")).strip()
     m = re.match(r"^Chap\.?\s*(.+)$", eyebrow, re.IGNORECASE)
@@ -62,6 +74,7 @@ def render_section(
 
     if overview:
         svg = load_diagram(overview, diagrams_dir)
+        panel_src = _panel_src(sec_id, meta)
         box_cls = f"nb-diagram-box is-{part_accent}" if part_accent != "blue" else "nb-diagram-box"
         card_ref = fig_refs.get(sec_id) if fig_refs else None
         if card_ref:
@@ -73,7 +86,16 @@ def render_section(
             )
         else:
             parts.append(f'    <div class="{box_cls}">')
-        parts.append(indent_block(svg, 8))
+        if panel_src:
+            parts.append('        <div class="nb-diag-split">')
+            parts.append(
+                f'            <img class="nb-panel-thumb" src="{attr_escape(panel_src)}" '
+                f'alt="" loading="lazy" decoding="async">'
+            )
+            parts.append(indent_block(svg, 12))
+            parts.append("        </div>")
+        else:
+            parts.append(indent_block(svg, 8))
         parts.append("    </div>")
 
     rendered_body = render_body(meta, body, figures_dir, fig_refs)
@@ -273,8 +295,18 @@ def _render_cshine_hub_card(
     ]
     if overview:
         svg = load_diagram(overview, diagrams_dir)
+        panel_src = _panel_src(sec_id, meta)
         lines.append('    <div class="nb-diagram" aria-hidden="true">')
-        lines.append(indent_block(svg, 8))
+        if panel_src:
+            lines.append('        <div class="nb-diag-split">')
+            lines.append(
+                f'            <img class="nb-panel-thumb" src="{attr_escape(panel_src)}" '
+                f'alt="" loading="lazy" decoding="async">'
+            )
+            lines.append(indent_block(svg, 12))
+            lines.append("        </div>")
+        else:
+            lines.append(indent_block(svg, 8))
         lines.append("    </div>")
     lines.append("</a>")
     return "\n".join(lines)
