@@ -350,6 +350,19 @@
   74%,100%{ transform: translateX(0px); }
 }
 
+.nb-vme-pulse { opacity: 0; }
+:is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-vme-pulse {
+  opacity: 0.95;
+  animation: nb-vme-flow 1.8s linear infinite;
+}
+:is(.nb-card, .nb-slot, .nb-diagram-box):is(:hover, :focus-visible, .is-playing) .nb-vme-pulse-2 {
+  animation-delay: -0.9s;
+}
+@keyframes nb-vme-flow {
+  0%   { stroke-dashoffset: 1; }
+  100% { stroke-dashoffset: 0; }
+}
+
 @keyframes nb-gg-in {
   0%        { opacity: 0; }
   3%, 29%   { opacity: 1; }

@@ -3384,6 +3384,40 @@ EOB    (100)  [31:27] GEO | 100 | [23:0]  24-bit Event Counter</code></pre>
                             <span class="mn">V2718<a class="nb-anchor-link" href="#v2718" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="VME-to-PCI optical link bridge" data-zh="VME–PCI 光纤链路桥接器">VME-to-PCI optical link bridge</span>
                         </div>
+                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-v2718">
+                            <div class="nb-diag-num" data-en="Fig. 3b.3.0" data-zh="图 3b.3.0">Fig. 3b.3.0</div>
+                            <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                        <!-- Left: VME64 crate with Slot 1 V2718 -->
+                                                        <text x="44" y="13" text-anchor="middle" opacity="0.7" style="font-size:6.8px">VME64 crate</text>
+                                                        <rect x="10" y="18" width="68" height="66" rx="3" fill="currentColor" fill-opacity="0.03" stroke-width="1.1"/>
+                                                        <!-- Slot 1 (V2718 controller) -->
+                                                        <rect x="14" y="22" width="14" height="58" rx="1.5" fill="var(--diag-accent)" fill-opacity="0.2" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                                                        <text x="21" y="54" text-anchor="middle" transform="rotate(-90 21 54)" style="font-size:6.2px;fill:var(--diag-accent)">V2718</text>
+                                                        <!-- Neighboring VME slave slots -->
+                                                        <rect x="32" y="22" width="11" height="58" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.55"/>
+                                                        <rect x="47" y="22" width="11" height="58" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.55"/>
+                                                        <rect x="62" y="22" width="11" height="58" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.55"/>
+                                                        <!-- J1/J2 backplane bus -->
+                                                        <line x1="28" y1="68" x2="73" y2="68" stroke="var(--diag-accent)" stroke-width="1.1" stroke-dasharray="2.2 1.8" opacity="0.65"/>
+                                                        <text x="44" y="95" text-anchor="middle" opacity="0.58" style="font-size:6.3px">Slot 1 · System Ctrl</text>
+
+                                                        <!-- Middle: CONET optical fiber link -->
+                                                        <text x="139" y="34" text-anchor="middle" style="font-size:7px;fill:var(--diag-accent)">CONET optical</text>
+                                                        <path d="M78 51 H196" stroke="var(--diag-accent)" stroke-width="1.4" opacity="0.38"/>
+                                                        <path class="nb-vme-pulse" pathLength="1" d="M78 51 H196" stroke="var(--diag-accent)" stroke-width="2.1" stroke-dasharray="0.22 0.78" stroke-dashoffset="0"/>
+                                                        <path d="M84 48.2 L78 51 L84 53.8 M190 48.2 L196 51 L190 53.8" stroke="var(--diag-accent)" stroke-width="1.05" opacity="0.85"/>
+                                                        <text x="139" y="65" text-anchor="middle" opacity="0.72" style="font-size:6.5px">up to 80 MB/s</text>
+                                                        <text x="139" y="76" text-anchor="middle" opacity="0.55" style="font-size:6.1px">daisy-chain ≤ 8 crates</text>
+
+                                                        <!-- Right: Host DAQ PC + A2818/A3818 PCI(e) card -->
+                                                        <text x="235" y="13" text-anchor="middle" opacity="0.7" style="font-size:6.8px">DAQ PC</text>
+                                                        <rect x="200" y="18" width="70" height="66" rx="3.5" fill="currentColor" fill-opacity="0.03" stroke-width="1.1"/>
+                                                        <rect x="206" y="35" width="58" height="28" rx="2.5" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="1.05"/>
+                                                        <text x="235" y="47" text-anchor="middle" style="font-size:6.9px;fill:var(--diag-accent)">A2818 / A3818</text>
+                                                        <text x="235" y="57" text-anchor="middle" opacity="0.72" style="font-size:6px">PCI / PCIe card</text>
+                                                        <text x="235" y="76" text-anchor="middle" opacity="0.58" style="font-size:6px">IRQ &lt; 5 µs</text>
+                                                    </svg>
+                        </div>
                         <p data-en="The V2718 is a single-width 6U <span class=&quot;nb-spec&quot;>VME64 master module</span> that connects a VME crate to a standard PC over <span class=&quot;nb-spec&quot;>CONET optical fiber</span> (paired with a CAEN <code>A2818</code> PCI card or <code>A3818</code> PCIe card inside the host PC). Without a bridge like this sitting in the crate, your DAQ computer has no way to configure or read out modules like the V785 and V775 over the backplane." data-zh="V2718 是一款单宽 6U <span class=&quot;nb-spec&quot;>VME64 主控制器（Master）</span>，通过 <span class=&quot;nb-spec&quot;>CONET 光纤</span>将整个 VME 机箱连接到普通电脑（电脑端需插一块 CAEN <code>A2818</code> PCI 卡或 <code>A3818</code> PCIe 卡）。机箱里如果没有这类桥接控制器，上位机就无法通过背板去配置或读出 V785、V775 等模块。">The V2718 is a single-width 6U <span class="nb-spec">VME64 master module</span> that connects a VME crate to a standard PC over <span class="nb-spec">CONET optical fiber</span> (paired with a CAEN <code>A2818</code> PCI card or <code>A3818</code> PCIe card inside the host PC). Without a bridge like this sitting in the crate, your DAQ computer has no way to configure or read out modules like the V785 and V775 over the backplane.</p>
                         <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="Slot 1 System Controller and optical daisy-chaining" data-zh="1 号槽系统控制器与光纤菊花链">Slot 1 System Controller and optical daisy-chaining</h4>
                         <p data-en="When plugged into <span class=&quot;nb-spec&quot;>Slot 1</span> (the default), the V2718 automatically acts as the crate's <strong>VME System Controller</strong>, handling bus arbitration, the system clock, and the <code>IACK</code> daisy chain. Its internal FPGA houses a <span class=&quot;nb-spec&quot;>128 KB SRAM buffer</span> that decouples VME backplane cycles from the optical link, sustaining up to <span class=&quot;nb-spec&quot;>70 MB/s</span> on CONET1 and <span class=&quot;nb-spec&quot;>80 MB/s</span> on CONET2 (MBLT)." data-zh="默认插入机箱 <span class=&quot;nb-spec&quot;>1 号槽</span>时，V2718 会自动接管 <strong>VME 系统控制器</strong>职责，负责总线仲裁、系统时钟驱动和 <code>IACK</code> 菊花链。模块核心 FPGA 内置 <span class=&quot;nb-spec&quot;>128 KB SRAM 缓存</span>，把背板周期与光纤传输速率解耦，在 MBLT 块传输下可持续达到 <span class=&quot;nb-spec&quot;>70 MB/s</span>（CONET1）或 <span class=&quot;nb-spec&quot;>80 MB/s</span>（CONET2）。">When plugged into <span class="nb-spec">Slot 1</span> (the default), the V2718 automatically acts as the crate's <strong>VME System Controller</strong>, handling bus arbitration, the system clock, and the <code>IACK</code> daisy chain. Its internal FPGA houses a <span class="nb-spec">128 KB SRAM buffer</span> that decouples VME backplane cycles from the optical link, sustaining up to <span class="nb-spec">70 MB/s</span> on CONET1 and <span class="nb-spec">80 MB/s</span> on CONET2 (MBLT).</p>
@@ -3405,6 +3439,46 @@ EOB    (100)  [31:27] GEO | 100 | [23:0]  24-bit Event Counter</code></pre>
                         <div class="mh">
                             <span class="mn">V3718<a class="nb-anchor-link" href="#v3718" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="VME-to-USB 2.0 / optical link bridge" data-zh="VME–USB 2.0 / 光纤链路桥接器">VME-to-USB 2.0 / optical link bridge</span>
+                        </div>
+                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-v3718">
+                            <div class="nb-diag-num" data-en="Fig. 3b.4.0" data-zh="图 3b.4.0">Fig. 3b.4.0</div>
+                            <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                        <!-- Left: VME64 crate with Slot 1 V3718 -->
+                                                        <text x="44" y="13" text-anchor="middle" opacity="0.7" style="font-size:6.8px">VME64 crate</text>
+                                                        <rect x="10" y="18" width="68" height="66" rx="3" fill="currentColor" fill-opacity="0.03" stroke-width="1.1"/>
+                                                        <!-- Slot 1 (V3718 controller) -->
+                                                        <rect x="14" y="22" width="14" height="58" rx="1.5" fill="var(--diag-accent)" fill-opacity="0.2" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                                                        <text x="21" y="54" text-anchor="middle" transform="rotate(-90 21 54)" style="font-size:6.2px;fill:var(--diag-accent)">V3718</text>
+                                                        <!-- Neighboring VME slave slots -->
+                                                        <rect x="32" y="22" width="11" height="58" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.55"/>
+                                                        <rect x="47" y="22" width="11" height="58" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.55"/>
+                                                        <rect x="62" y="22" width="11" height="58" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.55"/>
+                                                        <line x1="28" y1="68" x2="73" y2="68" stroke="var(--diag-accent)" stroke-width="1.1" stroke-dasharray="2.2 1.8" opacity="0.65"/>
+                                                        <text x="44" y="95" text-anchor="middle" opacity="0.58" style="font-size:6.3px">Slot 1 · System Ctrl</text>
+
+                                                        <!-- Middle: Dual host links (CONET2 optical + USB-C) -->
+                                                        <!-- Upper: CONET2 optical -->
+                                                        <text x="139" y="29" text-anchor="middle" style="font-size:6.8px;fill:var(--diag-accent)">CONET2 optical</text>
+                                                        <path d="M78 37 H196" stroke="var(--diag-accent)" stroke-width="1.35" opacity="0.38"/>
+                                                        <path class="nb-vme-pulse" pathLength="1" d="M78 37 H196" stroke="var(--diag-accent)" stroke-width="2" stroke-dasharray="0.22 0.78" stroke-dashoffset="0"/>
+                                                        <path d="M190 34.4 L196 37 L190 39.6" stroke="var(--diag-accent)" stroke-width="1.05" opacity="0.85"/>
+                                                        <text x="139" y="47" text-anchor="middle" opacity="0.66" style="font-size:6px">80 MB/s · async IRQ</text>
+
+                                                        <!-- Lower: USB-C 2.0 -->
+                                                        <text x="139" y="64" text-anchor="middle" opacity="0.82" style="font-size:6.8px">USB-C (2.0)</text>
+                                                        <path d="M78 72 H196" stroke="currentColor" stroke-width="1.25" opacity="0.35"/>
+                                                        <path class="nb-vme-pulse nb-vme-pulse-2" pathLength="1" d="M78 72 H196" stroke="currentColor" stroke-width="1.8" stroke-dasharray="0.22 0.78" stroke-dashoffset="0"/>
+                                                        <path d="M190 69.4 L196 72 L190 74.6" stroke="currentColor" stroke-width="1.0" opacity="0.72"/>
+                                                        <text x="139" y="82" text-anchor="middle" opacity="0.58" style="font-size:6px">30 MB/s · direct PC</text>
+
+                                                        <!-- Right: Host PC receiving either link -->
+                                                        <text x="235" y="13" text-anchor="middle" opacity="0.7" style="font-size:6.8px">Host PC</text>
+                                                        <rect x="200" y="18" width="70" height="66" rx="3.5" fill="currentColor" fill-opacity="0.03" stroke-width="1.1"/>
+                                                        <rect x="206" y="25" width="58" height="22" rx="2.2" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="1"/>
+                                                        <text x="235" y="39" text-anchor="middle" style="font-size:6.5px;fill:var(--diag-accent)">A3818 / A4818</text>
+                                                        <rect x="206" y="57" width="58" height="20" rx="2.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.95" opacity="0.8"/>
+                                                        <text x="235" y="70" text-anchor="middle" style="font-size:6.5px">USB-C port</text>
+                                                    </svg>
                         </div>
                         <p data-en="The V3718 is the modern dual-interface successor to the V2718: a single-width 6U <span class=&quot;nb-spec&quot;>VME64 master controller</span> that talks to a host PC over either a front-panel <span class=&quot;nb-spec&quot;>USB-C (USB 2.0, up to 30 MB/s)</span> port or a <span class=&quot;nb-spec&quot;>CONET2 optical link (up to 80 MB/s)</span>." data-zh="V3718 是 V2718 的双接口升级版：单宽 6U <span class=&quot;nb-spec&quot;>VME64 主控制器</span>，既可以通过前面板 <span class=&quot;nb-spec&quot;>USB-C（USB 2.0，最高 30 MB/s）</span> 直连电脑，也可以通过 <span class=&quot;nb-spec&quot;>CONET2 光纤链路（最高 80 MB/s）</span> 接入高速采集系统。">The V3718 is the modern dual-interface successor to the V2718: a single-width 6U <span class="nb-spec">VME64 master controller</span> that talks to a host PC over either a front-panel <span class="nb-spec">USB-C (USB 2.0, up to 30 MB/s)</span> port or a <span class="nb-spec">CONET2 optical link (up to 80 MB/s)</span>.</p>
                         <h4 class="font-serif font-semibold text-[1.15rem] mt-6 mb-2" data-en="USB vs. Optical Link in practice" data-zh="USB 与光纤链路的实际区别">USB vs. Optical Link in practice</h4>
@@ -3430,6 +3504,46 @@ EOB    (100)  [31:27] GEO | 100 | [23:0]  24-bit Event Counter</code></pre>
                             <span class="mn">VME8011<a class="nb-anchor-link" href="#vme8011" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="21-slot 7U VME64 crate" data-zh="21 槽 7U VME64 机箱">21-slot 7U VME64 crate</span>
                         </div>
+                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-vme8011">
+                            <div class="nb-diag-num" data-en="Fig. 3b.5.0" data-zh="图 3b.5.0">Fig. 3b.5.0</div>
+                            <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                        <!-- Top label -->
+                                                        <text x="140" y="11" text-anchor="middle" opacity="0.75" style="font-size:6.8px">21 slots · 7U (6U cage + 1U fan tray)</text>
+
+                                                        <!-- 19" rack ears -->
+                                                        <rect x="14" y="16" width="8" height="68" rx="1.2" fill="currentColor" fill-opacity="0.06" stroke-width="0.95" opacity="0.7"/>
+                                                        <rect x="258" y="16" width="8" height="68" rx="1.2" fill="currentColor" fill-opacity="0.06" stroke-width="0.95" opacity="0.7"/>
+                                                        <circle cx="18" cy="24" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
+                                                        <circle cx="18" cy="76" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
+                                                        <circle cx="262" cy="24" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
+                                                        <circle cx="262" cy="76" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
+
+                                                        <!-- Outer 7U chassis -->
+                                                        <rect x="22" y="16" width="236" height="68" rx="2.2" fill="currentColor" fill-opacity="0.03" stroke-width="1.15"/>
+
+                                                        <!-- Upper 6U 21-slot card cage (x=27..253, 21 slots x 10.6px) -->
+                                                        <rect x="27" y="20" width="226" height="44" rx="1.5" fill="currentColor" fill-opacity="0.02" stroke-width="0.85" opacity="0.7"/>
+                                                        <!-- Highlighted Slot 1 (System Controller) + populated readout slots -->
+                                                        <rect x="28.5" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.28" stroke="var(--diag-accent)" stroke-width="1"/>
+                                                        <rect x="50" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
+                                                        <rect x="60.7" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
+                                                        <rect x="71.4" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
+                                                        <!-- Slot guide rails (20 vertical dividers for 21 slots) -->
+                                                        <path d="M38.5 21 V63 M49.2 21 V63 M60 21 V63 M70.7 21 V63 M81.4 21 V63 M92.1 21 V63 M102.9 21 V63 M113.6 21 V63 M124.3 21 V63 M135 21 V63 M145.8 21 V63 M156.5 21 V63 M167.2 21 V63 M177.9 21 V63 M188.7 21 V63 M199.4 21 V63 M210.1 21 V63 M220.8 21 V63 M231.6 21 V63 M242.3 21 V63" stroke-width="0.55" opacity="0.28"/>
+                                                        <!-- Monolithic J1/J2 backplane bus line -->
+                                                        <line x1="33" y1="42" x2="248" y2="42" stroke="var(--diag-accent)" stroke-width="1.2" opacity="0.35"/>
+                                                        <path class="nb-vme-pulse" pathLength="1" d="M33 42 H248" stroke="var(--diag-accent)" stroke-width="1.9" stroke-dasharray="0.18 0.82" stroke-dashoffset="0"/>
+
+                                                        <!-- Lower 1U fan tray + pluggable 470 W PSU -->
+                                                        <rect x="27" y="67" width="144" height="13" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.75"/>
+                                                        <text x="99" y="75.8" text-anchor="middle" opacity="0.72" style="font-size:6.1px">1U fan tray · 408 m³/h</text>
+                                                        <rect x="175" y="67" width="78" height="13" rx="1.2" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.9"/>
+                                                        <text x="214" y="75.8" text-anchor="middle" style="font-size:6.1px;fill:var(--diag-accent)">470 W PSU</text>
+
+                                                        <!-- Bottom caption -->
+                                                        <text x="140" y="95" text-anchor="middle" opacity="0.6" style="font-size:6.3px">monolithic J1/J2 backplane · CBLT · +5 V / ±12 V</text>
+                                                    </svg>
+                        </div>
                         <p data-en="The VME8011 is a standard <span class=&quot;nb-spec&quot;>19-inch, 7U (6U + 1U fan tray) VME64 crate</span> that houses up to <span class=&quot;nb-spec&quot;>21 single-width 6U × 160 mm VME boards</span> (such as the V785 and V775), numbered left-to-right starting from slot 1." data-zh="VME8011 是一款标准 <span class=&quot;nb-spec&quot;>19 英寸 7U（6U 插件区 + 1U 风扇槽）VME64 机箱</span>，最多可容纳 <span class=&quot;nb-spec&quot;>21 块单宽 6U × 160 mm VME 插件</span>（例如 V785 与 V775），槽位从左向右由 1 号开始编号。">The VME8011 is a standard <span class="nb-spec">19-inch, 7U (6U + 1U fan tray) VME64 crate</span> that houses up to <span class="nb-spec">21 single-width 6U × 160 mm VME boards</span> (such as the V785 and V775), numbered left-to-right starting from slot 1.</p>
                         <p data-en="Unlike a NIM bin, which only distributes DC power, a VME crate also carries the entire digital readout bus on its rear <span class=&quot;nb-spec&quot;>monolithic J1/J2 backplane</span>:" data-zh="与只负责供电的 NIM 机箱不同，VME 机箱后部的<span class=&quot;nb-spec&quot;>一体式 J1/J2 背板</span>同时承担整套数字读出总线：">Unlike a NIM bin, which only distributes DC power, a VME crate also carries the entire digital readout bus on its rear <span class="nb-spec">monolithic J1/J2 backplane</span>:</p>
                         <ul>
@@ -3452,6 +3566,46 @@ EOB    (100)  [31:27] GEO | 100 | [23:0]  24-bit Event Counter</code></pre>
                         <div class="mh">
                             <span class="mn">VME8002<a class="nb-anchor-link" href="#vme8002" data-anchor-copy aria-label="Copy link to section" title="Copy link to section">#</a></span>
                             <span class="mf" data-en="9-slot 6U VME64 mini crate" data-zh="9 槽 6U VME64 迷你机箱">9-slot 6U VME64 mini crate</span>
+                        </div>
+                        <div class="nb-diagram-box is-amber nb-anchor" id="fig-vme8002">
+                            <div class="nb-diag-num" data-en="Fig. 3b.6.0" data-zh="图 3b.6.0">Fig. 3b.6.0</div>
+                            <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                        <!-- Top label -->
+                                                        <text x="140" y="13" text-anchor="middle" opacity="0.75" style="font-size:6.8px">9 slots · 5U compact VME64 mini crate</text>
+
+                                                        <!-- Rack ears (compact 5U height) -->
+                                                        <rect x="44" y="21" width="7" height="58" rx="1.2" fill="currentColor" fill-opacity="0.06" stroke-width="0.95" opacity="0.7"/>
+                                                        <rect x="229" y="21" width="7" height="58" rx="1.2" fill="currentColor" fill-opacity="0.06" stroke-width="0.95" opacity="0.7"/>
+                                                        <circle cx="47.5" cy="29" r="1.15" fill="currentColor" stroke="none" opacity="0.45"/>
+                                                        <circle cx="47.5" cy="71" r="1.15" fill="currentColor" stroke="none" opacity="0.45"/>
+                                                        <circle cx="232.5" cy="29" r="1.15" fill="currentColor" stroke="none" opacity="0.45"/>
+                                                        <circle cx="232.5" cy="71" r="1.15" fill="currentColor" stroke="none" opacity="0.45"/>
+
+                                                        <!-- Outer 5U mini chassis -->
+                                                        <rect x="51" y="21" width="178" height="58" rx="2.5" fill="currentColor" fill-opacity="0.03" stroke-width="1.15"/>
+
+                                                        <!-- Left: 9-slot card cage (x=56..164, 9 slots x 12px) -->
+                                                        <rect x="56" y="26" width="108" height="48" rx="1.5" fill="currentColor" fill-opacity="0.02" stroke-width="0.85" opacity="0.7"/>
+                                                        <!-- Highlighted Slot 1 + populated modules -->
+                                                        <rect x="57.5" y="27.5" width="10" height="45" rx="1" fill="var(--diag-accent)" fill-opacity="0.28" stroke="var(--diag-accent)" stroke-width="1"/>
+                                                        <rect x="81.5" y="27.5" width="10" height="45" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
+                                                        <rect x="93.5" y="27.5" width="10" height="45" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
+                                                        <!-- 8 dividers for 9 slots -->
+                                                        <path d="M68 27 V73 M80 27 V73 M92 27 V73 M104 27 V73 M116 27 V73 M128 27 V73 M140 27 V73 M152 27 V73" stroke-width="0.6" opacity="0.3"/>
+                                                        <!-- Monolithic J1/J2 backplane bus line -->
+                                                        <line x1="62" y1="50" x2="160" y2="50" stroke="var(--diag-accent)" stroke-width="1.2" opacity="0.35"/>
+                                                        <path class="nb-vme-pulse" pathLength="1" d="M62 50 H160" stroke="var(--diag-accent)" stroke-width="1.9" stroke-dasharray="0.22 0.78" stroke-dashoffset="0"/>
+
+                                                        <!-- Right: Pluggable 350 W PSU + CANBUS control -->
+                                                        <rect x="169" y="26" width="54" height="30" rx="1.8" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.95"/>
+                                                        <text x="196" y="39" text-anchor="middle" style="font-size:6.5px;fill:var(--diag-accent)">350 W PSU</text>
+                                                        <text x="196" y="49.5" text-anchor="middle" opacity="0.7" style="font-size:5.7px">+5 V · ±12 V</text>
+                                                        <rect x="169" y="60" width="54" height="14" rx="1.5" fill="currentColor" fill-opacity="0.05" stroke-width="0.85" opacity="0.8"/>
+                                                        <text x="196" y="69.5" text-anchor="middle" opacity="0.78" style="font-size:6px">CANBUS</text>
+
+                                                        <!-- Bottom caption -->
+                                                        <text x="140" y="93" text-anchor="middle" opacity="0.6" style="font-size:6.3px">monolithic J1/J2 backplane · CBLT · remote control</text>
+                                                    </svg>
                         </div>
                         <p data-en="The VME8002 is the compact benchtop sibling of the VME8011: a <span class=&quot;nb-spec&quot;>19-inch, 5U VME64 mini crate</span> with <span class=&quot;nb-spec&quot;>9 slots</span> for standard <code>6U × 160 mm</code> VME modules. It is aimed at smaller, flexible setups (such as a cosmic-ray test stand or a few-module readout rack) where a full 21-slot crate is overkill." data-zh="VME8002 是 VME8011 的紧凑型桌面版：一款 <span class=&quot;nb-spec&quot;>19 英寸 5U VME64 迷你机箱</span>，提供 <span class=&quot;nb-spec&quot;>9 个槽位</span>，兼容标准 <code>6U × 160 mm</code> VME 插件。适合宇宙线测试台或少量模块的小规模灵活搭建，无需动用整台 21 槽大机箱。">The VME8002 is the compact benchtop sibling of the VME8011: a <span class="nb-spec">19-inch, 5U VME64 mini crate</span> with <span class="nb-spec">9 slots</span> for standard <code>6U × 160 mm</code> VME modules. It is aimed at smaller, flexible setups (such as a cosmic-ray test stand or a few-module readout rack) where a full 21-slot crate is overkill.</p>
                         <p data-en="It keeps the same <span class=&quot;nb-spec&quot;>VME64 monolithic J1/J2 backplane</span> with full <span class=&quot;nb-spec&quot;>CBLT</span> support, paired with a low-noise <span class=&quot;nb-spec&quot;>350 W pluggable power supply</span> (<code>+5 V @ 30 A</code>, <code>±12 V @ 8.5 A</code>) suitable for both analog and digital boards. Unlike the bare-bones VME8011, the VME8002 also includes <span class=&quot;nb-spec&quot;>remote control via CANBUS</span> alongside standard short-circuit, over/under-voltage, and over-temperature protection." data-zh="它同样采用支持 <span class=&quot;nb-spec&quot;>CBLT</span> 链式块传输的 <span class=&quot;nb-spec&quot;>VME64 一体式 J1/J2 背板</span>，并配备适合模拟与数字插件混用的低噪声 <span class=&quot;nb-spec&quot;>350 W 可插拔电源</span>（<code>+5 V @ 30 A</code>、<code>±12 V @ 8.5 A</code>）。除短路、过压/欠压与过温保护外，VME8002 还支持通过 <span class=&quot;nb-spec&quot;>CANBUS</span> 进行远程控制。">It keeps the same <span class="nb-spec">VME64 monolithic J1/J2 backplane</span> with full <span class="nb-spec">CBLT</span> support, paired with a low-noise <span class="nb-spec">350 W pluggable power supply</span> (<code>+5 V @ 30 A</code>, <code>±12 V @ 8.5 A</code>) suitable for both analog and digital boards. Unlike the bare-bones VME8011, the VME8002 also includes <span class="nb-spec">remote control via CANBUS</span> alongside standard short-circuit, over/under-voltage, and over-temperature protection.</p>

@@ -1,0 +1,37 @@
+<svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Top label -->
+                            <text x="140" y="11" text-anchor="middle" opacity="0.75" style="font-size:6.8px">21 slots · 7U (6U cage + 1U fan tray)</text>
+
+                            <!-- 19" rack ears -->
+                            <rect x="14" y="16" width="8" height="68" rx="1.2" fill="currentColor" fill-opacity="0.06" stroke-width="0.95" opacity="0.7"/>
+                            <rect x="258" y="16" width="8" height="68" rx="1.2" fill="currentColor" fill-opacity="0.06" stroke-width="0.95" opacity="0.7"/>
+                            <circle cx="18" cy="24" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
+                            <circle cx="18" cy="76" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
+                            <circle cx="262" cy="24" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
+                            <circle cx="262" cy="76" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
+
+                            <!-- Outer 7U chassis -->
+                            <rect x="22" y="16" width="236" height="68" rx="2.2" fill="currentColor" fill-opacity="0.03" stroke-width="1.15"/>
+
+                            <!-- Upper 6U 21-slot card cage (x=27..253, 21 slots x 10.6px) -->
+                            <rect x="27" y="20" width="226" height="44" rx="1.5" fill="currentColor" fill-opacity="0.02" stroke-width="0.85" opacity="0.7"/>
+                            <!-- Highlighted Slot 1 (System Controller) + populated readout slots -->
+                            <rect x="28.5" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.28" stroke="var(--diag-accent)" stroke-width="1"/>
+                            <rect x="50" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
+                            <rect x="60.7" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
+                            <rect x="71.4" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
+                            <!-- Slot guide rails (20 vertical dividers for 21 slots) -->
+                            <path d="M38.5 21 V63 M49.2 21 V63 M60 21 V63 M70.7 21 V63 M81.4 21 V63 M92.1 21 V63 M102.9 21 V63 M113.6 21 V63 M124.3 21 V63 M135 21 V63 M145.8 21 V63 M156.5 21 V63 M167.2 21 V63 M177.9 21 V63 M188.7 21 V63 M199.4 21 V63 M210.1 21 V63 M220.8 21 V63 M231.6 21 V63 M242.3 21 V63" stroke-width="0.55" opacity="0.28"/>
+                            <!-- Monolithic J1/J2 backplane bus line -->
+                            <line x1="33" y1="42" x2="248" y2="42" stroke="var(--diag-accent)" stroke-width="1.2" opacity="0.35"/>
+                            <path class="nb-vme-pulse" pathLength="1" d="M33 42 H248" stroke="var(--diag-accent)" stroke-width="1.9" stroke-dasharray="0.18 0.82" stroke-dashoffset="0"/>
+
+                            <!-- Lower 1U fan tray + pluggable 470 W PSU -->
+                            <rect x="27" y="67" width="144" height="13" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.75"/>
+                            <text x="99" y="75.8" text-anchor="middle" opacity="0.72" style="font-size:6.1px">1U fan tray · 408 m³/h</text>
+                            <rect x="175" y="67" width="78" height="13" rx="1.2" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.9"/>
+                            <text x="214" y="75.8" text-anchor="middle" style="font-size:6.1px;fill:var(--diag-accent)">470 W PSU</text>
+
+                            <!-- Bottom caption -->
+                            <text x="140" y="95" text-anchor="middle" opacity="0.6" style="font-size:6.3px">monolithic J1/J2 backplane · CBLT · +5 V / ±12 V</text>
+                        </svg>

@@ -1284,6 +1284,39 @@
                            data-en="CAEN 6U VME64 master controller bridging a VME crate to a PC via CONET optical fiber (up to 80 MB/s)."
                            data-zh="CAEN 6U VME64 主控制器，通过 CONET 光纤将 VME 机箱桥接到电脑（最高 80 MB/s）。">CAEN 6U VME64 master controller bridging a VME crate to a PC via CONET optical fiber (up to 80 MB/s).</p>
                     </div>
+                    <div class="nb-diagram" aria-hidden="true">
+                        <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                    <!-- Left: VME64 crate with Slot 1 V2718 -->
+                                                    <text x="44" y="13" text-anchor="middle" opacity="0.7" style="font-size:6.8px">VME64 crate</text>
+                                                    <rect x="10" y="18" width="68" height="66" rx="3" fill="currentColor" fill-opacity="0.03" stroke-width="1.1"/>
+                                                    <!-- Slot 1 (V2718 controller) -->
+                                                    <rect x="14" y="22" width="14" height="58" rx="1.5" fill="var(--diag-accent)" fill-opacity="0.2" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                                                    <text x="21" y="54" text-anchor="middle" transform="rotate(-90 21 54)" style="font-size:6.2px;fill:var(--diag-accent)">V2718</text>
+                                                    <!-- Neighboring VME slave slots -->
+                                                    <rect x="32" y="22" width="11" height="58" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.55"/>
+                                                    <rect x="47" y="22" width="11" height="58" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.55"/>
+                                                    <rect x="62" y="22" width="11" height="58" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.55"/>
+                                                    <!-- J1/J2 backplane bus -->
+                                                    <line x1="28" y1="68" x2="73" y2="68" stroke="var(--diag-accent)" stroke-width="1.1" stroke-dasharray="2.2 1.8" opacity="0.65"/>
+                                                    <text x="44" y="95" text-anchor="middle" opacity="0.58" style="font-size:6.3px">Slot 1 · System Ctrl</text>
+
+                                                    <!-- Middle: CONET optical fiber link -->
+                                                    <text x="139" y="34" text-anchor="middle" style="font-size:7px;fill:var(--diag-accent)">CONET optical</text>
+                                                    <path d="M78 51 H196" stroke="var(--diag-accent)" stroke-width="1.4" opacity="0.38"/>
+                                                    <path class="nb-vme-pulse" pathLength="1" d="M78 51 H196" stroke="var(--diag-accent)" stroke-width="2.1" stroke-dasharray="0.22 0.78" stroke-dashoffset="0"/>
+                                                    <path d="M84 48.2 L78 51 L84 53.8 M190 48.2 L196 51 L190 53.8" stroke="var(--diag-accent)" stroke-width="1.05" opacity="0.85"/>
+                                                    <text x="139" y="65" text-anchor="middle" opacity="0.72" style="font-size:6.5px">up to 80 MB/s</text>
+                                                    <text x="139" y="76" text-anchor="middle" opacity="0.55" style="font-size:6.1px">daisy-chain ≤ 8 crates</text>
+
+                                                    <!-- Right: Host DAQ PC + A2818/A3818 PCI(e) card -->
+                                                    <text x="235" y="13" text-anchor="middle" opacity="0.7" style="font-size:6.8px">DAQ PC</text>
+                                                    <rect x="200" y="18" width="70" height="66" rx="3.5" fill="currentColor" fill-opacity="0.03" stroke-width="1.1"/>
+                                                    <rect x="206" y="35" width="58" height="28" rx="2.5" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="1.05"/>
+                                                    <text x="235" y="47" text-anchor="middle" style="font-size:6.9px;fill:var(--diag-accent)">A2818 / A3818</text>
+                                                    <text x="235" y="57" text-anchor="middle" opacity="0.72" style="font-size:6px">PCI / PCIe card</text>
+                                                    <text x="235" y="76" text-anchor="middle" opacity="0.58" style="font-size:6px">IRQ &lt; 5 µs</text>
+                                                </svg>
+                    </div>
                 </a>
 
                 <a href="cshine.html#v3718" class="nb-card is-amber flex flex-col justify-between">
@@ -1295,6 +1328,45 @@
                         <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
                            data-en="CAEN 6U VME64 master controller with both USB-C (30 MB/s) and CONET2 optical link (80 MB/s)."
                            data-zh="CAEN 6U VME64 主控制器，同时支持 USB-C（30 MB/s）与 CONET2 光纤链路（80 MB/s）。">CAEN 6U VME64 master controller with both USB-C (30 MB/s) and CONET2 optical link (80 MB/s).</p>
+                    </div>
+                    <div class="nb-diagram" aria-hidden="true">
+                        <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                    <!-- Left: VME64 crate with Slot 1 V3718 -->
+                                                    <text x="44" y="13" text-anchor="middle" opacity="0.7" style="font-size:6.8px">VME64 crate</text>
+                                                    <rect x="10" y="18" width="68" height="66" rx="3" fill="currentColor" fill-opacity="0.03" stroke-width="1.1"/>
+                                                    <!-- Slot 1 (V3718 controller) -->
+                                                    <rect x="14" y="22" width="14" height="58" rx="1.5" fill="var(--diag-accent)" fill-opacity="0.2" stroke="var(--diag-accent)" stroke-width="1.15"/>
+                                                    <text x="21" y="54" text-anchor="middle" transform="rotate(-90 21 54)" style="font-size:6.2px;fill:var(--diag-accent)">V3718</text>
+                                                    <!-- Neighboring VME slave slots -->
+                                                    <rect x="32" y="22" width="11" height="58" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.55"/>
+                                                    <rect x="47" y="22" width="11" height="58" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.55"/>
+                                                    <rect x="62" y="22" width="11" height="58" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.55"/>
+                                                    <line x1="28" y1="68" x2="73" y2="68" stroke="var(--diag-accent)" stroke-width="1.1" stroke-dasharray="2.2 1.8" opacity="0.65"/>
+                                                    <text x="44" y="95" text-anchor="middle" opacity="0.58" style="font-size:6.3px">Slot 1 · System Ctrl</text>
+
+                                                    <!-- Middle: Dual host links (CONET2 optical + USB-C) -->
+                                                    <!-- Upper: CONET2 optical -->
+                                                    <text x="139" y="29" text-anchor="middle" style="font-size:6.8px;fill:var(--diag-accent)">CONET2 optical</text>
+                                                    <path d="M78 37 H196" stroke="var(--diag-accent)" stroke-width="1.35" opacity="0.38"/>
+                                                    <path class="nb-vme-pulse" pathLength="1" d="M78 37 H196" stroke="var(--diag-accent)" stroke-width="2" stroke-dasharray="0.22 0.78" stroke-dashoffset="0"/>
+                                                    <path d="M190 34.4 L196 37 L190 39.6" stroke="var(--diag-accent)" stroke-width="1.05" opacity="0.85"/>
+                                                    <text x="139" y="47" text-anchor="middle" opacity="0.66" style="font-size:6px">80 MB/s · async IRQ</text>
+
+                                                    <!-- Lower: USB-C 2.0 -->
+                                                    <text x="139" y="64" text-anchor="middle" opacity="0.82" style="font-size:6.8px">USB-C (2.0)</text>
+                                                    <path d="M78 72 H196" stroke="currentColor" stroke-width="1.25" opacity="0.35"/>
+                                                    <path class="nb-vme-pulse nb-vme-pulse-2" pathLength="1" d="M78 72 H196" stroke="currentColor" stroke-width="1.8" stroke-dasharray="0.22 0.78" stroke-dashoffset="0"/>
+                                                    <path d="M190 69.4 L196 72 L190 74.6" stroke="currentColor" stroke-width="1.0" opacity="0.72"/>
+                                                    <text x="139" y="82" text-anchor="middle" opacity="0.58" style="font-size:6px">30 MB/s · direct PC</text>
+
+                                                    <!-- Right: Host PC receiving either link -->
+                                                    <text x="235" y="13" text-anchor="middle" opacity="0.7" style="font-size:6.8px">Host PC</text>
+                                                    <rect x="200" y="18" width="70" height="66" rx="3.5" fill="currentColor" fill-opacity="0.03" stroke-width="1.1"/>
+                                                    <rect x="206" y="25" width="58" height="22" rx="2.2" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="1"/>
+                                                    <text x="235" y="39" text-anchor="middle" style="font-size:6.5px;fill:var(--diag-accent)">A3818 / A4818</text>
+                                                    <rect x="206" y="57" width="58" height="20" rx="2.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.95" opacity="0.8"/>
+                                                    <text x="235" y="70" text-anchor="middle" style="font-size:6.5px">USB-C port</text>
+                                                </svg>
                     </div>
                 </a>
 
@@ -1308,6 +1380,45 @@
                            data-en="CAEN 21-slot 7U (6+1) VME64 crate with monolithic J1/J2 backplane and 470 W pluggable power supply."
                            data-zh="CAEN 21 槽 7U（6+1）VME64 机箱，配一体式 J1/J2 背板与 470 W 可插拔电源。">CAEN 21-slot 7U (6+1) VME64 crate with monolithic J1/J2 backplane and 470 W pluggable power supply.</p>
                     </div>
+                    <div class="nb-diagram" aria-hidden="true">
+                        <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                    <!-- Top label -->
+                                                    <text x="140" y="11" text-anchor="middle" opacity="0.75" style="font-size:6.8px">21 slots · 7U (6U cage + 1U fan tray)</text>
+
+                                                    <!-- 19" rack ears -->
+                                                    <rect x="14" y="16" width="8" height="68" rx="1.2" fill="currentColor" fill-opacity="0.06" stroke-width="0.95" opacity="0.7"/>
+                                                    <rect x="258" y="16" width="8" height="68" rx="1.2" fill="currentColor" fill-opacity="0.06" stroke-width="0.95" opacity="0.7"/>
+                                                    <circle cx="18" cy="24" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
+                                                    <circle cx="18" cy="76" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
+                                                    <circle cx="262" cy="24" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
+                                                    <circle cx="262" cy="76" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
+
+                                                    <!-- Outer 7U chassis -->
+                                                    <rect x="22" y="16" width="236" height="68" rx="2.2" fill="currentColor" fill-opacity="0.03" stroke-width="1.15"/>
+
+                                                    <!-- Upper 6U 21-slot card cage (x=27..253, 21 slots x 10.6px) -->
+                                                    <rect x="27" y="20" width="226" height="44" rx="1.5" fill="currentColor" fill-opacity="0.02" stroke-width="0.85" opacity="0.7"/>
+                                                    <!-- Highlighted Slot 1 (System Controller) + populated readout slots -->
+                                                    <rect x="28.5" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.28" stroke="var(--diag-accent)" stroke-width="1"/>
+                                                    <rect x="50" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
+                                                    <rect x="60.7" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
+                                                    <rect x="71.4" y="21.5" width="9" height="41" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
+                                                    <!-- Slot guide rails (20 vertical dividers for 21 slots) -->
+                                                    <path d="M38.5 21 V63 M49.2 21 V63 M60 21 V63 M70.7 21 V63 M81.4 21 V63 M92.1 21 V63 M102.9 21 V63 M113.6 21 V63 M124.3 21 V63 M135 21 V63 M145.8 21 V63 M156.5 21 V63 M167.2 21 V63 M177.9 21 V63 M188.7 21 V63 M199.4 21 V63 M210.1 21 V63 M220.8 21 V63 M231.6 21 V63 M242.3 21 V63" stroke-width="0.55" opacity="0.28"/>
+                                                    <!-- Monolithic J1/J2 backplane bus line -->
+                                                    <line x1="33" y1="42" x2="248" y2="42" stroke="var(--diag-accent)" stroke-width="1.2" opacity="0.35"/>
+                                                    <path class="nb-vme-pulse" pathLength="1" d="M33 42 H248" stroke="var(--diag-accent)" stroke-width="1.9" stroke-dasharray="0.18 0.82" stroke-dashoffset="0"/>
+
+                                                    <!-- Lower 1U fan tray + pluggable 470 W PSU -->
+                                                    <rect x="27" y="67" width="144" height="13" rx="1.2" fill="currentColor" fill-opacity="0.05" stroke-width="0.8" opacity="0.75"/>
+                                                    <text x="99" y="75.8" text-anchor="middle" opacity="0.72" style="font-size:6.1px">1U fan tray · 408 m³/h</text>
+                                                    <rect x="175" y="67" width="78" height="13" rx="1.2" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.9"/>
+                                                    <text x="214" y="75.8" text-anchor="middle" style="font-size:6.1px;fill:var(--diag-accent)">470 W PSU</text>
+
+                                                    <!-- Bottom caption -->
+                                                    <text x="140" y="95" text-anchor="middle" opacity="0.6" style="font-size:6.3px">monolithic J1/J2 backplane · CBLT · +5 V / ±12 V</text>
+                                                </svg>
+                    </div>
                 </a>
 
                 <a href="cshine.html#vme8002" class="nb-card is-amber flex flex-col justify-between">
@@ -1319,6 +1430,45 @@
                         <p class="mt-1.5 text-[1.02rem] leading-[1.6] text-muted"
                            data-en="CAEN 9-slot 5U VME64 mini crate with monolithic J1/J2 backplane, 350 W pluggable PSU, and CANBUS control."
                            data-zh="CAEN 9 槽 5U VME64 迷你机箱，配一体式 J1/J2 背板、350 W 可插拔电源与 CANBUS 远程控制。">CAEN 9-slot 5U VME64 mini crate with monolithic J1/J2 backplane, 350 W pluggable PSU, and CANBUS control.</p>
+                    </div>
+                    <div class="nb-diagram" aria-hidden="true">
+                        <svg viewBox="0 0 280 102" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                    <!-- Top label -->
+                                                    <text x="140" y="13" text-anchor="middle" opacity="0.75" style="font-size:6.8px">9 slots · 5U compact VME64 mini crate</text>
+
+                                                    <!-- Rack ears (compact 5U height) -->
+                                                    <rect x="44" y="21" width="7" height="58" rx="1.2" fill="currentColor" fill-opacity="0.06" stroke-width="0.95" opacity="0.7"/>
+                                                    <rect x="229" y="21" width="7" height="58" rx="1.2" fill="currentColor" fill-opacity="0.06" stroke-width="0.95" opacity="0.7"/>
+                                                    <circle cx="47.5" cy="29" r="1.15" fill="currentColor" stroke="none" opacity="0.45"/>
+                                                    <circle cx="47.5" cy="71" r="1.15" fill="currentColor" stroke="none" opacity="0.45"/>
+                                                    <circle cx="232.5" cy="29" r="1.15" fill="currentColor" stroke="none" opacity="0.45"/>
+                                                    <circle cx="232.5" cy="71" r="1.15" fill="currentColor" stroke="none" opacity="0.45"/>
+
+                                                    <!-- Outer 5U mini chassis -->
+                                                    <rect x="51" y="21" width="178" height="58" rx="2.5" fill="currentColor" fill-opacity="0.03" stroke-width="1.15"/>
+
+                                                    <!-- Left: 9-slot card cage (x=56..164, 9 slots x 12px) -->
+                                                    <rect x="56" y="26" width="108" height="48" rx="1.5" fill="currentColor" fill-opacity="0.02" stroke-width="0.85" opacity="0.7"/>
+                                                    <!-- Highlighted Slot 1 + populated modules -->
+                                                    <rect x="57.5" y="27.5" width="10" height="45" rx="1" fill="var(--diag-accent)" fill-opacity="0.28" stroke="var(--diag-accent)" stroke-width="1"/>
+                                                    <rect x="81.5" y="27.5" width="10" height="45" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
+                                                    <rect x="93.5" y="27.5" width="10" height="45" rx="1" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.75"/>
+                                                    <!-- 8 dividers for 9 slots -->
+                                                    <path d="M68 27 V73 M80 27 V73 M92 27 V73 M104 27 V73 M116 27 V73 M128 27 V73 M140 27 V73 M152 27 V73" stroke-width="0.6" opacity="0.3"/>
+                                                    <!-- Monolithic J1/J2 backplane bus line -->
+                                                    <line x1="62" y1="50" x2="160" y2="50" stroke="var(--diag-accent)" stroke-width="1.2" opacity="0.35"/>
+                                                    <path class="nb-vme-pulse" pathLength="1" d="M62 50 H160" stroke="var(--diag-accent)" stroke-width="1.9" stroke-dasharray="0.22 0.78" stroke-dashoffset="0"/>
+
+                                                    <!-- Right: Pluggable 350 W PSU + CANBUS control -->
+                                                    <rect x="169" y="26" width="54" height="30" rx="1.8" fill="var(--diag-accent)" fill-opacity="0.12" stroke="var(--diag-accent)" stroke-width="0.95"/>
+                                                    <text x="196" y="39" text-anchor="middle" style="font-size:6.5px;fill:var(--diag-accent)">350 W PSU</text>
+                                                    <text x="196" y="49.5" text-anchor="middle" opacity="0.7" style="font-size:5.7px">+5 V · ±12 V</text>
+                                                    <rect x="169" y="60" width="54" height="14" rx="1.5" fill="currentColor" fill-opacity="0.05" stroke-width="0.85" opacity="0.8"/>
+                                                    <text x="196" y="69.5" text-anchor="middle" opacity="0.78" style="font-size:6px">CANBUS</text>
+
+                                                    <!-- Bottom caption -->
+                                                    <text x="140" y="93" text-anchor="middle" opacity="0.6" style="font-size:6.3px">monolithic J1/J2 backplane · CBLT · remote control</text>
+                                                </svg>
                     </div>
                 </a>
             </div>
